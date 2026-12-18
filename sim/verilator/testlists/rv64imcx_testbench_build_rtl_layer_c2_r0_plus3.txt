@@ -1,0 +1,4 @@
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/layer_c2_r0.elf
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/layer_c3_r0.elf
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/layer_c7_r0.elf
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/layer_c8_r0.elf

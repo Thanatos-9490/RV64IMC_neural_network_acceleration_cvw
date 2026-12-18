@@ -1,0 +1,1128 @@
+
+misalignedStoreSpill.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080000000 <rvtest_entry_point>:
+
+.section .text.init
+.global rvtest_entry_point
+
+rvtest_entry_point:
+    la sp, topofstack       # Initialize stack pointer (not used)
+    80000000:	00017117          	auipc	sp,0x17
+    80000004:	20010113          	addi	sp,sp,512 # 80017200 <topofstack>
+
+#Set up interrupts
+    la t0, trap_handler
+    80000008:	00000297          	auipc	t0,0x0
+    8000000c:	04828293          	addi	t0,t0,72 # 80000050 <trap_handler>
+    csrw mtvec, t0      # Initialize MTVEC to trap_handler
+    80000010:	30529073          	csrw	mtvec,t0
+    csrw mideleg, zero  # Don't delegate interrupts
+    80000014:	30301073          	csrw	mideleg,zero
+    csrw medeleg, zero  # Don't delegate exceptions
+    80000018:	30201073          	csrw	medeleg,zero
+#causing it to fail.Ideally, pmp.S would become more robust or be replaced by
+#functional coverage tests, and these three lines will be restored.
+#li t0, -1 #set mtimecmp to biggest number so it doesnt interrupt again
+#li t1, 0x02004000 #MTIMECMP in CLINT
+#sd t0, 0(t1)
+    li t0, 0x80
+    8000001c:	08000293          	li	t0,128
+#li t0, 0x00
+    csrw mie, t0        # Enable machine timer interrupt
+    80000020:	30429073          	csrw	mie,t0
+    la t0, topoftrapstack
+    80000024:	00017297          	auipc	t0,0x17
+    80000028:	3dc28293          	addi	t0,t0,988 # 80017400 <topoftrapstack>
+    csrw mscratch, t0   # MSCRATCH holds trap stack pointer
+    8000002c:	34029073          	csrw	mscratch,t0
+    csrsi mstatus, 0x8  # Turn on mstatus.MIE global interrupt enable
+    80000030:	30046073          	csrsi	mstatus,8
+#set up PMP so user and supervisor mode can access full address space
+    csrw pmpcfg0, 0xF   # configure PMP0 to TOR RWX
+    80000034:	3a07d073          	csrwi	pmpcfg0,15
+    li t0, 0xFFFFFFFF
+    80000038:	0010029b          	addiw	t0,zero,1
+    8000003c:	1282                	slli	t0,t0,0x20
+    8000003e:	12fd                	addi	t0,t0,-1
+    csrw pmpaddr0, t0   # configure PMP0 top of range to 0xFFFFFFFF to allow all 32-bit addresses
+    80000040:	3b029073          	csrw	pmpaddr0,t0
+    j main              # Call main function in user test program
+    80000044:	7bd1706f          	j	80018000 <main>
+
+0000000080000048 <done>:
+
+done:
+    li a0, 4            # argument to finish program
+    80000048:	4511                	li	a0,4
+    ecall               # system call to finish program
+    8000004a:	00000073          	ecall
+    j self_loop         # wait forever (not taken)
+    8000004e:	a06d                	j	800000f8 <self_loop>
+
+0000000080000050 <trap_handler>:
+
+.align 4                # trap handlers must be aligned to multiple of 4
+trap_handler:
+#Load trap handler stack pointer tp
+    csrrw tp, mscratch, tp  # swap MSCRATCH and tp
+    80000050:	34021273          	csrrw	tp,mscratch,tp
+    sd t0, 0(tp)        # Save t0 and t1 on the stack
+    80000054:	00523023          	sd	t0,0(tp) # 0 <XLEN-0x40>
+    sd t1, -8(tp)
+    80000058:	fe623c23          	sd	t1,-8(tp) # fffffffffffffff8 <_end+0xffffffff7ffe7f64>
+    csrr t0, mcause     # Check the cause
+    8000005c:	342022f3          	csrr	t0,mcause
+    csrr t1, mtval      # And the trap value
+    80000060:	34302373          	csrr	t1,mtval
+    bgez t0, exception  # if msb is clear, it is an exception
+    80000064:	0002de63          	bgez	t0,80000080 <exception>
+
+0000000080000068 <interrupt>:
+
+interrupt:              # must be a timer interrupt
+    li t0, -1           # set mtimecmp to biggest number so it doesnt interrupt again
+    80000068:	52fd                	li	t0,-1
+    li t1, 0x02004000   # MTIMECMP in CLIN
+    8000006a:	02004337          	lui	t1,0x2004
+    sd t0, 0(t1)
+    8000006e:	00533023          	sd	t0,0(t1) # 2004000 <XLEN+0x2003fc0>
+    csrw stimecmp, t0   # sets stimecmp to big number so it doesnt interrupt
+    80000072:	14d29073          	csrw	stimecmp,t0
+    li t0, 32
+    80000076:	02000293          	li	t0,32
+    csrc sip, t0        # clears stimer interrupt
+    8000007a:	1442b073          	csrc	sip,t0
+    j trap_return       # clean up and return
+    8000007e:	a03d                	j	800000ac <trap_return>
+
+0000000080000080 <exception>:
+
+exception:
+    csrr t0, mcause
+    80000080:	342022f3          	csrr	t0,mcause
+    li t1, 8            # is it an ecall trap?
+    80000084:	4321                	li	t1,8
+    andi t0, t0, 0xFC # if CAUSE = 8, 9, or 11
+    80000086:	0fc2f293          	andi	t0,t0,252
+    bne t0, t1, trap_return # ignore other exceptions
+    8000008a:	02629163          	bne	t0,t1,800000ac <trap_return>
+
+000000008000008e <ecall>:
+
+ecall:
+    li t0, 4
+    8000008e:	4291                	li	t0,4
+    beq a0, t0, write_tohost    # call 4: terminate program
+    80000090:	04550d63          	beq	a0,t0,800000ea <write_tohost>
+    bltu a0, t0, changeprivilege    # calls 0-3: change privilege level
+    80000094:	00556363          	bltu	a0,t0,8000009a <changeprivilege>
+    j trap_return       # ignore other ecalls
+    80000098:	a811                	j	800000ac <trap_return>
+
+000000008000009a <changeprivilege>:
+
+changeprivilege:
+    li t0, 0x00001800   # mask off mstatus.MPP in bits 11-12
+    8000009a:	6289                	lui	t0,0x2
+    8000009c:	8002829b          	addiw	t0,t0,-2048 # 1800 <XLEN+0x17c0>
+    csrc mstatus, t0
+    800000a0:	3002b073          	csrc	mstatus,t0
+    andi a0, a0, 0x003  # only keep bottom two bits of argument
+    800000a4:	890d                	andi	a0,a0,3
+    slli a0, a0, 11     # move into mstatus.MPP position
+    800000a6:	052e                	slli	a0,a0,0xb
+    csrs mstatus, a0    # set mstatus.MPP with desired privilege
+    800000a8:	30052073          	csrs	mstatus,a0
+
+00000000800000ac <trap_return>:
+
+trap_return:            # return from trap handler
+    csrr t0, mepc  # get address of instruction that caused exception
+    800000ac:	341022f3          	csrr	t0,mepc
+    li t1, 0x20000
+    800000b0:	00020337          	lui	t1,0x20
+    csrs mstatus, t1    # set mprv bit to fetch instruction with permission of code that trapped
+    800000b4:	30032073          	csrs	mstatus,t1
+    lh t0, 0(t0)   # get instruction that caused exception
+    800000b8:	00029283          	lh	t0,0(t0)
+    csrc mstatus, t1    # clear mprv bit to restore normal operation
+    800000bc:	30033073          	csrc	mstatus,t1
+    li t1, 3
+    800000c0:	430d                	li	t1,3
+    and t0, t0, t1  # mask off upper bits
+    800000c2:	0062f2b3          	and	t0,t0,t1
+    beq t0, t1, instr32  # if lower 2 bits are 11, instruction is uncompresssed
+    800000c6:	00628463          	beq	t0,t1,800000ce <instr32>
+    li t0, 2        # increment PC by 2 for compressed instruction
+    800000ca:	4289                	li	t0,2
+    j updateepc
+    800000cc:	a011                	j	800000d0 <updateepc>
+
+00000000800000ce <instr32>:
+instr32:
+    li t0, 4
+    800000ce:	4291                	li	t0,4
+
+00000000800000d0 <updateepc>:
+updateepc:
+    csrr t1, mepc   # add 2 or 4 (from t0) to MEPC to determine return Address
+    800000d0:	34102373          	csrr	t1,mepc
+    add t1, t1, t0
+    800000d4:	9316                	add	t1,t1,t0
+    csrw mepc, t1
+    800000d6:	34131073          	csrw	mepc,t1
+
+    ld t1, -8(tp)       # restore t1 and t0
+    800000da:	ff823303          	ld	t1,-8(tp) # fffffffffffffff8 <_end+0xffffffff7ffe7f64>
+    ld t0, 0(tp)
+    800000de:	00023283          	ld	t0,0(tp) # 0 <XLEN-0x40>
+    csrrw tp, mscratch, tp  # restore tp
+    800000e2:	34021273          	csrrw	tp,mscratch,tp
+    mret                # return from trap
+    800000e6:	30200073          	mret
+
+00000000800000ea <write_tohost>:
+
+write_tohost:
+    la t1, tohost
+    800000ea:	00001317          	auipc	t1,0x1
+    800000ee:	f1630313          	addi	t1,t1,-234 # 80001000 <tohost>
+    li t0, 1            # 1 for success, 3 for failure
+    800000f2:	4285                	li	t0,1
+    sd t0, 0(t1)        # send success code
+    800000f4:	00533023          	sd	t0,0(t1)
+
+00000000800000f8 <self_loop>:
+
+self_loop:
+    j self_loop         # wait
+    800000f8:	a001                	j	800000f8 <self_loop>
+    800000fa:	00000013          	nop
+    800000fe:	00000013          	nop
+
+Disassembly of section .tohost:
+
+0000000080001000 <tohost>:
+	...
+
+0000000080001008 <fromhost>:
+	...
+
+0000000080001010 <begin_signature>:
+    80001010:	deadbeef          	jal	t4,7ffdc5fa <XLEN+0x7ffdc5ba>
+    80001014:	deadbeef          	jal	t4,7ffdc5fe <XLEN+0x7ffdc5be>
+    80001018:	deadbeef          	jal	t4,7ffdc602 <XLEN+0x7ffdc5c2>
+    8000101c:	deadbeef          	jal	t4,7ffdc606 <XLEN+0x7ffdc5c6>
+    80001020:	deadbeef          	jal	t4,7ffdc60a <XLEN+0x7ffdc5ca>
+    80001024:	deadbeef          	jal	t4,7ffdc60e <XLEN+0x7ffdc5ce>
+    80001028:	deadbeef          	jal	t4,7ffdc612 <XLEN+0x7ffdc5d2>
+    8000102c:	deadbeef          	jal	t4,7ffdc616 <XLEN+0x7ffdc5d6>
+    80001030:	deadbeef          	jal	t4,7ffdc61a <XLEN+0x7ffdc5da>
+    80001034:	deadbeef          	jal	t4,7ffdc61e <XLEN+0x7ffdc5de>
+    80001038:	deadbeef          	jal	t4,7ffdc622 <XLEN+0x7ffdc5e2>
+    8000103c:	deadbeef          	jal	t4,7ffdc626 <XLEN+0x7ffdc5e6>
+
+Disassembly of section .data:
+
+0000000080010000 <pagetable>:
+    80010000:	4401                	li	s0,0
+    80010002:	2000                	fld	fs0,0(s0)
+    80010004:	0000                	unimp
+    80010006:	0000                	unimp
+    80010008:	0000100f          	fence.i
+	...
+    80011000:	0000100f          	fence.i
+    80011004:	0000                	unimp
+    80011006:	0000                	unimp
+    80011008:	5801                	li	a6,-32
+    8001100a:	2000                	fld	fs0,0(s0)
+    8001100c:	0000                	unimp
+    8001100e:	0000                	unimp
+    80011010:	4801                	li	a6,0
+    80011012:	2000                	fld	fs0,0(s0)
+	...
+    80012000:	4c01                	li	s8,0
+    80012002:	2000                	fld	fs0,0(s0)
+    80012004:	0000                	unimp
+    80012006:	0000                	unimp
+    80012008:	20014c0f          	.insn	4, 0x20014c0f
+    8001200c:	0000                	unimp
+    8001200e:	0000                	unimp
+    80012010:	5001                	c.li	zero,-32
+    80012012:	2000                	fld	fs0,0(s0)
+    80012014:	0000                	unimp
+    80012016:	0000                	unimp
+    80012018:	4c01                	li	s8,0
+    8001201a:	2000                	fld	fs0,0(s0)
+    8001201c:	0000                	unimp
+    8001201e:	4000                	lw	s0,0(s0)
+    80012020:	5401                	li	s0,-32
+    80012022:	2000                	fld	fs0,0(s0)
+    80012024:	0000                	unimp
+    80012026:	0000                	unimp
+    80012028:	5801                	li	a6,-32
+    8001202a:	2000                	fld	fs0,0(s0)
+    8001202c:	0000                	unimp
+    8001202e:	0000                	unimp
+    80012030:	4c01                	li	s8,0
+    80012032:	2000                	fld	fs0,0(s0)
+    80012034:	0000                	unimp
+    80012036:	0000                	unimp
+    80012038:	4c01                	li	s8,0
+    8001203a:	2000                	fld	fs0,0(s0)
+    8001203c:	0000                	unimp
+    8001203e:	0000                	unimp
+    80012040:	4c01                	li	s8,0
+    80012042:	2000                	fld	fs0,0(s0)
+    80012044:	0000                	unimp
+    80012046:	0000                	unimp
+    80012048:	4c01                	li	s8,0
+    8001204a:	2000                	fld	fs0,0(s0)
+    8001204c:	0000                	unimp
+    8001204e:	0000                	unimp
+    80012050:	4c01                	li	s8,0
+    80012052:	2000                	fld	fs0,0(s0)
+    80012054:	0000                	unimp
+    80012056:	0000                	unimp
+    80012058:	4c01                	li	s8,0
+    8001205a:	2000                	fld	fs0,0(s0)
+    8001205c:	0000                	unimp
+    8001205e:	0000                	unimp
+    80012060:	4c01                	li	s8,0
+    80012062:	2000                	fld	fs0,0(s0)
+    80012064:	0000                	unimp
+    80012066:	0000                	unimp
+    80012068:	4c01                	li	s8,0
+    8001206a:	2000                	fld	fs0,0(s0)
+    8001206c:	0000                	unimp
+    8001206e:	0000                	unimp
+    80012070:	4c01                	li	s8,0
+    80012072:	2000                	fld	fs0,0(s0)
+    80012074:	0000                	unimp
+    80012076:	0000                	unimp
+    80012078:	4c01                	li	s8,0
+    8001207a:	2000                	fld	fs0,0(s0)
+    8001207c:	0000                	unimp
+    8001207e:	0000                	unimp
+    80012080:	4c01                	li	s8,0
+    80012082:	2000                	fld	fs0,0(s0)
+    80012084:	0000                	unimp
+    80012086:	0000                	unimp
+    80012088:	4c01                	li	s8,0
+    8001208a:	2000                	fld	fs0,0(s0)
+    8001208c:	0000                	unimp
+    8001208e:	0000                	unimp
+    80012090:	4c01                	li	s8,0
+    80012092:	2000                	fld	fs0,0(s0)
+    80012094:	0000                	unimp
+    80012096:	0000                	unimp
+    80012098:	4c01                	li	s8,0
+    8001209a:	2000                	fld	fs0,0(s0)
+    8001209c:	0000                	unimp
+    8001209e:	0000                	unimp
+    800120a0:	4c01                	li	s8,0
+    800120a2:	2000                	fld	fs0,0(s0)
+    800120a4:	0000                	unimp
+    800120a6:	0000                	unimp
+    800120a8:	4c01                	li	s8,0
+    800120aa:	2000                	fld	fs0,0(s0)
+    800120ac:	0000                	unimp
+    800120ae:	0000                	unimp
+    800120b0:	4c01                	li	s8,0
+    800120b2:	2000                	fld	fs0,0(s0)
+    800120b4:	0000                	unimp
+    800120b6:	0000                	unimp
+    800120b8:	4c01                	li	s8,0
+    800120ba:	2000                	fld	fs0,0(s0)
+    800120bc:	0000                	unimp
+    800120be:	0000                	unimp
+    800120c0:	4c01                	li	s8,0
+    800120c2:	2000                	fld	fs0,0(s0)
+    800120c4:	0000                	unimp
+    800120c6:	0000                	unimp
+    800120c8:	4c01                	li	s8,0
+    800120ca:	2000                	fld	fs0,0(s0)
+    800120cc:	0000                	unimp
+    800120ce:	0000                	unimp
+    800120d0:	4c01                	li	s8,0
+    800120d2:	2000                	fld	fs0,0(s0)
+    800120d4:	0000                	unimp
+    800120d6:	0000                	unimp
+    800120d8:	4c01                	li	s8,0
+    800120da:	2000                	fld	fs0,0(s0)
+    800120dc:	0000                	unimp
+    800120de:	0000                	unimp
+    800120e0:	4c01                	li	s8,0
+    800120e2:	2000                	fld	fs0,0(s0)
+    800120e4:	0000                	unimp
+    800120e6:	0000                	unimp
+    800120e8:	4c01                	li	s8,0
+    800120ea:	2000                	fld	fs0,0(s0)
+    800120ec:	0000                	unimp
+    800120ee:	0000                	unimp
+    800120f0:	4c01                	li	s8,0
+    800120f2:	2000                	fld	fs0,0(s0)
+    800120f4:	0000                	unimp
+    800120f6:	0000                	unimp
+    800120f8:	4c01                	li	s8,0
+    800120fa:	2000                	fld	fs0,0(s0)
+    800120fc:	0000                	unimp
+    800120fe:	0000                	unimp
+    80012100:	4c01                	li	s8,0
+    80012102:	2000                	fld	fs0,0(s0)
+    80012104:	0000                	unimp
+    80012106:	0000                	unimp
+    80012108:	4c01                	li	s8,0
+    8001210a:	2000                	fld	fs0,0(s0)
+    8001210c:	0000                	unimp
+    8001210e:	0000                	unimp
+    80012110:	4c01                	li	s8,0
+    80012112:	2000                	fld	fs0,0(s0)
+    80012114:	0000                	unimp
+    80012116:	0000                	unimp
+    80012118:	4c01                	li	s8,0
+    8001211a:	2000                	fld	fs0,0(s0)
+    8001211c:	0000                	unimp
+    8001211e:	0000                	unimp
+    80012120:	4c01                	li	s8,0
+    80012122:	2000                	fld	fs0,0(s0)
+    80012124:	0000                	unimp
+    80012126:	0000                	unimp
+    80012128:	4c01                	li	s8,0
+    8001212a:	2000                	fld	fs0,0(s0)
+	...
+    80013000:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80013004:	0000                	unimp
+    80013006:	0000                	unimp
+    80013008:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+	...
+    80013018:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001301c:	0000                	unimp
+    8001301e:	0000                	unimp
+    80013020:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80013024:	0000                	unimp
+    80013026:	0000                	unimp
+    80013028:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001302c:	0000                	unimp
+    8001302e:	0000                	unimp
+    80013030:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80013034:	0000                	unimp
+    80013036:	0000                	unimp
+    80013038:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001303c:	0000                	unimp
+    8001303e:	0000                	unimp
+    80013040:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80013044:	0000                	unimp
+    80013046:	0000                	unimp
+    80013048:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001304c:	0000                	unimp
+    8001304e:	0000                	unimp
+    80013050:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80013054:	0000                	unimp
+    80013056:	0000                	unimp
+    80013058:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001305c:	0000                	unimp
+    8001305e:	0000                	unimp
+    80013060:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80013064:	0000                	unimp
+    80013066:	0000                	unimp
+    80013068:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001306c:	0000                	unimp
+    8001306e:	0000                	unimp
+    80013070:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80013074:	0000                	unimp
+    80013076:	0000                	unimp
+    80013078:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001307c:	0000                	unimp
+    8001307e:	0000                	unimp
+    80013080:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    80013084:	0000                	unimp
+    80013086:	8000                	lbu	s0,0(s0)
+    80013088:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    8001308c:	0000                	unimp
+    8001308e:	8000                	lbu	s0,0(s0)
+    80013090:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    80013094:	0000                	unimp
+    80013096:	8000                	lbu	s0,0(s0)
+    80013098:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    8001309c:	0000                	unimp
+    8001309e:	8000                	lbu	s0,0(s0)
+    800130a0:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130a4:	0000                	unimp
+    800130a6:	8000                	lbu	s0,0(s0)
+    800130a8:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130ac:	0000                	unimp
+    800130ae:	8000                	lbu	s0,0(s0)
+    800130b0:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130b4:	0000                	unimp
+    800130b6:	8000                	lbu	s0,0(s0)
+    800130b8:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130bc:	0000                	unimp
+    800130be:	8000                	lbu	s0,0(s0)
+    800130c0:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130c4:	0000                	unimp
+    800130c6:	8000                	lbu	s0,0(s0)
+    800130c8:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130cc:	0000                	unimp
+    800130ce:	8000                	lbu	s0,0(s0)
+    800130d0:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130d4:	0000                	unimp
+    800130d6:	8000                	lbu	s0,0(s0)
+    800130d8:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130dc:	0000                	unimp
+    800130de:	8000                	lbu	s0,0(s0)
+    800130e0:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130e4:	0000                	unimp
+    800130e6:	8000                	lbu	s0,0(s0)
+    800130e8:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130ec:	0000                	unimp
+    800130ee:	0000                	unimp
+    800130f0:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130f4:	0000                	unimp
+    800130f6:	8000                	lbu	s0,0(s0)
+    800130f8:	200060cf          	fnmadd.s	ft1,ft0,ft0,ft4,unknown
+    800130fc:	0000                	unimp
+    800130fe:	8000                	lbu	s0,0(s0)
+    80013100:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013104:	0000                	unimp
+    80013106:	8000                	lbu	s0,0(s0)
+    80013108:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001310c:	0000                	unimp
+    8001310e:	8000                	lbu	s0,0(s0)
+    80013110:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013114:	0000                	unimp
+    80013116:	8000                	lbu	s0,0(s0)
+    80013118:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001311c:	0000                	unimp
+    8001311e:	8000                	lbu	s0,0(s0)
+    80013120:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013124:	0000                	unimp
+    80013126:	8000                	lbu	s0,0(s0)
+    80013128:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001312c:	0000                	unimp
+    8001312e:	8000                	lbu	s0,0(s0)
+    80013130:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013134:	0000                	unimp
+    80013136:	8000                	lbu	s0,0(s0)
+    80013138:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001313c:	0000                	unimp
+    8001313e:	8000                	lbu	s0,0(s0)
+    80013140:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013144:	0000                	unimp
+    80013146:	8000                	lbu	s0,0(s0)
+    80013148:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001314c:	0000                	unimp
+    8001314e:	8000                	lbu	s0,0(s0)
+    80013150:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013154:	0000                	unimp
+    80013156:	8000                	lbu	s0,0(s0)
+    80013158:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001315c:	0000                	unimp
+    8001315e:	8000                	lbu	s0,0(s0)
+    80013160:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013164:	0000                	unimp
+    80013166:	8000                	lbu	s0,0(s0)
+    80013168:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001316c:	0000                	unimp
+    8001316e:	8000                	lbu	s0,0(s0)
+    80013170:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    80013174:	0000                	unimp
+    80013176:	8000                	lbu	s0,0(s0)
+    80013178:	2000a0cf          	fnmadd.s	ft1,ft1,ft0,ft4,rdn
+    8001317c:	0000                	unimp
+    8001317e:	8000                	lbu	s0,0(s0)
+    80013180:	2000e0cf          	fnmadd.s	ft1,ft1,ft0,ft4,unknown
+    80013184:	0000                	unimp
+    80013186:	8000                	lbu	s0,0(s0)
+    80013188:	2000e0cf          	fnmadd.s	ft1,ft1,ft0,ft4,unknown
+    8001318c:	0000                	unimp
+    8001318e:	8000                	lbu	s0,0(s0)
+    80013190:	2000e0cf          	fnmadd.s	ft1,ft1,ft0,ft4,unknown
+    80013194:	0000                	unimp
+    80013196:	8000                	lbu	s0,0(s0)
+    80013198:	2000e0cf          	fnmadd.s	ft1,ft1,ft0,ft4,unknown
+    8001319c:	0000                	unimp
+    8001319e:	8000                	lbu	s0,0(s0)
+    800131a0:	2000e0cf          	fnmadd.s	ft1,ft1,ft0,ft4,unknown
+    800131a4:	0000                	unimp
+    800131a6:	8000                	lbu	s0,0(s0)
+    800131a8:	2000e0cf          	fnmadd.s	ft1,ft1,ft0,ft4,unknown
+    800131ac:	0000                	unimp
+    800131ae:	8000                	lbu	s0,0(s0)
+	...
+    80014000:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80014004:	0000                	unimp
+    80014006:	6000                	ld	s0,0(s0)
+	...
+    80015000:	200000cf          	fnmadd.s	ft1,ft0,ft0,ft4,rne
+    80015004:	0000                	unimp
+    80015006:	0000                	unimp
+    80015008:	200000cb          	fnmsub.s	ft1,ft0,ft0,ft4,rne
+    8001500c:	0000                	unimp
+    8001500e:	0000                	unimp
+    80015010:	200000c3          	fmadd.s	ft1,ft0,ft0,ft4,rne
+    80015014:	0000                	unimp
+    80015016:	0000                	unimp
+    80015018:	00c9                	addi	ra,ra,18
+    8001501a:	2000                	fld	fs0,0(s0)
+    8001501c:	0000                	unimp
+    8001501e:	0000                	unimp
+    80015020:	00cd                	addi	ra,ra,19
+    80015022:	2000                	fld	fs0,0(s0)
+    80015024:	0000                	unimp
+    80015026:	0000                	unimp
+    80015028:	2000000f          	.insn	4, 0x2000000f
+    8001502c:	0000                	unimp
+    8001502e:	0000                	unimp
+    80015030:	200000cf          	fnmadd.s	ft1,ft0,ft0,ft4,rne
+    80015034:	0000                	unimp
+    80015036:	2000                	fld	fs0,0(s0)
+	...
+    80016000:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80016004:	0000                	unimp
+    80016006:	a000                	fsd	fs0,0(s0)
+    80016008:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001600c:	0000                	unimp
+    8001600e:	a000                	fsd	fs0,0(s0)
+    80016010:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    80016014:	0000                	unimp
+    80016016:	a000                	fsd	fs0,0(s0)
+    80016018:	200020cf          	fnmadd.s	ft1,ft0,ft0,ft4,rdn
+    8001601c:	0000                	unimp
+    8001601e:	a000                	fsd	fs0,0(s0)
+
+Disassembly of section .text:
+
+0000000080018000 <main>:
+
+#include "WALLY-init-lib.h"
+
+# run-elf.bash find this in project description
+main:
+    li t5, 0x1
+    80018000:	4f05                	li	t5,1
+    slli t5, t5, 62
+    80018002:	1f7a                	slli	t5,t5,0x3e
+    ori t5, t5, 0xF0
+    80018004:	0f0f6f13          	ori	t5,t5,240
+    csrs menvcfg, t5  # menvcfg.PBMTE = 1, CBZE, CBCFE, CBIE all 1
+    80018008:	30af2073          	csrs	0x30a,t5
+
+    # Page table root address at 0x80010000; SV48
+    li t5, 0x9000000000080010
+    8001800c:	ff900f1b          	addiw	t5,zero,-7
+    80018010:	1f26                	slli	t5,t5,0x29
+    80018012:	0f05                	addi	t5,t5,1
+    80018014:	0f4e                	slli	t5,t5,0x13
+    80018016:	0f41                	addi	t5,t5,16
+    csrw satp, t5
+    80018018:	180f1073          	csrw	satp,t5
+
+    # sfence.vma x0, x0
+
+    # switch to supervisor mode
+    li a0, 1
+    8001801c:	4505                	li	a0,1
+    ecall
+    8001801e:	00000073          	ecall
+
+
+
+    li a0, 0x80000fff
+    80018022:	00080537          	lui	a0,0x80
+    80018026:	2505                	addiw	a0,a0,1 # 80001 <XLEN+0x7ffc1>
+    80018028:	0532                	slli	a0,a0,0xc
+    8001802a:	157d                	addi	a0,a0,-1
+    j label1
+    8001802c:	a811                	j	80018040 <label1>
+    8001802e:	00000013          	nop
+    80018032:	00000013          	nop
+    80018036:	00000013          	nop
+    8001803a:	00000013          	nop
+    8001803e:	0001                	nop
+
+0000000080018040 <label1>:
+
+.align  6   # start on multiple of 64 bytes / 16 instruction cache line
+label1:
+        # test 1
+    li t0, 0xdeadbeef01234567
+    80018040:	deadc2b7          	lui	t0,0xdeadc
+    80018044:	eef2829b          	addiw	t0,t0,-273 # ffffffffdeadbeef <_end+0xffffffff5eac3e5b>
+    80018048:	02ca                	slli	t0,t0,0x12
+    8001804a:	48d28293          	addi	t0,t0,1165
+    8001804e:	02ba                	slli	t0,t0,0xe
+    80018050:	56728293          	addi	t0,t0,1383
+    sfence.vma          # flush tlb
+    80018054:	12000073          	sfence.vma
+    sd t0, 0x0(a0)        # load to get an entry in the DTLB accessing top-level PTE
+    80018058:	00553023          	sd	t0,0(a0)
+
+        # test 2
+    li a1, 4096
+    8001805c:	6585                	lui	a1,0x1
+    add a0, a0, a1
+    8001805e:	952e                	add	a0,a0,a1
+    sd t0, 0(a0)        # cause a store page fault to the second half of the access. mtval should be updated to the address of the second half.
+    80018060:	00553023          	sd	t0,0(a0)
+
+    # wrap up
+    li a0, 3 # switch back to machine mode because code at 0x80000000 may not have clean page table entry
+    80018064:	450d                	li	a0,3
+    ecall
+    80018066:	00000073          	ecall
+    j done
+    8001806a:	fdfe706f          	j	80000048 <done>
+    8001806e:	0001                	nop
+    80018070:	00000013          	nop
+    80018074:	00000013          	nop
+    80018078:	00000013          	nop
+    8001807c:	00000013          	nop
+    80018080:	00000013          	nop
+    80018084:	00000013          	nop
+    80018088:	00000013          	nop
+    8001808c:	00000013          	nop
+    80018090:	00000013          	nop
+
+Disassembly of section .riscv.attributes:
+
+0000000000000000 <.riscv.attributes>:
+   0:	0641                	addi	a2,a2,16
+   2:	0001                	nop
+   4:	7200                	ld	s0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <XLEN-0x2c>
+   c:	00fc                	addi	a5,sp,76
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3676                	fld	fa2,376(sp)
+  14:	6934                	ld	a3,80(a0)
+  16:	7032                	.insn	2, 0x7032
+  18:	5f31                	li	t5,-20
+  1a:	326d                	addiw	tp,tp,-5 # fffffffffffe0ffb <_end+0xffffffff7ffc8f67>
+  1c:	3070                	fld	fa2,224(s0)
+  1e:	615f 7032 5f31      	.insn	6, 0x5f317032615f
+  24:	3266                	fld	ft4,120(sp)
+  26:	3270                	fld	fa2,224(a2)
+  28:	645f 7032 5f32      	.insn	6, 0x5f327032645f
+  2e:	3271                	addiw	tp,tp,-4 # fffffffffffffffc <_end+0xffffffff7ffe7f68>
+  30:	3270                	fld	fa2,224(a2)
+  32:	635f 7032 5f30      	.insn	6, 0x5f307032635f
+  38:	697a                	ld	s2,408(sp)
+  3a:	6d6f6263          	bltu	t5,s6,6fe <XLEN+0x6be>
+  3e:	7031                	c.lui	zero,0xfffec
+  40:	5f30                	lw	a2,120(a4)
+  42:	697a                	ld	s2,408(sp)
+  44:	706f6263          	bltu	t5,t1,748 <XLEN+0x708>
+  48:	7031                	c.lui	zero,0xfffec
+  4a:	5f30                	lw	a2,120(a4)
+  4c:	697a                	ld	s2,408(sp)
+  4e:	7a6f6263          	bltu	t5,t1,7f2 <XLEN+0x7b2>
+  52:	7031                	c.lui	zero,0xfffec
+  54:	5f30                	lw	a2,120(a4)
+  56:	697a                	ld	s2,408(sp)
+  58:	32727363          	bgeu	tp,t2,37e <XLEN+0x33e>
+  5c:	3070                	fld	fa2,224(s0)
+  5e:	7a5f 6669 6e65      	.insn	6, 0x6e6566697a5f
+  64:	32696563          	bltu	s2,t1,38e <XLEN+0x34e>
+  68:	3070                	fld	fa2,224(s0)
+  6a:	7a5f 6d6d 6c75      	.insn	6, 0x6c756d6d7a5f
+  70:	7031                	c.lui	zero,0xfffec
+  72:	5f30                	lw	a2,120(a4)
+  74:	617a                	ld	sp,408(sp)
+  76:	6d61                	lui	s10,0x18
+  78:	3070316f          	jal	sp,3b7e <XLEN+0x3b3e>
+  7c:	7a5f 6c61 7372      	.insn	6, 0x73726c617a5f
+  82:	30703163          	.insn	4, 0x30703163
+  86:	7a5f 6166 7031      	.insn	6, 0x703161667a5f
+  8c:	5f30                	lw	a2,120(a4)
+  8e:	667a                	ld	a2,408(sp)
+  90:	3168                	fld	fa0,224(a0)
+  92:	3070                	fld	fa2,224(s0)
+  94:	7a5f 6866 696d      	.insn	6, 0x696d68667a5f
+  9a:	316e                	fld	ft2,248(sp)
+  9c:	3070                	fld	fa2,224(s0)
+  9e:	7a5f 6163 7031      	.insn	6, 0x703161637a5f
+  a4:	5f30                	lw	a2,120(a4)
+  a6:	637a                	ld	t1,408(sp)
+  a8:	3162                	fld	ft2,56(sp)
+  aa:	3070                	fld	fa2,224(s0)
+  ac:	7a5f 6463 7031      	.insn	6, 0x703164637a5f
+  b2:	5f30                	lw	a2,120(a4)
+  b4:	627a                	ld	tp,408(sp)
+  b6:	3161                	addiw	sp,sp,-8
+  b8:	3070                	fld	fa2,224(s0)
+  ba:	7a5f 6262 7031      	.insn	6, 0x703162627a5f
+  c0:	5f30                	lw	a2,120(a4)
+  c2:	627a                	ld	tp,408(sp)
+  c4:	30703163          	.insn	4, 0x30703163
+  c8:	7a5f 6b62 3162      	.insn	6, 0x31626b627a5f
+  ce:	3070                	fld	fa2,224(s0)
+  d0:	7a5f 6b62 3178      	.insn	6, 0x31786b627a5f
+  d6:	3070                	fld	fa2,224(s0)
+  d8:	7a5f 7362 7031      	.insn	6, 0x703173627a5f
+  de:	5f30                	lw	a2,120(a4)
+  e0:	6b7a                	ld	s6,408(sp)
+  e2:	646e                	ld	s0,216(sp)
+  e4:	7031                	c.lui	zero,0xfffec
+  e6:	5f30                	lw	a2,120(a4)
+  e8:	6b7a                	ld	s6,408(sp)
+  ea:	656e                	ld	a0,216(sp)
+  ec:	7031                	c.lui	zero,0xfffec
+  ee:	5f30                	lw	a2,120(a4)
+  f0:	6b7a                	ld	s6,408(sp)
+  f2:	686e                	ld	a6,216(sp)
+  f4:	7031                	c.lui	zero,0xfffec
+  f6:	5f30                	lw	a2,120(a4)
+  f8:	6e697673          	csrrci	a2,0x6e6,18
+  fc:	6176                	ld	sp,344(sp)
+  fe:	316c                	fld	fa1,224(a0)
+ 100:	3070                	fld	fa2,224(s0)
+ 102:	0800                	addi	s0,sp,16
+ 104:	0a01                	addi	s4,s4,0
+ 106:	0b                	.byte	0x0b
+
+Disassembly of section .debug_line:
+
+0000000000000000 <.debug_line>:
+   0:	025a                	slli	tp,tp,0x16
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	003e                	c.slli	zero,0xf
+   8:	0000                	unimp
+   a:	0101                	addi	sp,sp,0
+   c:	000a0efb          	.insn	4, 0x000a0efb
+  10:	0101                	addi	sp,sp,0
+  12:	0101                	addi	sp,sp,0
+  14:	0000                	unimp
+  16:	0100                	addi	s0,sp,128
+  18:	5700                	lw	s0,40(a4)
+  1a:	4c41                	li	s8,16
+  1c:	594c                	lw	a1,52(a0)
+  1e:	692d                	lui	s2,0xb
+  20:	696e                	ld	s2,216(sp)
+  22:	2d74                	fld	fa3,216(a0)
+  24:	696c                	ld	a1,208(a0)
+  26:	2e62                	fld	ft8,24(sp)
+  28:	0068                	addi	a0,sp,12
+  2a:	0000                	unimp
+  2c:	6d00                	ld	s0,24(a0)
+  2e:	7369                	lui	t1,0xffffa
+  30:	6c61                	lui	s8,0x18
+  32:	6769                	lui	a4,0x1a
+  34:	656e                	ld	a0,216(sp)
+  36:	5364                	lw	s1,100(a4)
+  38:	6f74                	ld	a3,216(a4)
+  3a:	6572                	ld	a0,280(sp)
+  3c:	6c697053          	.insn	4, 0x6c697053
+  40:	2e6c                	fld	fa1,216(a2)
+  42:	00000053          	fadd.s	ft0,ft0,ft0,rne
+  46:	0000                	unimp
+  48:	0900                	addi	s0,sp,144
+  4a:	0002                	c.slli	zero,0x0
+  4c:	0000                	unimp
+  4e:	0080                	addi	s0,sp,64
+  50:	0000                	unimp
+  52:	0300                	addi	s0,sp,384
+  54:	03030117          	auipc	sp,0x3030
+  58:	0809                	addi	a6,a6,2
+  5a:	0100                	addi	s0,sp,128
+  5c:	08090103          	lb	sp,128(s2) # b080 <XLEN+0xb040>
+  60:	0100                	addi	s0,sp,128
+  62:	04090103          	lb	sp,64(s2)
+  66:	0100                	addi	s0,sp,128
+  68:	04090103          	lb	sp,64(s2)
+  6c:	0100                	addi	s0,sp,128
+  6e:	04090903          	lb	s2,64(s2)
+  72:	0100                	addi	s0,sp,128
+  74:	04090203          	lb	tp,64(s2)
+  78:	0100                	addi	s0,sp,128
+  7a:	04090103          	lb	sp,64(s2)
+  7e:	0100                	addi	s0,sp,128
+  80:	08090103          	lb	sp,128(s2)
+  84:	0100                	addi	s0,sp,128
+  86:	04090103          	lb	sp,64(s2)
+  8a:	0100                	addi	s0,sp,128
+  8c:	04090203          	lb	tp,64(s2)
+  90:	0100                	addi	s0,sp,128
+  92:	04090103          	lb	sp,64(s2)
+  96:	0100                	addi	s0,sp,128
+  98:	08090103          	lb	sp,128(s2)
+  9c:	0100                	addi	s0,sp,128
+  9e:	04090103          	lb	sp,64(s2)
+  a2:	0100                	addi	s0,sp,128
+  a4:	04090303          	lb	t1,64(s2)
+  a8:	0100                	addi	s0,sp,128
+  aa:	02090103          	lb	sp,32(s2)
+  ae:	0100                	addi	s0,sp,128
+  b0:	04090103          	lb	sp,64(s2)
+  b4:	0100                	addi	s0,sp,128
+  b6:	02090503          	lb	a0,32(s2)
+  ba:	0100                	addi	s0,sp,128
+  bc:	04090103          	lb	sp,64(s2)
+  c0:	0100                	addi	s0,sp,128
+  c2:	04090103          	lb	sp,64(s2)
+  c6:	0100                	addi	s0,sp,128
+  c8:	04090103          	lb	sp,64(s2)
+  cc:	0100                	addi	s0,sp,128
+  ce:	04090103          	lb	sp,64(s2)
+  d2:	0100                	addi	s0,sp,128
+  d4:	04090103          	lb	sp,64(s2)
+  d8:	0100                	addi	s0,sp,128
+  da:	04090303          	lb	t1,64(s2)
+  de:	0100                	addi	s0,sp,128
+  e0:	02090103          	lb	sp,32(s2)
+  e4:	0100                	addi	s0,sp,128
+  e6:	04090103          	lb	sp,64(s2)
+  ea:	0100                	addi	s0,sp,128
+  ec:	04090103          	lb	sp,64(s2)
+  f0:	0100                	addi	s0,sp,128
+  f2:	04090103          	lb	sp,64(s2)
+  f6:	0100                	addi	s0,sp,128
+  f8:	04090103          	lb	sp,64(s2)
+  fc:	0100                	addi	s0,sp,128
+  fe:	04090103          	lb	sp,64(s2)
+ 102:	0100                	addi	s0,sp,128
+ 104:	02090303          	lb	t1,32(s2)
+ 108:	0100                	addi	s0,sp,128
+ 10a:	04090103          	lb	sp,64(s2)
+ 10e:	0100                	addi	s0,sp,128
+ 110:	02090103          	lb	sp,32(s2)
+ 114:	0100                	addi	s0,sp,128
+ 116:	04090103          	lb	sp,64(s2)
+ 11a:	0100                	addi	s0,sp,128
+ 11c:	04090303          	lb	t1,64(s2)
+ 120:	0100                	addi	s0,sp,128
+ 122:	02090103          	lb	sp,32(s2)
+ 126:	0100                	addi	s0,sp,128
+ 128:	04090103          	lb	sp,64(s2)
+ 12c:	0100                	addi	s0,sp,128
+ 12e:	04090103          	lb	sp,64(s2)
+ 132:	0100                	addi	s0,sp,128
+ 134:	02090303          	lb	t1,32(s2)
+ 138:	0100                	addi	s0,sp,128
+ 13a:	06090103          	lb	sp,96(s2)
+ 13e:	0100                	addi	s0,sp,128
+ 140:	04090103          	lb	sp,64(s2)
+ 144:	0100                	addi	s0,sp,128
+ 146:	02090103          	lb	sp,32(s2)
+ 14a:	0100                	addi	s0,sp,128
+ 14c:	02090103          	lb	sp,32(s2)
+ 150:	0100                	addi	s0,sp,128
+ 152:	04090303          	lb	t1,64(s2)
+ 156:	0100                	addi	s0,sp,128
+ 158:	04090103          	lb	sp,64(s2)
+ 15c:	0100                	addi	s0,sp,128
+ 15e:	04090103          	lb	sp,64(s2)
+ 162:	0100                	addi	s0,sp,128
+ 164:	04090103          	lb	sp,64(s2)
+ 168:	0100                	addi	s0,sp,128
+ 16a:	04090103          	lb	sp,64(s2)
+ 16e:	0100                	addi	s0,sp,128
+ 170:	04090103          	lb	sp,64(s2)
+ 174:	0100                	addi	s0,sp,128
+ 176:	02090103          	lb	sp,32(s2)
+ 17a:	0100                	addi	s0,sp,128
+ 17c:	04090103          	lb	sp,64(s2)
+ 180:	0100                	addi	s0,sp,128
+ 182:	04090103          	lb	sp,64(s2)
+ 186:	0100                	addi	s0,sp,128
+ 188:	02090103          	lb	sp,32(s2)
+ 18c:	0100                	addi	s0,sp,128
+ 18e:	02090203          	lb	tp,32(s2)
+ 192:	0100                	addi	s0,sp,128
+ 194:	02090203          	lb	tp,32(s2)
+ 198:	0100                	addi	s0,sp,128
+ 19a:	04090103          	lb	sp,64(s2)
+ 19e:	0100                	addi	s0,sp,128
+ 1a0:	02090103          	lb	sp,32(s2)
+ 1a4:	0100                	addi	s0,sp,128
+ 1a6:	04090203          	lb	tp,64(s2)
+ 1aa:	0100                	addi	s0,sp,128
+ 1ac:	04090103          	lb	sp,64(s2)
+ 1b0:	0100                	addi	s0,sp,128
+ 1b2:	04090103          	lb	sp,64(s2)
+ 1b6:	0100                	addi	s0,sp,128
+ 1b8:	04090103          	lb	sp,64(s2)
+ 1bc:	0100                	addi	s0,sp,128
+ 1be:	04090303          	lb	t1,64(s2)
+ 1c2:	0100                	addi	s0,sp,128
+ 1c4:	08090103          	lb	sp,128(s2)
+ 1c8:	0100                	addi	s0,sp,128
+ 1ca:	02090103          	lb	sp,32(s2)
+ 1ce:	0100                	addi	s0,sp,128
+ 1d0:	04090303          	lb	t1,64(s2)
+ 1d4:	0100                	addi	s0,sp,128
+ 1d6:	0209                	addi	tp,tp,2 # 2 <XLEN-0x3e>
+ 1d8:	0000                	unimp
+ 1da:	0101                	addi	sp,sp,0 # 3030054 <XLEN+0x3030014>
+ 1dc:	0204                	addi	s1,sp,256
+ 1de:	0900                	addi	s0,sp,144
+ 1e0:	0002                	c.slli	zero,0x0
+ 1e2:	0180                	addi	s0,sp,192
+ 1e4:	0080                	addi	s0,sp,64
+ 1e6:	0000                	unimp
+ 1e8:	0300                	addi	s0,sp,384
+ 1ea:	0115                	addi	sp,sp,5
+ 1ec:	02090103          	lb	sp,32(s2)
+ 1f0:	0100                	addi	s0,sp,128
+ 1f2:	02090103          	lb	sp,32(s2)
+ 1f6:	0100                	addi	s0,sp,128
+ 1f8:	04090103          	lb	sp,64(s2)
+ 1fc:	0100                	addi	s0,sp,128
+ 1fe:	04090303          	lb	t1,64(s2)
+ 202:	0100                	addi	s0,sp,128
+ 204:	0c090103          	lb	sp,192(s2)
+ 208:	0100                	addi	s0,sp,128
+ 20a:	04090503          	lb	a0,64(s2)
+ 20e:	0100                	addi	s0,sp,128
+ 210:	02090103          	lb	sp,32(s2)
+ 214:	0100                	addi	s0,sp,128
+ 216:	04090403          	lb	s0,64(s2)
+ 21a:	0100                	addi	s0,sp,128
+ 21c:	0a090103          	lb	sp,160(s2)
+ 220:	0100                	addi	s0,sp,128
+ 222:	14090503          	lb	a0,320(s2)
+ 226:	0100                	addi	s0,sp,128
+ 228:	14090103          	lb	sp,320(s2)
+ 22c:	0100                	addi	s0,sp,128
+ 22e:	04090103          	lb	sp,64(s2)
+ 232:	0100                	addi	s0,sp,128
+ 234:	04090303          	lb	t1,64(s2)
+ 238:	0100                	addi	s0,sp,128
+ 23a:	02090103          	lb	sp,32(s2)
+ 23e:	0100                	addi	s0,sp,128
+ 240:	02090103          	lb	sp,32(s2)
+ 244:	0100                	addi	s0,sp,128
+ 246:	04090303          	lb	t1,64(s2)
+ 24a:	0100                	addi	s0,sp,128
+ 24c:	02090103          	lb	sp,32(s2)
+ 250:	0100                	addi	s0,sp,128
+ 252:	04090103          	lb	sp,64(s2)
+ 256:	0100                	addi	s0,sp,128
+ 258:	0409                	addi	s0,s0,2
+ 25a:	0000                	unimp
+ 25c:	0101                	addi	sp,sp,0
+
+Disassembly of section .debug_info:
+
+0000000000000000 <.debug_info>:
+   0:	001e                	c.slli	zero,0x7
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0108                	addi	a0,sp,128
+	...
+  18:	0011                	c.nop	4
+  1a:	0000                	unimp
+  1c:	00000057          	.insn	4, 0x0057
+  20:	8001                	c.srli	s0,0x0
+
+Disassembly of section .debug_abbrev:
+
+0000000000000000 <.debug_abbrev>:
+   0:	1101                	addi	sp,sp,-32
+   2:	1000                	addi	s0,sp,32
+   4:	5506                	lw	a0,96(sp)
+   6:	0306                	slli	t1,t1,0x1
+   8:	1b0e                	slli	s6,s6,0x23
+   a:	250e                	fld	fa0,192(sp)
+   c:	130e                	slli	t1,t1,0x23
+   e:	0005                	c.nop	1
+	...
+
+Disassembly of section .debug_aranges:
+
+0000000000000000 <.debug_aranges>:
+   0:	003c                	addi	a5,sp,8
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0008                	.insn	2, 0x0008
+   c:	0000                	unimp
+   e:	0000                	unimp
+  10:	0000                	unimp
+  12:	8000                	lbu	s0,0(s0)
+  14:	0000                	unimp
+  16:	0000                	unimp
+  18:	00fa                	slli	ra,ra,0x1e
+  1a:	0000                	unimp
+  1c:	0000                	unimp
+  1e:	0000                	unimp
+  20:	8000                	lbu	s0,0(s0)
+  22:	8001                	c.srli	s0,0x0
+  24:	0000                	unimp
+  26:	0000                	unimp
+  28:	006e                	c.slli	zero,0x1b
+	...
+
+Disassembly of section .debug_str:
+
+0000000000000000 <.debug_str>:
+   0:	4c4c4157          	.insn	4, 0x4c4c4157
+   4:	2d59                	addiw	s10,s10,22 # 18016 <XLEN+0x17fd6>
+   6:	6e69                	lui	t3,0x1a
+   8:	7469                	lui	s0,0xffffa
+   a:	6c2d                	lui	s8,0xb
+   c:	6269                	lui	tp,0x1a
+   e:	682e                	ld	a6,200(sp)
+  10:	2f00                	fld	fs0,24(a4)
+  12:	6f68                	ld	a0,216(a4)
+  14:	656d                	lui	a0,0x1b
+  16:	6573752f          	.insn	4, 0x6573752f
+  1a:	2f72                	fld	ft10,280(sp)
+  1c:	5652                	lw	a2,52(sp)
+  1e:	3436                	fld	fs0,360(sp)
+  20:	4d49                	li	s10,18
+  22:	656e5f43          	fmadd.h	ft10,ft8,fs6,fa2,unknown
+  26:	7275                	lui	tp,0xffffd
+  28:	6c61                	lui	s8,0x18
+  2a:	6e5f 7465 6f77      	.insn	6, 0x6f7774656e5f
+  30:	6b72                	ld	s6,280(sp)
+  32:	615f 6363 6c65      	.insn	6, 0x6c656363615f
+  38:	7265                	lui	tp,0xffff9
+  3a:	7461                	lui	s0,0xffff8
+  3c:	6f69                	lui	t5,0x1a
+  3e:	5f6e                	lw	t5,248(sp)
+  40:	2f777663          	bgeu	a4,s7,32c <XLEN+0x2ec>
+  44:	6574                	ld	a3,200(a0)
+  46:	2f737473          	csrrci	s0,0x2f7,6
+  4a:	65766f63          	bltu	a2,s7,6a8 <XLEN+0x668>
+  4e:	6172                	ld	sp,280(sp)
+  50:	34366567          	.insn	4, 0x34366567
+  54:	47006367          	.insn	4, 0x47006367
+  58:	554e                	lw	a0,240(sp)
+  5a:	4120                	lw	s0,64(a0)
+  5c:	2e322053          	fminm.q	ft0,ft4,ft3
+  60:	3734                	fld	fa3,104(a4)
+	...
+
+Disassembly of section .debug_ranges:
+
+0000000000000000 <.debug_ranges>:
+   0:	ffff                	.insn	2, 0xffff
+   2:	ffff                	.insn	2, 0xffff
+   4:	ffff                	.insn	2, 0xffff
+   6:	ffff                	.insn	2, 0xffff
+	...
+  10:	0000                	unimp
+  12:	8000                	lbu	s0,0(s0)
+  14:	0000                	unimp
+  16:	0000                	unimp
+  18:	00fa                	slli	ra,ra,0x1e
+  1a:	8000                	lbu	s0,0(s0)
+  1c:	0000                	unimp
+  1e:	0000                	unimp
+  20:	8000                	lbu	s0,0(s0)
+  22:	8001                	c.srli	s0,0x0
+  24:	0000                	unimp
+  26:	0000                	unimp
+  28:	806e                	c.mv	zero,s11
+  2a:	8001                	c.srli	s0,0x0
+	...

@@ -1,5 +1,9 @@
 [![Installation CI](https://github.com/openhwfoundation/cvw/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/openhwfoundation/cvw/actions/workflows/install.yml)
 
+# RV64IMC Neural Network Acceleration - core-v-wally
+
+> **📋 Quick Start**: If you're here to run the neural network acceleration tests, see **[QUICKSTART.md](QUICKSTART.md)** for setup instructions!
+
 # core-v-wally
 
 Wally is a 5-stage pipelined processor configurable to support up through the RVA22 profile, including virtual memory, PMP, and the various privileged modes and CSRs. The rv64gc configuration supports:

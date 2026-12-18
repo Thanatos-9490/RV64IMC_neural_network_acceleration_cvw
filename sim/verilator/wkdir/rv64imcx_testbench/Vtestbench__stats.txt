@@ -1,0 +1,1595 @@
+Verilator Statistics Report
+
+Information:
+  Version: Verilator 5.036 2025-04-27 rev v5.036
+  Arguments: --Mdir /home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx_testbench -o Vtestbench --binary -j 8 --assert --no-trace-top --stats --MAKEFLAGS OPT_FAST=-O2 --MAKEFLAGS OPT_SLOW=-O1 --MAKEFLAGS OPT_GLOBAL=-O2 --top-module testbench --relative-includes -I/home/user/RV64IMC_neural_network_acceleration_cvw/config/shared -I/home/user/RV64IMC_neural_network_acceleration_cvw/config/rv64imcx -I/home/user/RV64IMC_neural_network_acceleration_cvw/config/deriv/rv64imcx /home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wrapper.c /home/user/RV64IMC_neural_network_acceleration_cvw/src/cvw.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/testbench.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/functionName.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/instrNameDecTB.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/instrTrackerTB.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/loggers.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/ramxdetector.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/riscvassertions.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/riscvassertions_wally.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/rvvitbwrapper.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/wallyTracer.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/watchdog.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/cache/cachefsm.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/cache/cacheLRU.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/cache/cache.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/cache/cacheway.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/cache/subcachelineread.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ebu/ahbcacheinterface.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ebu/ahbinterface.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ebu/buscachefsm.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ebu/busfsm.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ebu/controllerinput.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ebu/ebufsmarb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ebu/ebu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fclassify.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fcmp.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fctrl.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fcvt.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fhazard.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fli.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fmtparams.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fpu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fregfile.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fround.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fsgninj.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/packoutput.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/unpackinput.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/unpack.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/adder.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/aplusbeq0.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/binencoder.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/clockgate.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/counter.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/csa.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/decoder.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/lzc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mux.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/neg.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/onehotdecoder.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/or_rows.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/priorityonehot.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/prioritythermometer.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/hazard/hazard.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/alu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/comparator.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/controller.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/datapath.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/extend.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/ieu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/regfile.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/shifter.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/xqnn.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/decompress.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/ifu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/irom.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/spill.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/align.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/amoalu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/amoread.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/atomic.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/dtim.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/endianswap.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/lrsc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/lsu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/subwordread.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/subwordwrite.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/lsu/swbytemask.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mdu/divstep.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mdu/div.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mdu/mdu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mdu/mul.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/adrdecs.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/adrdec.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/hptw.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/mmu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/pmachecker.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/pmpadrdec.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/pmpchecker.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/csrc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/csri.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/csrm.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/csrsr.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/csrs.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/csr.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/csru.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/privdec.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/privileged.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/privmode.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/privpiperegs.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/privileged/trap.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/rvvi/csrindextoaddr.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/rvvi/packetizer.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/rvvi/priorityaomux.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/rvvi/regchangedetect.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/rvvi/rvvisynth.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/rvvi/triggergen.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/ahbapbbridge.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/clint_apb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/gpio_apb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/plic_apb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/pwm_apb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/ram_ahb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/rom_ahb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/spi_apb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/spi_controller.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/spi_fifo.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/uart_apb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/uartPC16550D.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/uncore/uncore.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/wally/wallypipelinedcore.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/wally/wallypipelinedsoc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtcycles.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtexpcalc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtfgen2.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtfgen4.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtfsm.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtiter.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtpostproc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtpreproc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtstage2.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtstage4.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrt.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtuotfc2.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtuotfc4.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtuslc2.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtuslc4cmp.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fdivsqrt/fdivsqrtuslc4.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fma/fmaadd.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fma/fmaalign.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fma/fmaexpadd.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fma/fmalza.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fma/fmamult.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fma/fmasign.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/fma/fma.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/cvtshiftcalc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/divshiftcalc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/flags.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/fmashiftcalc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/negateintres.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/normshift.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/postprocess.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/resultsign.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/roundsign.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/round.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/shiftcorrection.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/fpu/postproc/specialcase.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/flop/flopenl.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/flop/flopenrc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/flop/flopenr.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/flop/flopen.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/flop/flopr.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/flop/flop.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/flop/synchronizer.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram1p1rwbe_64x128.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram1p1rwbe_64x22.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram1p1rwbe_64x44.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram1p1rwbe.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram1p1rwe.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram2p1r1wbe_1024x36.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram2p1r1wbe_1024x68.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram2p1r1wbe_128x64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram2p1r1wbe_2048x64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram2p1r1wbe_64x32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/ram2p1r1wbe.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/rom1p1r_128x32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/rom1p1r_128x64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/generic/mem/rom1p1r.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aes32d.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aes32e.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aes64d.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aes64e.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aes64ks1i.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aes64ks2.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aesinvmixcolumns32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aesinvmixcolumns8.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aesinvsbox64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aesinvsbox8.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aesinvshiftrows64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aesmixcolumns32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aessbox32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aessbox8.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/aesshiftrows64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/galoismultforward8.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/galoismultinverse8.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/aes/rconlut32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/bitmanipalu.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/bitreverse.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/bmuctrl.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/byteop.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/clmul.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/cnt.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/ext.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/popcnt.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/zbb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/bmu/zbc.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/packer.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/zbkb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/zbkx.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/zipper.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/zknde32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/zknde64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/zknh32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/kmu/zknh64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/sha/sha256.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/sha/sha512_32.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ieu/sha/sha512_64.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/bpred.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/btb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/gsharebasic.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/gshare.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/icpred.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/localbpbasic.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/RASPredictor.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/satCounter2.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/staticbp.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/ifu/bpred/twoBitPredictor.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlbcamline.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlbcam.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlbcontrol.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlblru.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlbmixer.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlbramline.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlbram.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/tlb.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/mmu/tlb/vm64check.sv
+  Build jobs: 8
+  Verilate jobs: 8
+
+Global Statistics:
+
+  Assertions, assert immediate statements                                                            64
+  Assertions, assert non-immediate statements                                                         0
+  Assertions, cover statements                                                                        0
+  Assertions, full/parallel case                                                                      0
+  ConstPool, Constants emitted                                                                        0
+  ConstPool, Tables emitted                                                                           1
+  Input, Verilog bytes read                                                                   183947019
+  Input, Verilog modules read                                                                       250
+  Makefile targets, VM_CLASSES_FAST                                                                   5
+  Makefile targets, VM_CLASSES_SLOW                                                                   8
+  Makefile targets, VM_GLOBAL_FAST                                                                    4
+  Makefile targets, VM_GLOBAL_SLOW                                                                    0
+  Makefile targets, VM_SUPPORT_FAST                                                                   1
+  Makefile targets, VM_SUPPORT_SLOW                                                                   1
+  NBA, variables using FlagShared scheme                                                              5
+  NBA, variables using FlagUnique scheme                                                              0
+  NBA, variables using ShadowVar scheme                                                             100
+  NBA, variables using ValueQueuePartial scheme                                                       0
+  NBA, variables using ValueQueueWhole scheme                                                         0
+  Optimizations, Cases complex                                                                        9
+  Optimizations, Cases parallelized                                                                  40
+  Optimizations, Clocker decomposed vectors                                                           0
+  Optimizations, Clocker seen vectors                                                                 0
+  Optimizations, Combined CFuncs                                                                      5
+  Optimizations, Const bit op reduction                                                             612
+  Optimizations, DFG post inline 1st CSE, expressions eliminated                                    119
+  Optimizations, DFG post inline 2nd CSE, expressions eliminated                                      3
+  Optimizations, DFG post inline Ast2Dfg, coalesced assignments                                     304
+  Optimizations, DFG post inline Ast2Dfg, input equations                                           956
+  Optimizations, DFG post inline Ast2Dfg, non-representable (dtype)                                  24
+  Optimizations, DFG post inline Ast2Dfg, non-representable (impure)                                  0
+  Optimizations, DFG post inline Ast2Dfg, non-representable (lhs)                                     0
+  Optimizations, DFG post inline Ast2Dfg, non-representable (node)                                    0
+  Optimizations, DFG post inline Ast2Dfg, non-representable (timing)                                  0
+  Optimizations, DFG post inline Ast2Dfg, non-representable (unknown)                                25
+  Optimizations, DFG post inline Ast2Dfg, non-representable (var ref)                                 0
+  Optimizations, DFG post inline Ast2Dfg, non-representable (width)                                   0
+  Optimizations, DFG post inline Ast2Dfg, representable                                             907
+  Optimizations, DFG post inline Dfg2Ast, result equations                                          696
+  Optimizations, DFG post inline EliminateVars, variables removed                                   186
+  Optimizations, DFG post inline EliminateVars, variables replaced                                   54
+  Optimizations, DFG post inline General, modules                                                     2
+  Optimizations, DFG post inline Peephole, fold assoc binary                                          9
+  Optimizations, DFG post inline Peephole, fold assoc binary lhs of rhs                              22
+  Optimizations, DFG post inline Peephole, fold assoc binary rhs of lhs                               3
+  Optimizations, DFG post inline Peephole, fold binary                                                1
+  Optimizations, DFG post inline Peephole, fold sel                                                  17
+  Optimizations, DFG post inline Peephole, fold unary                                                 3
+  Optimizations, DFG post inline Peephole, inline arraysel                                            0
+  Optimizations, DFG post inline Peephole, pull nots through cond                                     0
+  Optimizations, DFG post inline Peephole, push bitwise op through concat                             0
+  Optimizations, DFG post inline Peephole, push bitwise through reduction                             0
+  Optimizations, DFG post inline Peephole, push compare op through concat                             0
+  Optimizations, DFG post inline Peephole, push concat through nots                                   0
+  Optimizations, DFG post inline Peephole, push not through cond                                      0
+  Optimizations, DFG post inline Peephole, push reduction through concat                              2
+  Optimizations, DFG post inline Peephole, push reduction through cond with const branch              0
+  Optimizations, DFG post inline Peephole, push sel through concat                                    7
+  Optimizations, DFG post inline Peephole, push sel through cond                                     16
+  Optimizations, DFG post inline Peephole, push sel through not                                       0
+  Optimizations, DFG post inline Peephole, push sel through replicate                                 0
+  Optimizations, DFG post inline Peephole, push sel through shiftl                                    0
+  Optimizations, DFG post inline Peephole, remove and with ones                                       6
+  Optimizations, DFG post inline Peephole, remove concat of adjoining sels                            4
+  Optimizations, DFG post inline Peephole, remove cond with false condition                           3
+  Optimizations, DFG post inline Peephole, remove cond with true condition                            3
+  Optimizations, DFG post inline Peephole, remove full width sel                                     24
+  Optimizations, DFG post inline Peephole, remove not not                                             0
+  Optimizations, DFG post inline Peephole, remove or with zero                                       14
+  Optimizations, DFG post inline Peephole, remove redundant zext on rhs of shift                      0
+  Optimizations, DFG post inline Peephole, remove replicate once                                      0
+  Optimizations, DFG post inline Peephole, remove sel from lhs of concat                             29
+  Optimizations, DFG post inline Peephole, remove sel from rhs of concat                             19
+  Optimizations, DFG post inline Peephole, remove sub zero                                            0
+  Optimizations, DFG post inline Peephole, remove width one reduction                                 0
+  Optimizations, DFG post inline Peephole, remove xor with zero                                       0
+  Optimizations, DFG post inline Peephole, replace and of not and neq                                 4
+  Optimizations, DFG post inline Peephole, replace and of not and not                                 3
+  Optimizations, DFG post inline Peephole, replace and with zero                                     52
+  Optimizations, DFG post inline Peephole, replace concat sel bottom and zero with shiftl             0
+  Optimizations, DFG post inline Peephole, replace concat zero and sel top with shiftr                0
+  Optimizations, DFG post inline Peephole, replace cond dec                                           0
+  Optimizations, DFG post inline Peephole, replace cond inc                                           1
+  Optimizations, DFG post inline Peephole, replace cond with else branch ones                         0
+  Optimizations, DFG post inline Peephole, replace cond with else branch zero                         1
+  Optimizations, DFG post inline Peephole, replace cond with then branch ones                         0
+  Optimizations, DFG post inline Peephole, replace cond with then branch zero                         0
+  Optimizations, DFG post inline Peephole, replace contradictory and                                  0
+  Optimizations, DFG post inline Peephole, replace extend                                             0
+  Optimizations, DFG post inline Peephole, replace nested concat of adjoining sels on lhs             3
+  Optimizations, DFG post inline Peephole, replace nested concat of adjoining sels on rhs             0
+  Optimizations, DFG post inline Peephole, replace not eq                                             0
+  Optimizations, DFG post inline Peephole, replace not neq                                            0
+  Optimizations, DFG post inline Peephole, replace or of concat lhs zero and concat zero rhs          0
+  Optimizations, DFG post inline Peephole, replace or of concat zero lhs and concat rhs zero          0
+  Optimizations, DFG post inline Peephole, replace or of not and neq                                  0
+  Optimizations, DFG post inline Peephole, replace or of not and not                                  0
+  Optimizations, DFG post inline Peephole, replace or with ones                                       0
+  Optimizations, DFG post inline Peephole, replace sel from sel                                      54
+  Optimizations, DFG post inline Peephole, replace sub with not                                       0
+  Optimizations, DFG post inline Peephole, replace tautological or                                    0
+  Optimizations, DFG post inline Peephole, replace xor with ones                                      0
+  Optimizations, DFG post inline Peephole, right leaning assoc                                       42
+  Optimizations, DFG post inline Peephole, swap cond with neq condition                               0
+  Optimizations, DFG post inline Peephole, swap cond with not condition                               5
+  Optimizations, DFG post inline Peephole, swap const in commutative binary                          40
+  Optimizations, DFG post inline Peephole, swap not in commutative binary                             8
+  Optimizations, DFG post inline Peephole, swap var in commutative binary                             0
+  Optimizations, DFG post inline Regularize, temporaries introduced                                  29
+  Optimizations, DFG pre inline 1st CSE, expressions eliminated                                     329
+  Optimizations, DFG pre inline 2nd CSE, expressions eliminated                                       4
+  Optimizations, DFG pre inline Ast2Dfg, coalesced assignments                                      266
+  Optimizations, DFG pre inline Ast2Dfg, input equations                                            853
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (dtype)                                   24
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (impure)                                   0
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (lhs)                                      0
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (node)                                     0
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (timing)                                   0
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (unknown)                                 25
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (var ref)                                  0
+  Optimizations, DFG pre inline Ast2Dfg, non-representable (width)                                    0
+  Optimizations, DFG pre inline Ast2Dfg, representable                                              804
+  Optimizations, DFG pre inline Dfg2Ast, result equations                                           654
+  Optimizations, DFG pre inline EliminateVars, variables removed                                    206
+  Optimizations, DFG pre inline EliminateVars, variables replaced                                    92
+  Optimizations, DFG pre inline General, modules                                                     88
+  Optimizations, DFG pre inline Peephole, fold assoc binary                                           4
+  Optimizations, DFG pre inline Peephole, fold assoc binary lhs of rhs                                7
+  Optimizations, DFG pre inline Peephole, fold assoc binary rhs of lhs                                3
+  Optimizations, DFG pre inline Peephole, fold binary                                                 0
+  Optimizations, DFG pre inline Peephole, fold sel                                                   34
+  Optimizations, DFG pre inline Peephole, fold unary                                                  1
+  Optimizations, DFG pre inline Peephole, inline arraysel                                            17
+  Optimizations, DFG pre inline Peephole, pull nots through cond                                      0
+  Optimizations, DFG pre inline Peephole, push bitwise op through concat                              0
+  Optimizations, DFG pre inline Peephole, push bitwise through reduction                              0
+  Optimizations, DFG pre inline Peephole, push compare op through concat                              0
+  Optimizations, DFG pre inline Peephole, push concat through nots                                    0
+  Optimizations, DFG pre inline Peephole, push not through cond                                       0
+  Optimizations, DFG pre inline Peephole, push reduction through concat                               0
+  Optimizations, DFG pre inline Peephole, push reduction through cond with const branch               1
+  Optimizations, DFG pre inline Peephole, push sel through concat                                    14
+  Optimizations, DFG pre inline Peephole, push sel through cond                                      28
+  Optimizations, DFG pre inline Peephole, push sel through not                                        0
+  Optimizations, DFG pre inline Peephole, push sel through replicate                                  2
+  Optimizations, DFG pre inline Peephole, push sel through shiftl                                     1
+  Optimizations, DFG pre inline Peephole, remove and with ones                                        1
+  Optimizations, DFG pre inline Peephole, remove concat of adjoining sels                            14
+  Optimizations, DFG pre inline Peephole, remove cond with false condition                            0
+  Optimizations, DFG pre inline Peephole, remove cond with true condition                             0
+  Optimizations, DFG pre inline Peephole, remove full width sel                                      36
+  Optimizations, DFG pre inline Peephole, remove not not                                              1
+  Optimizations, DFG pre inline Peephole, remove or with zero                                         1
+  Optimizations, DFG pre inline Peephole, remove redundant zext on rhs of shift                       0
+  Optimizations, DFG pre inline Peephole, remove replicate once                                       0
+  Optimizations, DFG pre inline Peephole, remove sel from lhs of concat                              11
+  Optimizations, DFG pre inline Peephole, remove sel from rhs of concat                             156
+  Optimizations, DFG pre inline Peephole, remove sub zero                                             0
+  Optimizations, DFG pre inline Peephole, remove width one reduction                                  0
+  Optimizations, DFG pre inline Peephole, remove xor with zero                                        0
+  Optimizations, DFG pre inline Peephole, replace and of not and neq                                  0
+  Optimizations, DFG pre inline Peephole, replace and of not and not                                  1
+  Optimizations, DFG pre inline Peephole, replace and with zero                                       1
+  Optimizations, DFG pre inline Peephole, replace concat sel bottom and zero with shiftl              1
+  Optimizations, DFG pre inline Peephole, replace concat zero and sel top with shiftr                 0
+  Optimizations, DFG pre inline Peephole, replace cond dec                                            0
+  Optimizations, DFG pre inline Peephole, replace cond inc                                            0
+  Optimizations, DFG pre inline Peephole, replace cond with else branch ones                          0
+  Optimizations, DFG pre inline Peephole, replace cond with else branch zero                          0
+  Optimizations, DFG pre inline Peephole, replace cond with then branch ones                          0
+  Optimizations, DFG pre inline Peephole, replace cond with then branch zero                         22
+  Optimizations, DFG pre inline Peephole, replace contradictory and                                   1
+  Optimizations, DFG pre inline Peephole, replace extend                                             66
+  Optimizations, DFG pre inline Peephole, replace nested concat of adjoining sels on lhs              9
+  Optimizations, DFG pre inline Peephole, replace nested concat of adjoining sels on rhs              0
+  Optimizations, DFG pre inline Peephole, replace not eq                                              0
+  Optimizations, DFG pre inline Peephole, replace not neq                                             0
+  Optimizations, DFG pre inline Peephole, replace or of concat lhs zero and concat zero rhs           0
+  Optimizations, DFG pre inline Peephole, replace or of concat zero lhs and concat rhs zero           0
+  Optimizations, DFG pre inline Peephole, replace or of not and neq                                   0
+  Optimizations, DFG pre inline Peephole, replace or of not and not                                   0
+  Optimizations, DFG pre inline Peephole, replace or with ones                                        0
+  Optimizations, DFG pre inline Peephole, replace sel from sel                                      537
+  Optimizations, DFG pre inline Peephole, replace sub with not                                        0
+  Optimizations, DFG pre inline Peephole, replace tautological or                                     0
+  Optimizations, DFG pre inline Peephole, replace xor with ones                                       0
+  Optimizations, DFG pre inline Peephole, right leaning assoc                                       104
+  Optimizations, DFG pre inline Peephole, swap cond with neq condition                                4
+  Optimizations, DFG pre inline Peephole, swap cond with not condition                                0
+  Optimizations, DFG pre inline Peephole, swap const in commutative binary                            3
+  Optimizations, DFG pre inline Peephole, swap not in commutative binary                             32
+  Optimizations, DFG pre inline Peephole, swap var in commutative binary                             16
+  Optimizations, DFG pre inline Regularize, temporaries introduced                                  104
+  Optimizations, FuncOpt concat splits                                                                0
+  Optimizations, FuncOpt concat trees balanced                                                       64
+  Optimizations, Functions inlined                                                                    4
+  Optimizations, Gate assign merged                                                                   0
+  Optimizations, Gate excluded wide expressions                                                       0
+  Optimizations, Gate inputs replaced                                                              3078
+  Optimizations, Gate sigs deduped                                                                    0
+  Optimizations, Gate sigs deleted                                                                 2920
+  Optimizations, Hierarchical DPI wrappers with costs                                                 0
+  Optimizations, Inline unsupported                                                                   0
+  Optimizations, Inlined instances                                                                  204
+  Optimizations, Lifetime assign deletions                                                           92
+  Optimizations, Lifetime constant prop                                                              42
+  Optimizations, Lifetime creset deletions                                                            2
+  Optimizations, Lifetime postassign deletions                                                       91
+  Optimizations, MergeCond candidate items                                                          964
+  Optimizations, MergeCond longest merge                                                             21
+  Optimizations, MergeCond merged items                                                             258
+  Optimizations, MergeCond merges                                                                    58
+  Optimizations, NBA flags shared                                                                    34
+  Optimizations, Prelim extracted value to ConstPool                                                  0
+  Optimizations, Reloop iterations                                                                    0
+  Optimizations, Reloops                                                                              0
+  Optimizations, Slice array assignments                                                              1
+  Optimizations, Split always                                                                        33
+  Optimizations, Substituted temps                                                                  193
+  Optimizations, Tables created                                                                       1
+  Optimizations, Unrolled Iterations                                                                 71
+  Optimizations, Unrolled Loops                                                                       9
+  Optimizations, Vars localized                                                                     195
+  Optimizations, expand limited                                                                       0
+  Optimizations, expand wide words                                                                  328
+  Optimizations, expand wides                                                                        95
+  Optimizations, isolate_assignments blocks                                                           0
+  Output, C++ bytes written                                                                     1003512
+  Output, C++ files written                                                                          15
+  Scheduling, size of class: clocked                                                               4163
+  Scheduling, size of class: combinational                                                        10691
+  Scheduling, size of class: final                                                                    0
+  Scheduling, size of class: hybrid                                                                   0
+  Scheduling, size of class: initial                                                                249
+  Scheduling, size of class: static                                                                  18
+  Scheduling, size of region: Active                                                                  0
+  Scheduling, size of region: Active Pre                                                              0
+  Scheduling, size of region: NBA                                                                 14854
+  Scheduling, size of region: Observed                                                                0
+  Scheduling, size of region: Reactive                                                                0
+  Scheduling, size of replicated logic: Active                                                        0
+  Scheduling, size of replicated logic: Input                                                         0
+  Scheduling, size of replicated logic: NBA                                                           0
+  Scheduling, size of replicated logic: Observed                                                      0
+  Scheduling, size of replicated logic: Reactive                                                      0
+  Size prediction, Heap, from Var Scopes (bytes)                                                      0
+  Size prediction, Model total (bytes)                                                             3609
+  Size prediction, Stack (bytes)                                                                   3609
+  SplitVar, packed variables split automatically                                                      3
+  SplitVar, packed variables split due to attribute                                                   0
+  SplitVar, unpacked arrays split due to attribute                                                    0
+  Tristate, Tristate resolved nets                                                                    0
+  Unknowns, variables created                                                                         0
+  Unrolling gave up, Unable to simulate condition                                                     1
+  Unrolling gave up, Unable to simulate loop                                                          1
+  Unrolling gave up, no initial assignment                                                            2
+  Warnings, Suppressed CASEINCOMPLETE                                                                 1
+  Warnings, Suppressed DECLFILENAME                                                                   2
+  Warnings, Suppressed GENUNNAMED                                                                   429
+  Warnings, Suppressed IMPORTSTAR                                                                     1
+  Warnings, Suppressed LATCH                                                                          5
+  Warnings, Suppressed PINCONNECTEMPTY                                                               43
+  Warnings, Suppressed UNDRIVEN                                                                       2
+  Warnings, Suppressed UNUSEDPARAM                                                                    9
+  Warnings, Suppressed UNUSEDSIGNAL                                                                 229
+  Warnings, Suppressed WIDTHEXPAND                                                                   13
+  Warnings, Suppressed WIDTHTRUNC                                                                    17
+  Warnings, Suppressed WIDTHXZEXPAND                                                                  1
+
+Performance Statistics:
+
+  Stage, Elapsed time (sec), 001_cells                                                         0.000000
+  Stage, Elapsed time (sec), 002_cellsort                                                      0.000929
+  Stage, Elapsed time (sec), 003_linkparse                                                     0.006378
+  Stage, Elapsed time (sec), 004_linkdot                                                       0.017728
+  Stage, Elapsed time (sec), 005_linkresolve                                                   0.002124
+  Stage, Elapsed time (sec), 006_linklvalue                                                    0.001178
+  Stage, Elapsed time (sec), 007_linkjump                                                      0.001101
+  Stage, Elapsed time (sec), 008_linkinc                                                       0.001107
+  Stage, Elapsed time (sec), 009_param                                                         0.008009
+  Stage, Elapsed time (sec), 010_linkdotparam                                                  0.002442
+  Stage, Elapsed time (sec), 011_linklvalue                                                    0.001689
+  Stage, Elapsed time (sec), 012_deadModules                                                   0.002806
+  Stage, Elapsed time (sec), 013_width                                                         0.005974
+  Stage, Elapsed time (sec), 014_widthcommit                                                   0.000774
+  Stage, Elapsed time (sec), 015_const                                                         0.000403
+  Stage, Elapsed time (sec), 016_undriven                                                      0.001922
+  Stage, Elapsed time (sec), 017_assertpre                                                     0.000500
+  Stage, Elapsed time (sec), 018_assert                                                        0.000304
+  Stage, Elapsed time (sec), 019_wraptop                                                       0.000011
+  Stage, Elapsed time (sec), 020_const                                                         0.001767
+  Stage, Elapsed time (sec), 021_split_var                                                     0.011722
+  Stage, Elapsed time (sec), 022_split_var                                                     0.001110
+  Stage, Elapsed time (sec), 023_dearray                                                       0.000239
+  Stage, Elapsed time (sec), 024_linkdot                                                       0.003267
+  Stage, Elapsed time (sec), 025_fork_dynscope                                                 0.000467
+  Stage, Elapsed time (sec), 026_fork                                                          0.000275
+  Stage, Elapsed time (sec), 027_begin                                                         0.000546
+  Stage, Elapsed time (sec), 028_tristate                                                      0.001024
+  Stage, Elapsed time (sec), 029_unknown                                                       0.000392
+  Stage, Elapsed time (sec), 030_dfg-extract                                                   0.000292
+  Stage, Elapsed time (sec), 031_dfg-optimize                                                  0.004894
+  Stage, Elapsed time (sec), 032_inline                                                        0.002755
+  Stage, Elapsed time (sec), 033_linkdot                                                       0.002515
+  Stage, Elapsed time (sec), 034_dfg-optimize                                                  0.005628
+  Stage, Elapsed time (sec), 035_const                                                         0.000777
+  Stage, Elapsed time (sec), 036_deadDtypes                                                    0.000430
+  Stage, Elapsed time (sec), 037_inst                                                          0.000068
+  Stage, Elapsed time (sec), 038_const                                                         0.000261
+  Stage, Elapsed time (sec), 039_scope                                                         0.005650
+  Stage, Elapsed time (sec), 040_linkdot                                                       0.002388
+  Stage, Elapsed time (sec), 041_class                                                         0.000141
+  Stage, Elapsed time (sec), 042_const                                                         0.000336
+  Stage, Elapsed time (sec), 043_deadDtypesScoped                                              0.000691
+  Stage, Elapsed time (sec), 044_case                                                          0.001435
+  Stage, Elapsed time (sec), 045_task                                                          0.000868
+  Stage, Elapsed time (sec), 046_name                                                          0.000528
+  Stage, Elapsed time (sec), 047_unroll                                                        0.000676
+  Stage, Elapsed time (sec), 048_slice                                                         0.000420
+  Stage, Elapsed time (sec), 049_const                                                         0.001551
+  Stage, Elapsed time (sec), 050_life                                                          0.000715
+  Stage, Elapsed time (sec), 051_table                                                         0.000610
+  Stage, Elapsed time (sec), 052_const                                                         0.000446
+  Stage, Elapsed time (sec), 053_deadDtypesScoped                                              0.000786
+  Stage, Elapsed time (sec), 054_active                                                        0.000414
+  Stage, Elapsed time (sec), 055_split                                                         0.003254
+  Stage, Elapsed time (sec), 056_splitas                                                       0.000310
+  Stage, Elapsed time (sec), 057_gate                                                          0.004813
+  Stage, Elapsed time (sec), 058_const                                                         0.000366
+  Stage, Elapsed time (sec), 059_deadAllScoped                                                 0.000978
+  Stage, Elapsed time (sec), 060_reorder                                                       0.000382
+  Stage, Elapsed time (sec), 061_timing                                                        0.000278
+  Stage, Elapsed time (sec), 062_delayed                                                       0.000297
+  Stage, Elapsed time (sec), 063_activetop                                                     0.000253
+  Stage, Elapsed time (sec), 064_sched-gather                                                  0.000491
+  Stage, Elapsed time (sec), 065_sched-static                                                  0.000011
+  Stage, Elapsed time (sec), 066_sched-initial                                                 0.000006
+  Stage, Elapsed time (sec), 067_sched-final                                                   0.000002
+  Stage, Elapsed time (sec), 068_sched-break-cycles                                            0.000157
+  Stage, Elapsed time (sec), 069_sched-settle                                                  0.000755
+  Stage, Elapsed time (sec), 070_sched-partition                                               0.000225
+  Stage, Elapsed time (sec), 071_sched-replicate                                               0.000151
+  Stage, Elapsed time (sec), 072_sched-create-ico                                              0.000004
+  Stage, Elapsed time (sec), 073_sched-create-triggers                                         0.000019
+  Stage, Elapsed time (sec), 074_sched-create-act                                              0.000007
+  Stage, Elapsed time (sec), 075_sched-create-nba                                              0.000963
+  Stage, Elapsed time (sec), 076_sched_forks                                                   0.000252
+  Stage, Elapsed time (sec), 077_sched                                                         0.000005
+  Stage, Elapsed time (sec), 078_clock                                                         0.000281
+  Stage, Elapsed time (sec), 079_const                                                         0.000483
+  Stage, Elapsed time (sec), 080_life                                                          0.000555
+  Stage, Elapsed time (sec), 081_life_post                                                     0.000653
+  Stage, Elapsed time (sec), 082_const                                                         0.000333
+  Stage, Elapsed time (sec), 083_deadAllScoped                                                 0.000470
+  Stage, Elapsed time (sec), 084_localize                                                      0.000822
+  Stage, Elapsed time (sec), 085_descope                                                       0.000288
+  Stage, Elapsed time (sec), 086_combine                                                       0.000832
+  Stage, Elapsed time (sec), 087_funcopt                                                       0.000450
+  Stage, Elapsed time (sec), 088_const                                                         0.000558
+  Stage, Elapsed time (sec), 089_deadAll                                                       0.000327
+  Stage, Elapsed time (sec), 090_clean                                                         0.000891
+  Stage, Elapsed time (sec), 091_premit                                                        0.000356
+  Stage, Elapsed time (sec), 092_expand                                                        0.001133
+  Stage, Elapsed time (sec), 093_const_cpp                                                     0.002284
+  Stage, Elapsed time (sec), 094_subst                                                         0.000298
+  Stage, Elapsed time (sec), 095_const_cpp                                                     0.000705
+  Stage, Elapsed time (sec), 096_deadAll                                                       0.000354
+  Stage, Elapsed time (sec), 097_merge_cond                                                    0.001776
+  Stage, Elapsed time (sec), 098_reloop                                                        0.000076
+  Stage, Elapsed time (sec), 099_depth                                                         0.000256
+  Stage, Elapsed time (sec), 100_cast                                                          0.000703
+  Stage, Elapsed time (sec), 101_cctors                                                        0.000311
+  Stage, Elapsed time (sec), 102_common                                                        0.000006
+  Stage, Elapsed time (sec), 103_variableorder-gather                                          0.000003
+  Stage, Elapsed time (sec), 104_variableorder-sort                                            0.000139
+  Stage, Elapsed time (sec), 105_variableorder                                                 0.000008
+  Stage, Elapsed time (sec), 106_cuse                                                          0.000382
+  Stage, Elapsed time (sec), 107_emit                                                          0.005340
+  Stage, Elapsed time (sec), TOTAL                                                             0.146515
+  Stage, Memory (MB), 001_cells                                                               78.339844
+  Stage, Memory (MB), 002_cellsort                                                            78.339844
+  Stage, Memory (MB), 003_linkparse                                                           81.660156
+  Stage, Memory (MB), 004_linkdot                                                             89.660156
+  Stage, Memory (MB), 005_linkresolve                                                         89.660156
+  Stage, Memory (MB), 006_linklvalue                                                          89.660156
+  Stage, Memory (MB), 007_linkjump                                                            89.660156
+  Stage, Memory (MB), 008_linkinc                                                             89.660156
+  Stage, Memory (MB), 009_param                                                               92.164062
+  Stage, Memory (MB), 010_linkdotparam                                                        92.164062
+  Stage, Memory (MB), 011_linklvalue                                                          92.164062
+  Stage, Memory (MB), 012_deadModules                                                         92.164062
+  Stage, Memory (MB), 013_width                                                               92.164062
+  Stage, Memory (MB), 014_widthcommit                                                         92.164062
+  Stage, Memory (MB), 015_const                                                               92.164062
+  Stage, Memory (MB), 016_undriven                                                            92.164062
+  Stage, Memory (MB), 017_assertpre                                                           92.164062
+  Stage, Memory (MB), 018_assert                                                              92.164062
+  Stage, Memory (MB), 019_wraptop                                                             92.164062
+  Stage, Memory (MB), 020_const                                                               92.164062
+  Stage, Memory (MB), 021_split_var                                                           92.164062
+  Stage, Memory (MB), 022_split_var                                                           92.164062
+  Stage, Memory (MB), 023_dearray                                                             92.164062
+  Stage, Memory (MB), 024_linkdot                                                             92.164062
+  Stage, Memory (MB), 025_fork_dynscope                                                       92.164062
+  Stage, Memory (MB), 026_fork                                                                92.164062
+  Stage, Memory (MB), 027_begin                                                               92.164062
+  Stage, Memory (MB), 028_tristate                                                            92.164062
+  Stage, Memory (MB), 029_unknown                                                             92.164062
+  Stage, Memory (MB), 030_dfg-extract                                                         92.164062
+  Stage, Memory (MB), 031_dfg-optimize                                                        92.164062
+  Stage, Memory (MB), 032_inline                                                              92.164062
+  Stage, Memory (MB), 033_linkdot                                                             92.164062
+  Stage, Memory (MB), 034_dfg-optimize                                                        92.164062
+  Stage, Memory (MB), 035_const                                                               92.164062
+  Stage, Memory (MB), 036_deadDtypes                                                          92.164062
+  Stage, Memory (MB), 037_inst                                                                92.164062
+  Stage, Memory (MB), 038_const                                                               92.164062
+  Stage, Memory (MB), 039_scope                                                               92.164062
+  Stage, Memory (MB), 040_linkdot                                                             92.164062
+  Stage, Memory (MB), 041_class                                                               92.164062
+  Stage, Memory (MB), 042_const                                                               92.164062
+  Stage, Memory (MB), 043_deadDtypesScoped                                                    92.164062
+  Stage, Memory (MB), 044_case                                                                92.164062
+  Stage, Memory (MB), 045_task                                                                92.164062
+  Stage, Memory (MB), 046_name                                                                92.164062
+  Stage, Memory (MB), 047_unroll                                                              92.164062
+  Stage, Memory (MB), 048_slice                                                               92.164062
+  Stage, Memory (MB), 049_const                                                               92.164062
+  Stage, Memory (MB), 050_life                                                                92.164062
+  Stage, Memory (MB), 051_table                                                               92.164062
+  Stage, Memory (MB), 052_const                                                               92.164062
+  Stage, Memory (MB), 053_deadDtypesScoped                                                    92.164062
+  Stage, Memory (MB), 054_active                                                              92.164062
+  Stage, Memory (MB), 055_split                                                               92.164062
+  Stage, Memory (MB), 056_splitas                                                             92.164062
+  Stage, Memory (MB), 057_gate                                                                92.164062
+  Stage, Memory (MB), 058_const                                                               92.164062
+  Stage, Memory (MB), 059_deadAllScoped                                                       92.164062
+  Stage, Memory (MB), 060_reorder                                                             92.164062
+  Stage, Memory (MB), 061_timing                                                              92.164062
+  Stage, Memory (MB), 062_delayed                                                             92.164062
+  Stage, Memory (MB), 063_activetop                                                           92.164062
+  Stage, Memory (MB), 064_sched-gather                                                        92.167969
+  Stage, Memory (MB), 065_sched-static                                                        92.167969
+  Stage, Memory (MB), 066_sched-initial                                                       92.167969
+  Stage, Memory (MB), 067_sched-final                                                         92.167969
+  Stage, Memory (MB), 068_sched-break-cycles                                                  92.167969
+  Stage, Memory (MB), 069_sched-settle                                                        92.167969
+  Stage, Memory (MB), 070_sched-partition                                                     92.167969
+  Stage, Memory (MB), 071_sched-replicate                                                     92.167969
+  Stage, Memory (MB), 072_sched-create-ico                                                    92.167969
+  Stage, Memory (MB), 073_sched-create-triggers                                               92.167969
+  Stage, Memory (MB), 074_sched-create-act                                                    92.167969
+  Stage, Memory (MB), 075_sched-create-nba                                                    92.167969
+  Stage, Memory (MB), 076_sched_forks                                                         92.167969
+  Stage, Memory (MB), 077_sched                                                               92.167969
+  Stage, Memory (MB), 078_clock                                                               92.167969
+  Stage, Memory (MB), 079_const                                                               92.167969
+  Stage, Memory (MB), 080_life                                                                92.167969
+  Stage, Memory (MB), 081_life_post                                                           92.167969
+  Stage, Memory (MB), 082_const                                                               92.167969
+  Stage, Memory (MB), 083_deadAllScoped                                                       92.167969
+  Stage, Memory (MB), 084_localize                                                            92.167969
+  Stage, Memory (MB), 085_descope                                                             92.167969
+  Stage, Memory (MB), 086_combine                                                             92.167969
+  Stage, Memory (MB), 087_funcopt                                                             92.167969
+  Stage, Memory (MB), 088_const                                                               92.167969
+  Stage, Memory (MB), 089_deadAll                                                             92.167969
+  Stage, Memory (MB), 090_clean                                                               92.167969
+  Stage, Memory (MB), 091_premit                                                              92.167969
+  Stage, Memory (MB), 092_expand                                                              92.167969
+  Stage, Memory (MB), 093_const_cpp                                                           92.167969
+  Stage, Memory (MB), 094_subst                                                               92.167969
+  Stage, Memory (MB), 095_const_cpp                                                           92.167969
+  Stage, Memory (MB), 096_deadAll                                                             92.167969
+  Stage, Memory (MB), 097_merge_cond                                                          92.167969
+  Stage, Memory (MB), 098_reloop                                                              92.167969
+  Stage, Memory (MB), 099_depth                                                               92.167969
+  Stage, Memory (MB), 100_cast                                                                92.167969
+  Stage, Memory (MB), 101_cctors                                                              92.167969
+  Stage, Memory (MB), 102_common                                                              92.167969
+  Stage, Memory (MB), 103_variableorder-gather                                                92.167969
+  Stage, Memory (MB), 104_variableorder-sort                                                  92.167969
+  Stage, Memory (MB), 105_variableorder                                                       92.167969
+  Stage, Memory (MB), 106_cuse                                                                92.167969
+  Stage, Memory (MB), 107_emit                                                                92.167969
+  Wall time, Conversion (sec)                                                                  0.090496
+  Wall time, Elaboration (sec)                                                                 0.051344
+
+Stage Statistics:
+  Stat                                              Link       PreOrder   Scoped     Final all  Final fast
+  --------                                          -------    -------    -------    -------    -------  
+
+  Branch prediction,                                   1565        523        768        581        383
+  Branch prediction, VL_LIKELY                                                             2          1
+  Branch prediction, VL_UNLIKELY                                                3         29         21
+
+  Expr combination, ADD over ADD                         60          8         16         10          5
+  Expr combination, ADD over AND                                                           1          1
+  Expr combination, ADD over ARRAYSEL                                6         12         12          6
+  Expr combination, ADD over CAST                         1
+  Expr combination, ADD over CASTPARSE                   18
+  Expr combination, ADD over CCAST                                                        50         30
+  Expr combination, ADD over CLOG2                       15
+  Expr combination, ADD over CONCAT                                  4          8
+  Expr combination, ADD over COND                         5          4          7          7          4
+  Expr combination, ADD over CONST                      659         24         38         14          9
+  Expr combination, ADD over DIV                         10
+  Expr combination, ADD over EXTEND                                 15         29
+  Expr combination, ADD over EXTENDS                                14         28         28         14
+  Expr combination, ADD over MEMBERSEL                  383
+  Expr combination, ADD over MODDIV                       1
+  Expr combination, ADD over MUL                         56
+  Expr combination, ADD over MULS                                    1          1          1          1
+  Expr combination, ADD over NOT                          1          4          6          6          4
+  Expr combination, ADD over PARSEREF                    38
+  Expr combination, ADD over REPLICATE                   42
+  Expr combination, ADD over SEL                                     8         15
+  Expr combination, ADD over SELBIT                       3
+  Expr combination, ADD over SELEXTRACT                   7
+  Expr combination, ADD over SHIFTL                       2          4          8
+  Expr combination, ADD over SHIFTLOVR                                                     8          4
+  Expr combination, ADD over SHIFTR                                                        6          3
+  Expr combination, ADD over SHIFTRS                      2          2          4          2          1
+  Expr combination, ADD over SHIFTRSOVR                                                    2          1
+  Expr combination, ADD over SUB                         18
+  Expr combination, ADD over VARREF                     323         32         56         81         45
+  Expr combination, AND over ADD                          2                               16          9
+  Expr combination, AND over AND                        423         59        107         98         56
+  Expr combination, AND over ARRAYSEL                                                      9          9
+  Expr combination, AND over CASTPARSE                    4
+  Expr combination, AND over CCAST                                                       652        378
+  Expr combination, AND over CMETHODHARD                                       11         11          3
+  Expr combination, AND over COND                         9                               38         23
+  Expr combination, AND over CONST                       16          4         17       1791       1140
+  Expr combination, AND over DIVS                                                          2          2
+  Expr combination, AND over DOT                          5
+  Expr combination, AND over EQ                         734        286        552        106         65
+  Expr combination, AND over EQCASE                       1
+  Expr combination, AND over EQN                                     3          4          4          3
+  Expr combination, AND over EXTENDS                                                      36         18
+  Expr combination, AND over FREAD                                                         1
+  Expr combination, AND over GT                           7         15         29         29         15
+  Expr combination, AND over GTE                         21          2          4          4          2
+  Expr combination, AND over LOGAND                                                        1          1
+  Expr combination, AND over LOGNOT                      15
+  Expr combination, AND over LT                          22
+  Expr combination, AND over LTE                          5         16         32         32         16
+  Expr combination, AND over LTS                                     1          1          1          1
+  Expr combination, AND over MEMBERSEL                  207
+  Expr combination, AND over MULS                                                         18         10
+  Expr combination, AND over NEGATE                                                       10          5
+  Expr combination, AND over NEQ                         78         22         39         34         25
+  Expr combination, AND over NOT                        532         78        144        236        139
+  Expr combination, AND over OR                         190         14         28         47         26
+  Expr combination, AND over PARSEREF                    84
+  Expr combination, AND over REDAND                       2          4          8
+  Expr combination, AND over REDOR                       53          2          4
+  Expr combination, AND over REPLICATE                   40          2          4
+  Expr combination, AND over SEL                                    78        145
+  Expr combination, AND over SELBIT                     254
+  Expr combination, AND over SELEXTRACT                  30
+  Expr combination, AND over SHIFTL                       6                              194        100
+  Expr combination, AND over SHIFTLOVR                                                     3          2
+  Expr combination, AND over SHIFTR                       1                              278        163
+  Expr combination, AND over SUB                                     1          2         16         13
+  Expr combination, AND over UNSIGNED                     1
+  Expr combination, AND over VARREF                    1105         84        151        617        462
+  Expr combination, AND over VARXREF                     18
+  Expr combination, AND over WORDSEL                                                      18          9
+  Expr combination, AND over XOR                         13          1          2          2          1
+  Expr combination, ARG over ADD                          1
+  Expr combination, ARG over CONST                        5
+  Expr combination, ARG over MUL                          1
+  Expr combination, ARG over SUB                          3
+  Expr combination, ARG over VARREF                      14
+  Expr combination, ARRAYSEL over ADD                                6         11
+  Expr combination, ARRAYSEL over AND                                                     35         22
+  Expr combination, ARRAYSEL over CONST                            168        266        276        175
+  Expr combination, ARRAYSEL over SEL                               12         19
+  Expr combination, ARRAYSEL over SUB                                4          5
+  Expr combination, ARRAYSEL over VARREF                           220        339        367        245
+  Expr combination, ATTROF over MEMBERSEL                35
+  Expr combination, ATTROF over VARREF                 1483
+  Expr combination, ATTROF over VARXREF                   5
+  Expr combination, CAST over MEMBERSEL                   3
+  Expr combination, CASTPARSE over ADD                   57
+  Expr combination, CASTPARSE over CLOG2                  1
+  Expr combination, CASTPARSE over CONST                107
+  Expr combination, CASTPARSE over DIV                    4
+  Expr combination, CASTPARSE over GTE                    1
+  Expr combination, CASTPARSE over MEMBERSEL             78
+  Expr combination, CASTPARSE over NEGATE                 1
+  Expr combination, CASTPARSE over SELBIT                 3
+  Expr combination, CASTPARSE over SUB                   91
+  Expr combination, CASTPARSE over VARREF                24
+  Expr combination, CASTPARSE over VARXREF                1
+  Expr combination, CAWAIT over CMETHODHARD                          3          3          3          3
+  Expr combination, CCALL over CONST                                 2          2          2
+  Expr combination, CCALL over VARREF                                2          2          2
+  Expr combination, CCAST over AND                                                       128         72
+  Expr combination, CCAST over ARRAYSEL                                                    2          1
+  Expr combination, CCAST over CCAST                                                     286        162
+  Expr combination, CCAST over COND                                                        5          4
+  Expr combination, CCAST over CONST                                                      65         47
+  Expr combination, CCAST over EQ                                                        125        112
+  Expr combination, CCAST over NEGATE                                                      8          6
+  Expr combination, CCAST over NEQ                                                        15          8
+  Expr combination, CCAST over OR                                                         88         44
+  Expr combination, CCAST over SHIFTL                                                      2          1
+  Expr combination, CCAST over SHIFTR                                                    455        269
+  Expr combination, CCAST over VARREF                                                   1031        617
+  Expr combination, CCAST over WORDSEL                                                    36         18
+  Expr combination, CCAST over XOR                                                         4          2
+  Expr combination, CLOG2 over ADD                       17
+  Expr combination, CLOG2 over DIV                       28
+  Expr combination, CLOG2 over MEMBERSEL                 23
+  Expr combination, CLOG2 over SHIFTR                     1
+  Expr combination, CLOG2 over VARREF                    47
+  Expr combination, CMETHODHARD over AND                                        2          2          2
+  Expr combination, CMETHODHARD over CCAST                                                 1
+  Expr combination, CMETHODHARD over CEXPR                           9          9          9          9
+  Expr combination, CMETHODHARD over CMETHODHARD                                1          1          1
+  Expr combination, CMETHODHARD over CONST                           4         19         19          9
+  Expr combination, CMETHODHARD over VARREF                         19         48         47         21
+  Expr combination, CONCAT over ADD                                  2          4
+  Expr combination, CONCAT over AND                      69          5         10
+  Expr combination, CONCAT over ARRAYSEL                             8         16
+  Expr combination, CONCAT over CASTPARSE                63
+  Expr combination, CONCAT over CONCAT                 1496        186        363
+  Expr combination, CONCAT over COND                      5          9         15
+  Expr combination, CONCAT over CONST                   761        135        260
+  Expr combination, CONCAT over DOT                      14
+  Expr combination, CONCAT over EQ                        1          1          1
+  Expr combination, CONCAT over EXTEND                              26         50
+  Expr combination, CONCAT over FUNCREF                   1
+  Expr combination, CONCAT over GT                        1
+  Expr combination, CONCAT over LOGNOT                    1
+  Expr combination, CONCAT over NOT                      26          5          9
+  Expr combination, CONCAT over OR                       19          1          2
+  Expr combination, CONCAT over PARSEREF                  2
+  Expr combination, CONCAT over REDOR                     7
+  Expr combination, CONCAT over REPLICATE               446         20         33
+  Expr combination, CONCAT over SEL                                179        338
+  Expr combination, CONCAT over SELBIT                  217
+  Expr combination, CONCAT over SELEXTRACT              447
+  Expr combination, CONCAT over SELPLUS                   5
+  Expr combination, CONCAT over SUB                       1
+  Expr combination, CONCAT over VARREF                 1441         66        112
+  Expr combination, CONCAT over VARXREF                   2
+  Expr combination, CONCAT over XOR                      27          3          5
+  Expr combination, CONCATN over CONCATN                             7          7          7          6
+  Expr combination, CONCATN over CONST                              16         16         16         14
+  Expr combination, CONCATN over EXPRSTMT                            1          1          1          1
+  Expr combination, CONCATN over VARREF                             14         14         14         13
+  Expr combination, COND over ADD                        13          8         10         10          8
+  Expr combination, COND over AND                        45        112        223        373        272
+  Expr combination, COND over ARRAYSEL                              16         21         10          5
+  Expr combination, COND over CASTPARSE                  18
+  Expr combination, COND over CCAST                                                      287        204
+  Expr combination, COND over CLOG2                       1
+  Expr combination, COND over CONCAT                                61        102
+  Expr combination, COND over COND                       69        485        944        568        478
+  Expr combination, COND over CONDBOUND                              4          5          5          4
+  Expr combination, COND over CONST                     177        541       1015        577        492
+  Expr combination, COND over DIV                         1
+  Expr combination, COND over DOT                         1
+  Expr combination, COND over ENUMITEMREF                13
+  Expr combination, COND over EQ                         46        161        309        177        159
+  Expr combination, COND over EQCASE                      1
+  Expr combination, COND over EQN                                    4          5          4          4
+  Expr combination, COND over EXTEND                                17         25
+  Expr combination, COND over EXTENDS                                2          4          4          2
+  Expr combination, COND over GT                         29          1          2          2          1
+  Expr combination, COND over GTE                         7
+  Expr combination, COND over GTES                                   1          2          2          1
+  Expr combination, COND over GTS                                    5         10         10          5
+  Expr combination, COND over LOGAND                      1          1          2          1
+  Expr combination, COND over LOGNOT                      1
+  Expr combination, COND over LOGOR                                  2          2          2          2
+  Expr combination, COND over LT                          6          1          2          2          1
+  Expr combination, COND over LTE                         1
+  Expr combination, COND over LTES                                   1          2          2          1
+  Expr combination, COND over LTS                                    3          6          6          3
+  Expr combination, COND over MEMBERSEL                  30
+  Expr combination, COND over MUL                         6          1          1
+  Expr combination, COND over NEGATE                      5
+  Expr combination, COND over NEQ                         3          9         17         18          9
+  Expr combination, COND over NOT                        24          4          6         12         10
+  Expr combination, COND over OR                         22          7         10        111         65
+  Expr combination, COND over PARSEREF                    7
+  Expr combination, COND over REDAND                      4
+  Expr combination, COND over REDOR                       3          1          2
+  Expr combination, COND over REPLICATE                  88          3          6
+  Expr combination, COND over SEL                                  304        590
+  Expr combination, COND over SELBIT                     76
+  Expr combination, COND over SELEXTRACT                 38
+  Expr combination, COND over SELPLUS                     2
+  Expr combination, COND over SHIFTL                                 1          2          2          1
+  Expr combination, COND over SHIFTLOVR                                                    1          1
+  Expr combination, COND over SHIFTR                      2                                4          2
+  Expr combination, COND over SHIFTRS                     2          2          4
+  Expr combination, COND over SHIFTRSOVR                                                   4          2
+  Expr combination, COND over SUB                         7
+  Expr combination, COND over SUBSTRN                                1          1          1          1
+  Expr combination, COND over UNSIGNED                    2
+  Expr combination, COND over VARREF                    468        238        373        170        102
+  Expr combination, COND over VARXREF                     5
+  Expr combination, COND over XOR                         6          1          2          2          1
+  Expr combination, CONDBOUND over ARRAYSEL                          7         11         11          7
+  Expr combination, CONDBOUND over CONST                             7         11         11          7
+  Expr combination, CONDBOUND over GTE                               7         11         11          7
+  Expr combination, DIV over ADD                          3
+  Expr combination, DIV over CASTPARSE                    4
+  Expr combination, DIV over CONST                      145
+  Expr combination, DIV over DIV                          3
+  Expr combination, DIV over MEMBERSEL                   77
+  Expr combination, DIV over MUL                          8
+  Expr combination, DIV over PARSEREF                     3
+  Expr combination, DIV over SUB                         12
+  Expr combination, DIV over VARREF                      81
+  Expr combination, DIVS over CCAST                                                        2          2
+  Expr combination, DIVS over CONST                                  2          2
+  Expr combination, DIVS over VARREF                                 2          2          2          2
+  Expr combination, DOT over DOT                        722
+  Expr combination, DOT over PARSEREF                  1192
+  Expr combination, DOT over SELBIT                     159
+  Expr combination, DOT over SELEXTRACT                   3
+  Expr combination, EQ over ADD                           8          1          1          1          1
+  Expr combination, EQ over AND                           9          2          4        341        241
+  Expr combination, EQ over ARRAYSEL                                 5          9          9          5
+  Expr combination, EQ over CAST                          2
+  Expr combination, EQ over CASTPARSE                     1
+  Expr combination, EQ over CCAST                                                         75         51
+  Expr combination, EQ over CONST                      1100        559       1047        589        449
+  Expr combination, EQ over DOT                           5
+  Expr combination, EQ over ENUMITEMREF                 213
+  Expr combination, EQ over EXTEND                                   1          1
+  Expr combination, EQ over EXTENDS                                  1          1          1
+  Expr combination, EQ over FSCANF                        3          3          3          3          2
+  Expr combination, EQ over MEMBERSEL                   391
+  Expr combination, EQ over METHODCALL                    1
+  Expr combination, EQ over MODDIV                        3          1          1          1          1
+  Expr combination, EQ over MUL                           1
+  Expr combination, EQ over NEGATE                        1
+  Expr combination, EQ over PARSEREF                     20
+  Expr combination, EQ over POW                           6
+  Expr combination, EQ over REPLICATE                     7
+  Expr combination, EQ over SEL                                    495        970
+  Expr combination, EQ over SELBIT                       13
+  Expr combination, EQ over SELEXTRACT                  201
+  Expr combination, EQ over SHIFTL                        1
+  Expr combination, EQ over SHIFTR                                                       178        155
+  Expr combination, EQ over SIGNED                        1
+  Expr combination, EQ over SUB                           6
+  Expr combination, EQ over VARREF                     1238         82        111         32         25
+  Expr combination, EQ over VARXREF                      15
+  Expr combination, EQCASE over CONST                     2
+  Expr combination, EQCASE over VARREF                    2
+  Expr combination, EQN over CONST                                  25         29         26         22
+  Expr combination, EQN over SUBSTRN                                 1          1          1          1
+  Expr combination, EQN over VARREF                                 24         28         25         21
+  Expr combination, EXPRSTMT over COND                               1          1          1          1
+  Expr combination, EXPRSTMT over VARREF                             4          4          4          4
+  Expr combination, EXTEND over AND                                  5         10
+  Expr combination, EXTEND over ARRAYSEL                             1          2
+  Expr combination, EXTEND over CONCAT                              25         45
+  Expr combination, EXTEND over COND                                 1          1
+  Expr combination, EXTEND over EQN                                  1          1
+  Expr combination, EXTEND over NOT                                  2          4
+  Expr combination, EXTEND over OR                                   1          2
+  Expr combination, EXTEND over SEL                                 27         49
+  Expr combination, EXTEND over VARREF                              29         53
+  Expr combination, EXTENDS over ADD                                 1          2          2          1
+  Expr combination, EXTENDS over AND                                                      18          9
+  Expr combination, EXTENDS over ARRAYSEL                           33         65         65         32
+  Expr combination, EXTENDS over CCAST                                                     2          1
+  Expr combination, EXTENDS over SEL                                10         20
+  Expr combination, EXTENDS over VARREF                              1          2          2          1
+  Expr combination, FEOF over VARREF                      2
+  Expr combination, FOPEN over CMETHODHARD                           1          1          1
+  Expr combination, FOPEN over CONST                     18          6          6          6          4
+  Expr combination, FOPEN over PARSEREF                   1
+  Expr combination, FOPEN over SELBIT                     1
+  Expr combination, FOPEN over VARREF                    16          5          5          5          4
+  Expr combination, FREAD over VARREF                     6          2          2          2
+  Expr combination, FREAD over VARXREF                    4
+  Expr combination, FSCANF over VARREF                   10          6          6          6          4
+  Expr combination, FUNCREF over ARG                      9
+  Expr combination, GT over ADD                           6
+  Expr combination, GT over ATTROF                        1
+  Expr combination, GT over CASTPARSE                     1
+  Expr combination, GT over COND                          1
+  Expr combination, GT over CONST                        37         17         32         32         17
+  Expr combination, GT over DOT                           1
+  Expr combination, GT over MEMBERSEL                    30
+  Expr combination, GT over METHODCALL                    1
+  Expr combination, GT over PARSEREF                      1
+  Expr combination, GT over SEL                                     15         30
+  Expr combination, GT over SELBIT                        1
+  Expr combination, GT over SHIFTR                                                        30         15
+  Expr combination, GT over SIGNED                        2
+  Expr combination, GT over SUB                           1
+  Expr combination, GT over UNSIGNED                      2
+  Expr combination, GT over VARREF                       73          2          2          2          2
+  Expr combination, GTE over ADD                         11
+  Expr combination, GTE over AND                                                          14         10
+  Expr combination, GTE over CASTPARSE                    4
+  Expr combination, GTE over CONST                       39         12         18         18         12
+  Expr combination, GTE over DIV                          2
+  Expr combination, GTE over MEMBERSEL                   27
+  Expr combination, GTE over MUL                          1
+  Expr combination, GTE over NEGATE                      16
+  Expr combination, GTE over PARSEREF                    33
+  Expr combination, GTE over REPLICATE                    4
+  Expr combination, GTE over SEL                                     7         12
+  Expr combination, GTE over SELEXTRACT                   4
+  Expr combination, GTE over SHIFTR                                                        4          2
+  Expr combination, GTE over SIGNED                      30
+  Expr combination, GTE over SUB                          2          5          6
+  Expr combination, GTE over UNSIGNED                     2
+  Expr combination, GTE over VARREF                      49
+  Expr combination, GTES over CONST                                  1          2          2          1
+  Expr combination, GTES over EXTENDS                                1          2          2          1
+  Expr combination, GTS over ADD                                     1          2          2          1
+  Expr combination, GTS over AND                                     1          2          4          2
+  Expr combination, GTS over CONST                                   3          6          6          3
+  Expr combination, GTS over EXTENDS                                 2          4          2          1
+  Expr combination, GTS over VARREF                                  3          6          6          3
+  Expr combination, INITARRAY over CONST                           161        161        161
+  Expr combination, LENN over VARREF                                 4          4          4          4
+  Expr combination, LOGAND over AND                                                        5          3
+  Expr combination, LOGAND over CCAST                                                      1          1
+  Expr combination, LOGAND over EQ                        5          2          2          2          2
+  Expr combination, LOGAND over GT                        1
+  Expr combination, LOGAND over LOGNOT                    1
+  Expr combination, LOGAND over LT                        1
+  Expr combination, LOGAND over NOT                                  1          1
+  Expr combination, LOGAND over SEL                                  2          4
+  Expr combination, LOGAND over VARREF                               1          1
+  Expr combination, LOGNOT over AND                       1
+  Expr combination, LOGNOT over CONST                     1
+  Expr combination, LOGNOT over FEOF                      2
+  Expr combination, LOGNOT over MEMBERSEL                31
+  Expr combination, LOGNOT over OR                        1
+  Expr combination, LOGNOT over REDAND                    5
+  Expr combination, LOGNOT over REDOR                    29
+  Expr combination, LOGNOT over SELBIT                    3
+  Expr combination, LOGNOT over VALUEPLUSARGS             7          7          7          7
+  Expr combination, LOGNOT over VARREF                    8
+  Expr combination, LOGNOT over VARXREF                   1
+  Expr combination, LOGOR over EQ                                    9          9          9          9
+  Expr combination, LOGOR over LOGOR                                 5          5          5          5
+  Expr combination, LT over ADD                          17
+  Expr combination, LT over CASTPARSE                     1
+  Expr combination, LT over CONCAT                                   2          4
+  Expr combination, LT over CONST                        22                     3          3          2
+  Expr combination, LT over DIV                          14
+  Expr combination, LT over DOT                           2
+  Expr combination, LT over MEMBERSEL                    13
+  Expr combination, LT over METHODCALL                    1
+  Expr combination, LT over MUL                           2
+  Expr combination, LT over NEGATE                        1
+  Expr combination, LT over OR                                                             4          2
+  Expr combination, LT over PARSEREF                     22
+  Expr combination, LT over POW                           1
+  Expr combination, LT over REPLICATE                     5
+  Expr combination, LT over SELBIT                        2
+  Expr combination, LT over SHIFTR                        1
+  Expr combination, LT over SIGNED                        2
+  Expr combination, LT over SUB                           3
+  Expr combination, LT over UNSIGNED                      3
+  Expr combination, LT over VARREF                      134                     3          3          2
+  Expr combination, LTE over ADD                          2
+  Expr combination, LTE over CONST                        6         16         32         32         16
+  Expr combination, LTE over MEMBERSEL                    8
+  Expr combination, LTE over MUL                          1
+  Expr combination, LTE over REPLICATE                    1
+  Expr combination, LTE over SEL                                    16         32
+  Expr combination, LTE over SHIFTR                                                       32         16
+  Expr combination, LTE over SIGNED                      12
+  Expr combination, LTE over UNSIGNED                     1
+  Expr combination, LTE over VARREF                       9
+  Expr combination, LTES over CONST                                  3          6          6          3
+  Expr combination, LTES over VARREF                                 3          6          6          3
+  Expr combination, LTS over AND                                                           2          1
+  Expr combination, LTS over CMETHODHARD                             1          1          1
+  Expr combination, LTS over CONST                                   4          6          6          4
+  Expr combination, LTS over EXTENDS                                 3          6          4          2
+  Expr combination, LTS over LENN                                    1          1          1          1
+  Expr combination, LTS over VARREF                                  3          4          4          2
+  Expr combination, MEMBERSEL over VARREF              4491
+  Expr combination, METHODCALL over ARG                   6
+  Expr combination, METHODCALL over VARREF               12
+  Expr combination, MODDIV over ARRAYSEL                             1          1          1          1
+  Expr combination, MODDIV over CONST                    14          1          1          1          1
+  Expr combination, MODDIV over DIV                       1
+  Expr combination, MODDIV over MEMBERSEL                 2
+  Expr combination, MODDIV over MUL                       2
+  Expr combination, MODDIV over SUB                       1
+  Expr combination, MODDIV over VARREF                   16
+  Expr combination, MODDIVS over CCAST                                                     2          2
+  Expr combination, MODDIVS over CONST                               2          2
+  Expr combination, MODDIVS over VARREF                              2          2          2          2
+  Expr combination, MUL over ADD                         16
+  Expr combination, MUL over CASTPARSE                    4
+  Expr combination, MUL over CONST                      147
+  Expr combination, MUL over DIV                          6
+  Expr combination, MUL over EXTEND                                  2          2
+  Expr combination, MUL over GTE                          1
+  Expr combination, MUL over MEMBERSEL                   62
+  Expr combination, MUL over MODDIV                       5
+  Expr combination, MUL over MUL                          1
+  Expr combination, MUL over PARSEREF                     1
+  Expr combination, MUL over SELBIT                       3
+  Expr combination, MUL over SELEXTRACT                   3
+  Expr combination, MUL over SUB                          3
+  Expr combination, MUL over VARREF                     132                                2          2
+  Expr combination, MULS over AND                                                         32         16
+  Expr combination, MULS over CCAST                                                        4          4
+  Expr combination, MULS over CONST                                  4          4
+  Expr combination, MULS over EXTENDS                               18         36          4          2
+  Expr combination, MULS over MODDIVS                                2          2          2          2
+  Expr combination, MULS over VARREF                                 2          2          2          2
+  Expr combination, NEGATE over CASTPARSE                10
+  Expr combination, NEGATE over CCAST                                                     41         24
+  Expr combination, NEGATE over CONST                    34
+  Expr combination, NEGATE over MEMBERSEL                10
+  Expr combination, NEGATE over SEL                                  1          2
+  Expr combination, NEGATE over VARREF                    8
+  Expr combination, NEQ over AND                                                          97         57
+  Expr combination, NEQ over ARRAYSEL                                1          1          1          1
+  Expr combination, NEQ over CCAST                                                        23         13
+  Expr combination, NEQ over CONST                      103         66        121        135         83
+  Expr combination, NEQ over ENUMITEMREF                 12
+  Expr combination, NEQ over MEMBERSEL                   11
+  Expr combination, NEQ over MODDIV                       2
+  Expr combination, NEQ over PARSEREF                     6
+  Expr combination, NEQ over SEL                                    48         94
+  Expr combination, NEQ over SELBIT                      17
+  Expr combination, NEQ over SELEXTRACT                  25
+  Expr combination, NEQ over SHIFTR                                                        4          2
+  Expr combination, NEQ over SYSTEMF                      1          1          1          1          1
+  Expr combination, NEQ over VARREF                     103         16         25          9          9
+  Expr combination, NEQN over CONST                                  2          2          2
+  Expr combination, NEQN over VARREF                                 2          2          2
+  Expr combination, NOT over AND                         36         12         24         23         12
+  Expr combination, NOT over CCAST                                                       128         86
+  Expr combination, NOT over CMETHODHARD                                        3          3
+  Expr combination, NOT over COND                         4
+  Expr combination, NOT over EQ                           8
+  Expr combination, NOT over MEMBERSEL                    9
+  Expr combination, NOT over OR                          20          8         16         16          8
+  Expr combination, NOT over PARSEREF                    55
+  Expr combination, NOT over REDAND                       1          1          2
+  Expr combination, NOT over REDOR                        4          1          2
+  Expr combination, NOT over REPLICATE                    1
+  Expr combination, NOT over SEL                                    56        112
+  Expr combination, NOT over SELBIT                      76
+  Expr combination, NOT over SELEXTRACT                   3
+  Expr combination, NOT over SHIFTL                      11                                1          1
+  Expr combination, NOT over SHIFTR                                                       78         40
+  Expr combination, NOT over VARREF                     772        136        176         22         16
+  Expr combination, NOT over VARXREF                     20
+  Expr combination, NOT over WORDSEL                                                       8          4
+  Expr combination, NOT over XOR                          3          3          6          6          3
+  Expr combination, OR over AND                         396         32         58        370        198
+  Expr combination, OR over ARRAYSEL                                                       4          2
+  Expr combination, OR over CCAST                                                        293        161
+  Expr combination, OR over COND                          6          1          2          4          2
+  Expr combination, OR over CONST                         2          3          6        133         68
+  Expr combination, OR over DOT                          25
+  Expr combination, OR over EQ                          291         58        106        112         64
+  Expr combination, OR over EQN                                      9         11          9          7
+  Expr combination, OR over GT                           15
+  Expr combination, OR over GTE                          12
+  Expr combination, OR over LOGNOT                       45
+  Expr combination, OR over LT                            1
+  Expr combination, OR over LTE                           4
+  Expr combination, OR over MEMBERSEL                    90
+  Expr combination, OR over NEQ                           8                                6          3
+  Expr combination, OR over NOT                          89         10         18         18         10
+  Expr combination, OR over OR                          325         43         81        294        153
+  Expr combination, OR over PARSEREF                     10
+  Expr combination, OR over REDAND                       12
+  Expr combination, OR over REDOR                        36          4          8
+  Expr combination, OR over REPLICATE                     3
+  Expr combination, OR over SEL                                     25         47
+  Expr combination, OR over SELBIT                       86
+  Expr combination, OR over SELEXTRACT                    4
+  Expr combination, OR over SHIFTL                        5                              210        121
+  Expr combination, OR over SHIFTR                                                        21         12
+  Expr combination, OR over VARREF                      612         71        131         18          9
+  Expr combination, OR over VARXREF                       1
+  Expr combination, OR over XOR                           4
+  Expr combination, PATMEMBER over CONST                 62
+  Expr combination, PATMEMBER over VARREF               420
+  Expr combination, PATTERN over PATMEMBER              272
+  Expr combination, POW over CLOG2                        6
+  Expr combination, POW over CONST                       22
+  Expr combination, POW over POW                          2
+  Expr combination, POW over SUB                          1
+  Expr combination, POW over VARREF                      13
+  Expr combination, REDAND over OR                        2          3          6
+  Expr combination, REDAND over SEL                                  2          4
+  Expr combination, REDAND over SELEXTRACT               34
+  Expr combination, REDAND over VARREF                    3
+  Expr combination, REDOR over AND                       12
+  Expr combination, REDOR over REPLICATE                  1
+  Expr combination, REDOR over SEL                                   6         12
+  Expr combination, REDOR over SELBIT                     9
+  Expr combination, REDOR over SELEXTRACT                93
+  Expr combination, REDOR over VARREF                    58          5          7
+  Expr combination, REDOR over VARXREF                    1
+  Expr combination, REDOR over XOR                        2
+  Expr combination, REDXOR over SELEXTRACT                4
+  Expr combination, REDXOR over VARREF                    2
+  Expr combination, REPLICATE over ADD                   27
+  Expr combination, REPLICATE over AND                    6          2          4
+  Expr combination, REPLICATE over CLOG2                  1
+  Expr combination, REPLICATE over CONCAT               978
+  Expr combination, REPLICATE over CONST               1473         25         43
+  Expr combination, REPLICATE over DIV                    3
+  Expr combination, REPLICATE over EQ                     5
+  Expr combination, REPLICATE over MEMBERSEL            153
+  Expr combination, REPLICATE over NOT                   10
+  Expr combination, REPLICATE over OR                     4
+  Expr combination, REPLICATE over REDOR                  2
+  Expr combination, REPLICATE over REPLICATE              9
+  Expr combination, REPLICATE over SEL                              23         39
+  Expr combination, REPLICATE over SELBIT                38
+  Expr combination, REPLICATE over SELEXTRACT            10
+  Expr combination, REPLICATE over SUB                  260
+  Expr combination, REPLICATE over VARREF                54
+  Expr combination, REPLICATE over XOR                    1
+  Expr combination, SEL over ADD                                     1          2
+  Expr combination, SEL over ARRAYSEL                               13         15
+  Expr combination, SEL over COND                                   13         22
+  Expr combination, SEL over CONST                                2983       5659
+  Expr combination, SEL over DIVS                                    2          2
+  Expr combination, SEL over EXTEND                                 18         36
+  Expr combination, SEL over FREAD                                   1          1
+  Expr combination, SEL over MULS                                    2          2
+  Expr combination, SEL over NEGATE                                  1          2
+  Expr combination, SEL over SEL                                     4          6
+  Expr combination, SEL over SHIFTL                                  3          5
+  Expr combination, SEL over SHIFTR                                  1          2
+  Expr combination, SEL over VARREF                               1437       2739
+  Expr combination, SELBIT over ADD                      80
+  Expr combination, SELBIT over CONST                  1380
+  Expr combination, SELBIT over DIV                      10
+  Expr combination, SELBIT over MEMBERSEL                36
+  Expr combination, SELBIT over MUL                       4
+  Expr combination, SELBIT over PARSEREF                294
+  Expr combination, SELBIT over REPLICATE                 2
+  Expr combination, SELBIT over SELBIT                  340
+  Expr combination, SELBIT over SELEXTRACT               20
+  Expr combination, SELBIT over SUB                     136
+  Expr combination, SELBIT over VARREF                 1921
+  Expr combination, SELBIT over VARXREF                  11
+  Expr combination, SELEXTRACT over ADD                  40
+  Expr combination, SELEXTRACT over ATTROF             1486
+  Expr combination, SELEXTRACT over CLOG2                 7
+  Expr combination, SELEXTRACT over CONST              2227
+  Expr combination, SELEXTRACT over DIV                   2
+  Expr combination, SELEXTRACT over MEMBERSEL           105
+  Expr combination, SELEXTRACT over MODDIV                1
+  Expr combination, SELEXTRACT over MUL                  21
+  Expr combination, SELEXTRACT over PARSEREF              5
+  Expr combination, SELEXTRACT over SELBIT               32
+  Expr combination, SELEXTRACT over SUB                 552
+  Expr combination, SELEXTRACT over VARREF             1476
+  Expr combination, SELEXTRACT over VARXREF               5
+  Expr combination, SELLOOPVARS over VARREF               1
+  Expr combination, SELPLUS over ADD                      3
+  Expr combination, SELPLUS over ATTROF                  35
+  Expr combination, SELPLUS over CONST                   33
+  Expr combination, SELPLUS over MUL                     27
+  Expr combination, SELPLUS over SELBIT                   4
+  Expr combination, SELPLUS over VARREF                  38
+  Expr combination, SFORMATF over AND                                                      2          2
+  Expr combination, SFORMATF over ARRAYSEL                           6          6          6          6
+  Expr combination, SFORMATF over ATTROF                  1
+  Expr combination, SFORMATF over CMETHODHARD                        2          2
+  Expr combination, SFORMATF over COND                    1          1          1          1
+  Expr combination, SFORMATF over CONST                  10
+  Expr combination, SFORMATF over DOT                    31
+  Expr combination, SFORMATF over PARSEREF                9
+  Expr combination, SFORMATF over SCOPENAME              66          2          2          2          2
+  Expr combination, SFORMATF over SEL                                2          2
+  Expr combination, SFORMATF over SELBIT                  5
+  Expr combination, SFORMATF over SELEXTRACT              2
+  Expr combination, SFORMATF over SHIFTR                  1          1          1
+  Expr combination, SFORMATF over SHIFTROVR                                                1          1
+  Expr combination, SFORMATF over SUB                     1
+  Expr combination, SFORMATF over TIME                               2          2          2          2
+  Expr combination, SFORMATF over VARREF                 50         19         23         25         17
+  Expr combination, SFORMATF over VARXREF                 5
+  Expr combination, SHIFTL over ADD                                                        4          2
+  Expr combination, SHIFTL over AND                                                       12          6
+  Expr combination, SHIFTL over ARRAYSEL                                                  12          6
+  Expr combination, SHIFTL over CASTPARSE                 2
+  Expr combination, SHIFTL over CCAST                                                    216        126
+  Expr combination, SHIFTL over CLOG2                     1
+  Expr combination, SHIFTL over COND                                 1          2         13          7
+  Expr combination, SHIFTL over CONST                    28         11         21        411        226
+  Expr combination, SHIFTL over EQ                                                         1          1
+  Expr combination, SHIFTL over EXTEND                               1          1
+  Expr combination, SHIFTL over EXTENDS                              4          8
+  Expr combination, SHIFTL over MUL                       1
+  Expr combination, SHIFTL over NEGATE                                                    23         13
+  Expr combination, SHIFTL over NOT                       1                               13          7
+  Expr combination, SHIFTL over REPLICATE                 5
+  Expr combination, SHIFTL over SEL                                  3          6
+  Expr combination, SHIFTL over SELEXTRACT                2
+  Expr combination, SHIFTL over SHIFTL                               1          2
+  Expr combination, SHIFTL over SUB                       6          2          4          2          1
+  Expr combination, SHIFTL over VARREF                   46          3          6        136         68
+  Expr combination, SHIFTL over XOR                                                        1          1
+  Expr combination, SHIFTLOVR over AND                                                     1          1
+  Expr combination, SHIFTLOVR over CCAST                                                   2          1
+  Expr combination, SHIFTLOVR over CONST                                                  13          7
+  Expr combination, SHIFTLOVR over EXTENDS                                                 8          4
+  Expr combination, SHIFTLOVR over SHIFTL                                                  2          1
+  Expr combination, SHIFTLOVR over SUB                                                     2          1
+  Expr combination, SHIFTLOVR over VARREF                                                  2          1
+  Expr combination, SHIFTR over ADD                       5
+  Expr combination, SHIFTR over AND                                                       18         13
+  Expr combination, SHIFTR over ARRAYSEL                                                   4          3
+  Expr combination, SHIFTR over CCAST                                                     41         25
+  Expr combination, SHIFTR over CLOG2                     1
+  Expr combination, SHIFTR over COND                                 2          4          2          2
+  Expr combination, SHIFTR over CONST                     8          1          1       1101        685
+  Expr combination, SHIFTR over REPLICATE                 2
+  Expr combination, SHIFTR over SUB                       3
+  Expr combination, SHIFTR over VARREF                   17          1          1       1044        648
+  Expr combination, SHIFTROVR over CONST                                                   1          1
+  Expr combination, SHIFTROVR over VARREF                                                  1          1
+  Expr combination, SHIFTRS over ADD                      1          1          2
+  Expr combination, SHIFTRS over CCAST                                                     2          1
+  Expr combination, SHIFTRS over CONST                    4          3          6
+  Expr combination, SHIFTRS over MEMBERSEL                1
+  Expr combination, SHIFTRS over NOT                      1
+  Expr combination, SHIFTRS over SIGNED                   2
+  Expr combination, SHIFTRS over SUB                                 1          2
+  Expr combination, SHIFTRS over VARREF                   5          3          6          2          1
+  Expr combination, SHIFTRSOVR over ADD                                                    2          1
+  Expr combination, SHIFTRSOVR over CONST                                                  6          3
+  Expr combination, SHIFTRSOVR over SUB                                                    2          1
+  Expr combination, SHIFTRSOVR over VARREF                                                 2          1
+  Expr combination, SIGNED over ADD                       1
+  Expr combination, SIGNED over CASTPARSE                16
+  Expr combination, SIGNED over CONST                     1
+  Expr combination, SIGNED over PARSEREF                  1
+  Expr combination, SIGNED over REPLICATE                 2
+  Expr combination, SIGNED over SELEXTRACT                1
+  Expr combination, SIGNED over VARREF                   29
+  Expr combination, STREAML over CONST                    2
+  Expr combination, STREAML over SELEXTRACT               2
+  Expr combination, SUB over ADD                         52
+  Expr combination, SUB over AND                                                           6          3
+  Expr combination, SUB over CASTPARSE                    5
+  Expr combination, SUB over CCAST                                                        35         29
+  Expr combination, SUB over CLOG2                       46
+  Expr combination, SUB over CONST                     2285         19         25
+  Expr combination, SUB over DIV                         53
+  Expr combination, SUB over DOT                         17
+  Expr combination, SUB over EXTEND                                  1          2
+  Expr combination, SUB over LENN                                    3          3          3          3
+  Expr combination, SUB over MEMBERSEL                 1976
+  Expr combination, SUB over METHODCALL                   3
+  Expr combination, SUB over MODDIV                       6
+  Expr combination, SUB over MUL                         47
+  Expr combination, SUB over NEGATE                      10
+  Expr combination, SUB over PARSEREF                     5
+  Expr combination, SUB over POW                          6
+  Expr combination, SUB over REPLICATE                   14
+  Expr combination, SUB over SEL                                     9         12
+  Expr combination, SUB over SELBIT                       4
+  Expr combination, SUB over SELEXTRACT                   5
+  Expr combination, SUB over SHIFTL                       2          2          4          4          2
+  Expr combination, SUB over SHIFTLOVR                                                     2          1
+  Expr combination, SUB over SUB                        114
+  Expr combination, SUB over UNSIGNED                     1
+  Expr combination, SUB over VARREF                     628          6          8          4          2
+  Expr combination, SUB over VARXREF                      1
+  Expr combination, SUBSTRN over CONST                               1          1          1          1
+  Expr combination, SUBSTRN over SUB                                 3          3          3          3
+  Expr combination, SUBSTRN over VARREF                              2          2          2          2
+  Expr combination, SYSTEMF over CONCATN                             1          1          1          1
+  Expr combination, SYSTEMF over REPLICATE                1
+  Expr combination, TASKREF over ARG                      9
+  Expr combination, UNSIGNED over CLOG2                   1
+  Expr combination, UNSIGNED over MEMBERSEL               1
+  Expr combination, UNSIGNED over SELEXTRACT              1
+  Expr combination, UNSIGNED over VARREF                 10
+  Expr combination, VALUEPLUSARGS over CONST              7          7          7          1
+  Expr combination, VALUEPLUSARGS over VARREF             7          7          7         13
+  Expr combination, WORDSEL over CONST                                                   271        157
+  Expr combination, WORDSEL over VARREF                                                  271        157
+  Expr combination, XOR over ADD                          1
+  Expr combination, XOR over AND                          4
+  Expr combination, XOR over CCAST                                                         8          5
+  Expr combination, XOR over COND                         1          1          2          2          1
+  Expr combination, XOR over CONST                        4          3          6          6          3
+  Expr combination, XOR over EQ                           1
+  Expr combination, XOR over MEMBERSEL                    2
+  Expr combination, XOR over NOT                          3
+  Expr combination, XOR over OR                           1
+  Expr combination, XOR over REPLICATE                   38
+  Expr combination, XOR over SEL                                     6         12
+  Expr combination, XOR over SELBIT                      71
+  Expr combination, XOR over SELEXTRACT                   6
+  Expr combination, XOR over SHIFTR                                                        4          2
+  Expr combination, XOR over VARREF                     121          6         10         10          5
+  Expr combination, XOR over XOR                         27
+
+  Node count, ACTIVE                                               112
+  Node count, ADD                                       822         63        114        114         64
+  Node count, ALWAYS                                    274        140
+  Node count, ALWAYSPOST                                             5
+  Node count, AND                                      1939        336        642       2152       1348
+  Node count, ARG                                        24
+  Node count, ARRAYSEL                                             205        320        339        221
+  Node count, ASSERT                                     64
+  Node count, ASSIGN                                   2703        411        644        827        540
+  Node count, ASSIGNDLY                                 501        192        192        215        215
+  Node count, ASSIGNPOST                                           100          9         11         11
+  Node count, ASSIGNPRE                                            124         22         22         22
+  Node count, ASSIGNW                                  2397        169        338        340        171
+  Node count, ATTROF                                   1523
+  Node count, BASICDTYPE                               7140        296        297        107
+  Node count, BEGIN                                    1237
+  Node count, BRACKETARRAYDTYPE                          17
+  Node count, CASE                                      162
+  Node count, CASEITEM                                 1571
+  Node count, CAST                                        3
+  Node count, CASTPARSE                                 184
+  Node count, CAWAIT                                                 3          3          3          3
+  Node count, CCALL                                                  6         31         28         17
+  Node count, CCAST                                                                     2250       1363
+  Node count, CELL                                      851          7          5          5
+  Node count, CEXPR                                                 13         13         10         10
+  Node count, CFILE                                                                       21
+  Node count, CFUNC                                                  5         33         32         17
+  Node count, CLOG2                                     116
+  Node count, CMETHODHARD                                           13         38         38         17
+  Node count, COMMENT                                                6          6          6          4
+  Node count, CONCAT                                   2526        323        609
+  Node count, CONCATN                                               19         19         19         17
+  Node count, COND                                      410        666       1235        789        612
+  Node count, CONDBOUND                                              7         11         11          7
+  Node count, CONST                                   19384       5200       9357       6290       4040
+  Node count, CONSTPOOL                                   1          1          1          1
+  Node count, CRESET                                                 2          2        526        187
+  Node count, CRETURN                                                           3          3          2
+  Node count, CSTMT                                                 12         12          3          3
+  Node count, CUSE                                                                         1
+  Node count, DELAY                                       3
+  Node count, DISPLAY                                   135         30         33         29         21
+  Node count, DIV                                       168
+  Node count, DIVS                                                   2          2          2          2
+  Node count, DOT                                      1038
+  Node count, DUMPCTL                                     2
+  Node count, DYNARRAYDTYPE                               1
+  Node count, ELABDISPLAY                                 1
+  Node count, ENUMDTYPE                                  19          4          4          4
+  Node count, ENUMITEM                                   97         22         22         22
+  Node count, ENUMITEMREF                               533
+  Node count, EQ                                       1623        575       1074        615        465
+  Node count, EQCASE                                      2
+  Node count, EQN                                                   25         29         26         22
+  Node count, EXPRSTMT                                               1          1          1          1
+  Node count, EXTEND                                                92        167
+  Node count, EXTENDS                                               45         89         89         44
+  Node count, FCLOSE                                     13          6          6          6          4
+  Node count, FEOF                                        2
+  Node count, FFLUSH                                      2          1          1          1          1
+  Node count, FINISH                                     15          8          9          9          4
+  Node count, FOPEN                                      18          6          6          6          4
+  Node count, FOREACH                                     1
+  Node count, FREAD                                       5          1          1          1
+  Node count, FSCANF                                      5          3          3          3          2
+  Node count, FUNC                                        6
+  Node count, FUNCREF                                     9
+  Node count, GENFOR                                     48
+  Node count, GENIF                                     372
+  Node count, GT                                         79         17         32         32         17
+  Node count, GTE                                       112         12         18         18         12
+  Node count, GTES                                                   1          2          2          1
+  Node count, GTS                                                    5         10         10          5
+  Node count, IF                                       1193        523        771        612        405
+  Node count, IFACEREFDTYPE                               1
+  Node count, INITARRAY                                              1          1          1
+  Node count, INITIAL                                    12          4
+  Node count, INITIALSTATIC                               3          2
+  Node count, INITITEM                                             160        160        160
+  Node count, JUMPBLOCK                                   4
+  Node count, JUMPGO                                      9
+  Node count, JUMPLABEL                                   4
+  Node count, LENN                                                   4          4          4          4
+  Node count, LOGAND                                      4          3          4          4          3
+  Node count, LOGNOT                                     89          7          7          7
+  Node count, LOGOR                                                  7          7          7          7
+  Node count, LT                                        123          1          5          5          3
+  Node count, LTE                                        20         16         32         32         16
+  Node count, LTES                                                   3          6          6          3
+  Node count, LTS                                                    6          9          9          5
+  Node count, MEMBERDTYPE                               210        210        210
+  Node count, MEMBERSEL                                4491
+  Node count, METHODCALL                                 12
+  Node count, MODDIV                                     18          1          1          1          1
+  Node count, MODDIVS                                                2          2          2          2
+  Node count, MODULE                                    238          3          3          3
+  Node count, MUL                                       192          1          1          1          1
+  Node count, MULS                                                  13         22         22         13
+  Node count, NEGATE                                     62          1          2         41         24
+  Node count, NEQ                                       140         66        121        135         83
+  Node count, NEQN                                                   2          2          2
+  Node count, NETLIST                                     1          1          1          1
+  Node count, NOT                                      1023        217        341        285        170
+  Node count, NOTFOUNDMODULE                             10
+  Node count, OR                                       1041        128        234        746        405
+  Node count, PACKAGE                                     2          2          1          1
+  Node count, PACKAGEIMPORT                               2
+  Node count, PACKARRAYDTYPE                             14
+  Node count, PARAMTYPEDTYPE                              1          1          1          1
+  Node count, PARSEREF                                 2183
+  Node count, PATMEMBER                                 272
+  Node count, PATTERN                                     4
+  Node count, PIN                                      7130
+  Node count, PORT                                       54
+  Node count, POW                                        22
+  Node count, QUEUEDTYPE                                             1          1          1
+  Node count, RANGE                                    3038         16         16         16
+  Node count, READMEM                                     6          2          2          2          2
+  Node count, REDAND                                     39          5         10
+  Node count, REDOR                                     176         11         19
+  Node count, REDXOR                                      6
+  Node count, REFDTYPE                                  163         20          7          6
+  Node count, REPLICATE                                1517         25         43
+  Node count, SCOPE                                       1          9          7          7
+  Node count, SCOPENAME                                  66          2          2          2          2
+  Node count, SEL                                                 1493       2831
+  Node count, SELBIT                                   2117
+  Node count, SELEXTRACT                               1491
+  Node count, SELLOOPVARS                                 1
+  Node count, SELPLUS                                    35
+  Node count, SENITEM                                    98          6
+  Node count, SENTREE                                    98          6
+  Node count, SFORMATF                                  136         30         33         29         21
+  Node count, SHIFTL                                     46         13         25        422        232
+  Node count, SHIFTLOVR                                                                   15          8
+  Node count, SHIFTR                                     18          2          3       1105        688
+  Node count, SHIFTROVR                                                                    1          1
+  Node count, SHIFTRS                                     7          4          8          2          1
+  Node count, SHIFTRSOVR                                                                   6          3
+  Node count, SIGNED                                     51
+  Node count, STMTEXPR                                    6         11         41         38         25
+  Node count, STOP                                       65          2          2          2          2
+  Node count, STREAML                                     2
+  Node count, STRUCTDTYPE                                 1          1          1
+  Node count, SUB                                      2640         20         27         27         20
+  Node count, SUBSTRN                                                2          2          2          2
+  Node count, SYSTEMF                                     1          1          1          1          1
+  Node count, TASK                                        2
+  Node count, TASKREF                                     2
+  Node count, TEXT                                      210         37         67         52         34
+  Node count, TEXTBLOCK                                                         5          5          3
+  Node count, TIME                                                   2          2          2          2
+  Node count, TOPSCOPE                                               1          1          1
+  Node count, TYPEDEF                                    20
+  Node count, TYPETABLE                                   1          1          1          1
+  Node count, UNBOUNDED                                   1
+  Node count, UNPACKARRAYDTYPE                           82         16         16         16
+  Node count, UNSIGNED                                   13
+  Node count, VALUEPLUSARGS                               7          7          7          7
+  Node count, VAR                                      6944        524        437        592        214
+  Node count, VARREF                                  28865       3859       5759       5783       3619
+  Node count, VARSCOPE                                             531        444
+  Node count, VARXREF                                   171
+  Node count, VOIDDTYPE                                   1          1          1          1
+  Node count, WHILE                                      47          4          8          8          5
+  Node count, WORDSEL                                                                    271        157
+  Node count, XOR                                       140          8         15         15          8
+
+  Node memory TOTAL (MiB)                                21          3          4          4          2
+
+  Node memory share (%), ACTIVE                                   0.65
+  Node memory share (%), ADD                           0.59       0.31       0.35       0.39       0.36
+  Node memory share (%), ALWAYS                        0.20       0.68
+  Node memory share (%), ALWAYSPOST                               0.02
+  Node memory share (%), AND                           1.39       1.63       1.98       7.30       7.48
+  Node memory share (%), ARG                           0.02
+  Node memory share (%), ARRAYSEL                                 0.99       0.99       1.15       1.23
+  Node memory share (%), ASSERT                        0.06
+  Node memory share (%), ASSIGN                        1.84       1.89       1.89       2.66       2.85
+  Node memory share (%), ASSIGNDLY                     0.34       0.88       0.56       0.69       1.13
+  Node memory share (%), ASSIGNPOST                               0.46       0.03       0.04       0.06
+  Node memory share (%), ASSIGNPRE                                0.57       0.06       0.07       0.12
+  Node memory share (%), ASSIGNW                       1.63       0.78       0.99       1.10       0.90
+  Node memory share (%), ATTROF                        1.09
+  Node memory share (%), BASICDTYPE                    5.88       1.65       1.06       0.42
+  Node memory share (%), BEGIN                         1.06
+  Node memory share (%), BRACKETARRAYDTYPE             0.01
+  Node memory share (%), CASE                          0.12
+  Node memory share (%), CASEITEM                      1.07
+  Node memory share (%), CAST                          0.00
+  Node memory share (%), CASTPARSE                     0.13
+  Node memory share (%), CAWAIT                                   0.02       0.01       0.01       0.02
+  Node memory share (%), CCALL                                    0.04       0.13       0.13       0.13
+  Node memory share (%), CCAST                                                          8.01       7.94
+  Node memory share (%), CELL                          1.04       0.06       0.03       0.03
+  Node memory share (%), CEXPR                                    0.06       0.04       0.03       0.06
+  Node memory share (%), CFILE                                                          0.09
+  Node memory share (%), CFUNC                                    0.05       0.21       0.22       0.19
+  Node memory share (%), CLOG2                         0.08
+  Node memory share (%), CMETHODHARD                              0.08       0.14       0.15       0.11
+  Node memory share (%), COMMENT                                  0.03       0.02       0.02       0.03
+  Node memory share (%), CONCAT                        1.81       1.56       1.88
+  Node memory share (%), CONCATN                                  0.09       0.06       0.06       0.09
+  Node memory share (%), COND                          0.29       3.23       3.82       2.68       3.40
+  Node memory share (%), CONDBOUND                                0.03       0.03       0.04       0.04
+  Node memory share (%), CONST                        18.06      32.74      37.61      27.73      29.14
+  Node memory share (%), CONSTPOOL                     0.00       0.01       0.01       0.01
+  Node memory share (%), CRESET                                   0.01       0.01       1.78       1.04
+  Node memory share (%), CRETURN                                             0.01       0.01       0.01
+  Node memory share (%), CSTMT                                    0.06       0.04       0.01       0.02
+  Node memory share (%), CUSE                                                           0.00
+  Node memory share (%), DELAY                         0.00
+  Node memory share (%), DISPLAY                       0.10       0.15       0.10       0.10       0.12
+  Node memory share (%), DIV                           0.12
+  Node memory share (%), DIVS                                     0.01       0.01       0.01       0.01
+  Node memory share (%), DOT                           0.74
+  Node memory share (%), DUMPCTL                       0.00
+  Node memory share (%), DYNARRAYDTYPE                 0.00
+  Node memory share (%), ELABDISPLAY                   0.00
+  Node memory share (%), ENUMDTYPE                     0.02       0.03       0.02       0.02
+  Node memory share (%), ENUMITEM                      0.08       0.12       0.08       0.09
+  Node memory share (%), ENUMITEMREF                   0.40
+  Node memory share (%), EQ                            1.16       2.78       3.32       2.09       2.58
+  Node memory share (%), EQCASE                        0.00
+  Node memory share (%), EQN                                      0.12       0.09       0.09       0.12
+  Node memory share (%), EXPRSTMT                                 0.00       0.00       0.00       0.01
+  Node memory share (%), EXTEND                                   0.45       0.52
+  Node memory share (%), EXTENDS                                  0.22       0.28       0.30       0.24
+  Node memory share (%), FCLOSE                        0.01       0.03       0.02       0.02       0.02
+  Node memory share (%), FEOF                          0.00
+  Node memory share (%), FFLUSH                        0.00       0.00       0.00       0.00       0.01
+  Node memory share (%), FINISH                        0.01       0.04       0.03       0.03       0.02
+  Node memory share (%), FOPEN                         0.01       0.03       0.02       0.02       0.02
+  Node memory share (%), FOREACH                       0.00
+  Node memory share (%), FREAD                         0.00       0.00       0.00       0.00
+  Node memory share (%), FSCANF                        0.00       0.02       0.01       0.01       0.01
+  Node memory share (%), FUNC                          0.01
+  Node memory share (%), FUNCREF                       0.01
+  Node memory share (%), GENFOR                        0.03
+  Node memory share (%), GENIF                         0.27
+  Node memory share (%), GT                            0.06       0.08       0.10       0.11       0.09
+  Node memory share (%), GTE                           0.08       0.06       0.06       0.06       0.07
+  Node memory share (%), GTES                                     0.00       0.01       0.01       0.01
+  Node memory share (%), GTS                                      0.02       0.03       0.03       0.03
+  Node memory share (%), IF                            0.85       2.53       2.38       2.08       2.25
+  Node memory share (%), IFACEREFDTYPE                 0.00
+  Node memory share (%), INITARRAY                                0.01       0.00       0.00
+  Node memory share (%), INITIAL                       0.01       0.02
+  Node memory share (%), INITIALSTATIC                 0.00       0.01
+  Node memory share (%), INITITEM                                 0.74       0.47       0.52
+  Node memory share (%), JUMPBLOCK                     0.00
+  Node memory share (%), JUMPGO                        0.01
+  Node memory share (%), JUMPLABEL                     0.00
+  Node memory share (%), LENN                                     0.02       0.01       0.01       0.02
+  Node memory share (%), LOGAND                        0.00       0.01       0.01       0.01       0.02
+  Node memory share (%), LOGNOT                        0.06       0.03       0.02       0.02
+  Node memory share (%), LOGOR                                    0.03       0.02       0.02       0.04
+  Node memory share (%), LT                            0.09       0.00       0.02       0.02       0.02
+  Node memory share (%), LTE                           0.01       0.08       0.10       0.11       0.09
+  Node memory share (%), LTES                                     0.01       0.02       0.02       0.02
+  Node memory share (%), LTS                                      0.03       0.03       0.03       0.03
+  Node memory share (%), MEMBERDTYPE                   0.23       1.58       1.01
+  Node memory share (%), MEMBERSEL                     4.02
+  Node memory share (%), METHODCALL                    0.02
+  Node memory share (%), MODDIV                        0.01       0.00       0.00       0.00       0.01
+  Node memory share (%), MODDIVS                                  0.01       0.01       0.01       0.01
+  Node memory share (%), MODULE                        0.28       0.02       0.02       0.02
+  Node memory share (%), MUL                           0.14       0.00       0.00       0.00       0.01
+  Node memory share (%), MULS                                     0.06       0.07       0.07       0.07
+  Node memory share (%), NEGATE                        0.04       0.00       0.01       0.14       0.13
+  Node memory share (%), NEQ                           0.10       0.32       0.37       0.46       0.46
+  Node memory share (%), NEQN                                     0.01       0.01       0.01
+  Node memory share (%), NETLIST                       0.00       0.01       0.00       0.01
+  Node memory share (%), NOT                           0.73       1.05       1.05       0.97       0.94
+  Node memory share (%), NOTFOUNDMODULE                0.01
+  Node memory share (%), OR                            0.75       0.62       0.72       2.53       2.25
+  Node memory share (%), PACKAGE                       0.00       0.02       0.01       0.01
+  Node memory share (%), PACKAGEIMPORT                 0.00
+  Node memory share (%), PACKARRAYDTYPE                0.01
+  Node memory share (%), PARAMTYPEDTYPE                0.00       0.01       0.00       0.00
+  Node memory share (%), PARSEREF                      1.88
+  Node memory share (%), PATMEMBER                     0.19
+  Node memory share (%), PATTERN                       0.00
+  Node memory share (%), PIN                           6.90
+  Node memory share (%), PORT                          0.05
+  Node memory share (%), POW                           0.02
+  Node memory share (%), QUEUEDTYPE                               0.01       0.00       0.00
+  Node memory share (%), RANGE                         2.07       0.07       0.05       0.05
+  Node memory share (%), READMEM                       0.00       0.01       0.01       0.01       0.01
+  Node memory share (%), REDAND                        0.03       0.02       0.03
+  Node memory share (%), REDOR                         0.13       0.05       0.06
+  Node memory share (%), REDXOR                        0.00
+  Node memory share (%), REFDTYPE                      0.16       0.14       0.03       0.03
+  Node memory share (%), REPLICATE                     1.09       0.12       0.13
+  Node memory share (%), SCOPE                         0.00       0.06       0.03       0.03
+  Node memory share (%), SCOPENAME                     0.05       0.01       0.01       0.01       0.01
+  Node memory share (%), SEL                                      7.95       9.63
+  Node memory share (%), SELBIT                        1.59
+  Node memory share (%), SELEXTRACT                    1.07
+  Node memory share (%), SELLOOPVARS                   0.00
+  Node memory share (%), SELPLUS                       0.03
+  Node memory share (%), SENITEM                       0.07       0.03
+  Node memory share (%), SENTREE                       0.07       0.03
+  Node memory share (%), SFORMATF                      0.12       0.17       0.12       0.12       0.14
+  Node memory share (%), SHIFTL                        0.03       0.06       0.08       1.43       1.29
+  Node memory share (%), SHIFTLOVR                                                      0.05       0.04
+  Node memory share (%), SHIFTR                        0.01       0.01       0.01       3.75       3.82
+  Node memory share (%), SHIFTROVR                                                      0.00       0.01
+  Node memory share (%), SHIFTRS                       0.01       0.02       0.02       0.01       0.01
+  Node memory share (%), SHIFTRSOVR                                                     0.02       0.02
+  Node memory share (%), SIGNED                        0.04
+  Node memory share (%), STMTEXPR                      0.00       0.05       0.12       0.12       0.13
+  Node memory share (%), STOP                          0.05       0.01       0.01       0.01       0.01
+  Node memory share (%), STREAML                       0.00
+  Node memory share (%), STRUCTDTYPE                   0.00       0.01       0.00
+  Node memory share (%), SUB                           1.89       0.10       0.08       0.09       0.11
+  Node memory share (%), SUBSTRN                                  0.01       0.01       0.01       0.01
+  Node memory share (%), SYSTEMF                       0.00       0.00       0.00       0.00       0.01
+  Node memory share (%), TASK                          0.00
+  Node memory share (%), TASKREF                       0.00
+  Node memory share (%), TEXT                          0.18       0.22       0.25       0.21       0.23
+  Node memory share (%), TEXTBLOCK                                           0.02       0.02       0.02
+  Node memory share (%), TIME                                     0.01       0.01       0.01       0.01
+  Node memory share (%), TOPSCOPE                                 0.00       0.00       0.00
+  Node memory share (%), TYPEDEF                       0.02
+  Node memory share (%), TYPETABLE                     0.00       0.01       0.01       0.01
+  Node memory share (%), UNBOUNDED                     0.00
+  Node memory share (%), UNPACKARRAYDTYPE              0.07       0.09       0.06       0.06
+  Node memory share (%), UNSIGNED                      0.01
+  Node memory share (%), VALUEPLUSARGS                 0.00       0.03       0.02       0.02
+  Node memory share (%), VAR                           8.71       4.44       2.36       3.51       2.08
+  Node memory share (%), VARREF                       25.85      23.36      22.26      24.52      25.10
+  Node memory share (%), VARSCOPE                                 2.83       1.51
+  Node memory share (%), VARXREF                       0.23
+  Node memory share (%), VOIDDTYPE                     0.00       0.01       0.00       0.00
+  Node memory share (%), WHILE                         0.03       0.02       0.02       0.03       0.03
+  Node memory share (%), WORDSEL                                                        0.92       0.87
+  Node memory share (%), XOR                           0.10       0.04       0.05       0.05       0.04
+
+  Vars, width     0                                                  2          2          2          2
+  Vars, width     1                                                161        135        184        184
+  Vars, width     2                                                 19         14         17         17
+  Vars, width     3                                                  7          8          8          8
+  Vars, width     4                                                  8          5          5          5
+  Vars, width     5                                                 22         14         16         16
+  Vars, width     6                                                  9          9         12         12
+  Vars, width     7                                                  1          1          2          2
+  Vars, width     8                                                 15         15         16         16
+  Vars, width     9                                                  1          1          1          1
+  Vars, width    12                                                 11         11         18         18
+  Vars, width    16                                                  7          4          4          4
+  Vars, width    17                                                  1          1          1          1
+  Vars, width    20                                                 11         10         11         11
+  Vars, width    24                                                  1          1          2          2
+  Vars, width    25                                                  3          2          3          3
+  Vars, width    26                                                  1          1          2          2
+  Vars, width    32                                       1         49         43         45         45
+  Vars, width    33                                                  4          4          6          6
+  Vars, width    45                                                  3          2          2          2
+  Vars, width    54                                                  1          1          1          1
+  Vars, width    56                                                  1          1          1          1
+  Vars, width    63                                                  2          2          2          2
+  Vars, width    64                                                171        141        166        166
+  Vars, width    65                                                  4          4          8          8
+  Vars, width    96                                                                       37         37
+  Vars, width   128                                                  9          5         19         19
+  Vars, width   160                                                                        1          1

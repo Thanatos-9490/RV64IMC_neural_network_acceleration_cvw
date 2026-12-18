@@ -1,0 +1,3105 @@
+
+spillfault.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+80000000 <rvtest_entry_point>:
+
+.section .text.init
+.global rvtest_entry_point
+
+rvtest_entry_point:
+    la sp, topofstack       # Initialize stack pointer (not used)
+80000000:	00008117          	auipc	sp,0x8
+80000004:	20010113          	addi	sp,sp,512 # 80008200 <topofstack>
+
+#Set up interrupts
+    la t0, trap_handler
+80000008:	00000297          	auipc	t0,0x0
+8000000c:	04828293          	addi	t0,t0,72 # 80000050 <trap_handler>
+    csrw mtvec, t0      # Initialize MTVEC to trap_handler
+80000010:	30529073          	csrw	mtvec,t0
+    csrw mideleg, zero  # Don't delegate interrupts
+80000014:	30301073          	csrw	mideleg,zero
+    csrw medeleg, zero  # Don't delegate exceptions
+80000018:	30201073          	csrw	medeleg,zero
+    li t0, 0x80
+8000001c:	08000293          	li	t0,128
+    csrw mie, t0        # Enable machine timer interrupt
+80000020:	30429073          	csrw	mie,t0
+    la t0, topoftrapstack
+80000024:	00008297          	auipc	t0,0x8
+80000028:	3dc28293          	addi	t0,t0,988 # 80008400 <topoftrapstack>
+    csrw mscratch, t0   # MSCRATCH holds trap stack pointer
+8000002c:	34029073          	csrw	mscratch,t0
+    csrsi mstatus, 0x8  # Turn on mstatus.MIE global interrupt enable
+80000030:	30046073          	csrsi	mstatus,8
+#set up PMP so user and supervisor mode can access full address space
+    csrw pmpcfg0, 0xF   # configure PMP0 to TOR RWX
+80000034:	3a07d073          	csrwi	pmpcfg0,15
+    li t0, 0xFFFFFFFF
+80000038:	fff00293          	li	t0,-1
+    csrw pmpaddr0, t0   # configure PMP0 top of range to 0xFFFFFFFF to allow all 32-bit addresses
+8000003c:	3b029073          	csrw	pmpaddr0,t0
+    j main              # Call main function in user test program
+80000040:	0260906f          	j	80009066 <main>
+
+80000044 <done>:
+
+done:
+    li a0, 4            # argument to finish program
+80000044:	4511                	li	a0,4
+    ecall               # system call to finish program
+80000046:	00000073          	ecall
+    j self_loop         # wait forever (not taken)
+8000004a:	a85d                	j	80000100 <self_loop>
+8000004c:	00000013          	nop
+
+80000050 <trap_handler>:
+
+.align 4                # trap handlers must be aligned to multiple of 4
+trap_handler:
+#Load trap handler stack pointer tp
+    csrrw tp, mscratch, tp  # swap MSCRATCH and tp
+80000050:	34021273          	csrrw	tp,mscratch,tp
+    sw t0, 0(tp)        # Save t0 and t1 on the stack
+80000054:	00522023          	sw	t0,0(tp) # 0 <XLEN-0x20>
+    sw t1, -4(tp)
+80000058:	fe622e23          	sw	t1,-4(tp) # fffffffc <_end+0x7fff450e>
+    csrr t0, mcause     # Check the cause
+8000005c:	342022f3          	csrr	t0,mcause
+    csrr t1, mtval      # And the trap value
+80000060:	34302373          	csrr	t1,mtval
+    bgez t0, exception  # if msb is clear, it is an exception
+80000064:	0202d263          	bgez	t0,80000088 <exception>
+
+80000068 <interrupt>:
+
+interrupt:              # must be a timer interrupt
+    li t0, -1           # set mtimecmp to biggest number so it doesnt interrupt again
+80000068:	52fd                	li	t0,-1
+    li t1, 0x02004000   # MTIMECMP in CLINT
+8000006a:	02004337          	lui	t1,0x2004
+    sw t0, 0(t1)
+8000006e:	00532023          	sw	t0,0(t1) # 2004000 <XLEN+0x2003fe0>
+    sw t0, 4(t1)
+80000072:	00532223          	sw	t0,4(t1)
+    csrw stimecmp, t0   # sets stimecmp to big number so it doesnt interrupt
+80000076:	14d29073          	csrw	stimecmp,t0
+    csrw stimecmph, t0
+8000007a:	15d29073          	csrw	stimecmph,t0
+    li t0, 32
+8000007e:	02000293          	li	t0,32
+    csrc sip, t0        # clears stimer interrupt
+80000082:	1442b073          	csrc	sip,t0
+    j trap_return       # clean up and return
+80000086:	a03d                	j	800000b4 <trap_return>
+
+80000088 <exception>:
+
+exception:
+    csrr t0, mcause
+80000088:	342022f3          	csrr	t0,mcause
+    li t1, 8            # is it an ecall trap?
+8000008c:	4321                	li	t1,8
+    andi t0, t0, 0xFC # if CAUSE = 8, 9, or 11
+8000008e:	0fc2f293          	andi	t0,t0,252
+    bne t0, t1, trap_return # ignore other exceptions
+80000092:	02629163          	bne	t0,t1,800000b4 <trap_return>
+
+80000096 <ecall>:
+
+ecall:
+    li t0, 4
+80000096:	4291                	li	t0,4
+    beq a0, t0, write_tohost    # call 4: terminate program
+80000098:	04550d63          	beq	a0,t0,800000f2 <write_tohost>
+    bltu a0, t0, changeprivilege    # calls 0-3: change privilege level
+8000009c:	00556363          	bltu	a0,t0,800000a2 <changeprivilege>
+    j trap_return       # ignore other ecalls
+800000a0:	a811                	j	800000b4 <trap_return>
+
+800000a2 <changeprivilege>:
+
+changeprivilege:
+    li t0, 0x00001800   # mask off mstatus.MPP in bits 11-12
+800000a2:	6289                	lui	t0,0x2
+800000a4:	80028293          	addi	t0,t0,-2048 # 1800 <XLEN+0x17e0>
+    csrc mstatus, t0
+800000a8:	3002b073          	csrc	mstatus,t0
+    andi a0, a0, 0x003  # only keep bottom two bits of argument
+800000ac:	890d                	andi	a0,a0,3
+    slli a0, a0, 11     # move into mstatus.MPP position
+800000ae:	052e                	slli	a0,a0,0xb
+    csrs mstatus, a0    # set mstatus.MPP with desired privilege
+800000b0:	30052073          	csrs	mstatus,a0
+
+800000b4 <trap_return>:
+
+trap_return:            # return from trap handler
+    csrr t0, mepc  # get address of instruction that caused exception
+800000b4:	341022f3          	csrr	t0,mepc
+    li t1, 0x20000
+800000b8:	00020337          	lui	t1,0x20
+    csrs mstatus, t1    # set mprv bit to fetch instruction with permission of code that trapped
+800000bc:	30032073          	csrs	mstatus,t1
+    lh t0, 0(t0)   # get instruction that caused exception
+800000c0:	00029283          	lh	t0,0(t0)
+    csrc mstatus, t1    # clear mprv bit to restore normal operation
+800000c4:	30033073          	csrc	mstatus,t1
+    li t1, 3
+800000c8:	430d                	li	t1,3
+    and t0, t0, t1  # mask off upper bits
+800000ca:	0062f2b3          	and	t0,t0,t1
+    beq t0, t1, instr32  # if lower 2 bits are 11, instruction is uncompresssed
+800000ce:	00628463          	beq	t0,t1,800000d6 <instr32>
+    li t0, 2        # increment PC by 2 for compressed instruction
+800000d2:	4289                	li	t0,2
+    j updateepc
+800000d4:	a011                	j	800000d8 <updateepc>
+
+800000d6 <instr32>:
+instr32:
+    li t0, 4
+800000d6:	4291                	li	t0,4
+
+800000d8 <updateepc>:
+updateepc:
+    csrr t1, mepc   # add 2 or 4 (from t0) to MEPC to determine return Address
+800000d8:	34102373          	csrr	t1,mepc
+    add t1, t1, t0
+800000dc:	9316                	add	t1,t1,t0
+    csrw mepc, t1
+800000de:	34131073          	csrw	mepc,t1
+
+    lw t1, -4(tp)       # restore t1 and t0
+800000e2:	ffc22303          	lw	t1,-4(tp) # fffffffc <_end+0x7fff450e>
+    lw t0, 0(tp)
+800000e6:	00022283          	lw	t0,0(tp) # 0 <XLEN-0x20>
+    csrrw tp, mscratch, tp  # restore tp
+800000ea:	34021273          	csrrw	tp,mscratch,tp
+    mret                # return from trap
+800000ee:	30200073          	mret
+
+800000f2 <write_tohost>:
+
+write_tohost:
+    la t1, tohost
+800000f2:	00001317          	auipc	t1,0x1
+800000f6:	f0e30313          	addi	t1,t1,-242 # 80001000 <tohost>
+    li t0, 1            # 1 for success, 3 for failure
+800000fa:	4285                	li	t0,1
+    sw t0, 0(t1)        # send success code
+800000fc:	00532023          	sw	t0,0(t1)
+
+80000100 <self_loop>:
+
+self_loop:
+    j self_loop         # wait
+80000100:	a001                	j	80000100 <self_loop>
+80000102:	00000013          	nop
+
+Disassembly of section .tohost:
+
+80001000 <tohost>:
+	...
+
+80001008 <fromhost>:
+	...
+
+80001010 <begin_signature>:
+80001010:	deadbeef          	jal	t4,7ffdc5fa <XLEN+0x7ffdc5da>
+80001014:	deadbeef          	jal	t4,7ffdc5fe <XLEN+0x7ffdc5de>
+80001018:	deadbeef          	jal	t4,7ffdc602 <XLEN+0x7ffdc5e2>
+8000101c:	deadbeef          	jal	t4,7ffdc606 <XLEN+0x7ffdc5e6>
+80001020:	deadbeef          	jal	t4,7ffdc60a <XLEN+0x7ffdc5ea>
+80001024:	deadbeef          	jal	t4,7ffdc60e <XLEN+0x7ffdc5ee>
+
+Disassembly of section .data:
+
+80004000 <selfcheck_record-0x8>:
+	...
+
+80004008 <selfcheck_record>:
+	...
+
+80005000 <roottable>:
+	...
+
+80006000 <l0table>:
+	...
+
+80007000 <pagefault>:
+	...
+
+8000700c <accessfault>:
+	...
+
+Disassembly of section .text:
+
+80009000 <sc_trap_handler>:
+.endm
+
+.section .text.main
+.align 4
+sc_trap_handler:
+    csrrw t0, mscratch, t0      # t0 = trap stack pointer, mscratch = saved t0
+80009000:	340292f3          	csrrw	t0,mscratch,t0
+    sw t1, -8(t0)
+80009004:	fe62ac23          	sw	t1,-8(t0)
+    csrr t1, mcause
+80009008:	34202373          	csrr	t1,mcause
+    addi t1, t1, -8             # ecall from U (8), S (9), M (11)?
+8000900c:	1361                	addi	t1,t1,-8
+    beqz t1, sc_trap_ecall
+8000900e:	04030663          	beqz	t1,8000905a <sc_trap_ecall>
+    addi t1, t1, -1
+80009012:	137d                	addi	t1,t1,-1
+    beqz t1, sc_trap_ecall
+80009014:	04030363          	beqz	t1,8000905a <sc_trap_ecall>
+    addi t1, t1, -2
+80009018:	1379                	addi	t1,t1,-2
+    beqz t1, sc_trap_ecall
+8000901a:	04030063          	beqz	t1,8000905a <sc_trap_ecall>
+    # unexpected exception or interrupt: fail
+    la t0, selfcheck_record
+8000901e:	ffffb297          	auipc	t0,0xffffb
+80009022:	fea28293          	addi	t0,t0,-22 # 80004008 <selfcheck_record>
+    li t1, 2
+80009026:	4309                	li	t1,2
+    sw t1, 0(t0)
+80009028:	0062a023          	sw	t1,0(t0)
+    li t1, 0xF0
+8000902c:	0f000313          	li	t1,240
+    sw t1, 4(t0)
+80009030:	0062a223          	sw	t1,4(t0)
+    csrr t1, mepc
+80009034:	34102373          	csrr	t1,mepc
+    sw t1, 8(t0)
+80009038:	0062a423          	sw	t1,8(t0)
+    sw zero, 12(t0)
+8000903c:	0002a623          	sw	zero,12(t0)
+    csrr t1, mcause
+80009040:	34202373          	csrr	t1,mcause
+    sw t1, 16(t0)
+80009044:	0062a823          	sw	t1,16(t0)
+    SC_REPORT_FAIL
+80009048:	ffff8297          	auipc	t0,0xffff8
+8000904c:	fb828293          	addi	t0,t0,-72 # 80001000 <tohost>
+80009050:	4315                	li	t1,5
+80009052:	0062a023          	sw	t1,0(t0)
+    j done
+80009056:	feff606f          	j	80000044 <done>
+
+8000905a <sc_trap_ecall>:
+sc_trap_ecall:
+    lw t1, -8(t0)
+8000905a:	ff82a303          	lw	t1,-8(t0)
+    csrrw t0, mscratch, t0      # restore t0 and the trap stack pointer
+8000905e:	340292f3          	csrrw	t0,mscratch,t0
+    j trap_handler
+80009062:	feff606f          	j	80000050 <trap_handler>
+
+80009066 <main>:
+    la t6, l0table
+    add \reg, \reg, t6
+.endm
+
+main:
+    la t0, record_trap
+80009066:	00000297          	auipc	t0,0x0
+8000906a:	42a28293          	addi	t0,t0,1066 # 80009490 <record_trap>
+    csrw mtvec, t0
+8000906e:	30529073          	csrw	mtvec,t0
+
+    // Identity-map the first 4 MiB of RAM with 4 KiB pages (Sv32: root -> level 0),
+    // built at run time so a single page can be marked non-executable.
+    la t0, l0table
+80009072:	ffffd297          	auipc	t0,0xffffd
+80009076:	f8e28293          	addi	t0,t0,-114 # 80006000 <l0table>
+    li t1, 0x80000              # PPN of 0x80000000
+8000907a:	00080337          	lui	t1,0x80
+    li t2, 1024
+8000907e:	40000393          	li	t2,1024
+
+80009082 <build_l0>:
+build_l0:
+    slli t3, t1, 10
+80009082:	00a31e13          	slli	t3,t1,0xa
+    ori t3, t3, 0xCF            # V R W X A D
+80009086:	0cfe6e13          	ori	t3,t3,207
+    sw t3, 0(t0)
+8000908a:	01c2a023          	sw	t3,0(t0)
+    addi t0, t0, 4
+8000908e:	00428293          	addi	t0,t0,4
+    addi t1, t1, 1
+80009092:	00130313          	addi	t1,t1,1 # 80001 <XLEN+0x7ffe1>
+    addi t2, t2, -1
+80009096:	fff38393          	addi	t2,t2,-1
+    bnez t2, build_l0
+8000909a:	fe0394e3          	bnez	t2,80009082 <build_l0>
+    la t0, roottable
+8000909e:	ffffc297          	auipc	t0,0xffffc
+800090a2:	f6228293          	addi	t0,t0,-158 # 80005000 <roottable>
+    la t1, l0table
+800090a6:	ffffd317          	auipc	t1,0xffffd
+800090aa:	f5a30313          	addi	t1,t1,-166 # 80006000 <l0table>
+    srli t1, t1, 12
+800090ae:	00c35313          	srli	t1,t1,0xc
+    slli t1, t1, 10
+800090b2:	00a31313          	slli	t1,t1,0xa
+    ori t1, t1, 1               # non-leaf
+800090b6:	00136313          	ori	t1,t1,1
+    li t2, 0x200*4
+800090ba:	000013b7          	lui	t2,0x1
+800090be:	80038393          	addi	t2,t2,-2048 # 800 <XLEN+0x7e0>
+    add t0, t0, t2
+800090c2:	007282b3          	add	t0,t0,t2
+    sw t1, 0(t0)                # root entry 0x200: VA 0x80000000-0x803FFFFF
+800090c6:	0062a023          	sw	t1,0(t0)
+
+    la t0, roottable
+800090ca:	ffffc297          	auipc	t0,0xffffc
+800090ce:	f3628293          	addi	t0,t0,-202 # 80005000 <roottable>
+    srli t0, t0, 12
+800090d2:	00c2d293          	srli	t0,t0,0xc
+    li t1, 0x80000000           # MODE = 1, Sv32
+800090d6:	80000337          	lui	t1,0x80000
+    or t0, t0, t1
+800090da:	0062e2b3          	or	t0,t0,t1
+    csrw satp, t0
+800090de:	18029073          	csrw	satp,t0
+    sfence.vma
+800090e2:	12000073          	sfence.vma
+
+    li a0, 1
+800090e6:	00100513          	li	a0,1
+    ecall                       # supervisor mode
+800090ea:	00000073          	ecall
+
+    // Warm-up pass: run through both straddling lines while they are still executable, so the
+    // instruction cache holds them.  s2 = 0 makes the code after each straddle return.  The
+    // straddling instructions count their executions in s3 (page) and s4 (grain).
+    li s2, 0
+800090ee:	00000913          	li	s2,0
+    li s3, 0
+800090f2:	00000993          	li	s3,0
+    li s4, 0
+800090f6:	00000a13          	li	s4,0
+    la t0, nx_page
+800090fa:	00001297          	auipc	t0,0x1
+800090fe:	f0628293          	addi	t0,t0,-250 # 8000a000 <nx_page>
+    li t1, 0xFC0
+80009102:	00001337          	lui	t1,0x1
+80009106:	fc030313          	addi	t1,t1,-64 # fc0 <XLEN+0xfa0>
+    add t0, t0, t1
+8000910a:	006282b3          	add	t0,t0,t1
+    jalr ra, t0, 0              # last line of nx_page, then the straddle into x_page
+8000910e:	000280e7          	jalr	t0
+    la t0, nx_grain
+80009112:	00002297          	auipc	t0,0x2
+80009116:	f2e28293          	addi	t0,t0,-210 # 8000b040 <nx_grain>
+    jalr ra, t0, 0              # the grain, then the straddle into x_grain
+8000911a:	000280e7          	jalr	t0
+
+    li a0, 3
+8000911e:	00300513          	li	a0,3
+    ecall                       # machine mode to change the page table and the PMP
+80009122:	00000073          	ecall
+    li t2, 1
+80009126:	00100393          	li	t2,1
+    SC_CHECK_EQ s3, t2, 1       # the page straddle ran once while executable
+8000912a:	02798e63          	beq	s3,t2,80009166 <build_l0+0xe4>
+8000912e:	ffffb297          	auipc	t0,0xffffb
+80009132:	eda28293          	addi	t0,t0,-294 # 80004008 <selfcheck_record>
+80009136:	00200313          	li	t1,2
+8000913a:	0062a023          	sw	t1,0(t0)
+8000913e:	00100313          	li	t1,1
+80009142:	0062a223          	sw	t1,4(t0)
+80009146:	0002a423          	sw	zero,8(t0)
+8000914a:	0072a623          	sw	t2,12(t0)
+8000914e:	0132a823          	sw	s3,16(t0)
+80009152:	ffff8297          	auipc	t0,0xffff8
+80009156:	eae28293          	addi	t0,t0,-338 # 80001000 <tohost>
+8000915a:	00500313          	li	t1,5
+8000915e:	0062a023          	sw	t1,0(t0)
+80009162:	ee3f606f          	j	80000044 <done>
+    SC_CHECK_EQ s4, t2, 2       # the grain straddle ran once while executable
+80009166:	027a0e63          	beq	s4,t2,800091a2 <build_l0+0x120>
+8000916a:	ffffb297          	auipc	t0,0xffffb
+8000916e:	e9e28293          	addi	t0,t0,-354 # 80004008 <selfcheck_record>
+80009172:	00200313          	li	t1,2
+80009176:	0062a023          	sw	t1,0(t0)
+8000917a:	00200313          	li	t1,2
+8000917e:	0062a223          	sw	t1,4(t0)
+80009182:	0002a423          	sw	zero,8(t0)
+80009186:	0072a623          	sw	t2,12(t0)
+8000918a:	0142a823          	sw	s4,16(t0)
+8000918e:	ffff8297          	auipc	t0,0xffff8
+80009192:	e7228293          	addi	t0,t0,-398 # 80001000 <tohost>
+80009196:	00500313          	li	t1,5
+8000919a:	0062a023          	sw	t1,0(t0)
+8000919e:	ea7f606f          	j	80000044 <done>
+
+    // nx_page: readable but not executable
+    L0_ENTRY nx_page, t0
+800091a2:	00001297          	auipc	t0,0x1
+800091a6:	e5e28293          	addi	t0,t0,-418 # 8000a000 <nx_page>
+800091aa:	00c2d293          	srli	t0,t0,0xc
+800091ae:	3ff2f293          	andi	t0,t0,1023
+800091b2:	00229293          	slli	t0,t0,0x2
+800091b6:	ffffdf97          	auipc	t6,0xffffd
+800091ba:	e4af8f93          	addi	t6,t6,-438 # 80006000 <l0table>
+800091be:	01f282b3          	add	t0,t0,t6
+    lw t1, 0(t0)
+800091c2:	0002a303          	lw	t1,0(t0)
+    li t2, -9                   # clear X (bit 3)
+800091c6:	ff700393          	li	t2,-9
+    and t1, t1, t2
+800091ca:	00737333          	and	t1,t1,t2
+    sw t1, 0(t0)
+800091ce:	0062a023          	sw	t1,0(t0)
+    sfence.vma
+800091d2:	12000073          	sfence.vma
+
+    // PMP: a 64-byte grain that is readable and writable but not executable, inside RWX memory
+    la t0, nx_grain
+800091d6:	00002297          	auipc	t0,0x2
+800091da:	e6a28293          	addi	t0,t0,-406 # 8000b040 <nx_grain>
+    srli t0, t0, 2
+800091de:	0022d293          	srli	t0,t0,0x2
+    csrw pmpaddr0, t0           # TOR [0, nx_grain): RWX
+800091e2:	3b029073          	csrw	pmpaddr0,t0
+    addi t0, t0, 16
+800091e6:	01028293          	addi	t0,t0,16
+    csrw pmpaddr1, t0           # TOR [nx_grain, nx_grain + 64): RW
+800091ea:	3b129073          	csrw	pmpaddr1,t0
+    li t0, 0xFFFFFFFF
+800091ee:	fff00293          	li	t0,-1
+    csrw pmpaddr2, t0           # TOR [nx_grain + 64, 16 GiB): RWX
+800091f2:	3b229073          	csrw	pmpaddr2,t0
+    li t0, 0x0F0B0F
+800091f6:	000f12b7          	lui	t0,0xf1
+800091fa:	b0f28293          	addi	t0,t0,-1265 # f0b0f <XLEN+0xf0aef>
+    csrw pmpcfg0, t0
+800091fe:	3a029073          	csrw	pmpcfg0,t0
+
+    li a0, 1
+80009202:	00100513          	li	a0,1
+    ecall                       # supervisor mode: paging and PMP both apply
+80009206:	00000073          	ecall
+    li s2, 1                    # the code after each straddle now continues the test
+8000920a:	00100913          	li	s2,1
+
+    // Jump to the last halfword of the non-executable page.  The first half of the instruction
+    // there page-faults; the second half, on x_page, does not.  The handler steps past the
+    // straddling instruction to the branch at x_page + 2.
+    la t0, nx_page
+8000920e:	00001297          	auipc	t0,0x1
+80009212:	df228293          	addi	t0,t0,-526 # 8000a000 <nx_page>
+    li t1, 0xFFE
+80009216:	00001337          	lui	t1,0x1
+8000921a:	ffe30313          	addi	t1,t1,-2 # ffe <XLEN+0xfde>
+    add t0, t0, t1
+8000921e:	006282b3          	add	t0,t0,t1
+    jalr zero, t0, 0
+80009222:	00028067          	jr	t0
+
+80009226 <page_resume>:
+page_resume:
+
+    // The same across the PMP grain: the first halfword is in the no-execute grain, the second is
+    // in the RWX region after it.
+    la t0, nx_grain
+80009226:	00002297          	auipc	t0,0x2
+8000922a:	e1a28293          	addi	t0,t0,-486 # 8000b040 <nx_grain>
+    addi t0, t0, 62
+8000922e:	03e28293          	addi	t0,t0,62
+    jalr zero, t0, 0
+80009232:	00028067          	jr	t0
+
+80009236 <pmp_resume>:
+pmp_resume:
+
+    li a0, 3
+80009236:	00300513          	li	a0,3
+    ecall
+8000923a:	00000073          	ecall
+
+    // One instruction page fault and one instruction access fault, each reported at the start of
+    // its straddling instruction, the half that faulted
+    la a1, pagefault
+8000923e:	ffffe597          	auipc	a1,0xffffe
+80009242:	dc258593          	addi	a1,a1,-574 # 80007000 <pagefault>
+    lw t2, 0(a1)
+80009246:	0005a383          	lw	t2,0(a1)
+    li t3, 1
+8000924a:	00100e13          	li	t3,1
+    SC_CHECK_EQ t2, t3, 3       # one instruction page fault
+8000924e:	03c38e63          	beq	t2,t3,8000928a <pmp_resume+0x54>
+80009252:	ffffb297          	auipc	t0,0xffffb
+80009256:	db628293          	addi	t0,t0,-586 # 80004008 <selfcheck_record>
+8000925a:	00200313          	li	t1,2
+8000925e:	0062a023          	sw	t1,0(t0)
+80009262:	00300313          	li	t1,3
+80009266:	0062a223          	sw	t1,4(t0)
+8000926a:	0002a423          	sw	zero,8(t0)
+8000926e:	01c2a623          	sw	t3,12(t0)
+80009272:	0072a823          	sw	t2,16(t0)
+80009276:	ffff8297          	auipc	t0,0xffff8
+8000927a:	d8a28293          	addi	t0,t0,-630 # 80001000 <tohost>
+8000927e:	00500313          	li	t1,5
+80009282:	0062a023          	sw	t1,0(t0)
+80009286:	dbff606f          	j	80000044 <done>
+    la t3, nx_page
+8000928a:	00001e17          	auipc	t3,0x1
+8000928e:	d76e0e13          	addi	t3,t3,-650 # 8000a000 <nx_page>
+    li t4, 0xFFE
+80009292:	00001eb7          	lui	t4,0x1
+80009296:	ffee8e93          	addi	t4,t4,-2 # ffe <XLEN+0xfde>
+    add t3, t3, t4
+8000929a:	01de0e33          	add	t3,t3,t4
+    lw t2, 4(a1)
+8000929e:	0045a383          	lw	t2,4(a1)
+    SC_CHECK_EQ t2, t3, 4       # mepc = straddling instruction
+800092a2:	03c38e63          	beq	t2,t3,800092de <pmp_resume+0xa8>
+800092a6:	ffffb297          	auipc	t0,0xffffb
+800092aa:	d6228293          	addi	t0,t0,-670 # 80004008 <selfcheck_record>
+800092ae:	00200313          	li	t1,2
+800092b2:	0062a023          	sw	t1,0(t0)
+800092b6:	00400313          	li	t1,4
+800092ba:	0062a223          	sw	t1,4(t0)
+800092be:	0002a423          	sw	zero,8(t0)
+800092c2:	01c2a623          	sw	t3,12(t0)
+800092c6:	0072a823          	sw	t2,16(t0)
+800092ca:	ffff8297          	auipc	t0,0xffff8
+800092ce:	d3628293          	addi	t0,t0,-714 # 80001000 <tohost>
+800092d2:	00500313          	li	t1,5
+800092d6:	0062a023          	sw	t1,0(t0)
+800092da:	d6bf606f          	j	80000044 <done>
+    lw t2, 8(a1)
+800092de:	0085a383          	lw	t2,8(a1)
+    SC_CHECK_EQ t2, t3, 5       # mtval = its first half, the one that faulted
+800092e2:	03c38e63          	beq	t2,t3,8000931e <pmp_resume+0xe8>
+800092e6:	ffffb297          	auipc	t0,0xffffb
+800092ea:	d2228293          	addi	t0,t0,-734 # 80004008 <selfcheck_record>
+800092ee:	00200313          	li	t1,2
+800092f2:	0062a023          	sw	t1,0(t0)
+800092f6:	00500313          	li	t1,5
+800092fa:	0062a223          	sw	t1,4(t0)
+800092fe:	0002a423          	sw	zero,8(t0)
+80009302:	01c2a623          	sw	t3,12(t0)
+80009306:	0072a823          	sw	t2,16(t0)
+8000930a:	ffff8297          	auipc	t0,0xffff8
+8000930e:	cf628293          	addi	t0,t0,-778 # 80001000 <tohost>
+80009312:	00500313          	li	t1,5
+80009316:	0062a023          	sw	t1,0(t0)
+8000931a:	d2bf606f          	j	80000044 <done>
+    la a1, accessfault
+8000931e:	ffffe597          	auipc	a1,0xffffe
+80009322:	cee58593          	addi	a1,a1,-786 # 8000700c <accessfault>
+    lw t2, 0(a1)
+80009326:	0005a383          	lw	t2,0(a1)
+    li t3, 1
+8000932a:	00100e13          	li	t3,1
+    SC_CHECK_EQ t2, t3, 6       # one instruction access fault
+8000932e:	03c38e63          	beq	t2,t3,8000936a <pmp_resume+0x134>
+80009332:	ffffb297          	auipc	t0,0xffffb
+80009336:	cd628293          	addi	t0,t0,-810 # 80004008 <selfcheck_record>
+8000933a:	00200313          	li	t1,2
+8000933e:	0062a023          	sw	t1,0(t0)
+80009342:	00600313          	li	t1,6
+80009346:	0062a223          	sw	t1,4(t0)
+8000934a:	0002a423          	sw	zero,8(t0)
+8000934e:	01c2a623          	sw	t3,12(t0)
+80009352:	0072a823          	sw	t2,16(t0)
+80009356:	ffff8297          	auipc	t0,0xffff8
+8000935a:	caa28293          	addi	t0,t0,-854 # 80001000 <tohost>
+8000935e:	00500313          	li	t1,5
+80009362:	0062a023          	sw	t1,0(t0)
+80009366:	cdff606f          	j	80000044 <done>
+    la t3, nx_grain
+8000936a:	00002e17          	auipc	t3,0x2
+8000936e:	cd6e0e13          	addi	t3,t3,-810 # 8000b040 <nx_grain>
+    addi t3, t3, 62
+80009372:	03ee0e13          	addi	t3,t3,62
+    lw t2, 4(a1)
+80009376:	0045a383          	lw	t2,4(a1)
+    SC_CHECK_EQ t2, t3, 7       # mepc = straddling instruction
+8000937a:	03c38e63          	beq	t2,t3,800093b6 <pmp_resume+0x180>
+8000937e:	ffffb297          	auipc	t0,0xffffb
+80009382:	c8a28293          	addi	t0,t0,-886 # 80004008 <selfcheck_record>
+80009386:	00200313          	li	t1,2
+8000938a:	0062a023          	sw	t1,0(t0)
+8000938e:	00700313          	li	t1,7
+80009392:	0062a223          	sw	t1,4(t0)
+80009396:	0002a423          	sw	zero,8(t0)
+8000939a:	01c2a623          	sw	t3,12(t0)
+8000939e:	0072a823          	sw	t2,16(t0)
+800093a2:	ffff8297          	auipc	t0,0xffff8
+800093a6:	c5e28293          	addi	t0,t0,-930 # 80001000 <tohost>
+800093aa:	00500313          	li	t1,5
+800093ae:	0062a023          	sw	t1,0(t0)
+800093b2:	c93f606f          	j	80000044 <done>
+    lw t2, 8(a1)
+800093b6:	0085a383          	lw	t2,8(a1)
+    SC_CHECK_EQ t2, t3, 8       # mtval = its first half, the one that faulted
+800093ba:	03c38e63          	beq	t2,t3,800093f6 <pmp_resume+0x1c0>
+800093be:	ffffb297          	auipc	t0,0xffffb
+800093c2:	c4a28293          	addi	t0,t0,-950 # 80004008 <selfcheck_record>
+800093c6:	00200313          	li	t1,2
+800093ca:	0062a023          	sw	t1,0(t0)
+800093ce:	00800313          	li	t1,8
+800093d2:	0062a223          	sw	t1,4(t0)
+800093d6:	0002a423          	sw	zero,8(t0)
+800093da:	01c2a623          	sw	t3,12(t0)
+800093de:	0072a823          	sw	t2,16(t0)
+800093e2:	ffff8297          	auipc	t0,0xffff8
+800093e6:	c1e28293          	addi	t0,t0,-994 # 80001000 <tohost>
+800093ea:	00500313          	li	t1,5
+800093ee:	0062a023          	sw	t1,0(t0)
+800093f2:	c53f606f          	j	80000044 <done>
+    // the faulting straddles did not execute: the handler skipped them
+    li t2, 1
+800093f6:	00100393          	li	t2,1
+    SC_CHECK_EQ s3, t2, 9
+800093fa:	02798e63          	beq	s3,t2,80009436 <pmp_resume+0x200>
+800093fe:	ffffb297          	auipc	t0,0xffffb
+80009402:	c0a28293          	addi	t0,t0,-1014 # 80004008 <selfcheck_record>
+80009406:	00200313          	li	t1,2
+8000940a:	0062a023          	sw	t1,0(t0)
+8000940e:	00900313          	li	t1,9
+80009412:	0062a223          	sw	t1,4(t0)
+80009416:	0002a423          	sw	zero,8(t0)
+8000941a:	0072a623          	sw	t2,12(t0)
+8000941e:	0132a823          	sw	s3,16(t0)
+80009422:	ffff8297          	auipc	t0,0xffff8
+80009426:	bde28293          	addi	t0,t0,-1058 # 80001000 <tohost>
+8000942a:	00500313          	li	t1,5
+8000942e:	0062a023          	sw	t1,0(t0)
+80009432:	c13f606f          	j	80000044 <done>
+    SC_CHECK_EQ s4, t2, 10
+80009436:	027a0e63          	beq	s4,t2,80009472 <pmp_resume+0x23c>
+8000943a:	ffffb297          	auipc	t0,0xffffb
+8000943e:	bce28293          	addi	t0,t0,-1074 # 80004008 <selfcheck_record>
+80009442:	00200313          	li	t1,2
+80009446:	0062a023          	sw	t1,0(t0)
+8000944a:	00a00313          	li	t1,10
+8000944e:	0062a223          	sw	t1,4(t0)
+80009452:	0002a423          	sw	zero,8(t0)
+80009456:	0072a623          	sw	t2,12(t0)
+8000945a:	0142a823          	sw	s4,16(t0)
+8000945e:	ffff8297          	auipc	t0,0xffff8
+80009462:	ba228293          	addi	t0,t0,-1118 # 80001000 <tohost>
+80009466:	00500313          	li	t1,5
+8000946a:	0062a023          	sw	t1,0(t0)
+8000946e:	bd7f606f          	j	80000044 <done>
+
+    SC_PASS
+80009472:	ffffb297          	auipc	t0,0xffffb
+80009476:	b9628293          	addi	t0,t0,-1130 # 80004008 <selfcheck_record>
+8000947a:	00100313          	li	t1,1
+8000947e:	0062a023          	sw	t1,0(t0)
+    j done
+80009482:	bc3f606f          	j	80000044 <done>
+80009486:	00000013          	nop
+8000948a:	00000013          	nop
+8000948e:	0001                	.insn	2, 0x0001
+
+80009490 <record_trap>:
+// in pagefault or accessfault, then let the library handler skip the straddling instruction.  Everything
+// else goes to sc_trap_handler, which passes ecalls to the library handler and fails the test on any
+// other trap.
+.align 4
+record_trap:
+    csrrw t0, mscratch, t0      # t0 = trap stack pointer, mscratch = saved t0
+80009490:	340292f3          	csrrw	t0,mscratch,t0
+    sw t1, -12(t0)
+80009494:	fe62aa23          	sw	t1,-12(t0)
+    sw t2, -16(t0)
+80009498:	fe72a823          	sw	t2,-16(t0)
+    csrr t2, mcause
+8000949c:	342023f3          	csrr	t2,mcause
+    la t1, pagefault
+800094a0:	ffffe317          	auipc	t1,0xffffe
+800094a4:	b6030313          	addi	t1,t1,-1184 # 80007000 <pagefault>
+    addi t2, t2, -12
+800094a8:	ff438393          	addi	t2,t2,-12
+    beqz t2, 1f
+800094ac:	02038263          	beqz	t2,800094d0 <record_trap+0x40>
+    la t1, accessfault
+800094b0:	ffffe317          	auipc	t1,0xffffe
+800094b4:	b5c30313          	addi	t1,t1,-1188 # 8000700c <accessfault>
+    addi t2, t2, 11
+800094b8:	00b38393          	addi	t2,t2,11
+    beqz t2, 1f
+800094bc:	00038a63          	beqz	t2,800094d0 <record_trap+0x40>
+    lw t2, -16(t0)
+800094c0:	ff02a383          	lw	t2,-16(t0)
+    lw t1, -12(t0)
+800094c4:	ff42a303          	lw	t1,-12(t0)
+    csrrw t0, mscratch, t0      # restore t0 and the trap stack pointer
+800094c8:	340292f3          	csrrw	t0,mscratch,t0
+    j sc_trap_handler
+800094cc:	b35ff06f          	j	80009000 <sc_trap_handler>
+1:  lw t2, 0(t1)
+800094d0:	00032383          	lw	t2,0(t1)
+    addi t2, t2, 1
+800094d4:	00138393          	addi	t2,t2,1
+    sw t2, 0(t1)                # count
+800094d8:	00732023          	sw	t2,0(t1)
+    csrr t2, mepc
+800094dc:	341023f3          	csrr	t2,mepc
+    sw t2, 4(t1)
+800094e0:	00732223          	sw	t2,4(t1)
+    csrr t2, mtval
+800094e4:	343023f3          	csrr	t2,mtval
+    sw t2, 8(t1)
+800094e8:	00732423          	sw	t2,8(t1)
+    lw t2, -16(t0)
+800094ec:	ff02a383          	lw	t2,-16(t0)
+    lw t1, -12(t0)
+800094f0:	ff42a303          	lw	t1,-12(t0)
+    csrrw t0, mscratch, t0
+800094f4:	340292f3          	csrrw	t0,mscratch,t0
+    j trap_handler
+800094f8:	b59f606f          	j	80000050 <trap_handler>
+800094fc:	00000013          	nop
+80009500:	00000013          	nop
+80009504:	00000013          	nop
+80009508:	00000013          	nop
+8000950c:	00000013          	nop
+80009510:	00000013          	nop
+80009514:	00000013          	nop
+80009518:	00000013          	nop
+8000951c:	00000013          	nop
+80009520:	00000013          	nop
+80009524:	00000013          	nop
+80009528:	00000013          	nop
+8000952c:	00000013          	nop
+80009530:	00000013          	nop
+80009534:	00000013          	nop
+80009538:	00000013          	nop
+8000953c:	00000013          	nop
+80009540:	00000013          	nop
+80009544:	00000013          	nop
+80009548:	00000013          	nop
+8000954c:	00000013          	nop
+80009550:	00000013          	nop
+80009554:	00000013          	nop
+80009558:	00000013          	nop
+8000955c:	00000013          	nop
+80009560:	00000013          	nop
+80009564:	00000013          	nop
+80009568:	00000013          	nop
+8000956c:	00000013          	nop
+80009570:	00000013          	nop
+80009574:	00000013          	nop
+80009578:	00000013          	nop
+8000957c:	00000013          	nop
+80009580:	00000013          	nop
+80009584:	00000013          	nop
+80009588:	00000013          	nop
+8000958c:	00000013          	nop
+80009590:	00000013          	nop
+80009594:	00000013          	nop
+80009598:	00000013          	nop
+8000959c:	00000013          	nop
+800095a0:	00000013          	nop
+800095a4:	00000013          	nop
+800095a8:	00000013          	nop
+800095ac:	00000013          	nop
+800095b0:	00000013          	nop
+800095b4:	00000013          	nop
+800095b8:	00000013          	nop
+800095bc:	00000013          	nop
+800095c0:	00000013          	nop
+800095c4:	00000013          	nop
+800095c8:	00000013          	nop
+800095cc:	00000013          	nop
+800095d0:	00000013          	nop
+800095d4:	00000013          	nop
+800095d8:	00000013          	nop
+800095dc:	00000013          	nop
+800095e0:	00000013          	nop
+800095e4:	00000013          	nop
+800095e8:	00000013          	nop
+800095ec:	00000013          	nop
+800095f0:	00000013          	nop
+800095f4:	00000013          	nop
+800095f8:	00000013          	nop
+800095fc:	00000013          	nop
+80009600:	00000013          	nop
+80009604:	00000013          	nop
+80009608:	00000013          	nop
+8000960c:	00000013          	nop
+80009610:	00000013          	nop
+80009614:	00000013          	nop
+80009618:	00000013          	nop
+8000961c:	00000013          	nop
+80009620:	00000013          	nop
+80009624:	00000013          	nop
+80009628:	00000013          	nop
+8000962c:	00000013          	nop
+80009630:	00000013          	nop
+80009634:	00000013          	nop
+80009638:	00000013          	nop
+8000963c:	00000013          	nop
+80009640:	00000013          	nop
+80009644:	00000013          	nop
+80009648:	00000013          	nop
+8000964c:	00000013          	nop
+80009650:	00000013          	nop
+80009654:	00000013          	nop
+80009658:	00000013          	nop
+8000965c:	00000013          	nop
+80009660:	00000013          	nop
+80009664:	00000013          	nop
+80009668:	00000013          	nop
+8000966c:	00000013          	nop
+80009670:	00000013          	nop
+80009674:	00000013          	nop
+80009678:	00000013          	nop
+8000967c:	00000013          	nop
+80009680:	00000013          	nop
+80009684:	00000013          	nop
+80009688:	00000013          	nop
+8000968c:	00000013          	nop
+80009690:	00000013          	nop
+80009694:	00000013          	nop
+80009698:	00000013          	nop
+8000969c:	00000013          	nop
+800096a0:	00000013          	nop
+800096a4:	00000013          	nop
+800096a8:	00000013          	nop
+800096ac:	00000013          	nop
+800096b0:	00000013          	nop
+800096b4:	00000013          	nop
+800096b8:	00000013          	nop
+800096bc:	00000013          	nop
+800096c0:	00000013          	nop
+800096c4:	00000013          	nop
+800096c8:	00000013          	nop
+800096cc:	00000013          	nop
+800096d0:	00000013          	nop
+800096d4:	00000013          	nop
+800096d8:	00000013          	nop
+800096dc:	00000013          	nop
+800096e0:	00000013          	nop
+800096e4:	00000013          	nop
+800096e8:	00000013          	nop
+800096ec:	00000013          	nop
+800096f0:	00000013          	nop
+800096f4:	00000013          	nop
+800096f8:	00000013          	nop
+800096fc:	00000013          	nop
+80009700:	00000013          	nop
+80009704:	00000013          	nop
+80009708:	00000013          	nop
+8000970c:	00000013          	nop
+80009710:	00000013          	nop
+80009714:	00000013          	nop
+80009718:	00000013          	nop
+8000971c:	00000013          	nop
+80009720:	00000013          	nop
+80009724:	00000013          	nop
+80009728:	00000013          	nop
+8000972c:	00000013          	nop
+80009730:	00000013          	nop
+80009734:	00000013          	nop
+80009738:	00000013          	nop
+8000973c:	00000013          	nop
+80009740:	00000013          	nop
+80009744:	00000013          	nop
+80009748:	00000013          	nop
+8000974c:	00000013          	nop
+80009750:	00000013          	nop
+80009754:	00000013          	nop
+80009758:	00000013          	nop
+8000975c:	00000013          	nop
+80009760:	00000013          	nop
+80009764:	00000013          	nop
+80009768:	00000013          	nop
+8000976c:	00000013          	nop
+80009770:	00000013          	nop
+80009774:	00000013          	nop
+80009778:	00000013          	nop
+8000977c:	00000013          	nop
+80009780:	00000013          	nop
+80009784:	00000013          	nop
+80009788:	00000013          	nop
+8000978c:	00000013          	nop
+80009790:	00000013          	nop
+80009794:	00000013          	nop
+80009798:	00000013          	nop
+8000979c:	00000013          	nop
+800097a0:	00000013          	nop
+800097a4:	00000013          	nop
+800097a8:	00000013          	nop
+800097ac:	00000013          	nop
+800097b0:	00000013          	nop
+800097b4:	00000013          	nop
+800097b8:	00000013          	nop
+800097bc:	00000013          	nop
+800097c0:	00000013          	nop
+800097c4:	00000013          	nop
+800097c8:	00000013          	nop
+800097cc:	00000013          	nop
+800097d0:	00000013          	nop
+800097d4:	00000013          	nop
+800097d8:	00000013          	nop
+800097dc:	00000013          	nop
+800097e0:	00000013          	nop
+800097e4:	00000013          	nop
+800097e8:	00000013          	nop
+800097ec:	00000013          	nop
+800097f0:	00000013          	nop
+800097f4:	00000013          	nop
+800097f8:	00000013          	nop
+800097fc:	00000013          	nop
+80009800:	00000013          	nop
+80009804:	00000013          	nop
+80009808:	00000013          	nop
+8000980c:	00000013          	nop
+80009810:	00000013          	nop
+80009814:	00000013          	nop
+80009818:	00000013          	nop
+8000981c:	00000013          	nop
+80009820:	00000013          	nop
+80009824:	00000013          	nop
+80009828:	00000013          	nop
+8000982c:	00000013          	nop
+80009830:	00000013          	nop
+80009834:	00000013          	nop
+80009838:	00000013          	nop
+8000983c:	00000013          	nop
+80009840:	00000013          	nop
+80009844:	00000013          	nop
+80009848:	00000013          	nop
+8000984c:	00000013          	nop
+80009850:	00000013          	nop
+80009854:	00000013          	nop
+80009858:	00000013          	nop
+8000985c:	00000013          	nop
+80009860:	00000013          	nop
+80009864:	00000013          	nop
+80009868:	00000013          	nop
+8000986c:	00000013          	nop
+80009870:	00000013          	nop
+80009874:	00000013          	nop
+80009878:	00000013          	nop
+8000987c:	00000013          	nop
+80009880:	00000013          	nop
+80009884:	00000013          	nop
+80009888:	00000013          	nop
+8000988c:	00000013          	nop
+80009890:	00000013          	nop
+80009894:	00000013          	nop
+80009898:	00000013          	nop
+8000989c:	00000013          	nop
+800098a0:	00000013          	nop
+800098a4:	00000013          	nop
+800098a8:	00000013          	nop
+800098ac:	00000013          	nop
+800098b0:	00000013          	nop
+800098b4:	00000013          	nop
+800098b8:	00000013          	nop
+800098bc:	00000013          	nop
+800098c0:	00000013          	nop
+800098c4:	00000013          	nop
+800098c8:	00000013          	nop
+800098cc:	00000013          	nop
+800098d0:	00000013          	nop
+800098d4:	00000013          	nop
+800098d8:	00000013          	nop
+800098dc:	00000013          	nop
+800098e0:	00000013          	nop
+800098e4:	00000013          	nop
+800098e8:	00000013          	nop
+800098ec:	00000013          	nop
+800098f0:	00000013          	nop
+800098f4:	00000013          	nop
+800098f8:	00000013          	nop
+800098fc:	00000013          	nop
+80009900:	00000013          	nop
+80009904:	00000013          	nop
+80009908:	00000013          	nop
+8000990c:	00000013          	nop
+80009910:	00000013          	nop
+80009914:	00000013          	nop
+80009918:	00000013          	nop
+8000991c:	00000013          	nop
+80009920:	00000013          	nop
+80009924:	00000013          	nop
+80009928:	00000013          	nop
+8000992c:	00000013          	nop
+80009930:	00000013          	nop
+80009934:	00000013          	nop
+80009938:	00000013          	nop
+8000993c:	00000013          	nop
+80009940:	00000013          	nop
+80009944:	00000013          	nop
+80009948:	00000013          	nop
+8000994c:	00000013          	nop
+80009950:	00000013          	nop
+80009954:	00000013          	nop
+80009958:	00000013          	nop
+8000995c:	00000013          	nop
+80009960:	00000013          	nop
+80009964:	00000013          	nop
+80009968:	00000013          	nop
+8000996c:	00000013          	nop
+80009970:	00000013          	nop
+80009974:	00000013          	nop
+80009978:	00000013          	nop
+8000997c:	00000013          	nop
+80009980:	00000013          	nop
+80009984:	00000013          	nop
+80009988:	00000013          	nop
+8000998c:	00000013          	nop
+80009990:	00000013          	nop
+80009994:	00000013          	nop
+80009998:	00000013          	nop
+8000999c:	00000013          	nop
+800099a0:	00000013          	nop
+800099a4:	00000013          	nop
+800099a8:	00000013          	nop
+800099ac:	00000013          	nop
+800099b0:	00000013          	nop
+800099b4:	00000013          	nop
+800099b8:	00000013          	nop
+800099bc:	00000013          	nop
+800099c0:	00000013          	nop
+800099c4:	00000013          	nop
+800099c8:	00000013          	nop
+800099cc:	00000013          	nop
+800099d0:	00000013          	nop
+800099d4:	00000013          	nop
+800099d8:	00000013          	nop
+800099dc:	00000013          	nop
+800099e0:	00000013          	nop
+800099e4:	00000013          	nop
+800099e8:	00000013          	nop
+800099ec:	00000013          	nop
+800099f0:	00000013          	nop
+800099f4:	00000013          	nop
+800099f8:	00000013          	nop
+800099fc:	00000013          	nop
+80009a00:	00000013          	nop
+80009a04:	00000013          	nop
+80009a08:	00000013          	nop
+80009a0c:	00000013          	nop
+80009a10:	00000013          	nop
+80009a14:	00000013          	nop
+80009a18:	00000013          	nop
+80009a1c:	00000013          	nop
+80009a20:	00000013          	nop
+80009a24:	00000013          	nop
+80009a28:	00000013          	nop
+80009a2c:	00000013          	nop
+80009a30:	00000013          	nop
+80009a34:	00000013          	nop
+80009a38:	00000013          	nop
+80009a3c:	00000013          	nop
+80009a40:	00000013          	nop
+80009a44:	00000013          	nop
+80009a48:	00000013          	nop
+80009a4c:	00000013          	nop
+80009a50:	00000013          	nop
+80009a54:	00000013          	nop
+80009a58:	00000013          	nop
+80009a5c:	00000013          	nop
+80009a60:	00000013          	nop
+80009a64:	00000013          	nop
+80009a68:	00000013          	nop
+80009a6c:	00000013          	nop
+80009a70:	00000013          	nop
+80009a74:	00000013          	nop
+80009a78:	00000013          	nop
+80009a7c:	00000013          	nop
+80009a80:	00000013          	nop
+80009a84:	00000013          	nop
+80009a88:	00000013          	nop
+80009a8c:	00000013          	nop
+80009a90:	00000013          	nop
+80009a94:	00000013          	nop
+80009a98:	00000013          	nop
+80009a9c:	00000013          	nop
+80009aa0:	00000013          	nop
+80009aa4:	00000013          	nop
+80009aa8:	00000013          	nop
+80009aac:	00000013          	nop
+80009ab0:	00000013          	nop
+80009ab4:	00000013          	nop
+80009ab8:	00000013          	nop
+80009abc:	00000013          	nop
+80009ac0:	00000013          	nop
+80009ac4:	00000013          	nop
+80009ac8:	00000013          	nop
+80009acc:	00000013          	nop
+80009ad0:	00000013          	nop
+80009ad4:	00000013          	nop
+80009ad8:	00000013          	nop
+80009adc:	00000013          	nop
+80009ae0:	00000013          	nop
+80009ae4:	00000013          	nop
+80009ae8:	00000013          	nop
+80009aec:	00000013          	nop
+80009af0:	00000013          	nop
+80009af4:	00000013          	nop
+80009af8:	00000013          	nop
+80009afc:	00000013          	nop
+80009b00:	00000013          	nop
+80009b04:	00000013          	nop
+80009b08:	00000013          	nop
+80009b0c:	00000013          	nop
+80009b10:	00000013          	nop
+80009b14:	00000013          	nop
+80009b18:	00000013          	nop
+80009b1c:	00000013          	nop
+80009b20:	00000013          	nop
+80009b24:	00000013          	nop
+80009b28:	00000013          	nop
+80009b2c:	00000013          	nop
+80009b30:	00000013          	nop
+80009b34:	00000013          	nop
+80009b38:	00000013          	nop
+80009b3c:	00000013          	nop
+80009b40:	00000013          	nop
+80009b44:	00000013          	nop
+80009b48:	00000013          	nop
+80009b4c:	00000013          	nop
+80009b50:	00000013          	nop
+80009b54:	00000013          	nop
+80009b58:	00000013          	nop
+80009b5c:	00000013          	nop
+80009b60:	00000013          	nop
+80009b64:	00000013          	nop
+80009b68:	00000013          	nop
+80009b6c:	00000013          	nop
+80009b70:	00000013          	nop
+80009b74:	00000013          	nop
+80009b78:	00000013          	nop
+80009b7c:	00000013          	nop
+80009b80:	00000013          	nop
+80009b84:	00000013          	nop
+80009b88:	00000013          	nop
+80009b8c:	00000013          	nop
+80009b90:	00000013          	nop
+80009b94:	00000013          	nop
+80009b98:	00000013          	nop
+80009b9c:	00000013          	nop
+80009ba0:	00000013          	nop
+80009ba4:	00000013          	nop
+80009ba8:	00000013          	nop
+80009bac:	00000013          	nop
+80009bb0:	00000013          	nop
+80009bb4:	00000013          	nop
+80009bb8:	00000013          	nop
+80009bbc:	00000013          	nop
+80009bc0:	00000013          	nop
+80009bc4:	00000013          	nop
+80009bc8:	00000013          	nop
+80009bcc:	00000013          	nop
+80009bd0:	00000013          	nop
+80009bd4:	00000013          	nop
+80009bd8:	00000013          	nop
+80009bdc:	00000013          	nop
+80009be0:	00000013          	nop
+80009be4:	00000013          	nop
+80009be8:	00000013          	nop
+80009bec:	00000013          	nop
+80009bf0:	00000013          	nop
+80009bf4:	00000013          	nop
+80009bf8:	00000013          	nop
+80009bfc:	00000013          	nop
+80009c00:	00000013          	nop
+80009c04:	00000013          	nop
+80009c08:	00000013          	nop
+80009c0c:	00000013          	nop
+80009c10:	00000013          	nop
+80009c14:	00000013          	nop
+80009c18:	00000013          	nop
+80009c1c:	00000013          	nop
+80009c20:	00000013          	nop
+80009c24:	00000013          	nop
+80009c28:	00000013          	nop
+80009c2c:	00000013          	nop
+80009c30:	00000013          	nop
+80009c34:	00000013          	nop
+80009c38:	00000013          	nop
+80009c3c:	00000013          	nop
+80009c40:	00000013          	nop
+80009c44:	00000013          	nop
+80009c48:	00000013          	nop
+80009c4c:	00000013          	nop
+80009c50:	00000013          	nop
+80009c54:	00000013          	nop
+80009c58:	00000013          	nop
+80009c5c:	00000013          	nop
+80009c60:	00000013          	nop
+80009c64:	00000013          	nop
+80009c68:	00000013          	nop
+80009c6c:	00000013          	nop
+80009c70:	00000013          	nop
+80009c74:	00000013          	nop
+80009c78:	00000013          	nop
+80009c7c:	00000013          	nop
+80009c80:	00000013          	nop
+80009c84:	00000013          	nop
+80009c88:	00000013          	nop
+80009c8c:	00000013          	nop
+80009c90:	00000013          	nop
+80009c94:	00000013          	nop
+80009c98:	00000013          	nop
+80009c9c:	00000013          	nop
+80009ca0:	00000013          	nop
+80009ca4:	00000013          	nop
+80009ca8:	00000013          	nop
+80009cac:	00000013          	nop
+80009cb0:	00000013          	nop
+80009cb4:	00000013          	nop
+80009cb8:	00000013          	nop
+80009cbc:	00000013          	nop
+80009cc0:	00000013          	nop
+80009cc4:	00000013          	nop
+80009cc8:	00000013          	nop
+80009ccc:	00000013          	nop
+80009cd0:	00000013          	nop
+80009cd4:	00000013          	nop
+80009cd8:	00000013          	nop
+80009cdc:	00000013          	nop
+80009ce0:	00000013          	nop
+80009ce4:	00000013          	nop
+80009ce8:	00000013          	nop
+80009cec:	00000013          	nop
+80009cf0:	00000013          	nop
+80009cf4:	00000013          	nop
+80009cf8:	00000013          	nop
+80009cfc:	00000013          	nop
+80009d00:	00000013          	nop
+80009d04:	00000013          	nop
+80009d08:	00000013          	nop
+80009d0c:	00000013          	nop
+80009d10:	00000013          	nop
+80009d14:	00000013          	nop
+80009d18:	00000013          	nop
+80009d1c:	00000013          	nop
+80009d20:	00000013          	nop
+80009d24:	00000013          	nop
+80009d28:	00000013          	nop
+80009d2c:	00000013          	nop
+80009d30:	00000013          	nop
+80009d34:	00000013          	nop
+80009d38:	00000013          	nop
+80009d3c:	00000013          	nop
+80009d40:	00000013          	nop
+80009d44:	00000013          	nop
+80009d48:	00000013          	nop
+80009d4c:	00000013          	nop
+80009d50:	00000013          	nop
+80009d54:	00000013          	nop
+80009d58:	00000013          	nop
+80009d5c:	00000013          	nop
+80009d60:	00000013          	nop
+80009d64:	00000013          	nop
+80009d68:	00000013          	nop
+80009d6c:	00000013          	nop
+80009d70:	00000013          	nop
+80009d74:	00000013          	nop
+80009d78:	00000013          	nop
+80009d7c:	00000013          	nop
+80009d80:	00000013          	nop
+80009d84:	00000013          	nop
+80009d88:	00000013          	nop
+80009d8c:	00000013          	nop
+80009d90:	00000013          	nop
+80009d94:	00000013          	nop
+80009d98:	00000013          	nop
+80009d9c:	00000013          	nop
+80009da0:	00000013          	nop
+80009da4:	00000013          	nop
+80009da8:	00000013          	nop
+80009dac:	00000013          	nop
+80009db0:	00000013          	nop
+80009db4:	00000013          	nop
+80009db8:	00000013          	nop
+80009dbc:	00000013          	nop
+80009dc0:	00000013          	nop
+80009dc4:	00000013          	nop
+80009dc8:	00000013          	nop
+80009dcc:	00000013          	nop
+80009dd0:	00000013          	nop
+80009dd4:	00000013          	nop
+80009dd8:	00000013          	nop
+80009ddc:	00000013          	nop
+80009de0:	00000013          	nop
+80009de4:	00000013          	nop
+80009de8:	00000013          	nop
+80009dec:	00000013          	nop
+80009df0:	00000013          	nop
+80009df4:	00000013          	nop
+80009df8:	00000013          	nop
+80009dfc:	00000013          	nop
+80009e00:	00000013          	nop
+80009e04:	00000013          	nop
+80009e08:	00000013          	nop
+80009e0c:	00000013          	nop
+80009e10:	00000013          	nop
+80009e14:	00000013          	nop
+80009e18:	00000013          	nop
+80009e1c:	00000013          	nop
+80009e20:	00000013          	nop
+80009e24:	00000013          	nop
+80009e28:	00000013          	nop
+80009e2c:	00000013          	nop
+80009e30:	00000013          	nop
+80009e34:	00000013          	nop
+80009e38:	00000013          	nop
+80009e3c:	00000013          	nop
+80009e40:	00000013          	nop
+80009e44:	00000013          	nop
+80009e48:	00000013          	nop
+80009e4c:	00000013          	nop
+80009e50:	00000013          	nop
+80009e54:	00000013          	nop
+80009e58:	00000013          	nop
+80009e5c:	00000013          	nop
+80009e60:	00000013          	nop
+80009e64:	00000013          	nop
+80009e68:	00000013          	nop
+80009e6c:	00000013          	nop
+80009e70:	00000013          	nop
+80009e74:	00000013          	nop
+80009e78:	00000013          	nop
+80009e7c:	00000013          	nop
+80009e80:	00000013          	nop
+80009e84:	00000013          	nop
+80009e88:	00000013          	nop
+80009e8c:	00000013          	nop
+80009e90:	00000013          	nop
+80009e94:	00000013          	nop
+80009e98:	00000013          	nop
+80009e9c:	00000013          	nop
+80009ea0:	00000013          	nop
+80009ea4:	00000013          	nop
+80009ea8:	00000013          	nop
+80009eac:	00000013          	nop
+80009eb0:	00000013          	nop
+80009eb4:	00000013          	nop
+80009eb8:	00000013          	nop
+80009ebc:	00000013          	nop
+80009ec0:	00000013          	nop
+80009ec4:	00000013          	nop
+80009ec8:	00000013          	nop
+80009ecc:	00000013          	nop
+80009ed0:	00000013          	nop
+80009ed4:	00000013          	nop
+80009ed8:	00000013          	nop
+80009edc:	00000013          	nop
+80009ee0:	00000013          	nop
+80009ee4:	00000013          	nop
+80009ee8:	00000013          	nop
+80009eec:	00000013          	nop
+80009ef0:	00000013          	nop
+80009ef4:	00000013          	nop
+80009ef8:	00000013          	nop
+80009efc:	00000013          	nop
+80009f00:	00000013          	nop
+80009f04:	00000013          	nop
+80009f08:	00000013          	nop
+80009f0c:	00000013          	nop
+80009f10:	00000013          	nop
+80009f14:	00000013          	nop
+80009f18:	00000013          	nop
+80009f1c:	00000013          	nop
+80009f20:	00000013          	nop
+80009f24:	00000013          	nop
+80009f28:	00000013          	nop
+80009f2c:	00000013          	nop
+80009f30:	00000013          	nop
+80009f34:	00000013          	nop
+80009f38:	00000013          	nop
+80009f3c:	00000013          	nop
+80009f40:	00000013          	nop
+80009f44:	00000013          	nop
+80009f48:	00000013          	nop
+80009f4c:	00000013          	nop
+80009f50:	00000013          	nop
+80009f54:	00000013          	nop
+80009f58:	00000013          	nop
+80009f5c:	00000013          	nop
+80009f60:	00000013          	nop
+80009f64:	00000013          	nop
+80009f68:	00000013          	nop
+80009f6c:	00000013          	nop
+80009f70:	00000013          	nop
+80009f74:	00000013          	nop
+80009f78:	00000013          	nop
+80009f7c:	00000013          	nop
+80009f80:	00000013          	nop
+80009f84:	00000013          	nop
+80009f88:	00000013          	nop
+80009f8c:	00000013          	nop
+80009f90:	00000013          	nop
+80009f94:	00000013          	nop
+80009f98:	00000013          	nop
+80009f9c:	00000013          	nop
+80009fa0:	00000013          	nop
+80009fa4:	00000013          	nop
+80009fa8:	00000013          	nop
+80009fac:	00000013          	nop
+80009fb0:	00000013          	nop
+80009fb4:	00000013          	nop
+80009fb8:	00000013          	nop
+80009fbc:	00000013          	nop
+80009fc0:	00000013          	nop
+80009fc4:	00000013          	nop
+80009fc8:	00000013          	nop
+80009fcc:	00000013          	nop
+80009fd0:	00000013          	nop
+80009fd4:	00000013          	nop
+80009fd8:	00000013          	nop
+80009fdc:	00000013          	nop
+80009fe0:	00000013          	nop
+80009fe4:	00000013          	nop
+80009fe8:	00000013          	nop
+80009fec:	00000013          	nop
+80009ff0:	00000013          	nop
+80009ff4:	00000013          	nop
+80009ff8:	00000013          	nop
+80009ffc:	00000013          	nop
+
+8000a000 <nx_page>:
+	...
+// c.nop, and the low half of an addi s3, s3, 1 whose high half is the first halfword of x_page.
+.p2align 12
+nx_page:
+    .fill 4032, 1, 0
+    .rept 15
+    nop
+8000afc0:	00000013          	nop
+8000afc4:	00000013          	nop
+8000afc8:	00000013          	nop
+8000afcc:	00000013          	nop
+8000afd0:	00000013          	nop
+8000afd4:	00000013          	nop
+8000afd8:	00000013          	nop
+8000afdc:	00000013          	nop
+8000afe0:	00000013          	nop
+8000afe4:	00000013          	nop
+8000afe8:	00000013          	nop
+8000afec:	00000013          	nop
+8000aff0:	00000013          	nop
+8000aff4:	00000013          	nop
+8000aff8:	00000013          	nop
+8000affc:	0001                	.insn	2, 0x0001
+8000affe:	          	addi	s3,s3,1
+
+8000b000 <x_page>:
+8000b000:	0019                	.insn	2, 0x0019
+    .endr
+    .half 0x0001
+    .half 0x8993                # addi s3, s3, 1 = 0x00198993
+x_page:
+    .half 0x0019
+    bnez s2, page_resume
+8000b002:	00090463          	beqz	s2,8000b00a <x_page+0xa>
+8000b006:	a20fe06f          	j	80009226 <page_resume>
+    ret
+8000b00a:	00008067          	ret
+8000b00e:	00000013          	nop
+8000b012:	00000013          	nop
+8000b016:	00000013          	nop
+8000b01a:	00000013          	nop
+8000b01e:	00000013          	nop
+8000b022:	00000013          	nop
+8000b026:	00000013          	nop
+8000b02a:	00000013          	nop
+8000b02e:	00000013          	nop
+8000b032:	00000013          	nop
+8000b036:	00000013          	nop
+8000b03a:	00000013          	nop
+8000b03e:	0001                	.insn	2, 0x0001
+
+8000b040 <nx_grain>:
+
+// The grain has the same shape: 15 nops, a c.nop, and the straddling addi s4, s4, 1 into x_grain.
+.p2align 6
+nx_grain:
+    .rept 15
+    nop
+8000b040:	00000013          	nop
+8000b044:	00000013          	nop
+8000b048:	00000013          	nop
+8000b04c:	00000013          	nop
+8000b050:	00000013          	nop
+8000b054:	00000013          	nop
+8000b058:	00000013          	nop
+8000b05c:	00000013          	nop
+8000b060:	00000013          	nop
+8000b064:	00000013          	nop
+8000b068:	00000013          	nop
+8000b06c:	00000013          	nop
+8000b070:	00000013          	nop
+8000b074:	00000013          	nop
+8000b078:	00000013          	nop
+8000b07c:	0001                	.insn	2, 0x0001
+8000b07e:	          	addi	s4,s4,1
+
+8000b080 <x_grain>:
+8000b080:	001a                	.insn	2, 0x001a
+    .endr
+    .half 0x0001
+    .half 0x0A13                # addi s4, s4, 1 = 0x001A0A13
+x_grain:
+    .half 0x001A
+    bnez s2, pmp_resume
+8000b082:	00090463          	beqz	s2,8000b08a <x_grain+0xa>
+8000b086:	9b0fe06f          	j	80009236 <pmp_resume>
+    ret
+8000b08a:	00008067          	ret
+8000b08e:	00000013          	nop
+8000b092:	00000013          	nop
+8000b096:	00000013          	nop
+8000b09a:	00000013          	nop
+8000b09e:	00000013          	nop
+8000b0a2:	00000013          	nop
+8000b0a6:	00000013          	nop
+8000b0aa:	00000013          	nop
+8000b0ae:	00000013          	nop
+8000b0b2:	00000013          	nop
+8000b0b6:	00000013          	nop
+8000b0ba:	00000013          	nop
+8000b0be:	00000013          	nop
+8000b0c2:	00000013          	nop
+8000b0c6:	00000013          	nop
+8000b0ca:	00000013          	nop
+8000b0ce:	00000013          	nop
+8000b0d2:	00000013          	nop
+8000b0d6:	00000013          	nop
+8000b0da:	00000013          	nop
+8000b0de:	00000013          	nop
+8000b0e2:	00000013          	nop
+8000b0e6:	00000013          	nop
+8000b0ea:	00000013          	nop
+8000b0ee:	00000013          	nop
+8000b0f2:	00000013          	nop
+8000b0f6:	00000013          	nop
+8000b0fa:	00000013          	nop
+8000b0fe:	00000013          	nop
+8000b102:	00000013          	nop
+8000b106:	00000013          	nop
+8000b10a:	00000013          	nop
+8000b10e:	00000013          	nop
+8000b112:	00000013          	nop
+8000b116:	00000013          	nop
+8000b11a:	00000013          	nop
+8000b11e:	00000013          	nop
+8000b122:	00000013          	nop
+8000b126:	00000013          	nop
+8000b12a:	00000013          	nop
+8000b12e:	00000013          	nop
+8000b132:	00000013          	nop
+8000b136:	00000013          	nop
+8000b13a:	00000013          	nop
+8000b13e:	00000013          	nop
+8000b142:	00000013          	nop
+8000b146:	00000013          	nop
+8000b14a:	00000013          	nop
+8000b14e:	00000013          	nop
+8000b152:	00000013          	nop
+8000b156:	00000013          	nop
+8000b15a:	00000013          	nop
+8000b15e:	00000013          	nop
+8000b162:	00000013          	nop
+8000b166:	00000013          	nop
+8000b16a:	00000013          	nop
+8000b16e:	00000013          	nop
+8000b172:	00000013          	nop
+8000b176:	00000013          	nop
+8000b17a:	00000013          	nop
+8000b17e:	00000013          	nop
+8000b182:	00000013          	nop
+8000b186:	00000013          	nop
+8000b18a:	00000013          	nop
+8000b18e:	00000013          	nop
+8000b192:	00000013          	nop
+8000b196:	00000013          	nop
+8000b19a:	00000013          	nop
+8000b19e:	00000013          	nop
+8000b1a2:	00000013          	nop
+8000b1a6:	00000013          	nop
+8000b1aa:	00000013          	nop
+8000b1ae:	00000013          	nop
+8000b1b2:	00000013          	nop
+8000b1b6:	00000013          	nop
+8000b1ba:	00000013          	nop
+8000b1be:	00000013          	nop
+8000b1c2:	00000013          	nop
+8000b1c6:	00000013          	nop
+8000b1ca:	00000013          	nop
+8000b1ce:	00000013          	nop
+8000b1d2:	00000013          	nop
+8000b1d6:	00000013          	nop
+8000b1da:	00000013          	nop
+8000b1de:	00000013          	nop
+8000b1e2:	00000013          	nop
+8000b1e6:	00000013          	nop
+8000b1ea:	00000013          	nop
+8000b1ee:	00000013          	nop
+8000b1f2:	00000013          	nop
+8000b1f6:	00000013          	nop
+8000b1fa:	00000013          	nop
+8000b1fe:	00000013          	nop
+8000b202:	00000013          	nop
+8000b206:	00000013          	nop
+8000b20a:	00000013          	nop
+8000b20e:	00000013          	nop
+8000b212:	00000013          	nop
+8000b216:	00000013          	nop
+8000b21a:	00000013          	nop
+8000b21e:	00000013          	nop
+8000b222:	00000013          	nop
+8000b226:	00000013          	nop
+8000b22a:	00000013          	nop
+8000b22e:	00000013          	nop
+8000b232:	00000013          	nop
+8000b236:	00000013          	nop
+8000b23a:	00000013          	nop
+8000b23e:	00000013          	nop
+8000b242:	00000013          	nop
+8000b246:	00000013          	nop
+8000b24a:	00000013          	nop
+8000b24e:	00000013          	nop
+8000b252:	00000013          	nop
+8000b256:	00000013          	nop
+8000b25a:	00000013          	nop
+8000b25e:	00000013          	nop
+8000b262:	00000013          	nop
+8000b266:	00000013          	nop
+8000b26a:	00000013          	nop
+8000b26e:	00000013          	nop
+8000b272:	00000013          	nop
+8000b276:	00000013          	nop
+8000b27a:	00000013          	nop
+8000b27e:	00000013          	nop
+8000b282:	00000013          	nop
+8000b286:	00000013          	nop
+8000b28a:	00000013          	nop
+8000b28e:	00000013          	nop
+8000b292:	00000013          	nop
+8000b296:	00000013          	nop
+8000b29a:	00000013          	nop
+8000b29e:	00000013          	nop
+8000b2a2:	00000013          	nop
+8000b2a6:	00000013          	nop
+8000b2aa:	00000013          	nop
+8000b2ae:	00000013          	nop
+8000b2b2:	00000013          	nop
+8000b2b6:	00000013          	nop
+8000b2ba:	00000013          	nop
+8000b2be:	00000013          	nop
+8000b2c2:	00000013          	nop
+8000b2c6:	00000013          	nop
+8000b2ca:	00000013          	nop
+8000b2ce:	00000013          	nop
+8000b2d2:	00000013          	nop
+8000b2d6:	00000013          	nop
+8000b2da:	00000013          	nop
+8000b2de:	00000013          	nop
+8000b2e2:	00000013          	nop
+8000b2e6:	00000013          	nop
+8000b2ea:	00000013          	nop
+8000b2ee:	00000013          	nop
+8000b2f2:	00000013          	nop
+8000b2f6:	00000013          	nop
+8000b2fa:	00000013          	nop
+8000b2fe:	00000013          	nop
+8000b302:	00000013          	nop
+8000b306:	00000013          	nop
+8000b30a:	00000013          	nop
+8000b30e:	00000013          	nop
+8000b312:	00000013          	nop
+8000b316:	00000013          	nop
+8000b31a:	00000013          	nop
+8000b31e:	00000013          	nop
+8000b322:	00000013          	nop
+8000b326:	00000013          	nop
+8000b32a:	00000013          	nop
+8000b32e:	00000013          	nop
+8000b332:	00000013          	nop
+8000b336:	00000013          	nop
+8000b33a:	00000013          	nop
+8000b33e:	00000013          	nop
+8000b342:	00000013          	nop
+8000b346:	00000013          	nop
+8000b34a:	00000013          	nop
+8000b34e:	00000013          	nop
+8000b352:	00000013          	nop
+8000b356:	00000013          	nop
+8000b35a:	00000013          	nop
+8000b35e:	00000013          	nop
+8000b362:	00000013          	nop
+8000b366:	00000013          	nop
+8000b36a:	00000013          	nop
+8000b36e:	00000013          	nop
+8000b372:	00000013          	nop
+8000b376:	00000013          	nop
+8000b37a:	00000013          	nop
+8000b37e:	00000013          	nop
+8000b382:	00000013          	nop
+8000b386:	00000013          	nop
+8000b38a:	00000013          	nop
+8000b38e:	00000013          	nop
+8000b392:	00000013          	nop
+8000b396:	00000013          	nop
+8000b39a:	00000013          	nop
+8000b39e:	00000013          	nop
+8000b3a2:	00000013          	nop
+8000b3a6:	00000013          	nop
+8000b3aa:	00000013          	nop
+8000b3ae:	00000013          	nop
+8000b3b2:	00000013          	nop
+8000b3b6:	00000013          	nop
+8000b3ba:	00000013          	nop
+8000b3be:	00000013          	nop
+8000b3c2:	00000013          	nop
+8000b3c6:	00000013          	nop
+8000b3ca:	00000013          	nop
+8000b3ce:	00000013          	nop
+8000b3d2:	00000013          	nop
+8000b3d6:	00000013          	nop
+8000b3da:	00000013          	nop
+8000b3de:	00000013          	nop
+8000b3e2:	00000013          	nop
+8000b3e6:	00000013          	nop
+8000b3ea:	00000013          	nop
+8000b3ee:	00000013          	nop
+8000b3f2:	00000013          	nop
+8000b3f6:	00000013          	nop
+8000b3fa:	00000013          	nop
+8000b3fe:	00000013          	nop
+8000b402:	00000013          	nop
+8000b406:	00000013          	nop
+8000b40a:	00000013          	nop
+8000b40e:	00000013          	nop
+8000b412:	00000013          	nop
+8000b416:	00000013          	nop
+8000b41a:	00000013          	nop
+8000b41e:	00000013          	nop
+8000b422:	00000013          	nop
+8000b426:	00000013          	nop
+8000b42a:	00000013          	nop
+8000b42e:	00000013          	nop
+8000b432:	00000013          	nop
+8000b436:	00000013          	nop
+8000b43a:	00000013          	nop
+8000b43e:	00000013          	nop
+8000b442:	00000013          	nop
+8000b446:	00000013          	nop
+8000b44a:	00000013          	nop
+8000b44e:	00000013          	nop
+8000b452:	00000013          	nop
+8000b456:	00000013          	nop
+8000b45a:	00000013          	nop
+8000b45e:	00000013          	nop
+8000b462:	00000013          	nop
+8000b466:	00000013          	nop
+8000b46a:	00000013          	nop
+8000b46e:	00000013          	nop
+8000b472:	00000013          	nop
+8000b476:	00000013          	nop
+8000b47a:	00000013          	nop
+8000b47e:	00000013          	nop
+8000b482:	00000013          	nop
+8000b486:	00000013          	nop
+8000b48a:	00000013          	nop
+8000b48e:	00000013          	nop
+8000b492:	00000013          	nop
+8000b496:	00000013          	nop
+8000b49a:	00000013          	nop
+8000b49e:	00000013          	nop
+8000b4a2:	00000013          	nop
+8000b4a6:	00000013          	nop
+8000b4aa:	00000013          	nop
+8000b4ae:	00000013          	nop
+8000b4b2:	00000013          	nop
+8000b4b6:	00000013          	nop
+8000b4ba:	00000013          	nop
+8000b4be:	00000013          	nop
+8000b4c2:	00000013          	nop
+8000b4c6:	00000013          	nop
+8000b4ca:	00000013          	nop
+8000b4ce:	00000013          	nop
+8000b4d2:	00000013          	nop
+8000b4d6:	00000013          	nop
+8000b4da:	00000013          	nop
+8000b4de:	00000013          	nop
+8000b4e2:	00000013          	nop
+8000b4e6:	00000013          	nop
+8000b4ea:	00000013          	nop
+8000b4ee:	00000013          	nop
+8000b4f2:	00000013          	nop
+8000b4f6:	00000013          	nop
+8000b4fa:	00000013          	nop
+8000b4fe:	00000013          	nop
+8000b502:	00000013          	nop
+8000b506:	00000013          	nop
+8000b50a:	00000013          	nop
+8000b50e:	00000013          	nop
+8000b512:	00000013          	nop
+8000b516:	00000013          	nop
+8000b51a:	00000013          	nop
+8000b51e:	00000013          	nop
+8000b522:	00000013          	nop
+8000b526:	00000013          	nop
+8000b52a:	00000013          	nop
+8000b52e:	00000013          	nop
+8000b532:	00000013          	nop
+8000b536:	00000013          	nop
+8000b53a:	00000013          	nop
+8000b53e:	00000013          	nop
+8000b542:	00000013          	nop
+8000b546:	00000013          	nop
+8000b54a:	00000013          	nop
+8000b54e:	00000013          	nop
+8000b552:	00000013          	nop
+8000b556:	00000013          	nop
+8000b55a:	00000013          	nop
+8000b55e:	00000013          	nop
+8000b562:	00000013          	nop
+8000b566:	00000013          	nop
+8000b56a:	00000013          	nop
+8000b56e:	00000013          	nop
+8000b572:	00000013          	nop
+8000b576:	00000013          	nop
+8000b57a:	00000013          	nop
+8000b57e:	00000013          	nop
+8000b582:	00000013          	nop
+8000b586:	00000013          	nop
+8000b58a:	00000013          	nop
+8000b58e:	00000013          	nop
+8000b592:	00000013          	nop
+8000b596:	00000013          	nop
+8000b59a:	00000013          	nop
+8000b59e:	00000013          	nop
+8000b5a2:	00000013          	nop
+8000b5a6:	00000013          	nop
+8000b5aa:	00000013          	nop
+8000b5ae:	00000013          	nop
+8000b5b2:	00000013          	nop
+8000b5b6:	00000013          	nop
+8000b5ba:	00000013          	nop
+8000b5be:	00000013          	nop
+8000b5c2:	00000013          	nop
+8000b5c6:	00000013          	nop
+8000b5ca:	00000013          	nop
+8000b5ce:	00000013          	nop
+8000b5d2:	00000013          	nop
+8000b5d6:	00000013          	nop
+8000b5da:	00000013          	nop
+8000b5de:	00000013          	nop
+8000b5e2:	00000013          	nop
+8000b5e6:	00000013          	nop
+8000b5ea:	00000013          	nop
+8000b5ee:	00000013          	nop
+8000b5f2:	00000013          	nop
+8000b5f6:	00000013          	nop
+8000b5fa:	00000013          	nop
+8000b5fe:	00000013          	nop
+8000b602:	00000013          	nop
+8000b606:	00000013          	nop
+8000b60a:	00000013          	nop
+8000b60e:	00000013          	nop
+8000b612:	00000013          	nop
+8000b616:	00000013          	nop
+8000b61a:	00000013          	nop
+8000b61e:	00000013          	nop
+8000b622:	00000013          	nop
+8000b626:	00000013          	nop
+8000b62a:	00000013          	nop
+8000b62e:	00000013          	nop
+8000b632:	00000013          	nop
+8000b636:	00000013          	nop
+8000b63a:	00000013          	nop
+8000b63e:	00000013          	nop
+8000b642:	00000013          	nop
+8000b646:	00000013          	nop
+8000b64a:	00000013          	nop
+8000b64e:	00000013          	nop
+8000b652:	00000013          	nop
+8000b656:	00000013          	nop
+8000b65a:	00000013          	nop
+8000b65e:	00000013          	nop
+8000b662:	00000013          	nop
+8000b666:	00000013          	nop
+8000b66a:	00000013          	nop
+8000b66e:	00000013          	nop
+8000b672:	00000013          	nop
+8000b676:	00000013          	nop
+8000b67a:	00000013          	nop
+8000b67e:	00000013          	nop
+8000b682:	00000013          	nop
+8000b686:	00000013          	nop
+8000b68a:	00000013          	nop
+8000b68e:	00000013          	nop
+8000b692:	00000013          	nop
+8000b696:	00000013          	nop
+8000b69a:	00000013          	nop
+8000b69e:	00000013          	nop
+8000b6a2:	00000013          	nop
+8000b6a6:	00000013          	nop
+8000b6aa:	00000013          	nop
+8000b6ae:	00000013          	nop
+8000b6b2:	00000013          	nop
+8000b6b6:	00000013          	nop
+8000b6ba:	00000013          	nop
+8000b6be:	00000013          	nop
+8000b6c2:	00000013          	nop
+8000b6c6:	00000013          	nop
+8000b6ca:	00000013          	nop
+8000b6ce:	00000013          	nop
+8000b6d2:	00000013          	nop
+8000b6d6:	00000013          	nop
+8000b6da:	00000013          	nop
+8000b6de:	00000013          	nop
+8000b6e2:	00000013          	nop
+8000b6e6:	00000013          	nop
+8000b6ea:	00000013          	nop
+8000b6ee:	00000013          	nop
+8000b6f2:	00000013          	nop
+8000b6f6:	00000013          	nop
+8000b6fa:	00000013          	nop
+8000b6fe:	00000013          	nop
+8000b702:	00000013          	nop
+8000b706:	00000013          	nop
+8000b70a:	00000013          	nop
+8000b70e:	00000013          	nop
+8000b712:	00000013          	nop
+8000b716:	00000013          	nop
+8000b71a:	00000013          	nop
+8000b71e:	00000013          	nop
+8000b722:	00000013          	nop
+8000b726:	00000013          	nop
+8000b72a:	00000013          	nop
+8000b72e:	00000013          	nop
+8000b732:	00000013          	nop
+8000b736:	00000013          	nop
+8000b73a:	00000013          	nop
+8000b73e:	00000013          	nop
+8000b742:	00000013          	nop
+8000b746:	00000013          	nop
+8000b74a:	00000013          	nop
+8000b74e:	00000013          	nop
+8000b752:	00000013          	nop
+8000b756:	00000013          	nop
+8000b75a:	00000013          	nop
+8000b75e:	00000013          	nop
+8000b762:	00000013          	nop
+8000b766:	00000013          	nop
+8000b76a:	00000013          	nop
+8000b76e:	00000013          	nop
+8000b772:	00000013          	nop
+8000b776:	00000013          	nop
+8000b77a:	00000013          	nop
+8000b77e:	00000013          	nop
+8000b782:	00000013          	nop
+8000b786:	00000013          	nop
+8000b78a:	00000013          	nop
+8000b78e:	00000013          	nop
+8000b792:	00000013          	nop
+8000b796:	00000013          	nop
+8000b79a:	00000013          	nop
+8000b79e:	00000013          	nop
+8000b7a2:	00000013          	nop
+8000b7a6:	00000013          	nop
+8000b7aa:	00000013          	nop
+8000b7ae:	00000013          	nop
+8000b7b2:	00000013          	nop
+8000b7b6:	00000013          	nop
+8000b7ba:	00000013          	nop
+8000b7be:	00000013          	nop
+8000b7c2:	00000013          	nop
+8000b7c6:	00000013          	nop
+8000b7ca:	00000013          	nop
+8000b7ce:	00000013          	nop
+8000b7d2:	00000013          	nop
+8000b7d6:	00000013          	nop
+8000b7da:	00000013          	nop
+8000b7de:	00000013          	nop
+8000b7e2:	00000013          	nop
+8000b7e6:	00000013          	nop
+8000b7ea:	00000013          	nop
+8000b7ee:	00000013          	nop
+8000b7f2:	00000013          	nop
+8000b7f6:	00000013          	nop
+8000b7fa:	00000013          	nop
+8000b7fe:	00000013          	nop
+8000b802:	00000013          	nop
+8000b806:	00000013          	nop
+8000b80a:	00000013          	nop
+8000b80e:	00000013          	nop
+8000b812:	00000013          	nop
+8000b816:	00000013          	nop
+8000b81a:	00000013          	nop
+8000b81e:	00000013          	nop
+8000b822:	00000013          	nop
+8000b826:	00000013          	nop
+8000b82a:	00000013          	nop
+8000b82e:	00000013          	nop
+8000b832:	00000013          	nop
+8000b836:	00000013          	nop
+8000b83a:	00000013          	nop
+8000b83e:	00000013          	nop
+8000b842:	00000013          	nop
+8000b846:	00000013          	nop
+8000b84a:	00000013          	nop
+8000b84e:	00000013          	nop
+8000b852:	00000013          	nop
+8000b856:	00000013          	nop
+8000b85a:	00000013          	nop
+8000b85e:	00000013          	nop
+8000b862:	00000013          	nop
+8000b866:	00000013          	nop
+8000b86a:	00000013          	nop
+8000b86e:	00000013          	nop
+8000b872:	00000013          	nop
+8000b876:	00000013          	nop
+8000b87a:	00000013          	nop
+8000b87e:	00000013          	nop
+8000b882:	00000013          	nop
+8000b886:	00000013          	nop
+8000b88a:	00000013          	nop
+8000b88e:	00000013          	nop
+8000b892:	00000013          	nop
+8000b896:	00000013          	nop
+8000b89a:	00000013          	nop
+8000b89e:	00000013          	nop
+8000b8a2:	00000013          	nop
+8000b8a6:	00000013          	nop
+8000b8aa:	00000013          	nop
+8000b8ae:	00000013          	nop
+8000b8b2:	00000013          	nop
+8000b8b6:	00000013          	nop
+8000b8ba:	00000013          	nop
+8000b8be:	00000013          	nop
+8000b8c2:	00000013          	nop
+8000b8c6:	00000013          	nop
+8000b8ca:	00000013          	nop
+8000b8ce:	00000013          	nop
+8000b8d2:	00000013          	nop
+8000b8d6:	00000013          	nop
+8000b8da:	00000013          	nop
+8000b8de:	00000013          	nop
+8000b8e2:	00000013          	nop
+8000b8e6:	00000013          	nop
+8000b8ea:	00000013          	nop
+8000b8ee:	00000013          	nop
+8000b8f2:	00000013          	nop
+8000b8f6:	00000013          	nop
+8000b8fa:	00000013          	nop
+8000b8fe:	00000013          	nop
+8000b902:	00000013          	nop
+8000b906:	00000013          	nop
+8000b90a:	00000013          	nop
+8000b90e:	00000013          	nop
+8000b912:	00000013          	nop
+8000b916:	00000013          	nop
+8000b91a:	00000013          	nop
+8000b91e:	00000013          	nop
+8000b922:	00000013          	nop
+8000b926:	00000013          	nop
+8000b92a:	00000013          	nop
+8000b92e:	00000013          	nop
+8000b932:	00000013          	nop
+8000b936:	00000013          	nop
+8000b93a:	00000013          	nop
+8000b93e:	00000013          	nop
+8000b942:	00000013          	nop
+8000b946:	00000013          	nop
+8000b94a:	00000013          	nop
+8000b94e:	00000013          	nop
+8000b952:	00000013          	nop
+8000b956:	00000013          	nop
+8000b95a:	00000013          	nop
+8000b95e:	00000013          	nop
+8000b962:	00000013          	nop
+8000b966:	00000013          	nop
+8000b96a:	00000013          	nop
+8000b96e:	00000013          	nop
+8000b972:	00000013          	nop
+8000b976:	00000013          	nop
+8000b97a:	00000013          	nop
+8000b97e:	00000013          	nop
+8000b982:	00000013          	nop
+8000b986:	00000013          	nop
+8000b98a:	00000013          	nop
+8000b98e:	00000013          	nop
+8000b992:	00000013          	nop
+8000b996:	00000013          	nop
+8000b99a:	00000013          	nop
+8000b99e:	00000013          	nop
+8000b9a2:	00000013          	nop
+8000b9a6:	00000013          	nop
+8000b9aa:	00000013          	nop
+8000b9ae:	00000013          	nop
+8000b9b2:	00000013          	nop
+8000b9b6:	00000013          	nop
+8000b9ba:	00000013          	nop
+8000b9be:	00000013          	nop
+8000b9c2:	00000013          	nop
+8000b9c6:	00000013          	nop
+8000b9ca:	00000013          	nop
+8000b9ce:	00000013          	nop
+8000b9d2:	00000013          	nop
+8000b9d6:	00000013          	nop
+8000b9da:	00000013          	nop
+8000b9de:	00000013          	nop
+8000b9e2:	00000013          	nop
+8000b9e6:	00000013          	nop
+8000b9ea:	00000013          	nop
+8000b9ee:	00000013          	nop
+8000b9f2:	00000013          	nop
+8000b9f6:	00000013          	nop
+8000b9fa:	00000013          	nop
+8000b9fe:	00000013          	nop
+8000ba02:	00000013          	nop
+8000ba06:	00000013          	nop
+8000ba0a:	00000013          	nop
+8000ba0e:	00000013          	nop
+8000ba12:	00000013          	nop
+8000ba16:	00000013          	nop
+8000ba1a:	00000013          	nop
+8000ba1e:	00000013          	nop
+8000ba22:	00000013          	nop
+8000ba26:	00000013          	nop
+8000ba2a:	00000013          	nop
+8000ba2e:	00000013          	nop
+8000ba32:	00000013          	nop
+8000ba36:	00000013          	nop
+8000ba3a:	00000013          	nop
+8000ba3e:	00000013          	nop
+8000ba42:	00000013          	nop
+8000ba46:	00000013          	nop
+8000ba4a:	00000013          	nop
+8000ba4e:	00000013          	nop
+8000ba52:	00000013          	nop
+8000ba56:	00000013          	nop
+8000ba5a:	00000013          	nop
+8000ba5e:	00000013          	nop
+8000ba62:	00000013          	nop
+8000ba66:	00000013          	nop
+8000ba6a:	00000013          	nop
+8000ba6e:	00000013          	nop
+8000ba72:	00000013          	nop
+8000ba76:	00000013          	nop
+8000ba7a:	00000013          	nop
+8000ba7e:	00000013          	nop
+8000ba82:	00000013          	nop
+8000ba86:	00000013          	nop
+8000ba8a:	00000013          	nop
+8000ba8e:	00000013          	nop
+8000ba92:	00000013          	nop
+8000ba96:	00000013          	nop
+8000ba9a:	00000013          	nop
+8000ba9e:	00000013          	nop
+8000baa2:	00000013          	nop
+8000baa6:	00000013          	nop
+8000baaa:	00000013          	nop
+8000baae:	00000013          	nop
+8000bab2:	00000013          	nop
+8000bab6:	00000013          	nop
+8000baba:	00000013          	nop
+8000babe:	00000013          	nop
+8000bac2:	00000013          	nop
+8000bac6:	00000013          	nop
+8000baca:	00000013          	nop
+8000bace:	00000013          	nop
+8000bad2:	00000013          	nop
+8000bad6:	00000013          	nop
+8000bada:	00000013          	nop
+8000bade:	00000013          	nop
+8000bae2:	00000013          	nop
+8000bae6:	00000013          	nop
+8000baea:	00000013          	nop
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	1241                	.insn	2, 0x1241
+   2:	0001                	.insn	2, 0x0001
+   4:	7200                	.insn	2, 0x7200
+   6:	7369                	.insn	2, 0x7369
+   8:	01007663          	bgeu	zero,a6,14 <XLEN-0xc>
+   c:	0108                	.insn	2, 0x0108
+   e:	0000                	.insn	2, 0x0000
+  10:	7205                	.insn	2, 0x7205
+  12:	3376                	.insn	2, 0x3376
+  14:	6932                	.insn	2, 0x6932
+  16:	7032                	.insn	2, 0x7032
+  18:	5f31                	.insn	2, 0x5f31
+  1a:	326d                	.insn	2, 0x326d
+  1c:	3070                	.insn	2, 0x3070
+  1e:	615f 7032 5f31      	.insn	6, 0x5f317032615f
+  24:	3266                	.insn	2, 0x3266
+  26:	3270                	.insn	2, 0x3270
+  28:	645f 7032 5f32      	.insn	6, 0x5f327032645f
+  2e:	30703263          	.insn	4, 0x30703263
+  32:	7a5f 6369 6f62      	.insn	6, 0x6f6263697a5f
+  38:	316d                	.insn	2, 0x316d
+  3a:	3070                	.insn	2, 0x3070
+  3c:	7a5f 6369 6f62      	.insn	6, 0x6f6263697a5f
+  42:	3170                	.insn	2, 0x3170
+  44:	3070                	.insn	2, 0x3070
+  46:	7a5f 6369 6f62      	.insn	6, 0x6f6263697a5f
+  4c:	317a                	.insn	2, 0x317a
+  4e:	3070                	.insn	2, 0x3070
+  50:	7a5f 6369 6e6f      	.insn	6, 0x6e6f63697a5f
+  56:	3164                	.insn	2, 0x3164
+  58:	3070                	.insn	2, 0x3070
+  5a:	7a5f 6369 7273      	.insn	6, 0x727363697a5f
+  60:	7032                	.insn	2, 0x7032
+  62:	5f30                	.insn	2, 0x5f30
+  64:	697a                	.insn	2, 0x697a
+  66:	6566                	.insn	2, 0x6566
+  68:	636e                	.insn	2, 0x636e
+  6a:	6965                	.insn	2, 0x6965
+  6c:	7032                	.insn	2, 0x7032
+  6e:	5f30                	.insn	2, 0x5f30
+  70:	6d7a                	.insn	2, 0x6d7a
+  72:	756d                	.insn	2, 0x756d
+  74:	316c                	.insn	2, 0x316c
+  76:	3070                	.insn	2, 0x3070
+  78:	7a5f 6161 6f6d      	.insn	6, 0x6f6d61617a5f
+  7e:	7031                	.insn	2, 0x7031
+  80:	5f30                	.insn	2, 0x5f30
+  82:	617a                	.insn	2, 0x617a
+  84:	726c                	.insn	2, 0x726c
+  86:	70316373          	csrrsi	t1,0x703,2
+  8a:	5f30                	.insn	2, 0x5f30
+  8c:	667a                	.insn	2, 0x667a
+  8e:	3161                	.insn	2, 0x3161
+  90:	3070                	.insn	2, 0x3070
+  92:	7a5f 6866 7031      	.insn	6, 0x703168667a5f
+  98:	5f30                	.insn	2, 0x5f30
+  9a:	667a                	.insn	2, 0x667a
+  9c:	6d68                	.insn	2, 0x6d68
+  9e:	6e69                	.insn	2, 0x6e69
+  a0:	7031                	.insn	2, 0x7031
+  a2:	5f30                	.insn	2, 0x5f30
+  a4:	637a                	.insn	2, 0x637a
+  a6:	3161                	.insn	2, 0x3161
+  a8:	3070                	.insn	2, 0x3070
+  aa:	7a5f 6263 7031      	.insn	6, 0x703162637a5f
+  b0:	5f30                	.insn	2, 0x5f30
+  b2:	637a                	.insn	2, 0x637a
+  b4:	3164                	.insn	2, 0x3164
+  b6:	3070                	.insn	2, 0x3070
+  b8:	7a5f 6663 7031      	.insn	6, 0x703166637a5f
+  be:	5f30                	.insn	2, 0x5f30
+  c0:	627a                	.insn	2, 0x627a
+  c2:	3161                	.insn	2, 0x3161
+  c4:	3070                	.insn	2, 0x3070
+  c6:	7a5f 6262 7031      	.insn	6, 0x703162627a5f
+  cc:	5f30                	.insn	2, 0x5f30
+  ce:	627a                	.insn	2, 0x627a
+  d0:	30703163          	.insn	4, 0x30703163
+  d4:	7a5f 6b62 3162      	.insn	6, 0x31626b627a5f
+  da:	3070                	.insn	2, 0x3070
+  dc:	7a5f 6b62 3178      	.insn	6, 0x31786b627a5f
+  e2:	3070                	.insn	2, 0x3070
+  e4:	7a5f 7362 7031      	.insn	6, 0x703173627a5f
+  ea:	5f30                	.insn	2, 0x5f30
+  ec:	6b7a                	.insn	2, 0x6b7a
+  ee:	646e                	.insn	2, 0x646e
+  f0:	7031                	.insn	2, 0x7031
+  f2:	5f30                	.insn	2, 0x5f30
+  f4:	6b7a                	.insn	2, 0x6b7a
+  f6:	656e                	.insn	2, 0x656e
+  f8:	7031                	.insn	2, 0x7031
+  fa:	5f30                	.insn	2, 0x5f30
+  fc:	6b7a                	.insn	2, 0x6b7a
+  fe:	686e                	.insn	2, 0x686e
+ 100:	7031                	.insn	2, 0x7031
+ 102:	5f30                	.insn	2, 0x5f30
+ 104:	6e697673          	csrrci	a2,0x6e6,18
+ 108:	6176                	.insn	2, 0x6176
+ 10a:	316c                	.insn	2, 0x316c
+ 10c:	3070                	.insn	2, 0x3070
+ 10e:	0800                	.insn	2, 0x0800
+ 110:	0a01                	.insn	2, 0x0a01
+ 112:	0b                	.byte	0x0b
+
+Disassembly of section .debug_line:
+
+00000000 <.debug_line>:
+   0:	057f 0000 0002 0049 	.insn	10, 0x004900020000057f
+   8:	0000 
+   a:	0101                	.insn	2, 0x0101
+   c:	000a0efb          	.insn	4, 0x000a0efb
+  10:	0101                	.insn	2, 0x0101
+  12:	0101                	.insn	2, 0x0101
+  14:	0000                	.insn	2, 0x0000
+  16:	0100                	.insn	2, 0x0100
+  18:	5700                	.insn	2, 0x5700
+  1a:	4c41                	.insn	2, 0x4c41
+  1c:	594c                	.insn	2, 0x594c
+  1e:	692d                	.insn	2, 0x692d
+  20:	696e                	.insn	2, 0x696e
+  22:	2d74                	.insn	2, 0x2d74
+  24:	696c                	.insn	2, 0x696c
+  26:	2e62                	.insn	2, 0x2e62
+  28:	0068                	.insn	2, 0x0068
+  2a:	0000                	.insn	2, 0x0000
+  2c:	5700                	.insn	2, 0x5700
+  2e:	4c41                	.insn	2, 0x4c41
+  30:	594c                	.insn	2, 0x594c
+  32:	732d                	.insn	2, 0x732d
+  34:	6c65                	.insn	2, 0x6c65
+  36:	6366                	.insn	2, 0x6366
+  38:	6568                	.insn	2, 0x6568
+  3a:	682e6b63          	bltu	t3,sp,6d0 <XLEN+0x6b0>
+  3e:	0000                	.insn	2, 0x0000
+  40:	0000                	.insn	2, 0x0000
+  42:	6c697073          	csrci	0x6c6,18
+  46:	666c                	.insn	2, 0x666c
+  48:	7561                	.insn	2, 0x7561
+  4a:	746c                	.insn	2, 0x746c
+  4c:	532e                	.insn	2, 0x532e
+  4e:	0000                	.insn	2, 0x0000
+  50:	0000                	.insn	2, 0x0000
+  52:	0000                	.insn	2, 0x0000
+  54:	0205                	.insn	2, 0x0205
+  56:	0000                	.insn	2, 0x0000
+  58:	8000                	.insn	2, 0x8000
+  5a:	03011603          	lh	a2,48(sp)
+  5e:	00080903          	lb	s2,0(a6)
+  62:	0301                	.insn	2, 0x0301
+  64:	0901                	.insn	2, 0x0901
+  66:	0008                	.insn	2, 0x0008
+  68:	0301                	.insn	2, 0x0301
+  6a:	0901                	.insn	2, 0x0901
+  6c:	0004                	.insn	2, 0x0004
+  6e:	0301                	.insn	2, 0x0301
+  70:	0901                	.insn	2, 0x0901
+  72:	0004                	.insn	2, 0x0004
+  74:	0301                	.insn	2, 0x0301
+  76:	0901                	.insn	2, 0x0901
+  78:	0004                	.insn	2, 0x0004
+  7a:	0301                	.insn	2, 0x0301
+  7c:	0901                	.insn	2, 0x0901
+  7e:	0004                	.insn	2, 0x0004
+  80:	0301                	.insn	2, 0x0301
+  82:	0901                	.insn	2, 0x0901
+  84:	0004                	.insn	2, 0x0004
+  86:	0301                	.insn	2, 0x0301
+  88:	0901                	.insn	2, 0x0901
+  8a:	0008                	.insn	2, 0x0008
+  8c:	0301                	.insn	2, 0x0301
+  8e:	0901                	.insn	2, 0x0901
+  90:	0004                	.insn	2, 0x0004
+  92:	0301                	.insn	2, 0x0301
+  94:	0902                	.insn	2, 0x0902
+  96:	0004                	.insn	2, 0x0004
+  98:	0301                	.insn	2, 0x0301
+  9a:	0901                	.insn	2, 0x0901
+  9c:	0004                	.insn	2, 0x0004
+  9e:	0301                	.insn	2, 0x0301
+  a0:	0901                	.insn	2, 0x0901
+  a2:	0004                	.insn	2, 0x0004
+  a4:	0301                	.insn	2, 0x0301
+  a6:	0901                	.insn	2, 0x0901
+  a8:	0004                	.insn	2, 0x0004
+  aa:	0301                	.insn	2, 0x0301
+  ac:	00040903          	lb	s2,0(s0)
+  b0:	0301                	.insn	2, 0x0301
+  b2:	0901                	.insn	2, 0x0901
+  b4:	0002                	.insn	2, 0x0002
+  b6:	0301                	.insn	2, 0x0301
+  b8:	0901                	.insn	2, 0x0901
+  ba:	0004                	.insn	2, 0x0004
+  bc:	0301                	.insn	2, 0x0301
+  be:	0905                	.insn	2, 0x0905
+  c0:	0006                	.insn	2, 0x0006
+  c2:	0301                	.insn	2, 0x0301
+  c4:	0901                	.insn	2, 0x0901
+  c6:	0004                	.insn	2, 0x0004
+  c8:	0301                	.insn	2, 0x0301
+  ca:	0901                	.insn	2, 0x0901
+  cc:	0004                	.insn	2, 0x0004
+  ce:	0301                	.insn	2, 0x0301
+  d0:	0901                	.insn	2, 0x0901
+  d2:	0004                	.insn	2, 0x0004
+  d4:	0301                	.insn	2, 0x0301
+  d6:	0901                	.insn	2, 0x0901
+  d8:	0004                	.insn	2, 0x0004
+  da:	0301                	.insn	2, 0x0301
+  dc:	0901                	.insn	2, 0x0901
+  de:	0004                	.insn	2, 0x0004
+  e0:	0301                	.insn	2, 0x0301
+  e2:	00040903          	lb	s2,0(s0)
+  e6:	0301                	.insn	2, 0x0301
+  e8:	0901                	.insn	2, 0x0901
+  ea:	0002                	.insn	2, 0x0002
+  ec:	0301                	.insn	2, 0x0301
+  ee:	0901                	.insn	2, 0x0901
+  f0:	0004                	.insn	2, 0x0004
+  f2:	0301                	.insn	2, 0x0301
+  f4:	0901                	.insn	2, 0x0901
+  f6:	0004                	.insn	2, 0x0004
+  f8:	0301                	.insn	2, 0x0301
+  fa:	0901                	.insn	2, 0x0901
+  fc:	0004                	.insn	2, 0x0004
+  fe:	0301                	.insn	2, 0x0301
+ 100:	0901                	.insn	2, 0x0901
+ 102:	0004                	.insn	2, 0x0004
+ 104:	0301                	.insn	2, 0x0301
+ 106:	0901                	.insn	2, 0x0901
+ 108:	0004                	.insn	2, 0x0004
+ 10a:	0301                	.insn	2, 0x0301
+ 10c:	0901                	.insn	2, 0x0901
+ 10e:	0004                	.insn	2, 0x0004
+ 110:	0301                	.insn	2, 0x0301
+ 112:	0901                	.insn	2, 0x0901
+ 114:	0004                	.insn	2, 0x0004
+ 116:	0301                	.insn	2, 0x0301
+ 118:	00020903          	lb	s2,0(tp) # 0 <XLEN-0x20>
+ 11c:	0301                	.insn	2, 0x0301
+ 11e:	0901                	.insn	2, 0x0901
+ 120:	0004                	.insn	2, 0x0004
+ 122:	0301                	.insn	2, 0x0301
+ 124:	0901                	.insn	2, 0x0901
+ 126:	0002                	.insn	2, 0x0002
+ 128:	0301                	.insn	2, 0x0301
+ 12a:	0901                	.insn	2, 0x0901
+ 12c:	0004                	.insn	2, 0x0004
+ 12e:	0301                	.insn	2, 0x0301
+ 130:	00040903          	lb	s2,0(s0)
+ 134:	0301                	.insn	2, 0x0301
+ 136:	0901                	.insn	2, 0x0901
+ 138:	0002                	.insn	2, 0x0002
+ 13a:	0301                	.insn	2, 0x0301
+ 13c:	0901                	.insn	2, 0x0901
+ 13e:	0004                	.insn	2, 0x0004
+ 140:	0301                	.insn	2, 0x0301
+ 142:	0901                	.insn	2, 0x0901
+ 144:	0004                	.insn	2, 0x0004
+ 146:	0301                	.insn	2, 0x0301
+ 148:	00020903          	lb	s2,0(tp) # 0 <XLEN-0x20>
+ 14c:	0301                	.insn	2, 0x0301
+ 14e:	0901                	.insn	2, 0x0901
+ 150:	0006                	.insn	2, 0x0006
+ 152:	0301                	.insn	2, 0x0301
+ 154:	0901                	.insn	2, 0x0901
+ 156:	0004                	.insn	2, 0x0004
+ 158:	0301                	.insn	2, 0x0301
+ 15a:	0901                	.insn	2, 0x0901
+ 15c:	0002                	.insn	2, 0x0002
+ 15e:	0301                	.insn	2, 0x0301
+ 160:	0901                	.insn	2, 0x0901
+ 162:	0002                	.insn	2, 0x0002
+ 164:	0301                	.insn	2, 0x0301
+ 166:	00040903          	lb	s2,0(s0)
+ 16a:	0301                	.insn	2, 0x0301
+ 16c:	0901                	.insn	2, 0x0901
+ 16e:	0004                	.insn	2, 0x0004
+ 170:	0301                	.insn	2, 0x0301
+ 172:	0901                	.insn	2, 0x0901
+ 174:	0004                	.insn	2, 0x0004
+ 176:	0301                	.insn	2, 0x0301
+ 178:	0901                	.insn	2, 0x0901
+ 17a:	0004                	.insn	2, 0x0004
+ 17c:	0301                	.insn	2, 0x0301
+ 17e:	0901                	.insn	2, 0x0901
+ 180:	0004                	.insn	2, 0x0004
+ 182:	0301                	.insn	2, 0x0301
+ 184:	0901                	.insn	2, 0x0901
+ 186:	0004                	.insn	2, 0x0004
+ 188:	0301                	.insn	2, 0x0301
+ 18a:	0901                	.insn	2, 0x0901
+ 18c:	0002                	.insn	2, 0x0002
+ 18e:	0301                	.insn	2, 0x0301
+ 190:	0901                	.insn	2, 0x0901
+ 192:	0004                	.insn	2, 0x0004
+ 194:	0301                	.insn	2, 0x0301
+ 196:	0901                	.insn	2, 0x0901
+ 198:	0004                	.insn	2, 0x0004
+ 19a:	0301                	.insn	2, 0x0301
+ 19c:	0901                	.insn	2, 0x0901
+ 19e:	0002                	.insn	2, 0x0002
+ 1a0:	0301                	.insn	2, 0x0301
+ 1a2:	0902                	.insn	2, 0x0902
+ 1a4:	0002                	.insn	2, 0x0002
+ 1a6:	0301                	.insn	2, 0x0301
+ 1a8:	0902                	.insn	2, 0x0902
+ 1aa:	0002                	.insn	2, 0x0002
+ 1ac:	0301                	.insn	2, 0x0301
+ 1ae:	0901                	.insn	2, 0x0901
+ 1b0:	0004                	.insn	2, 0x0004
+ 1b2:	0301                	.insn	2, 0x0301
+ 1b4:	0901                	.insn	2, 0x0901
+ 1b6:	0002                	.insn	2, 0x0002
+ 1b8:	0301                	.insn	2, 0x0301
+ 1ba:	0902                	.insn	2, 0x0902
+ 1bc:	0004                	.insn	2, 0x0004
+ 1be:	0301                	.insn	2, 0x0301
+ 1c0:	0901                	.insn	2, 0x0901
+ 1c2:	0004                	.insn	2, 0x0004
+ 1c4:	0301                	.insn	2, 0x0301
+ 1c6:	0901                	.insn	2, 0x0901
+ 1c8:	0004                	.insn	2, 0x0004
+ 1ca:	0301                	.insn	2, 0x0301
+ 1cc:	0901                	.insn	2, 0x0901
+ 1ce:	0004                	.insn	2, 0x0004
+ 1d0:	0301                	.insn	2, 0x0301
+ 1d2:	00040903          	lb	s2,0(s0)
+ 1d6:	0301                	.insn	2, 0x0301
+ 1d8:	0901                	.insn	2, 0x0901
+ 1da:	0008                	.insn	2, 0x0008
+ 1dc:	0301                	.insn	2, 0x0301
+ 1de:	0901                	.insn	2, 0x0901
+ 1e0:	0002                	.insn	2, 0x0002
+ 1e2:	0301                	.insn	2, 0x0301
+ 1e4:	00040903          	lb	s2,0(s0)
+ 1e8:	0901                	.insn	2, 0x0901
+ 1ea:	0002                	.insn	2, 0x0002
+ 1ec:	0100                	.insn	2, 0x0100
+ 1ee:	0401                	.insn	2, 0x0401
+ 1f0:	0002                	.insn	2, 0x0002
+ 1f2:	0205                	.insn	2, 0x0205
+ 1f4:	9000                	.insn	2, 0x9000
+ 1f6:	8000                	.insn	2, 0x8000
+ 1f8:	0100da03          	lhu	s4,16(ra)
+ 1fc:	04090103          	lb	sp,64(s2)
+ 200:	0100                	.insn	2, 0x0100
+ 202:	04090103          	lb	sp,64(s2)
+ 206:	0100                	.insn	2, 0x0100
+ 208:	04090103          	lb	sp,64(s2)
+ 20c:	0100                	.insn	2, 0x0100
+ 20e:	02090103          	lb	sp,32(s2)
+ 212:	0100                	.insn	2, 0x0100
+ 214:	04090103          	lb	sp,64(s2)
+ 218:	0100                	.insn	2, 0x0100
+ 21a:	02090103          	lb	sp,32(s2)
+ 21e:	0100                	.insn	2, 0x0100
+ 220:	04090103          	lb	sp,64(s2)
+ 224:	0100                	.insn	2, 0x0100
+ 226:	02090103          	lb	sp,32(s2)
+ 22a:	0100                	.insn	2, 0x0100
+ 22c:	04090203          	lb	tp,64(s2)
+ 230:	0100                	.insn	2, 0x0100
+ 232:	08090103          	lb	sp,128(s2)
+ 236:	0100                	.insn	2, 0x0100
+ 238:	02090103          	lb	sp,32(s2)
+ 23c:	0100                	.insn	2, 0x0100
+ 23e:	04090103          	lb	sp,64(s2)
+ 242:	0100                	.insn	2, 0x0100
+ 244:	04090103          	lb	sp,64(s2)
+ 248:	0100                	.insn	2, 0x0100
+ 24a:	04090103          	lb	sp,64(s2)
+ 24e:	0100                	.insn	2, 0x0100
+ 250:	04090103          	lb	sp,64(s2)
+ 254:	0100                	.insn	2, 0x0100
+ 256:	04090103          	lb	sp,64(s2)
+ 25a:	0100                	.insn	2, 0x0100
+ 25c:	04090103          	lb	sp,64(s2)
+ 260:	0100                	.insn	2, 0x0100
+ 262:	04090103          	lb	sp,64(s2)
+ 266:	0100                	.insn	2, 0x0100
+ 268:	04090103          	lb	sp,64(s2)
+ 26c:	0100                	.insn	2, 0x0100
+ 26e:	0e090103          	lb	sp,224(s2)
+ 272:	0100                	.insn	2, 0x0100
+ 274:	04090203          	lb	tp,64(s2)
+ 278:	0100                	.insn	2, 0x0100
+ 27a:	04090103          	lb	sp,64(s2)
+ 27e:	0100                	.insn	2, 0x0100
+ 280:	04090103          	lb	sp,64(s2)
+ 284:	0100                	.insn	2, 0x0100
+ 286:	0304                	.insn	2, 0x0304
+ 288:	097fb803          	.insn	4, 0x097fb803
+ 28c:	0004                	.insn	2, 0x0004
+ 28e:	0301                	.insn	2, 0x0301
+ 290:	0901                	.insn	2, 0x0901
+ 292:	0008                	.insn	2, 0x0008
+ 294:	0301                	.insn	2, 0x0301
+ 296:	0904                	.insn	2, 0x0904
+ 298:	0004                	.insn	2, 0x0004
+ 29a:	0301                	.insn	2, 0x0301
+ 29c:	0901                	.insn	2, 0x0901
+ 29e:	0008                	.insn	2, 0x0008
+ 2a0:	0301                	.insn	2, 0x0301
+ 2a2:	0901                	.insn	2, 0x0901
+ 2a4:	0004                	.insn	2, 0x0004
+ 2a6:	0301                	.insn	2, 0x0301
+ 2a8:	0902                	.insn	2, 0x0902
+ 2aa:	0004                	.insn	2, 0x0004
+ 2ac:	0301                	.insn	2, 0x0301
+ 2ae:	0901                	.insn	2, 0x0901
+ 2b0:	0004                	.insn	2, 0x0004
+ 2b2:	0301                	.insn	2, 0x0301
+ 2b4:	0901                	.insn	2, 0x0901
+ 2b6:	0004                	.insn	2, 0x0004
+ 2b8:	0301                	.insn	2, 0x0301
+ 2ba:	0901                	.insn	2, 0x0901
+ 2bc:	0004                	.insn	2, 0x0004
+ 2be:	0301                	.insn	2, 0x0301
+ 2c0:	0901                	.insn	2, 0x0901
+ 2c2:	0004                	.insn	2, 0x0004
+ 2c4:	0301                	.insn	2, 0x0301
+ 2c6:	0901                	.insn	2, 0x0901
+ 2c8:	0004                	.insn	2, 0x0004
+ 2ca:	0301                	.insn	2, 0x0301
+ 2cc:	0901                	.insn	2, 0x0901
+ 2ce:	0004                	.insn	2, 0x0004
+ 2d0:	0301                	.insn	2, 0x0301
+ 2d2:	0901                	.insn	2, 0x0901
+ 2d4:	0004                	.insn	2, 0x0004
+ 2d6:	0301                	.insn	2, 0x0301
+ 2d8:	0901                	.insn	2, 0x0901
+ 2da:	0008                	.insn	2, 0x0008
+ 2dc:	0301                	.insn	2, 0x0301
+ 2de:	0901                	.insn	2, 0x0901
+ 2e0:	0008                	.insn	2, 0x0008
+ 2e2:	0301                	.insn	2, 0x0301
+ 2e4:	0901                	.insn	2, 0x0901
+ 2e6:	0004                	.insn	2, 0x0004
+ 2e8:	0301                	.insn	2, 0x0301
+ 2ea:	0901                	.insn	2, 0x0901
+ 2ec:	0004                	.insn	2, 0x0004
+ 2ee:	0301                	.insn	2, 0x0301
+ 2f0:	0901                	.insn	2, 0x0901
+ 2f2:	0004                	.insn	2, 0x0004
+ 2f4:	0301                	.insn	2, 0x0301
+ 2f6:	0901                	.insn	2, 0x0901
+ 2f8:	0008                	.insn	2, 0x0008
+ 2fa:	0301                	.insn	2, 0x0301
+ 2fc:	0901                	.insn	2, 0x0901
+ 2fe:	0004                	.insn	2, 0x0004
+ 300:	0301                	.insn	2, 0x0301
+ 302:	0902                	.insn	2, 0x0902
+ 304:	0004                	.insn	2, 0x0004
+ 306:	0301                	.insn	2, 0x0301
+ 308:	0901                	.insn	2, 0x0901
+ 30a:	0008                	.insn	2, 0x0008
+ 30c:	0301                	.insn	2, 0x0301
+ 30e:	0901                	.insn	2, 0x0901
+ 310:	0004                	.insn	2, 0x0004
+ 312:	0301                	.insn	2, 0x0301
+ 314:	0901                	.insn	2, 0x0901
+ 316:	0004                	.insn	2, 0x0004
+ 318:	0301                	.insn	2, 0x0301
+ 31a:	0901                	.insn	2, 0x0901
+ 31c:	0004                	.insn	2, 0x0004
+ 31e:	0301                	.insn	2, 0x0301
+ 320:	0901                	.insn	2, 0x0901
+ 322:	0004                	.insn	2, 0x0004
+ 324:	0301                	.insn	2, 0x0301
+ 326:	0902                	.insn	2, 0x0902
+ 328:	0004                	.insn	2, 0x0004
+ 32a:	0301                	.insn	2, 0x0301
+ 32c:	0901                	.insn	2, 0x0901
+ 32e:	0004                	.insn	2, 0x0004
+ 330:	0301                	.insn	2, 0x0301
+ 332:	0905                	.insn	2, 0x0905
+ 334:	0004                	.insn	2, 0x0004
+ 336:	0301                	.insn	2, 0x0301
+ 338:	0901                	.insn	2, 0x0901
+ 33a:	0004                	.insn	2, 0x0004
+ 33c:	0301                	.insn	2, 0x0301
+ 33e:	0901                	.insn	2, 0x0901
+ 340:	0004                	.insn	2, 0x0004
+ 342:	0301                	.insn	2, 0x0301
+ 344:	0901                	.insn	2, 0x0901
+ 346:	0004                	.insn	2, 0x0004
+ 348:	0301                	.insn	2, 0x0301
+ 34a:	0901                	.insn	2, 0x0901
+ 34c:	0008                	.insn	2, 0x0008
+ 34e:	0301                	.insn	2, 0x0301
+ 350:	0901                	.insn	2, 0x0901
+ 352:	0008                	.insn	2, 0x0008
+ 354:	0301                	.insn	2, 0x0301
+ 356:	0901                	.insn	2, 0x0901
+ 358:	0004                	.insn	2, 0x0004
+ 35a:	0301                	.insn	2, 0x0301
+ 35c:	0901                	.insn	2, 0x0901
+ 35e:	0004                	.insn	2, 0x0004
+ 360:	0301                	.insn	2, 0x0301
+ 362:	0901                	.insn	2, 0x0901
+ 364:	0008                	.insn	2, 0x0008
+ 366:	0301                	.insn	2, 0x0301
+ 368:	0902                	.insn	2, 0x0902
+ 36a:	0004                	.insn	2, 0x0004
+ 36c:	0301                	.insn	2, 0x0301
+ 36e:	0901                	.insn	2, 0x0901
+ 370:	0004                	.insn	2, 0x0004
+ 372:	0301                	.insn	2, 0x0301
+ 374:	0901                	.insn	2, 0x0901
+ 376:	0004                	.insn	2, 0x0004
+ 378:	0301                	.insn	2, 0x0301
+ 37a:	0901                	.insn	2, 0x0901
+ 37c:	0004                	.insn	2, 0x0004
+ 37e:	0301                	.insn	2, 0x0301
+ 380:	0901                	.insn	2, 0x0901
+ 382:	003c                	.insn	2, 0x003c
+ 384:	0301                	.insn	2, 0x0301
+ 386:	003c0903          	lb	s2,3(s8)
+ 38a:	0301                	.insn	2, 0x0301
+ 38c:	0901                	.insn	2, 0x0901
+ 38e:	0020                	.insn	2, 0x0020
+ 390:	0301                	.insn	2, 0x0301
+ 392:	0901                	.insn	2, 0x0901
+ 394:	0004                	.insn	2, 0x0004
+ 396:	0301                	.insn	2, 0x0301
+ 398:	0901                	.insn	2, 0x0901
+ 39a:	0004                	.insn	2, 0x0004
+ 39c:	0301                	.insn	2, 0x0301
+ 39e:	0901                	.insn	2, 0x0901
+ 3a0:	0004                	.insn	2, 0x0004
+ 3a2:	0301                	.insn	2, 0x0301
+ 3a4:	0901                	.insn	2, 0x0901
+ 3a6:	0004                	.insn	2, 0x0004
+ 3a8:	0301                	.insn	2, 0x0301
+ 3aa:	00040903          	lb	s2,0(s0)
+ 3ae:	0301                	.insn	2, 0x0301
+ 3b0:	0901                	.insn	2, 0x0901
+ 3b2:	0008                	.insn	2, 0x0008
+ 3b4:	0301                	.insn	2, 0x0301
+ 3b6:	0901                	.insn	2, 0x0901
+ 3b8:	0004                	.insn	2, 0x0004
+ 3ba:	0301                	.insn	2, 0x0301
+ 3bc:	0901                	.insn	2, 0x0901
+ 3be:	0004                	.insn	2, 0x0004
+ 3c0:	0301                	.insn	2, 0x0301
+ 3c2:	0901                	.insn	2, 0x0901
+ 3c4:	0004                	.insn	2, 0x0004
+ 3c6:	0301                	.insn	2, 0x0301
+ 3c8:	0901                	.insn	2, 0x0901
+ 3ca:	0004                	.insn	2, 0x0004
+ 3cc:	0301                	.insn	2, 0x0301
+ 3ce:	0901                	.insn	2, 0x0901
+ 3d0:	0004                	.insn	2, 0x0004
+ 3d2:	0301                	.insn	2, 0x0301
+ 3d4:	0901                	.insn	2, 0x0901
+ 3d6:	0004                	.insn	2, 0x0004
+ 3d8:	0301                	.insn	2, 0x0301
+ 3da:	0901                	.insn	2, 0x0901
+ 3dc:	0008                	.insn	2, 0x0008
+ 3de:	0301                	.insn	2, 0x0301
+ 3e0:	0902                	.insn	2, 0x0902
+ 3e2:	0004                	.insn	2, 0x0004
+ 3e4:	0301                	.insn	2, 0x0301
+ 3e6:	0901                	.insn	2, 0x0901
+ 3e8:	0004                	.insn	2, 0x0004
+ 3ea:	0301                	.insn	2, 0x0301
+ 3ec:	0901                	.insn	2, 0x0901
+ 3ee:	0004                	.insn	2, 0x0004
+ 3f0:	0301                	.insn	2, 0x0301
+ 3f2:	0905                	.insn	2, 0x0905
+ 3f4:	0004                	.insn	2, 0x0004
+ 3f6:	0301                	.insn	2, 0x0301
+ 3f8:	0901                	.insn	2, 0x0901
+ 3fa:	0008                	.insn	2, 0x0008
+ 3fc:	0301                	.insn	2, 0x0301
+ 3fe:	0901                	.insn	2, 0x0901
+ 400:	0008                	.insn	2, 0x0008
+ 402:	0301                	.insn	2, 0x0301
+ 404:	0901                	.insn	2, 0x0901
+ 406:	0004                	.insn	2, 0x0004
+ 408:	0301                	.insn	2, 0x0301
+ 40a:	0905                	.insn	2, 0x0905
+ 40c:	0004                	.insn	2, 0x0004
+ 40e:	0301                	.insn	2, 0x0301
+ 410:	0901                	.insn	2, 0x0901
+ 412:	0008                	.insn	2, 0x0008
+ 414:	0301                	.insn	2, 0x0301
+ 416:	0901                	.insn	2, 0x0901
+ 418:	0004                	.insn	2, 0x0004
+ 41a:	0301                	.insn	2, 0x0301
+ 41c:	00040903          	lb	s2,0(s0)
+ 420:	0301                	.insn	2, 0x0301
+ 422:	0901                	.insn	2, 0x0901
+ 424:	0004                	.insn	2, 0x0004
+ 426:	0301                	.insn	2, 0x0301
+ 428:	0904                	.insn	2, 0x0904
+ 42a:	0004                	.insn	2, 0x0004
+ 42c:	0301                	.insn	2, 0x0301
+ 42e:	0901                	.insn	2, 0x0901
+ 430:	0008                	.insn	2, 0x0008
+ 432:	0301                	.insn	2, 0x0301
+ 434:	0901                	.insn	2, 0x0901
+ 436:	0004                	.insn	2, 0x0004
+ 438:	0301                	.insn	2, 0x0301
+ 43a:	0901                	.insn	2, 0x0901
+ 43c:	0004                	.insn	2, 0x0004
+ 43e:	0301                	.insn	2, 0x0301
+ 440:	0901                	.insn	2, 0x0901
+ 442:	003c                	.insn	2, 0x003c
+ 444:	0301                	.insn	2, 0x0301
+ 446:	0901                	.insn	2, 0x0901
+ 448:	0008                	.insn	2, 0x0008
+ 44a:	0301                	.insn	2, 0x0301
+ 44c:	0901                	.insn	2, 0x0901
+ 44e:	0008                	.insn	2, 0x0008
+ 450:	0301                	.insn	2, 0x0301
+ 452:	0901                	.insn	2, 0x0901
+ 454:	0004                	.insn	2, 0x0004
+ 456:	0301                	.insn	2, 0x0301
+ 458:	0901                	.insn	2, 0x0901
+ 45a:	0004                	.insn	2, 0x0004
+ 45c:	0301                	.insn	2, 0x0301
+ 45e:	0901                	.insn	2, 0x0901
+ 460:	003c                	.insn	2, 0x003c
+ 462:	0301                	.insn	2, 0x0301
+ 464:	0901                	.insn	2, 0x0901
+ 466:	0004                	.insn	2, 0x0004
+ 468:	0301                	.insn	2, 0x0301
+ 46a:	0901                	.insn	2, 0x0901
+ 46c:	003c                	.insn	2, 0x003c
+ 46e:	0301                	.insn	2, 0x0301
+ 470:	0901                	.insn	2, 0x0901
+ 472:	0008                	.insn	2, 0x0008
+ 474:	0301                	.insn	2, 0x0301
+ 476:	0901                	.insn	2, 0x0901
+ 478:	0004                	.insn	2, 0x0004
+ 47a:	0301                	.insn	2, 0x0301
+ 47c:	0901                	.insn	2, 0x0901
+ 47e:	0004                	.insn	2, 0x0004
+ 480:	0301                	.insn	2, 0x0301
+ 482:	0901                	.insn	2, 0x0901
+ 484:	003c                	.insn	2, 0x003c
+ 486:	0301                	.insn	2, 0x0301
+ 488:	0901                	.insn	2, 0x0901
+ 48a:	0008                	.insn	2, 0x0008
+ 48c:	0301                	.insn	2, 0x0301
+ 48e:	0901                	.insn	2, 0x0901
+ 490:	0004                	.insn	2, 0x0004
+ 492:	0301                	.insn	2, 0x0301
+ 494:	0901                	.insn	2, 0x0901
+ 496:	0004                	.insn	2, 0x0004
+ 498:	0301                	.insn	2, 0x0301
+ 49a:	0901                	.insn	2, 0x0901
+ 49c:	003c                	.insn	2, 0x003c
+ 49e:	0301                	.insn	2, 0x0301
+ 4a0:	0901                	.insn	2, 0x0901
+ 4a2:	0004                	.insn	2, 0x0004
+ 4a4:	0301                	.insn	2, 0x0301
+ 4a6:	0902                	.insn	2, 0x0902
+ 4a8:	003c                	.insn	2, 0x003c
+ 4aa:	0301                	.insn	2, 0x0301
+ 4ac:	0901                	.insn	2, 0x0901
+ 4ae:	0004                	.insn	2, 0x0004
+ 4b0:	0301                	.insn	2, 0x0301
+ 4b2:	0901                	.insn	2, 0x0901
+ 4b4:	003c                	.insn	2, 0x003c
+ 4b6:	0301                	.insn	2, 0x0301
+ 4b8:	0902                	.insn	2, 0x0902
+ 4ba:	003c                	.insn	2, 0x003c
+ 4bc:	0301                	.insn	2, 0x0301
+ 4be:	0901                	.insn	2, 0x0901
+ 4c0:	0010                	.insn	2, 0x0010
+ 4c2:	0301                	.insn	2, 0x0301
+ 4c4:	0908                	.insn	2, 0x0908
+ 4c6:	000e                	.insn	2, 0x000e
+ 4c8:	0301                	.insn	2, 0x0301
+ 4ca:	0901                	.insn	2, 0x0901
+ 4cc:	0004                	.insn	2, 0x0004
+ 4ce:	0301                	.insn	2, 0x0301
+ 4d0:	0901                	.insn	2, 0x0901
+ 4d2:	0004                	.insn	2, 0x0004
+ 4d4:	0301                	.insn	2, 0x0301
+ 4d6:	0901                	.insn	2, 0x0901
+ 4d8:	0004                	.insn	2, 0x0004
+ 4da:	0301                	.insn	2, 0x0301
+ 4dc:	0901                	.insn	2, 0x0901
+ 4de:	0004                	.insn	2, 0x0004
+ 4e0:	0301                	.insn	2, 0x0301
+ 4e2:	0901                	.insn	2, 0x0901
+ 4e4:	0008                	.insn	2, 0x0008
+ 4e6:	0301                	.insn	2, 0x0301
+ 4e8:	0901                	.insn	2, 0x0901
+ 4ea:	0004                	.insn	2, 0x0004
+ 4ec:	0301                	.insn	2, 0x0301
+ 4ee:	0901                	.insn	2, 0x0901
+ 4f0:	0004                	.insn	2, 0x0004
+ 4f2:	0301                	.insn	2, 0x0301
+ 4f4:	0901                	.insn	2, 0x0901
+ 4f6:	0008                	.insn	2, 0x0008
+ 4f8:	0301                	.insn	2, 0x0301
+ 4fa:	0901                	.insn	2, 0x0901
+ 4fc:	0004                	.insn	2, 0x0004
+ 4fe:	0301                	.insn	2, 0x0301
+ 500:	0901                	.insn	2, 0x0901
+ 502:	0004                	.insn	2, 0x0004
+ 504:	0301                	.insn	2, 0x0301
+ 506:	0901                	.insn	2, 0x0901
+ 508:	0004                	.insn	2, 0x0004
+ 50a:	0301                	.insn	2, 0x0301
+ 50c:	0901                	.insn	2, 0x0901
+ 50e:	0004                	.insn	2, 0x0004
+ 510:	0301                	.insn	2, 0x0301
+ 512:	0901                	.insn	2, 0x0901
+ 514:	0004                	.insn	2, 0x0004
+ 516:	0301                	.insn	2, 0x0301
+ 518:	0901                	.insn	2, 0x0901
+ 51a:	0004                	.insn	2, 0x0004
+ 51c:	0301                	.insn	2, 0x0301
+ 51e:	0901                	.insn	2, 0x0901
+ 520:	0004                	.insn	2, 0x0004
+ 522:	0301                	.insn	2, 0x0301
+ 524:	0901                	.insn	2, 0x0901
+ 526:	0004                	.insn	2, 0x0004
+ 528:	0301                	.insn	2, 0x0301
+ 52a:	0901                	.insn	2, 0x0901
+ 52c:	0004                	.insn	2, 0x0004
+ 52e:	0301                	.insn	2, 0x0301
+ 530:	0901                	.insn	2, 0x0901
+ 532:	0004                	.insn	2, 0x0004
+ 534:	0301                	.insn	2, 0x0301
+ 536:	0901                	.insn	2, 0x0901
+ 538:	0004                	.insn	2, 0x0004
+ 53a:	0301                	.insn	2, 0x0301
+ 53c:	0901                	.insn	2, 0x0901
+ 53e:	0004                	.insn	2, 0x0004
+ 540:	0301                	.insn	2, 0x0301
+ 542:	0901                	.insn	2, 0x0901
+ 544:	0004                	.insn	2, 0x0004
+ 546:	0301                	.insn	2, 0x0301
+ 548:	0901                	.insn	2, 0x0901
+ 54a:	0004                	.insn	2, 0x0004
+ 54c:	0301                	.insn	2, 0x0301
+ 54e:	0901                	.insn	2, 0x0901
+ 550:	0004                	.insn	2, 0x0004
+ 552:	0301                	.insn	2, 0x0301
+ 554:	0901                	.insn	2, 0x0901
+ 556:	0004                	.insn	2, 0x0004
+ 558:	0301                	.insn	2, 0x0301
+ 55a:	0908                	.insn	2, 0x0908
+ 55c:	1ac8                	.insn	2, 0x1ac8
+ 55e:	0301                	.insn	2, 0x0301
+ 560:	0906                	.insn	2, 0x0906
+ 562:	0042                	.insn	2, 0x0042
+ 564:	0301                	.insn	2, 0x0301
+ 566:	0901                	.insn	2, 0x0901
+ 568:	0008                	.insn	2, 0x0008
+ 56a:	0301                	.insn	2, 0x0301
+ 56c:	0906                	.insn	2, 0x0906
+ 56e:	0036                	.insn	2, 0x0036
+ 570:	0301                	.insn	2, 0x0301
+ 572:	0906                	.insn	2, 0x0906
+ 574:	0042                	.insn	2, 0x0042
+ 576:	0301                	.insn	2, 0x0301
+ 578:	0901                	.insn	2, 0x0901
+ 57a:	0008                	.insn	2, 0x0008
+ 57c:	0901                	.insn	2, 0x0901
+ 57e:	0004                	.insn	2, 0x0004
+ 580:	0100                	.insn	2, 0x0100
+ 582:	01                	.byte	0x01
+
+Disassembly of section .debug_info:
+
+00000000 <.debug_info>:
+   0:	001e                	.insn	2, 0x001e
+   2:	0000                	.insn	2, 0x0000
+   4:	0002                	.insn	2, 0x0002
+   6:	0000                	.insn	2, 0x0000
+   8:	0000                	.insn	2, 0x0000
+   a:	0104                	.insn	2, 0x0104
+	...
+  18:	0011                	.insn	2, 0x0011
+  1a:	0000                	.insn	2, 0x0000
+  1c:	00000057          	.insn	4, 0x0057
+  20:	8001                	.insn	2, 0x8001
+
+Disassembly of section .debug_abbrev:
+
+00000000 <.debug_abbrev>:
+   0:	1101                	.insn	2, 0x1101
+   2:	1000                	.insn	2, 0x1000
+   4:	5506                	.insn	2, 0x5506
+   6:	0306                	.insn	2, 0x0306
+   8:	1b0e                	.insn	2, 0x1b0e
+   a:	250e                	.insn	2, 0x250e
+   c:	130e                	.insn	2, 0x130e
+   e:	0005                	.insn	2, 0x0005
+	...
+
+Disassembly of section .debug_aranges:
+
+00000000 <.debug_aranges>:
+   0:	0024                	.insn	2, 0x0024
+   2:	0000                	.insn	2, 0x0000
+   4:	0002                	.insn	2, 0x0002
+   6:	0000                	.insn	2, 0x0000
+   8:	0000                	.insn	2, 0x0000
+   a:	0004                	.insn	2, 0x0004
+   c:	0000                	.insn	2, 0x0000
+   e:	0000                	.insn	2, 0x0000
+  10:	0000                	.insn	2, 0x0000
+  12:	8000                	.insn	2, 0x8000
+  14:	0102                	.insn	2, 0x0102
+  16:	0000                	.insn	2, 0x0000
+  18:	9000                	.insn	2, 0x9000
+  1a:	8000                	.insn	2, 0x8000
+  1c:	208e                	.insn	2, 0x208e
+	...
+
+Disassembly of section .debug_str:
+
+00000000 <.debug_str>:
+   0:	4c4c4157          	.insn	4, 0x4c4c4157
+   4:	2d59                	.insn	2, 0x2d59
+   6:	6e69                	.insn	2, 0x6e69
+   8:	7469                	.insn	2, 0x7469
+   a:	6c2d                	.insn	2, 0x6c2d
+   c:	6269                	.insn	2, 0x6269
+   e:	682e                	.insn	2, 0x682e
+  10:	2f00                	.insn	2, 0x2f00
+  12:	6f68                	.insn	2, 0x6f68
+  14:	656d                	.insn	2, 0x656d
+  16:	6573752f          	.insn	4, 0x6573752f
+  1a:	2f72                	.insn	2, 0x2f72
+  1c:	5652                	.insn	2, 0x5652
+  1e:	3436                	.insn	2, 0x3436
+  20:	4d49                	.insn	2, 0x4d49
+  22:	656e5f43          	fmadd.h	ft10,ft8,fs6,fa2,unknown
+  26:	7275                	.insn	2, 0x7275
+  28:	6c61                	.insn	2, 0x6c61
+  2a:	6e5f 7465 6f77      	.insn	6, 0x6f7774656e5f
+  30:	6b72                	.insn	2, 0x6b72
+  32:	615f 6363 6c65      	.insn	6, 0x6c656363615f
+  38:	7265                	.insn	2, 0x7265
+  3a:	7461                	.insn	2, 0x7461
+  3c:	6f69                	.insn	2, 0x6f69
+  3e:	5f6e                	.insn	2, 0x5f6e
+  40:	2f777663          	bgeu	a4,s7,32c <XLEN+0x30c>
+  44:	6574                	.insn	2, 0x6574
+  46:	2f737473          	csrrci	s0,0x2f7,6
+  4a:	65766f63          	bltu	a2,s7,6a8 <XLEN+0x688>
+  4e:	6172                	.insn	2, 0x6172
+  50:	32336567          	.insn	4, 0x32336567
+  54:	47006367          	.insn	4, 0x47006367
+  58:	554e                	.insn	2, 0x554e
+  5a:	4120                	.insn	2, 0x4120
+  5c:	2e322053          	.insn	4, 0x2e322053
+  60:	3734                	.insn	2, 0x3734
+	...
+
+Disassembly of section .debug_ranges:
+
+00000000 <.debug_ranges>:
+   0:	ffff                	.insn	2, 0xffff
+   2:	ffff                	.insn	2, 0xffff
+   4:	0000                	.insn	2, 0x0000
+   6:	0000                	.insn	2, 0x0000
+   8:	0000                	.insn	2, 0x0000
+   a:	8000                	.insn	2, 0x8000
+   c:	0102                	.insn	2, 0x0102
+   e:	8000                	.insn	2, 0x8000
+  10:	9000                	.insn	2, 0x9000
+  12:	8000                	.insn	2, 0x8000
+  14:	b08e                	.insn	2, 0xb08e
+  16:	8000                	.insn	2, 0x8000
+	...

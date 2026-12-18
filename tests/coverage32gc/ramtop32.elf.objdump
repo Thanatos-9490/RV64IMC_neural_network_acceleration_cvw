@@ -1,0 +1,593 @@
+
+ramtop32.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+80000000 <rvtest_entry_point>:
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+.section .text.init
+.global rvtest_entry_point
+rvtest_entry_point:
+    la t0, trap_fail
+80000000:	00000297          	auipc	t0,0x0
+80000004:	02028293          	addi	t0,t0,32 # 80000020 <trap_fail>
+    csrw mtvec, t0
+80000008:	30529073          	csrw	mtvec,t0
+    csrci mstatus, 8
+8000000c:	30047073          	csrci	mstatus,8
+    j main
+80000010:	7f10406f          	j	80005000 <main>
+80000014:	00000013          	nop
+80000018:	00000013          	nop
+8000001c:	00000013          	nop
+
+80000020 <trap_fail>:
+
+.align 4
+trap_fail:                    // no trap is expected; report failure 0xF0
+    la t0, selfcheck_record
+80000020:	00004297          	auipc	t0,0x4
+80000024:	fe028293          	addi	t0,t0,-32 # 80004000 <selfcheck_record>
+    li t1, 2
+80000028:	4309                	li	t1,2
+    sw t1, 0(t0)
+8000002a:	0062a023          	sw	t1,0(t0)
+    li t1, 0xF0
+8000002e:	0f000313          	li	t1,240
+    sw t1, 4(t0)
+80000032:	0062a223          	sw	t1,4(t0)
+    csrr t1, mcause
+80000036:	34202373          	csrr	t1,mcause
+    sw t1, 8(t0)
+8000003a:	0062a423          	sw	t1,8(t0)
+    la t0, tohost
+8000003e:	00001297          	auipc	t0,0x1
+80000042:	fc228293          	addi	t0,t0,-62 # 80001000 <tohost>
+    li t1, (2 << 1) | 1
+80000046:	4315                	li	t1,5
+    sw t1, 0(t0)
+80000048:	0062a023          	sw	t1,0(t0)
+
+8000004c <done>:
+done:
+    la t1, tohost
+8000004c:	00001317          	auipc	t1,0x1
+80000050:	fb430313          	addi	t1,t1,-76 # 80001000 <tohost>
+    li t0, 1
+80000054:	4285                	li	t0,1
+    sw t0, 0(t1)
+80000056:	00532023          	sw	t0,0(t1)
+
+8000005a <self_loop>:
+self_loop:
+    j self_loop
+8000005a:	a001                	j	8000005a <self_loop>
+8000005c:	0001                	nop
+
+Disassembly of section .tohost:
+
+80001000 <tohost>:
+	...
+
+80001008 <fromhost>:
+	...
+
+Disassembly of section .data:
+
+80004000 <selfcheck_record>:
+	...
+
+Disassembly of section .text:
+
+80005000 <main>:
+9:
+.endm
+
+.section .text.main
+main:
+    li t5, 0x80100000         // victim in the lower 64 MiB
+80005000:	80100f37          	lui	t5,0x80100
+    li t6, 0xAAAA5555
+80005004:	aaaa5fb7          	lui	t6,0xaaaa5
+80005008:	555f8f93          	addi	t6,t6,1365 # aaaa5555 <_end+0x2aaa0403>
+    sw t6, 0(t5)
+8000500c:	01ff2023          	sw	t6,0(t5) # 80100000 <_end+0xfaeae>
+    cbo.flush (t5)            // write the victim line back to the RAM array
+80005010:	002f200f          	cbo.flush	(t5)
+    cbo.inval (t5)
+80005014:	000f200f          	cbo.inval	(t5)
+
+    li t3, 0x84100000         // same array index as the victim if the index wraps at 24 bits
+80005018:	84100e37          	lui	t3,0x84100
+    li t4, 0x33334444
+8000501c:	33334eb7          	lui	t4,0x33334
+80005020:	444e8e93          	addi	t4,t4,1092 # 33334444 <rvtest_entry_point-0x4cccbbbc>
+    sw t4, 0(t3)
+80005024:	01de2023          	sw	t4,0(t3) # 84100000 <_end+0x40faeae>
+    cbo.flush (t3)
+80005028:	002e200f          	cbo.flush	(t3)
+    cbo.inval (t3)
+8000502c:	000e200f          	cbo.inval	(t3)
+
+    lw t2, 0(t5)              // refill from RAM: the victim must be intact
+80005030:	000f2383          	lw	t2,0(t5)
+    SC_CHECK_EQ t2, t6, 1
+80005034:	03f38963          	beq	t2,t6,80005066 <main+0x66>
+80005038:	fffff297          	auipc	t0,0xfffff
+8000503c:	fc828293          	addi	t0,t0,-56 # 80004000 <selfcheck_record>
+80005040:	4309                	li	t1,2
+80005042:	0062a023          	sw	t1,0(t0)
+80005046:	4305                	li	t1,1
+80005048:	0062a223          	sw	t1,4(t0)
+8000504c:	01f2a623          	sw	t6,12(t0)
+80005050:	0072a823          	sw	t2,16(t0)
+80005054:	ffffc297          	auipc	t0,0xffffc
+80005058:	fac28293          	addi	t0,t0,-84 # 80001000 <tohost>
+8000505c:	4315                	li	t1,5
+8000505e:	0062a023          	sw	t1,0(t0)
+80005062:	ff9fa06f          	j	8000005a <self_loop>
+    lw t2, 0(t3)
+80005066:	000e2383          	lw	t2,0(t3)
+    SC_CHECK_EQ t2, t4, 2
+8000506a:	03d38963          	beq	t2,t4,8000509c <main+0x9c>
+8000506e:	fffff297          	auipc	t0,0xfffff
+80005072:	f9228293          	addi	t0,t0,-110 # 80004000 <selfcheck_record>
+80005076:	4309                	li	t1,2
+80005078:	0062a023          	sw	t1,0(t0)
+8000507c:	4309                	li	t1,2
+8000507e:	0062a223          	sw	t1,4(t0)
+80005082:	01d2a623          	sw	t4,12(t0)
+80005086:	0072a823          	sw	t2,16(t0)
+8000508a:	ffffc297          	auipc	t0,0xffffc
+8000508e:	f7628293          	addi	t0,t0,-138 # 80001000 <tohost>
+80005092:	4315                	li	t1,5
+80005094:	0062a023          	sw	t1,0(t0)
+80005098:	fc3fa06f          	j	8000005a <self_loop>
+
+    li t5, 0x83FFFFC0         // top line of the first 64 MiB; its last word was out of the array
+8000509c:	84000f37          	lui	t5,0x84000
+800050a0:	fc0f0f13          	addi	t5,t5,-64 # 83ffffc0 <_end+0x3ffae6e>
+    li t6, 0x55556666
+800050a4:	55556fb7          	lui	t6,0x55556
+800050a8:	666f8f93          	addi	t6,t6,1638 # 55556666 <rvtest_entry_point-0x2aaa999a>
+    sw t6, 60(t5)             // 0x83FFFFFC
+800050ac:	03ff2e23          	sw	t6,60(t5)
+    cbo.flush (t5)
+800050b0:	002f200f          	cbo.flush	(t5)
+    cbo.inval (t5)
+800050b4:	000f200f          	cbo.inval	(t5)
+    lw t2, 60(t5)
+800050b8:	03cf2383          	lw	t2,60(t5)
+    SC_CHECK_EQ t2, t6, 3
+800050bc:	03f38963          	beq	t2,t6,800050ee <main+0xee>
+800050c0:	fffff297          	auipc	t0,0xfffff
+800050c4:	f4028293          	addi	t0,t0,-192 # 80004000 <selfcheck_record>
+800050c8:	4309                	li	t1,2
+800050ca:	0062a023          	sw	t1,0(t0)
+800050ce:	430d                	li	t1,3
+800050d0:	0062a223          	sw	t1,4(t0)
+800050d4:	01f2a623          	sw	t6,12(t0)
+800050d8:	0072a823          	sw	t2,16(t0)
+800050dc:	ffffc297          	auipc	t0,0xffffc
+800050e0:	f2428293          	addi	t0,t0,-220 # 80001000 <tohost>
+800050e4:	4315                	li	t1,5
+800050e6:	0062a023          	sw	t1,0(t0)
+800050ea:	f71fa06f          	j	8000005a <self_loop>
+
+    li t5, 0x87FFFFC0         // top line of the architected 128 MiB region
+800050ee:	88000f37          	lui	t5,0x88000
+800050f2:	fc0f0f13          	addi	t5,t5,-64 # 87ffffc0 <_end+0x7ffae6e>
+    li t6, 0x7777CCCC         // (positive: lw sign-extends)
+800050f6:	7777dfb7          	lui	t6,0x7777d
+800050fa:	cccf8f93          	addi	t6,t6,-820 # 7777cccc <rvtest_entry_point-0x8883334>
+    sw t6, 60(t5)             // 0x87FFFFFC
+800050fe:	03ff2e23          	sw	t6,60(t5)
+    cbo.flush (t5)
+80005102:	002f200f          	cbo.flush	(t5)
+    cbo.inval (t5)
+80005106:	000f200f          	cbo.inval	(t5)
+    lw t2, 60(t5)
+8000510a:	03cf2383          	lw	t2,60(t5)
+    SC_CHECK_EQ t2, t6, 4
+8000510e:	03f38963          	beq	t2,t6,80005140 <main+0x140>
+80005112:	fffff297          	auipc	t0,0xfffff
+80005116:	eee28293          	addi	t0,t0,-274 # 80004000 <selfcheck_record>
+8000511a:	4309                	li	t1,2
+8000511c:	0062a023          	sw	t1,0(t0)
+80005120:	4311                	li	t1,4
+80005122:	0062a223          	sw	t1,4(t0)
+80005126:	01f2a623          	sw	t6,12(t0)
+8000512a:	0072a823          	sw	t2,16(t0)
+8000512e:	ffffc297          	auipc	t0,0xffffc
+80005132:	ed228293          	addi	t0,t0,-302 # 80001000 <tohost>
+80005136:	4315                	li	t1,5
+80005138:	0062a023          	sw	t1,0(t0)
+8000513c:	f1ffa06f          	j	8000005a <self_loop>
+
+    la t0, selfcheck_record
+80005140:	fffff297          	auipc	t0,0xfffff
+80005144:	ec028293          	addi	t0,t0,-320 # 80004000 <selfcheck_record>
+    li t1, 1
+80005148:	4305                	li	t1,1
+    sw t1, 0(t0)
+8000514a:	0062a023          	sw	t1,0(t0)
+    j done
+8000514e:	efffa06f          	j	8000004c <done>
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	1241                	addi	tp,tp,-16 # fffffff0 <_end+0x7fffae9e>
+   2:	0001                	nop
+   4:	7200                	flw	fs0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <rvtest_entry_point-0x7fffffec>
+   c:	0108                	addi	a0,sp,128
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3376                	fld	ft6,376(sp)
+  14:	6932                	flw	fs2,12(sp)
+  16:	7032                	flw	ft0,44(sp)
+  18:	5f31                	li	t5,-20
+  1a:	326d                	jal	fffff9c4 <_end+0x7fffa872>
+  1c:	3070                	fld	fa2,224(s0)
+  1e:	615f 7032 5f31      	.insn	6, 0x5f317032615f
+  24:	3266                	fld	ft4,120(sp)
+  26:	3270                	fld	fa2,224(a2)
+  28:	645f 7032 5f32      	.insn	6, 0x5f327032645f
+  2e:	30703263          	.insn	4, 0x30703263
+  32:	7a5f 6369 6f62      	.insn	6, 0x6f6263697a5f
+  38:	316d                	jal	fffffce2 <_end+0x7fffab90>
+  3a:	3070                	fld	fa2,224(s0)
+  3c:	7a5f 6369 6f62      	.insn	6, 0x6f6263697a5f
+  42:	3170                	fld	fa2,224(a0)
+  44:	3070                	fld	fa2,224(s0)
+  46:	7a5f 6369 6f62      	.insn	6, 0x6f6263697a5f
+  4c:	317a                	fld	ft2,440(sp)
+  4e:	3070                	fld	fa2,224(s0)
+  50:	7a5f 6369 6e6f      	.insn	6, 0x6e6f63697a5f
+  56:	3164                	fld	fs1,224(a0)
+  58:	3070                	fld	fa2,224(s0)
+  5a:	7a5f 6369 7273      	.insn	6, 0x727363697a5f
+  60:	7032                	flw	ft0,44(sp)
+  62:	5f30                	lw	a2,120(a4)
+  64:	697a                	flw	fs2,156(sp)
+  66:	6566                	flw	fa0,88(sp)
+  68:	636e                	flw	ft6,216(sp)
+  6a:	6965                	lui	s2,0x19
+  6c:	7032                	flw	ft0,44(sp)
+  6e:	5f30                	lw	a2,120(a4)
+  70:	6d7a                	flw	fs10,156(sp)
+  72:	756d                	lui	a0,0xffffb
+  74:	316c                	fld	fa1,224(a0)
+  76:	3070                	fld	fa2,224(s0)
+  78:	7a5f 6161 6f6d      	.insn	6, 0x6f6d61617a5f
+  7e:	7031                	c.lui	zero,0xfffec
+  80:	5f30                	lw	a2,120(a4)
+  82:	617a                	flw	ft2,156(sp)
+  84:	726c                	flw	fa1,100(a2)
+  86:	70316373          	csrrsi	t1,0x703,2
+  8a:	5f30                	lw	a2,120(a4)
+  8c:	667a                	flw	fa2,156(sp)
+  8e:	3161                	jal	fffffd16 <_end+0x7fffabc4>
+  90:	3070                	fld	fa2,224(s0)
+  92:	7a5f 6866 7031      	.insn	6, 0x703168667a5f
+  98:	5f30                	lw	a2,120(a4)
+  9a:	667a                	flw	fa2,156(sp)
+  9c:	6d68                	flw	fa0,92(a0)
+  9e:	6e69                	lui	t3,0x1a
+  a0:	7031                	c.lui	zero,0xfffec
+  a2:	5f30                	lw	a2,120(a4)
+  a4:	637a                	flw	ft6,156(sp)
+  a6:	3161                	jal	fffffd2e <_end+0x7fffabdc>
+  a8:	3070                	fld	fa2,224(s0)
+  aa:	7a5f 6263 7031      	.insn	6, 0x703162637a5f
+  b0:	5f30                	lw	a2,120(a4)
+  b2:	637a                	flw	ft6,156(sp)
+  b4:	3164                	fld	fs1,224(a0)
+  b6:	3070                	fld	fa2,224(s0)
+  b8:	7a5f 6663 7031      	.insn	6, 0x703166637a5f
+  be:	5f30                	lw	a2,120(a4)
+  c0:	627a                	flw	ft4,156(sp)
+  c2:	3161                	jal	fffffd4a <_end+0x7fffabf8>
+  c4:	3070                	fld	fa2,224(s0)
+  c6:	7a5f 6262 7031      	.insn	6, 0x703162627a5f
+  cc:	5f30                	lw	a2,120(a4)
+  ce:	627a                	flw	ft4,156(sp)
+  d0:	30703163          	.insn	4, 0x30703163
+  d4:	7a5f 6b62 3162      	.insn	6, 0x31626b627a5f
+  da:	3070                	fld	fa2,224(s0)
+  dc:	7a5f 6b62 3178      	.insn	6, 0x31786b627a5f
+  e2:	3070                	fld	fa2,224(s0)
+  e4:	7a5f 7362 7031      	.insn	6, 0x703173627a5f
+  ea:	5f30                	lw	a2,120(a4)
+  ec:	6b7a                	flw	fs6,156(sp)
+  ee:	646e                	flw	fs0,216(sp)
+  f0:	7031                	c.lui	zero,0xfffec
+  f2:	5f30                	lw	a2,120(a4)
+  f4:	6b7a                	flw	fs6,156(sp)
+  f6:	656e                	flw	fa0,216(sp)
+  f8:	7031                	c.lui	zero,0xfffec
+  fa:	5f30                	lw	a2,120(a4)
+  fc:	6b7a                	flw	fs6,156(sp)
+  fe:	686e                	flw	fa6,216(sp)
+ 100:	7031                	c.lui	zero,0xfffec
+ 102:	5f30                	lw	a2,120(a4)
+ 104:	6e697673          	csrrci	a2,0x6e6,18
+ 108:	6176                	flw	ft2,92(sp)
+ 10a:	316c                	fld	fa1,224(a0)
+ 10c:	3070                	fld	fa2,224(s0)
+ 10e:	0800                	addi	s0,sp,16
+ 110:	0a01                	addi	s4,s4,0
+ 112:	0b                	.byte	0x0b
+
+Disassembly of section .debug_line:
+
+00000000 <.debug_line>:
+   0:	0165                	addi	sp,sp,25
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	001e                	c.slli	zero,0x7
+   8:	0000                	unimp
+   a:	0101                	addi	sp,sp,0
+   c:	000a0efb          	.insn	4, 0x000a0efb
+  10:	0101                	addi	sp,sp,0
+  12:	0101                	addi	sp,sp,0
+  14:	0000                	unimp
+  16:	0100                	addi	s0,sp,128
+  18:	7200                	flw	fs0,32(a2)
+  1a:	6d61                	lui	s10,0x18
+  1c:	6f74                	flw	fa3,92(a4)
+  1e:	3370                	fld	fa2,224(a4)
+  20:	2e32                	fld	ft8,264(sp)
+  22:	00000053          	fadd.s	ft0,ft0,ft0,rne
+  26:	0000                	unimp
+  28:	0500                	addi	s0,sp,640
+  2a:	0002                	c.slli	zero,0x0
+  2c:	0000                	unimp
+  2e:	0380                	addi	s0,sp,448
+  30:	01030117          	auipc	sp,0x1030
+  34:	0809                	addi	a6,a6,2
+  36:	0100                	addi	s0,sp,128
+  38:	04090103          	lb	sp,64(s2) # 19040 <rvtest_entry_point-0x7ffe6fc0>
+  3c:	0100                	addi	s0,sp,128
+  3e:	04090103          	lb	sp,64(s2)
+  42:	0100                	addi	s0,sp,128
+  44:	10090403          	lb	s0,256(s2)
+  48:	0100                	addi	s0,sp,128
+  4a:	08090103          	lb	sp,128(s2)
+  4e:	0100                	addi	s0,sp,128
+  50:	02090103          	lb	sp,32(s2)
+  54:	0100                	addi	s0,sp,128
+  56:	04090103          	lb	sp,64(s2)
+  5a:	0100                	addi	s0,sp,128
+  5c:	04090103          	lb	sp,64(s2)
+  60:	0100                	addi	s0,sp,128
+  62:	04090103          	lb	sp,64(s2)
+  66:	0100                	addi	s0,sp,128
+  68:	04090103          	lb	sp,64(s2)
+  6c:	0100                	addi	s0,sp,128
+  6e:	04090103          	lb	sp,64(s2)
+  72:	0100                	addi	s0,sp,128
+  74:	08090103          	lb	sp,128(s2)
+  78:	0100                	addi	s0,sp,128
+  7a:	02090103          	lb	sp,32(s2)
+  7e:	0100                	addi	s0,sp,128
+  80:	04090203          	lb	tp,64(s2)
+  84:	0100                	addi	s0,sp,128
+  86:	08090103          	lb	sp,128(s2)
+  8a:	0100                	addi	s0,sp,128
+  8c:	02090103          	lb	sp,32(s2)
+  90:	0100                	addi	s0,sp,128
+  92:	04090203          	lb	tp,64(s2)
+  96:	0100                	addi	s0,sp,128
+  98:	0209                	addi	tp,tp,2 # fffe1002 <_end+0x7ffdbeb0>
+  9a:	0000                	unimp
+  9c:	0101                	addi	sp,sp,0 # 1030030 <rvtest_entry_point-0x7efcffd0>
+  9e:	0500                	addi	s0,sp,640
+  a0:	0002                	c.slli	zero,0x0
+  a2:	0050                	addi	a2,sp,4
+  a4:	0380                	addi	s0,sp,448
+  a6:	00c1                	addi	ra,ra,16
+  a8:	0301                	addi	t1,t1,0 # ffffa000 <_end+0x7fff4eae>
+  aa:	0901                	addi	s2,s2,0
+  ac:	0004                	.insn	2, 0x0004
+  ae:	0301                	addi	t1,t1,0
+  b0:	0901                	addi	s2,s2,0
+  b2:	0008                	.insn	2, 0x0008
+  b4:	0301                	addi	t1,t1,0
+  b6:	0901                	addi	s2,s2,0
+  b8:	0004                	.insn	2, 0x0004
+  ba:	0301                	addi	t1,t1,0
+  bc:	0901                	addi	s2,s2,0
+  be:	0004                	.insn	2, 0x0004
+  c0:	0301                	addi	t1,t1,0
+  c2:	0902                	c.slli	s2,0x0
+  c4:	0004                	.insn	2, 0x0004
+  c6:	0301                	addi	t1,t1,0
+  c8:	0901                	addi	s2,s2,0
+  ca:	0004                	.insn	2, 0x0004
+  cc:	0301                	addi	t1,t1,0
+  ce:	0901                	addi	s2,s2,0
+  d0:	0008                	.insn	2, 0x0008
+  d2:	0301                	addi	t1,t1,0
+  d4:	0901                	addi	s2,s2,0
+  d6:	0004                	.insn	2, 0x0004
+  d8:	0301                	addi	t1,t1,0
+  da:	0901                	addi	s2,s2,0
+  dc:	0004                	.insn	2, 0x0004
+  de:	0301                	addi	t1,t1,0
+  e0:	0902                	c.slli	s2,0x0
+  e2:	0004                	.insn	2, 0x0004
+  e4:	0301                	addi	t1,t1,0
+  e6:	0901                	addi	s2,s2,0
+  e8:	0004                	.insn	2, 0x0004
+  ea:	0301                	addi	t1,t1,0
+  ec:	0901                	addi	s2,s2,0
+  ee:	0032                	c.slli	zero,0xc
+  f0:	0301                	addi	t1,t1,0
+  f2:	0901                	addi	s2,s2,0
+  f4:	0004                	.insn	2, 0x0004
+  f6:	0301                	addi	t1,t1,0
+  f8:	0902                	c.slli	s2,0x0
+  fa:	0032                	c.slli	zero,0xc
+  fc:	0301                	addi	t1,t1,0
+  fe:	0901                	addi	s2,s2,0
+ 100:	0008                	.insn	2, 0x0008
+ 102:	0301                	addi	t1,t1,0
+ 104:	0901                	addi	s2,s2,0
+ 106:	0008                	.insn	2, 0x0008
+ 108:	0301                	addi	t1,t1,0
+ 10a:	0901                	addi	s2,s2,0
+ 10c:	0004                	.insn	2, 0x0004
+ 10e:	0301                	addi	t1,t1,0
+ 110:	0901                	addi	s2,s2,0
+ 112:	0004                	.insn	2, 0x0004
+ 114:	0301                	addi	t1,t1,0
+ 116:	0901                	addi	s2,s2,0
+ 118:	0004                	.insn	2, 0x0004
+ 11a:	0301                	addi	t1,t1,0
+ 11c:	0901                	addi	s2,s2,0
+ 11e:	0004                	.insn	2, 0x0004
+ 120:	0301                	addi	t1,t1,0
+ 122:	0902                	c.slli	s2,0x0
+ 124:	0032                	c.slli	zero,0xc
+ 126:	0301                	addi	t1,t1,0
+ 128:	0901                	addi	s2,s2,0
+ 12a:	0008                	.insn	2, 0x0008
+ 12c:	0301                	addi	t1,t1,0
+ 12e:	0901                	addi	s2,s2,0
+ 130:	0008                	.insn	2, 0x0008
+ 132:	0301                	addi	t1,t1,0
+ 134:	0901                	addi	s2,s2,0
+ 136:	0004                	.insn	2, 0x0004
+ 138:	0301                	addi	t1,t1,0
+ 13a:	0901                	addi	s2,s2,0
+ 13c:	0004                	.insn	2, 0x0004
+ 13e:	0301                	addi	t1,t1,0
+ 140:	0901                	addi	s2,s2,0
+ 142:	0004                	.insn	2, 0x0004
+ 144:	0301                	addi	t1,t1,0
+ 146:	0901                	addi	s2,s2,0
+ 148:	0004                	.insn	2, 0x0004
+ 14a:	0301                	addi	t1,t1,0
+ 14c:	0902                	c.slli	s2,0x0
+ 14e:	0032                	c.slli	zero,0xc
+ 150:	0301                	addi	t1,t1,0
+ 152:	0901                	addi	s2,s2,0
+ 154:	0008                	.insn	2, 0x0008
+ 156:	0301                	addi	t1,t1,0
+ 158:	0901                	addi	s2,s2,0
+ 15a:	0002                	c.slli	zero,0x0
+ 15c:	0301                	addi	t1,t1,0
+ 15e:	0901                	addi	s2,s2,0
+ 160:	0004                	.insn	2, 0x0004
+ 162:	0901                	addi	s2,s2,0
+ 164:	0004                	.insn	2, 0x0004
+ 166:	0100                	addi	s0,sp,128
+ 168:	01                	.byte	0x01
+
+Disassembly of section .debug_info:
+
+00000000 <.debug_info>:
+   0:	001e                	c.slli	zero,0x7
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0104                	addi	s1,sp,128
+	...
+  18:	0000000b          	.insn	4, 0x000b
+  1c:	0051                	c.nop	20
+  1e:	0000                	unimp
+  20:	8001                	c.srli	s0,0x0
+
+Disassembly of section .debug_abbrev:
+
+00000000 <.debug_abbrev>:
+   0:	1101                	addi	sp,sp,-32
+   2:	1000                	addi	s0,sp,32
+   4:	5506                	lw	a0,96(sp)
+   6:	0306                	slli	t1,t1,0x1
+   8:	1b0e                	slli	s6,s6,0x23
+   a:	250e                	fld	fa0,192(sp)
+   c:	130e                	slli	t1,t1,0x23
+   e:	0005                	c.nop	1
+	...
+
+Disassembly of section .debug_aranges:
+
+00000000 <.debug_aranges>:
+   0:	0024                	addi	s1,sp,8
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0004                	.insn	2, 0x0004
+   c:	0000                	unimp
+   e:	0000                	unimp
+  10:	0000                	unimp
+  12:	8000                	lbu	s0,0(s0)
+  14:	005c                	addi	a5,sp,4
+  16:	0000                	unimp
+  18:	5000                	lw	s0,32(s0)
+  1a:	8000                	lbu	s0,0(s0)
+  1c:	0152                	slli	sp,sp,0x14
+	...
+
+Disassembly of section .debug_str:
+
+00000000 <.debug_str>:
+   0:	6172                	flw	ft2,28(sp)
+   2:	746d                	lui	s0,0xffffb
+   4:	3233706f          	j	37b26 <rvtest_entry_point-0x7ffc84da>
+   8:	532e                	lw	t1,232(sp)
+   a:	2f00                	fld	fs0,24(a4)
+   c:	6f68                	flw	fa0,92(a4)
+   e:	656d                	lui	a0,0x1b
+  10:	6573752f          	.insn	4, 0x6573752f
+  14:	2f72                	fld	ft10,280(sp)
+  16:	5652                	lw	a2,52(sp)
+  18:	3436                	fld	fs0,360(sp)
+  1a:	4d49                	li	s10,18
+  1c:	656e5f43          	fmadd.h	ft10,ft8,fs6,fa2,unknown
+  20:	7275                	lui	tp,0xffffd
+  22:	6c61                	lui	s8,0x18
+  24:	6e5f 7465 6f77      	.insn	6, 0x6f7774656e5f
+  2a:	6b72                	flw	fs6,28(sp)
+  2c:	615f 6363 6c65      	.insn	6, 0x6c656363615f
+  32:	7265                	lui	tp,0xffff9
+  34:	7461                	lui	s0,0xffff8
+  36:	6f69                	lui	t5,0x1a
+  38:	5f6e                	lw	t5,248(sp)
+  3a:	2f777663          	bgeu	a4,s7,326 <rvtest_entry_point-0x7ffffcda>
+  3e:	6574                	flw	fa3,76(a0)
+  40:	2f737473          	csrrci	s0,0x2f7,6
+  44:	65766f63          	bltu	a2,s7,6a2 <rvtest_entry_point-0x7ffff95e>
+  48:	6172                	flw	ft2,28(sp)
+  4a:	32336567          	.insn	4, 0x32336567
+  4e:	47006367          	.insn	4, 0x47006367
+  52:	554e                	lw	a0,240(sp)
+  54:	4120                	lw	s0,64(a0)
+  56:	2e322053          	.insn	4, 0x2e322053
+  5a:	3734                	fld	fa3,104(a4)
+	...
+
+Disassembly of section .debug_ranges:
+
+00000000 <.debug_ranges>:
+   0:	ffff                	.insn	2, 0xffff
+   2:	ffff                	.insn	2, 0xffff
+   4:	0000                	unimp
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	8000                	lbu	s0,0(s0)
+   c:	005c                	addi	a5,sp,4
+   e:	8000                	lbu	s0,0(s0)
+  10:	5000                	lw	s0,32(s0)
+  12:	8000                	lbu	s0,0(s0)
+  14:	5152                	lw	sp,52(sp)
+  16:	8000                	lbu	s0,0(s0)
+	...

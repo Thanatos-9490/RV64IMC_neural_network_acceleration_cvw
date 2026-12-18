@@ -1,0 +1,1780 @@
+DFG 'pre inline' patterns with depth 1
+          106 (SEL@A vA:a):1
+           82 (AND _A:1 _B:1):1
+           68 (CONCAT _A:a _B:b):c
+           63 (SEL@A vA:a):b
+           55 (OR _A:1 _B:1):1
+           53 (CONCAT _A:1 _B:a):b
+           52 (EQ cA:a _A:a):1
+           51 (AND _A:1 _B:1)*:1
+           45 (CONCAT vA:1 _A:a):b
+           37 (EQ cA:a vA:a):1
+           33 (SEL@0 vA:a):b
+           33 (SEL@A vA:a)*:b
+           32 (OR _A:1 _B:1)*:1
+           31 (SEL@A vA:a)*:1
+           28 (NOT _A:1):1
+           28 (NOT vA:1):1
+           27 (CONCAT cA:a _A:b):c
+           26 (AND vA:1 _A:1):1
+           23 (AND vA:1 _A:1)*:1
+           22 (CONCAT '0:a _A:b):c
+           22 (SEL@0 vA:a):1
+           20 (EQ cA:a _A:a)*:1
+           19 (NOT vA:1)*:1
+           18 (CONCAT '1:1 _A:a):b
+           17 (OR vA:1 _A:1):1
+           15 (EQ '0:a _A:a):1
+           14 (AND _A:1 vA:1):1
+           14 (OR vA:1 vB:1):1
+           13 (COND _A:1 cA:a _B:a):a
+           13 (COND _A:1 vA:a _B:a):a
+           12 (CONCAT '0:1 _A:a):b
+           11 (AND vA:1 vB:1):1
+           11 (CONCAT _A:a cA:b):c
+           11 (SEL@0 vA:a)*:b
+           10 (AND _A:1 vA:1)*:1
+           10 (CONCAT _A:a _B:a):b
+           10 (EQ '0:a _A:a)*:1
+            9 (CONCAT _A:a _B:b)*:c
+            9 (COND _A:1 _B:a _C:a):a
+            9 (COND vA:1 vB:a vC:a):a
+            9 (EQ '0:a vA:a):1
+            9 (NEQ '0:a _A:a):1
+            8 (CONCAT '0:a _A:1):b
+            8 (CONCAT _A:a '0:b):c
+            8 (CONCAT _A:a cA:b)*:c
+            8 (CONCAT vA:a _A:b):c
+            8 (COND vA:1 cA:a _A:a):a
+            8 (OR _A:1 vA:1):1
+            7 (CONCAT _A:a _B:1):b
+            7 (NOT _A:1)*:1
+            7 (OR vA:1 vB:1)*:1
+            7 (REPLICATE _A:1 cA:a):b
+            6 (ADD _A:a _B:a)*:a
+            6 (ARRAYSEL vA:(w64)u[6:0] cA:a):b
+            6 (CONCAT _A:1 _B:1):a
+            6 (CONCAT vA:1 vB:1):a
+            6 (COND _A:1 _B:a cA:a):a
+            6 (COND vA:1 '0:a _A:a):a
+            6 (EQ cA:a vA:a)*:1
+            6 (OR _A:1 vA:1)*:1
+            6 (REDOR _A:a):1
+            6 (SEL@0 vA:a)*:1
+            6 (SEL@A _A:a):1
+            5 (AND cA:a _A:a):a
+            5 (CONCAT '0:a _A:b)*:c
+            5 (COND _A:1 vA:a vB:a):a
+            4 (CONCAT _A:1 _B:a)*:b
+            4 (COND _A:1 '0:a _B:a):a
+            4 (EQ '1:a _A:a):1
+            4 (NOT _A:a):a
+            4 (REPLICATE _A:1 cA:a):a
+            4 (SEL@A vA:A):a
+            3 (ADD _A:A _B:A):A
+            3 (ADD vA:A vB:A):A
+            3 (ARRAYSEL vA:(w64)u[31:1] _A:a):b
+            3 (ARRAYSEL vA:(w64)u[6:3] cA:a)*:b
+            3 (COND vA:1 _A:a _B:a):a
+            3 (COND vA:1 _A:a vB:a)*:a
+            3 (CONDBOUND _A:1 _B:a '0:a):a
+            3 (EQ '1:a vA:a)*:1
+            3 (GTE cA:a _A:a):1
+            3 (NEQ '0:a _A:a)*:1
+            3 (NEQ cA:a _A:a):1
+            3 (NOT vA:a):a
+            3 (SEL@0 vA:A):a
+            3 (SUB vA:a cA:a)*:a
+            2 (ADD cA:a _A:a):a
+            2 (ADD cA:a vA:a):a
+            2 (AND _A:a _B:a)*:a
+            2 (CONCAT '0:1 _A:a):A
+            2 (CONCAT '0:A _A:a):B
+            2 (CONCAT '0:a _A:A):B
+            2 (CONCAT '0:a vA:1):b
+            2 (CONCAT '0:a vA:b):A
+            2 (CONCAT '1:1 _A:A):B
+            2 (CONCAT '1:a _A:b):c
+            2 (CONCAT _A:1 cA:A):B
+            2 (CONCAT _A:a '0:1):b
+            2 (CONCAT _A:a '0:a):A
+            2 (CONCAT _A:a _B:a)*:b
+            2 (CONCAT cA:a _A:b)*:c
+            2 (CONCAT vA:1 vB:a):b
+            2 (COND _A:1 _B:1 _C:1)*:1
+            2 (COND _A:1 _B:a '0:a):a
+            2 (COND vA:1 '0:a _A:a)*:a
+            2 (EQ '0:a vA:a)*:1
+            2 (EQ _A:a vA:a):1
+            2 (NEQ '0:a vA:a):1
+            2 (NEQ '1:a _A:a):1
+            2 (NEQ '1:a vA:a):1
+            2 (REDAND _A:a)*:1
+            2 (REDOR vA:a):1
+            2 (SEL@A _A:a):b
+            2 (XOR _A:1 vA:1):1
+            1 (ADD '0:a _A:a)*:a
+            1 (ADD _A:a _B:a):a
+            1 (ADD cA:a _A:a)*:a
+            1 (ADD vA:a _A:a)*:a
+            1 (ADD vA:a _A:a):a
+            1 (ADD vA:a vB:a):a
+            1 (AND _A:a _B:a):a
+            1 (AND _A:a vA:a):a
+            1 (AND vA:1 vB:1)*:1
+            1 (AND vA:a _A:a):a
+            1 (AND vA:a vB:a)*:a
+            1 (ARRAYSEL vA:(w64)u[1048575:0] vB:a):b
+            1 (ARRAYSEL vA:(w64)u[6:0] '0:a):b
+            1 (ARRAYSEL vA:(w64)u[6:3] '0:a)*:b
+            1 (CONCAT '0:1 _A:A):B
+            1 (CONCAT '0:1 vA:a):A
+            1 (CONCAT '0:a _A:1)*:b
+            1 (CONCAT '0:a _A:a)*:b
+            1 (CONCAT '0:a _A:a):b
+            1 (CONCAT '0:a vA:1):A
+            1 (CONCAT '0:a vA:a):b
+            1 (CONCAT '0:a vA:b)*:A
+            1 (CONCAT '1:1 vA:a):A
+            1 (CONCAT _A:1 '0:1):a
+            1 (CONCAT _A:1 '0:A):B
+            1 (CONCAT _A:1 '0:a)*:b
+            1 (CONCAT _A:1 '0:a):b
+            1 (CONCAT _A:1 cA:a):b
+            1 (CONCAT _A:1 vA:1):a
+            1 (CONCAT _A:a '0:a)*:b
+            1 (CONCAT _A:a _B:1)*:b
+            1 (CONCAT _A:a vA:a):b
+            1 (CONCAT _A:a vA:b):A
+            1 (CONCAT cA:a vA:b):c
+            1 (CONCAT vA:1 '0:1)*:a
+            1 (CONCAT vA:1 _A:a)*:b
+            1 (CONCAT vA:1 cA:a):b
+            1 (CONCAT vA:a '0:b):A
+            1 (CONCAT vA:a '0:b):c
+            1 (CONCAT vA:a _A:a):b
+            1 (CONCAT vA:a vB:a):b
+            1 (COND _A:1 '1:a _B:a):a
+            1 (COND _A:1 '1:a vA:a):a
+            1 (COND _A:1 _B:1 _C:1):1
+            1 (COND _A:1 _B:A _C:A)*:A
+            1 (COND _A:1 _B:A _C:A):A
+            1 (COND _A:1 _B:a '0:a)*:a
+            1 (COND _A:1 cA:a '0:a):a
+            1 (COND vA:1 _A:1 _B:1)*:1
+            1 (COND vA:1 _A:A _B:A)*:A
+            1 (COND vA:1 _A:a _B:a)*:a
+            1 (COND vA:1 _A:a vB:a):a
+            1 (COND vA:1 cA:a '0:a):a
+            1 (COND vA:1 cA:a cB:a):a
+            1 (COND vA:1 vB:1 vC:1):1
+            1 (COND vA:1 vB:a '0:a):a
+            1 (COND vA:1 vB:a _A:a):a
+            1 (COND vA:1 vB:a vC:a)*:a
+            1 (EQ '0:1 _A:1):1
+            1 (EQ '1:a vA:a):1
+            1 (EQ vA:a vB:a)*:1
+            1 (LT _A:a _B:a)*:1
+            1 (MUL _A:A _B:A):A
+            1 (MUX vA:a vB:b)*:1
+            1 (OR _A:a _B:a)*:a
+            1 (OR _A:a vA:a):a
+            1 (OR vA:1 _A:1)*:1
+            1 (OR vA:a vB:a):a
+            1 (REDAND _A:a):1
+            1 (REDOR vA:a)*:1
+            1 (REPLICATE _A:1 cA:a)*:b
+            1 (SEL@0 _A:A):a
+            1 (SEL@0 _A:a):b
+            1 (SEL@A _A:A)*:1
+            1 (SEL@A _A:a)*:1
+            1 (SEL@A vA:A)*:1
+            1 (SHIFTL _A:a vA:b):a
+            1 (SHIFTL cA:a _A:a):a
+            1 (SHIFTL cA:a vA:b):a
+            1 (SHIFTL vA:a cA:b):a
+            1 (SHIFTR _A:A _B:a)*:A
+            1 (SUB _A:a cA:a):a
+            1 (XOR _A:1 _B:1)*:1
+            1 (XOR _A:1 _B:1):1
+            1 (XOR vA:1 _A:1)*:1
+            1 (XOR vA:a _A:a):a
+            1 (XOR vA:a vB:a):a
+
+DFG 'pre inline' patterns with depth 2
+           46 (EQ cA:a (SEL@A vA:b)*:a):1
+           29 (CONCAT vA:1 (CONCAT vB:1 _A:a):b):c
+           17 (CONCAT '1:1 (CONCAT _A:a _B:b):c):d
+           14 (AND vA:1 (EQ cA:a vB:a):1):1
+           13 (EQ cA:a (SEL@A vA:b)*:a)*:1
+           12 (EQ '0:a (SEL@A vA:b)*:a):1
+           11 (AND vA:1 (EQ cA:a vB:a):1)*:1
+           10 (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1
+           10 (CONCAT cA:a (CONCAT _A:b cB:c)*:d):e
+            9 (NOT (SEL@A vA:a):1):1
+            8 (CONCAT cA:a (CONCAT _A:b _B:c):d):e
+            8 (EQ '0:a (SEL@A vA:b)*:a)*:1
+            7 (AND (EQ cA:a _A:a)*:1 (EQ cB:b _B:b):1):1
+            7 (CONCAT (CONCAT cA:a _A:b)*:c (CONCAT cB:b _B:d):e):f
+            7 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1
+            6 (AND vA:1 (AND _A:1 _B:1):1)*:1
+            6 (CONCAT '0:a (CONCAT _A:b cA:c)*:d):e
+            6 (CONCAT (AND vA:1 vB:1):1 (CONCAT _A:1 _B:a):b):c
+            6 (CONCAT (CONCAT cA:a _A:b)*:c (CONCAT _B:c _C:d):e):f
+            6 (CONCAT vA:1 (CONCAT '0:1 _A:a):b):c
+            6 (COND (AND _A:1 _B:1):1 cA:a (COND _C:1 cB:a _D:a):a):a
+            6 (COND (AND vA:1 _A:1)*:1 vB:a (ADD _B:a _C:a)*:a):a
+            6 (SEL@A (OR _A:a _B:a)*:a):1
+            5 (ADD (ARRAYSEL vA:(w64)u[6:0] cA:a):b (CONCAT '0:c _A:1):b)*:b
+            5 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:a):b):c
+            5 (NOT (OR _A:1 _B:1)*:1):1
+            5 (OR (EQ cA:a _A:a):1 (OR _B:1 _C:1):1):1
+            4 (AND (NOT _A:1):1 (NEQ '0:a _B:a):1):1
+            4 (AND (NOT _A:1):1 vA:1):1
+            4 (AND (NOT vA:1):1 vB:1)*:1
+            4 (CONCAT '0:a (AND _A:1 _B:1)*:1):b
+            4 (CONCAT '0:a (CONCAT vA:1 _A:b):c):d
+            4 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:b _B:c):d):e
+            4 (CONCAT (SEL@A vA:a)*:b (CONCAT _A:1 _B:c):d):e
+            4 (CONCAT (SEL@A vA:a)*:b (SEL@B vA:a)*:1):c
+            4 (CONCAT (SEL@A vA:a)*:b cA:c)*:d
+            4 (CONCAT (SEL@A vA:a)*:b cA:c):d
+            4 (CONCAT (SEL@A vA:a):b (CONCAT _A:1 _B:c):d):e
+            4 (CONCAT cA:a (CONCAT _A:b _B:c)*:d):e
+            4 (CONCAT cA:a (CONCAT _A:b cB:c):d):e
+            4 (COND (SEL@0 vA:a)*:1 vB:b vC:b):b
+            4 (COND vA:1 '0:a (SEL@A vB:b):a):a
+            4 (COND vA:1 cA:a (COND vB:1 cB:a _A:a):a):a
+            4 (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1):1)*:1
+            4 (OR vA:1 (OR vB:1 _A:1):1):1
+            4 (REPLICATE (SEL@A vA:a)*:1 cA:a):b
+            3 (AND (EQ cA:a _A:a):1 (EQ '0:b _B:b)*:1):1
+            3 (AND (NOT _A:1)*:1 (SEL@A _B:a):1)*:1
+            3 (AND (NOT _A:1)*:1 (SEL@A _B:a):1):1
+            3 (AND (NOT _A:1):1 (AND _B:1 _C:1)*:1):1
+            3 (AND (NOT _A:1):1 vA:1)*:1
+            3 (AND (NOT vA:1)*:1 (SEL@A vB:a):1):1
+            3 (AND cA:a (SEL@A vA:b):a):a
+            3 (AND vA:1 (AND _A:1 _B:1):1):1
+            3 (ARRAYSEL vA:(w64)u[31:1] (SUB vB:a cA:a)*:a):b
+            3 (CONCAT '0:1 (CONCAT vA:1 _A:a):b):c
+            3 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:a _D:b):c):d
+            3 (CONCAT (CONCAT cA:a _A:b)*:c (CONCAT '0:b _B:d):e):f
+            3 (CONCAT (CONCAT cA:a _A:b)*:c cB:d)*:e
+            3 (CONCAT (REPLICATE _A:1 cA:a):a (SEL@0 vA:b):a):b
+            3 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:1 _B:b):c):d
+            3 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c _A:d):e):f
+            3 (CONCAT (SEL@A vA:a)*:b (CONCAT cA:c _A:d):e):f
+            3 (CONCAT vA:1 (CONCAT vB:1 vC:1):a):b
+            3 (CONCAT vA:a (CONCAT vB:a _A:b):c):d
+            3 (COND (AND _A:1 _B:1)*:1 cA:a (COND _C:1 cB:a _D:a):a):a
+            3 (COND (AND vA:1 _A:1)*:1 vB:a (ARRAYSEL vC:(w64)u[6:3] cA:b)*:a):a
+            3 (COND (EQ '0:a vA:a):1 '0:b (CONDBOUND _A:1 _B:b '0:b):b):b
+            3 (COND (NEQ '0:a _A:a)*:1 (CONCAT cA:b _B:c):d cB:d):d
+            3 (CONDBOUND (GTE cA:a _A:a):1 (ARRAYSEL vA:(w64)u[31:1] _A:a):b '0:b):b
+            3 (EQ cA:a (AND cB:a _A:a):a):1
+            3 (EQ cA:a (SEL@0 vA:b)*:a)*:1
+            3 (GTE cA:a (SUB vA:a cB:a)*:a):1
+            3 (NEQ '0:a (ARRAYSEL vA:(w64)u[6:3] cA:b)*:a):1
+            3 (NOT (SEL@A vA:a)*:1):1
+            3 (OR (AND _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1):1
+            3 (OR (AND _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1
+            3 (OR (EQ cA:a vA:a):1 (EQ cB:a vA:a):1):1
+            3 (OR vA:1 (AND vB:1 _A:1):1):1
+            3 (REPLICATE (SEL@A vA:a):1 cA:b):b
+            2 (AND (AND _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1):1
+            2 (AND (AND _A:1 vA:1)*:1 (AND _B:1 _C:1):1)*:1
+            2 (AND (EQ cA:a _A:a)*:1 (AND _B:1 _C:1):1)*:1
+            2 (AND (EQ cA:a _A:a)*:1 (EQ '0:b _B:b)*:1):1
+            2 (AND (EQ cA:a _A:a):1 (AND _B:1 _C:1)*:1):1
+            2 (AND (NOT _A:1):1 (OR _B:1 _A:1)*:1)*:1
+            2 (AND (NOT vA:1)*:1 vB:1):1
+            2 (AND (NOT vA:1):1 (NOT vB:1):1):1
+            2 (AND (NOT vA:1):1 (OR _A:1 _B:1)*:1):1
+            2 (AND (NOT vA:1):1 (SEL@0 vB:a):1):1
+            2 (AND (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1):1
+            2 (AND (REPLICATE _A:1 cA:a):b (SEL@0 vA:c)*:b)*:b
+            2 (AND (SEL@A vA:a)*:1 (AND _A:1 _B:1)*:1)*:1
+            2 (AND vA:1 (AND _A:1 vB:1)*:1):1
+            2 (AND vA:1 (EQ cA:a _A:a):1)*:1
+            2 (AND vA:1 (EQ cA:a _A:a):1):1
+            2 (AND vA:1 (SEL@A vB:a):1)*:1
+            2 (CONCAT '0:1 (SEL@0 vA:a)*:b):a
+            2 (CONCAT '0:1 (SEL@0 vA:a):b):a
+            2 (CONCAT '0:A (SEL@0 vA:a)*:b):B
+            2 (CONCAT '0:a (CONCAT _A:a _B:b):c):d
+            2 (CONCAT '0:a (CONCAT _A:b '0:b):A):B
+            2 (CONCAT '0:a (CONCAT _A:b _B:c):d)*:e
+            2 (CONCAT '0:a (CONCAT _A:b cA:c):d):e
+            2 (CONCAT '0:a (CONCAT vA:1 _A:a):b):c
+            2 (CONCAT '0:a (NOT _A:1)*:1):b
+            2 (CONCAT '1:1 (CONCAT _A:1 cA:A):B):C
+            2 (CONCAT '1:a (CONCAT _A:b cA:c)*:d):e
+            2 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT _B:1 _C:d):e):f
+            2 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT cA:d _B:c):e):f
+            2 (CONCAT (CONCAT _A:a _B:a)*:b (CONCAT _C:c _D:d):e):f
+            2 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT '0:d _C:e):f):g
+            2 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:b _D:d):e):f
+            2 (CONCAT (CONCAT cA:a _A:b)*:c (CONCAT '1:b _B:d):e):f
+            2 (CONCAT (CONCAT cA:a _A:b)*:c cB:d):e
+            2 (CONCAT (COND _A:1 _B:a _C:a):a '0:a):A
+            2 (CONCAT (EQ '1:a vA:a)*:1 (CONCAT '0:b _A:c):d):e
+            2 (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d
+            2 (CONCAT (SEL@0 vA:a):b (SEL@A vB:a):b):a
+            2 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:b '0:c):d):e
+            2 (CONCAT (SEL@A vA:a):1 (CONCAT _A:b _B:c):d):e
+            2 (CONCAT (SEL@A vA:a):b '0:c):a
+            2 (CONCAT (SEL@A vA:a):b '0:c):d
+            2 (CONCAT (SEL@A vA:a):b cA:c):a
+            2 (CONCAT (XOR _A:1 vA:1):1 (SEL@0 vB:a):b)*:a
+            2 (CONCAT cA:a (SEL@A vA:b)*:c)*:d
+            2 (CONCAT vA:1 (CONCAT '0:a _A:b):c):d
+            2 (CONCAT vA:a (CONCAT '0:b _A:c):d):e
+            2 (CONCAT vA:a (SEL@0 vB:A):b):c
+            2 (COND (NEQ '0:a _A:a)*:1 (CONCAT '1:1 _B:b):c cA:c):c
+            2 (COND (SEL@A vA:a):1 (COND _A:1 vB:b vC:b):b (COND _A:1 vD:b vE:b):b):b
+            2 (COND vA:1 '0:a (SEL@A vB:b):a)*:a
+            2 (EQ '1:a (SEL@A vA:b)*:a):1
+            2 (EQ (SEL@A vA:a)*:b vB:b):1
+            2 (EQ cA:a (CONCAT _A:b _B:c)*:a)*:1
+            2 (NEQ '0:a (SEL@A vA:b)*:a)*:1
+            2 (NEQ '0:a (SEL@A vA:b)*:a):1
+            2 (NEQ cA:a (SEL@A vA:b)*:a):1
+            2 (NOT (AND _A:a _B:a)*:a):a
+            2 (NOT (OR _A:1 _B:1):1):1
+            2 (NOT (OR _A:1 vA:1)*:1)*:1
+            2 (NOT (SEL@A vA:a)*:1)*:1
+            2 (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1)*:1):1
+            2 (OR (EQ cA:a vA:a)*:1 (EQ cB:a vA:a)*:1):1
+            2 (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1
+            2 (OR vA:1 (OR _A:1 _B:1)*:1):1
+            2 (OR vA:1 (REDOR vB:a)*:1):1
+            2 (REDOR (SEL@A vA:A):a):1
+            2 (REPLICATE (SEL@A vA:a)*:1 cA:b):c
+            2 (XOR (SEL@A vA:a):1 vB:1):1
+            1 (ADD '0:a (ARRAYSEL vA:(w64)u[6:0] cA:b):a)*:a
+            1 (ADD (ADD vA:A vB:A):A (ADD vC:A vD:A):A):A
+            1 (ADD (ARRAYSEL vA:(w64)u[6:0] '0:a):b (CONCAT '0:c _A:1):b)*:b
+            1 (ADD (CONCAT '0:1 _A:a):A (CONCAT '0:a vA:1):A):A
+            1 (ADD (CONCAT '0:1 vA:a):A (ADD _A:A _B:A):A):A
+            1 (ADD (COND vA:1 _A:a vB:a)*:a (CONCAT '0:b vA:1):a):a
+            1 (ADD cA:a (NOT vA:a):a):a
+            1 (ADD cA:a (SEL@A vA:b)*:a)*:a
+            1 (ADD cA:a (SEL@A vA:b)*:a):a
+            1 (ADD vA:a (ADD _A:a _B:a):a)*:a
+            1 (ADD vA:a (COND vB:1 cA:a cB:a):a):a
+            1 (AND (AND _A:1 _B:1)*:1 (AND _C:1 _D:1):1)*:1
+            1 (AND (AND _A:1 _B:1)*:1 (EQ cA:a _C:a):1)*:1
+            1 (AND (AND _A:1 _B:1)*:1 (OR _C:1 _D:1):1)*:1
+            1 (AND (AND _A:1 _B:1):1 (AND _C:1 _D:1)*:1)*:1
+            1 (AND (AND _A:1 vA:1)*:1 vB:1):1
+            1 (AND (AND _A:1 vA:1):1 (AND vB:1 _B:1):1):1
+            1 (AND (AND vA:1 _A:1)*:1 (AND _B:1 _C:1):1)*:1
+            1 (AND (AND vA:1 _A:1)*:1 (AND vB:1 _B:1)*:1):1
+            1 (AND (AND vA:1 _A:1):1 (AND _B:1 _C:1):1)*:1
+            1 (AND (AND vA:1 vB:1)*:1 (AND _A:1 _B:1):1)*:1
+            1 (AND (AND vA:a vB:a)*:a vC:a):a
+            1 (AND (COND vA:1 _A:1 _B:1)*:1 (AND _C:1 _D:1):1):1
+            1 (AND (EQ '0:a _A:a)*:1 (AND _B:1 _C:1):1)*:1
+            1 (AND (EQ '0:a _A:a)*:1 (EQ '0:a _B:a)*:1)*:1
+            1 (AND (EQ '0:a _A:a)*:1 (EQ '0:b _B:b):1):1
+            1 (AND (EQ '0:a _A:a)*:1 (EQ '1:b vA:b):1):1
+            1 (AND (EQ '0:a _A:a)*:1 (EQ cA:b _B:b):1):1
+            1 (AND (EQ '0:a _A:a)*:1 (SEL@A vA:b):1):1
+            1 (AND (EQ '0:a _A:a):1 (AND _B:1 _C:1):1):1
+            1 (AND (EQ '0:a _A:a):1 (EQ '0:a _B:a)*:1):1
+            1 (AND (EQ '0:a _A:a):1 (EQ '0:b _B:b)*:1):1
+            1 (AND (EQ '0:a _A:a):1 (EQ '0:b _B:b):1):1
+            1 (AND (EQ '0:a _A:a):1 (NEQ '0:a _B:a):1)*:1
+            1 (AND (EQ '0:a vA:a)*:1 (OR _A:1 _B:1)*:1):1
+            1 (AND (EQ '0:a vA:a):1 (AND _A:1 _B:1)*:1)*:1
+            1 (AND (EQ '0:a vA:a):1 (NEQ '0:a vB:a):1):1
+            1 (AND (EQ '1:a _A:a):1 (NEQ '1:a vA:a):1):1
+            1 (AND (EQ cA:a _A:a)*:1 (AND _B:1 _C:1)*:1):1
+            1 (AND (EQ cA:a _A:a)*:1 (AND _B:1 _C:1):1):1
+            1 (AND (EQ cA:a _A:a)*:1 (COND _B:1 _C:1 _D:1)*:1):1
+            1 (AND (EQ cA:a _A:a)*:1 (OR _B:1 _C:1):1):1
+            1 (AND (EQ cA:a _A:a)*:1 (SEL@A vA:b)*:1)*:1
+            1 (AND (EQ cA:a _A:a)*:1 (SEL@A vA:b)*:1):1
+            1 (AND (EQ cA:a _A:a)*:1 (SEL@A vA:b):1):1
+            1 (AND (EQ cA:a _A:a):1 (EQ '0:a _B:a):1):1
+            1 (AND (EQ cA:a _A:a):1 (EQ '0:a vA:a):1):1
+            1 (AND (EQ cA:a _A:a):1 (EQ '0:b _B:b)*:1)*:1
+            1 (AND (EQ cA:a _A:a):1 (EQ cB:b _B:b):1):1
+            1 (AND (EQ cA:a vA:a)*:1 vB:1):1
+            1 (AND (EQ cA:a vA:a):1 vB:1):1
+            1 (AND (NEQ '0:a _A:a)*:1 (EQ '0:a _B:a)*:1)*:1
+            1 (AND (NEQ '0:a _A:a)*:1 (NEQ '0:a _B:a):1)*:1
+            1 (AND (NEQ '1:a _A:a):1 (SEL@A vA:b)*:1):1
+            1 (AND (NEQ cA:a _A:a):1 (NEQ cB:a _A:a):1)*:1
+            1 (AND (NOT _A:1)*:1 (AND _B:1 vA:1):1)*:1
+            1 (AND (NOT _A:1)*:1 (OR vA:1 vB:1):1)*:1
+            1 (AND (NOT _A:1)*:1 (SEL@A _B:a)*:1):1
+            1 (AND (NOT _A:1)*:1 vA:1):1
+            1 (AND (NOT _A:1):1 (AND _B:1 _C:1)*:1)*:1
+            1 (AND (NOT _A:1):1 (AND _B:1 _C:1):1)*:1
+            1 (AND (NOT _A:1):1 (AND _B:1 _C:1):1):1
+            1 (AND (NOT _A:1):1 (EQ cA:a _B:a)*:1):1
+            1 (AND (NOT _A:1):1 (EQ cA:a _B:a):1):1
+            1 (AND (NOT _A:1):1 (OR vA:1 vB:1)*:1)*:1
+            1 (AND (NOT vA:1)*:1 (AND _A:1 _B:1)*:1):1
+            1 (AND (NOT vA:1)*:1 (AND _A:1 _B:1):1)*:1
+            1 (AND (NOT vA:1)*:1 (EQ '1:a vB:a)*:1):1
+            1 (AND (NOT vA:1)*:1 (NOT vB:1):1):1
+            1 (AND (NOT vA:1)*:1 (OR _A:1 _B:1)*:1):1
+            1 (AND (NOT vA:1)*:1 (SEL@0 vB:a)*:1):1
+            1 (AND (NOT vA:1):1 (AND _A:1 vB:1)*:1):1
+            1 (AND (NOT vA:1):1 (EQ '0:a vB:a):1):1
+            1 (AND (NOT vA:1):1 (OR vB:1 vC:1):1):1
+            1 (AND (NOT vA:1):1 (SEL@A vB:a):1)*:1
+            1 (AND (NOT vA:a):a (AND vB:a vC:a)*:a):a
+            1 (AND (OR _A:1 _B:1)*:1 (EQ '0:a _C:a)*:1):1
+            1 (AND (OR _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1):1
+            1 (AND (OR _A:1 _B:1):1 (AND _C:1 _D:1)*:1)*:1
+            1 (AND (OR _A:1 _B:1):1 (EQ cA:a _C:a)*:1)*:1
+            1 (AND (OR _A:1 _B:1):1 (NEQ '0:a vA:a):1)*:1
+            1 (AND (OR _A:1 _B:1):1 vA:1):1
+            1 (AND (OR _A:1 vA:1):1 (OR _B:1 _C:1)*:1):1
+            1 (AND (OR vA:1 _A:1):1 (OR _B:1 _C:1)*:1):1
+            1 (AND (REDAND _A:a)*:1 (AND _B:1 _C:1):1)*:1
+            1 (AND (REDAND _A:a)*:1 vA:1):1
+            1 (AND (REDOR _A:a):1 vA:1):1
+            1 (AND (REDOR vA:a):1 (AND vB:1 _A:1)*:1):1
+            1 (AND (SEL@0 vA:a):1 vB:1)*:1
+            1 (AND (SEL@A vA:a)*:1 (OR _A:1 _B:1):1):1
+            1 (AND (SEL@A vA:a)*:1 (SEL@A vB:a)*:1)*:1
+            1 (AND (SEL@A vA:a)*:1 (SEL@B vA:a)*:1)*:1
+            1 (AND (SEL@A vA:a)*:1 (SEL@B vA:a):1):1
+            1 (AND (SEL@A vA:a)*:1 (XOR vB:1 _A:1)*:1):1
+            1 (AND (SEL@A vA:a)*:1 vB:1)*:1
+            1 (AND (SEL@A vA:a):1 (AND _A:1 vB:1):1)*:1
+            1 (AND (SEL@A vA:a):1 (SEL@B vB:b):1):1
+            1 (AND (SEL@A vA:a):1 vB:1)*:1
+            1 (AND (SEL@A vA:a):1 vB:1):1
+            1 (AND cA:a (SEL@0 vA:b):a):a
+            1 (AND cA:a (SEL@A vA:b)*:a):a
+            1 (AND vA:1 (AND _A:1 _B:1)*:1)*:1
+            1 (AND vA:1 (AND vB:1 _A:1)*:1):1
+            1 (AND vA:1 (EQ '1:a vB:a)*:1)*:1
+            1 (AND vA:1 (MUX vB:a vC:b)*:1):1
+            1 (AND vA:1 (OR _A:1 _B:1)*:1):1
+            1 (AND vA:1 (OR _A:1 _B:1):1):1
+            1 (AND vA:1 (OR _A:1 vB:1):1):1
+            1 (AND vA:a (COND vB:1 _A:a vC:a)*:a):a
+            1 (CONCAT '0:1 (CONCAT _A:1 '0:1):a):b
+            1 (CONCAT '0:1 (CONCAT _A:1 '0:A):B):C
+            1 (CONCAT '0:1 (CONCAT _A:1 _B:a):b):c
+            1 (CONCAT '0:1 (CONCAT _A:a _B:1)*:b):A
+            1 (CONCAT '0:1 (CONCAT _A:a _B:b):c):d
+            1 (CONCAT '0:1 (CONCAT vA:1 '0:1)*:a):b
+            1 (CONCAT '0:1 (CONCAT vA:a _A:b):c):d
+            1 (CONCAT '0:1 (COND vA:1 _A:a vB:a)*:a):A
+            1 (CONCAT '0:a (AND _A:1 vA:1)*:1):b
+            1 (CONCAT '0:a (CONCAT _A:1 _B:b):c):d
+            1 (CONCAT '0:a (CONCAT _A:a _B:b):c)*:d
+            1 (CONCAT '0:a (CONCAT _A:b _B:c):d):e
+            1 (CONCAT '0:a (CONCAT vA:1 '0:1)*:b):c
+            1 (CONCAT '0:a (CONCAT vA:b _A:c):d):e
+            1 (CONCAT '0:a (OR _A:1 _B:1)*:1):b
+            1 (CONCAT '0:a (SEL@0 vA:b)*:a):b
+            1 (CONCAT '0:a (SEL@0 vA:b)*:c):d
+            1 (CONCAT '0:a (SEL@0 vA:b):c):d
+            1 (CONCAT '0:a (SEL@A vA:b)*:1)*:c
+            1 (CONCAT '0:a (SEL@A vA:b)*:a)*:c
+            1 (CONCAT '0:a (SEL@A vA:b)*:c)*:d
+            1 (CONCAT '0:a (SEL@A vA:b):c)*:d
+            1 (CONCAT '1:1 (CONCAT _A:a cA:b):c):d
+            1 (CONCAT (ADD cA:a _A:a)*:a '0:b):c
+            1 (CONCAT (ADD cA:a _A:a)*:a (SEL@0 vA:b):c):b
+            1 (CONCAT (AND _A:1 _B:1)*:1 '0:A):B
+            1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT '0:1 _C:a):b):c
+            1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:a '0:b):c):d
+            1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:a _D:1):b):c
+            1 (CONCAT (AND _A:1 _B:1)*:1 cA:A):B
+            1 (CONCAT (AND _A:1 _B:1):1 (CONCAT _C:1 _D:a):b):c
+            1 (CONCAT (AND _A:1 vA:1)*:1 (CONCAT _B:1 _C:a):b):c
+            1 (CONCAT (AND _A:1 vA:1)*:1 (CONCAT vA:1 cA:a):b):c
+            1 (CONCAT (AND _A:1 vA:1):1 (CONCAT _B:1 _C:a):b):c
+            1 (CONCAT (AND vA:1 _A:1)*:1 (AND vA:1 _B:1)*:1):a
+            1 (CONCAT (AND vA:1 _A:1)*:1 (CONCAT _B:1 _C:a):b):c
+            1 (CONCAT (AND vA:1 _A:1)*:1 (CONCAT vA:1 vB:1):a):b
+            1 (CONCAT (AND vA:1 vB:1)*:1 (CONCAT _A:1 _B:a):b):c
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT vC:1 _A:a):b):c
+            1 (CONCAT (CONCAT '0:a _A:1)*:b (CONCAT _B:1 _C:c):d):e
+            1 (CONCAT (CONCAT '0:a _A:1)*:b (CONCAT _B:c _C:c):b)*:d
+            1 (CONCAT (CONCAT '0:a _A:a)*:b (CONCAT _B:1 _C:c):d):e
+            1 (CONCAT (CONCAT '0:a _A:a)*:b (CONCAT _B:a '0:a)*:b):c
+            1 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT _B:a '0:b):c):d
+            1 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT _B:d '0:d)*:c)*:e
+            1 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT cA:b _B:c):d):e
+            1 (CONCAT (CONCAT _A:1 _B:a)*:b (CONCAT _C:a _D:c):d)*:e
+            1 (CONCAT (CONCAT _A:1 _B:a)*:b (CONCAT _C:a _D:c):d):e
+            1 (CONCAT (CONCAT _A:1 _B:a)*:b cA:c):d
+            1 (CONCAT (CONCAT _A:1 _B:a):b (CONCAT _C:1 _D:c):d):e
+            1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT '0:d _C:c):e):f
+            1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:b _D:d)*:e):f
+            1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:b cA:d):e):f
+            1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:d _D:e)*:f):g
+            1 (CONCAT (CONCAT _A:a _B:b)*:c cA:d)*:e
+            1 (CONCAT (CONCAT cA:a _A:b)*:c (CONCAT _B:c _C:d):e)*:f
+            1 (CONCAT (CONCAT cA:a _A:b)*:c (CONCAT cA:b _B:d):e):f
+            1 (CONCAT (CONCAT vA:1 _A:a)*:b (NOT _B:1):1):c
+            1 (CONCAT (CONCAT vA:1 _A:a):b (CONCAT '0:c _B:d):e):f
+            1 (CONCAT (COND _A:1 _B:a '0:a)*:a (CONCAT _C:1 _D:b):c):d
+            1 (CONCAT (COND vA:1 '0:a _A:a)*:a (CONCAT _B:1 _C:b):c):d
+            1 (CONCAT (COND vA:1 '0:a _A:a)*:a (CONCAT _B:b _C:c):d):e
+            1 (CONCAT (COND vA:1 '0:a _A:a):a '0:b):c
+            1 (CONCAT (COND vA:1 '0:a _A:a):a (CONCAT _B:1 _C:b):c):d
+            1 (CONCAT (COND vA:1 cA:a _A:a):a (CONCAT vB:1 _B:b):c):d
+            1 (CONCAT (EQ '0:a vA:a)*:1 (AND vB:1 _A:1)*:1):b
+            1 (CONCAT (EQ '0:a vA:a)*:1 (CONCAT _A:1 _B:1):b):c
+            1 (CONCAT (EQ vA:a vB:a)*:1 (LT _A:a _B:a)*:1):b
+            1 (CONCAT (NOT _A:1):1 cA:A):B
+            1 (CONCAT (NOT vA:1):1 vB:1):a
+            1 (CONCAT (OR _A:1 _B:1)*:1 (CONCAT '0:a _C:b):c):d
+            1 (CONCAT (OR _A:1 _B:1)*:1 (CONCAT _C:1 _D:1):a):b
+            1 (CONCAT (OR _A:1 _B:1)*:1 (CONCAT _C:1 _D:a):b):c
+            1 (CONCAT (OR _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1):a
+            1 (CONCAT (OR _A:1 vA:1)*:1 (CONCAT _B:a _C:b):c):d
+            1 (CONCAT (OR vA:1 _A:1):1 (CONCAT '0:1 _B:a):b):c
+            1 (CONCAT (OR vA:1 vB:1):1 (CONCAT _A:1 _B:a):b):c
+            1 (CONCAT (REPLICATE _A:1 cA:a)*:b (CONCAT _B:c _C:1):d)*:e
+            1 (CONCAT (REPLICATE _A:1 cA:a)*:b (CONCAT _B:c _C:d):e):f
+            1 (CONCAT (REPLICATE _A:1 cA:a):a (SEL@0 vA:b)*:a):b
+            1 (CONCAT (REPLICATE _A:1 cA:a):b (CONCAT _B:c _C:d):e)*:f
+            1 (CONCAT (REPLICATE _A:1 cA:a):b vA:c):A
+            1 (CONCAT (SEL@0 vA:a)*:1 (CONCAT _A:1 _B:b):c):d
+            1 (CONCAT (SEL@0 vA:a)*:b (SEL@A vA:a):b):c
+            1 (CONCAT (SEL@0 vA:a)*:b (SEL@A vA:a):c)*:d
+            1 (CONCAT (SEL@0 vA:a)*:b vB:b):a
+            1 (CONCAT (SEL@0 vA:a):b '0:c):d
+            1 (CONCAT (SEL@0 vA:a):b (NOT _A:1)*:1):a
+            1 (CONCAT (SEL@0 vA:a):b (SEL@A vB:a):1)*:a
+            1 (CONCAT (SEL@A _A:a):b '0:1):a
+            1 (CONCAT (SEL@A vA:a)*:1 '0:b)*:c
+            1 (CONCAT (SEL@A vA:a)*:1 '0:b):c
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:1 '0:b)*:c):d
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:1 '0:b):c):d
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:1 _B:b):c)*:d
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:b _B:1):c):d
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:b _B:c)*:d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (SEL@0 vA:a)*:1):b
+            1 (CONCAT (SEL@A vA:a)*:1 (SEL@B vA:a)*:b)*:c
+            1 (CONCAT (SEL@A vA:a)*:1 cA:b):c
+            1 (CONCAT (SEL@A vA:a)*:b '0:b)*:c
+            1 (CONCAT (SEL@A vA:a)*:b '0:c):d
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c _A:d):e)*:f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT _A:1 '0:c)*:b):d
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT _A:1 cA:c):d):e
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT _A:b _B:1):c)*:d
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT _A:b _B:c):d):e
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT _A:c _B:d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b cA:c):a
+            1 (CONCAT (SEL@A vA:a):1 '0:1):b
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT '0:b _A:c):d):e
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT _A:1 _B:b):c):d
+            1 (CONCAT (SEL@A vA:a):1 (SEL@0 vA:a):b):c
+            1 (CONCAT (SEL@A vA:a):b '0:1):a
+            1 (CONCAT (SEL@A vA:a):b (AND _A:1 _B:1):1):a
+            1 (CONCAT (SEL@A vA:a):b (CONCAT _A:b _B:c):d):e
+            1 (CONCAT (SEL@A vA:a):b (CONCAT _A:c '0:d):e):a
+            1 (CONCAT (SEL@A vA:a):b (CONCAT _A:c _B:b):d):e
+            1 (CONCAT (SEL@A vA:a):b (CONCAT _A:c _B:d):e):f
+            1 (CONCAT (SEL@A vA:a):b (REPLICATE _A:1 cA:a):c):d
+            1 (CONCAT (SEL@A vA:a):b cA:c):d
+            1 (CONCAT (XOR _A:1 _B:1)*:1 (AND vA:1 _C:1)*:1):a
+            1 (CONCAT cA:a (CONCAT _A:b cA:c)*:d):e
+            1 (CONCAT vA:1 (CONCAT '0:a vB:1):b):c
+            1 (CONCAT vA:1 (CONCAT _A:1 _B:a):b):c
+            1 (CONCAT vA:1 (CONCAT _A:a _B:b):c):d
+            1 (CONCAT vA:1 (CONCAT vB:1 _A:a):b)*:c
+            1 (CONCAT vA:1 (CONCAT vB:a _A:b):c):d
+            1 (CONCAT vA:1 (CONCAT vB:a vC:a):b):c
+            1 (CONCAT vA:a (CONCAT '0:a _A:b):c):d
+            1 (CONCAT vA:a (CONCAT vB:1 vC:1):a):b
+            1 (COND (AND _A:1 _B:1)*:1 (SEL@A vA:a)*:b '0:b)*:b
+            1 (COND (AND _A:1 _B:1)*:1 cA:a '0:a):a
+            1 (COND (AND vA:1 _A:1)*:1 vB:a (ADD '0:a _B:a)*:a):a
+            1 (COND (AND vA:1 _A:1)*:1 vB:a (ARRAYSEL vC:(w64)u[6:3] '0:b)*:a):a
+            1 (COND (EQ '0:a _A:a)*:1 (CONCAT cA:b _B:c):d (COND _C:1 _D:d _E:d):d):d
+            1 (COND (EQ '0:a _A:a):1 cA:b (CONCAT '1:1 _B:c):b):b
+            1 (COND (EQ '0:a _A:a):1 cA:b (CONCAT cB:c _B:d):b):b
+            1 (COND (EQ '0:a vA:a)*:1 (OR _A:1 _B:1)*:1 (EQ cA:a vA:a):1):1
+            1 (COND (EQ '1:a _A:a):1 '1:a vA:a):a
+            1 (COND (EQ '1:a vA:a)*:1 '1:b (SEL@A vB:c):b):b
+            1 (COND (EQ cA:a _A:a)*:1 (CONCAT cB:b _B:c):d (COND _C:1 _D:d _E:d):d):d
+            1 (COND (EQ cA:a _A:a):1 (CONCAT cB:b _B:c):d (CONCAT cB:b _C:c):d):d
+            1 (COND (EQ cA:a vA:a)*:1 (CONCAT '1:1 _A:A):B (CONCAT '0:1 _B:A):B):B
+            1 (COND (EQ cA:a vA:a)*:1 (CONCAT '1:1 _A:A):B (COND _B:1 _C:B _D:B):B)*:B
+            1 (COND (EQ cA:a vA:a)*:1 (NOT _A:b):b (AND _B:b _C:b)*:b):b
+            1 (COND (NEQ '0:a _A:a)*:1 (COND _B:1 cA:b _C:b):b cA:b):b
+            1 (COND (OR _A:1 _B:1)*:1 (AND _C:a vA:a):a '0:a):a
+            1 (COND (OR _A:1 _B:1):1 (NOT _C:a):a (AND _D:a _E:a)*:a):a
+            1 (COND (OR _A:1 vA:1)*:1 '0:a (OR _B:a _C:a)*:a):a
+            1 (COND (OR _A:1 vA:1)*:1 (AND _B:a _C:a):a '0:a):a
+            1 (COND (OR vA:1 vB:1)*:1 cA:a (COND _A:1 cB:a _B:a):a):a
+            1 (COND (OR vA:1 vB:1)*:1 cA:a (COND vC:1 cB:a _A:a):a):a
+            1 (COND (SEL@0 vA:a):1 (CONCAT _A:b cA:c):a (CONCAT _B:d '0:e):a):a
+            1 (COND (SEL@0 vA:a):1 vB:b vC:b):b
+            1 (COND (SEL@A vA:a)*:1 (EQ '0:b _A:b)*:1 (EQ '0:c _B:c):1)*:1
+            1 (COND (SEL@A vA:a)*:1 (EQ cA:b _A:b)*:1 (EQ cB:c _B:c):1)*:1
+            1 (COND (SEL@A vA:a):1 (CONCAT _A:b '0:c):a (CONCAT _B:b cA:c):a):a
+            1 (COND (SEL@A vA:a):1 vB:b (COND _A:1 _B:b _C:b):b):b
+            1 (COND (SEL@A vA:a):1 vB:b (COND _A:1 vC:b vD:b):b):b
+            1 (COND vA:1 '0:a (COND _A:1 cA:a _B:a):a):a
+            1 (COND vA:1 '0:a (COND vB:1 cA:a _A:a):a):a
+            1 (COND vA:1 (CONCAT '0:1 _A:a):b vB:b)*:b
+            1 (COND vA:1 (CONCAT _A:a _B:a):b vB:b)*:b
+            1 (COND vA:1 (CONCAT _A:a _B:a):b vB:b):b
+            1 (COND vA:1 (CONCAT _A:a vB:b):A (CONCAT vB:b '0:a):A)*:A
+            1 (COND vA:1 (CONCAT cA:a vB:b):c (COND vC:1 cB:c _A:c):c):c
+            1 (COND vA:1 (CONCAT vB:1 vC:a):b (CONCAT _A:1 _B:a):b):b
+            1 (COND vA:1 (COND _A:1 _B:a _C:a):a (CONCAT _D:b _E:c):a):a
+            1 (COND vA:1 (COND vB:1 _A:a vC:a)*:a (NOT _B:a):a)*:a
+            1 (COND vA:1 (NOT vB:a):a vB:a)*:a
+            1 (COND vA:1 (REDAND _A:a):1 (SEL@A vB:b)*:1)*:1
+            1 (COND vA:1 cA:a (COND vB:1 '0:a _A:a):a):a
+            1 (COND vA:1 cA:a (COND vB:1 _A:a _B:a):a):a
+            1 (COND vA:1 cA:a (COND vB:1 cB:a '0:a):a):a
+            1 (COND vA:1 cA:a (SEL@A vB:b)*:a):a
+            1 (COND vA:1 vB:a (CONCAT '0:1 _A:b):a):a
+            1 (EQ '0:1 (SEL@A vA:a)*:1):1
+            1 (EQ '0:a (CONCAT _A:1 _B:b)*:a):1
+            1 (EQ '0:a (SEL@0 vA:b)*:a):1
+            1 (EQ '0:a (SEL@0 vA:b):a)*:1
+            1 (EQ '0:a (SEL@A vA:b):a)*:1
+            1 (EQ '0:a (SEL@A vA:b):a):1
+            1 (EQ '1:a (SEL@0 vA:b)*:a):1
+            1 (EQ '1:a (SEL@A vA:b):a):1
+            1 (EQ cA:a (AND cB:a _A:a):a)*:1
+            1 (EQ cA:a (CONCAT _A:b _B:b):a)*:1
+            1 (EQ cA:a (SEL@0 vA:b)*:a):1
+            1 (EQ cA:a (SEL@0 vA:b):a):1
+            1 (EQ cA:a (SEL@A vA:b):a):1
+            1 (LT (CONCAT _A:1 _B:a)*:b (CONCAT _C:1 _D:a)*:b)*:1
+            1 (MUL (CONCAT '0:A _A:a):B (CONCAT '0:A _B:a):B):B
+            1 (NEQ '0:a (ARRAYSEL vA:(w64)u[6:3] '0:b)*:a):1
+            1 (NEQ '0:a (CONCAT '0:b _A:c)*:a):1
+            1 (NEQ '0:a (CONCAT _A:1 _B:b)*:a)*:1
+            1 (NEQ '0:a (SEL@A _A:b):a):1
+            1 (NEQ '0:a (SEL@A vA:b):a):1
+            1 (NEQ '1:a (SEL@0 vA:b):a):1
+            1 (NEQ '1:a (SEL@A vA:b):a):1
+            1 (NEQ cA:a (SEL@A vA:b):a):1
+            1 (NOT (AND _A:1 _B:1)*:1):1
+            1 (NOT (AND _A:1 _B:1):1):1
+            1 (NOT (AND _A:1 vA:1)*:1):1
+            1 (NOT (AND vA:1 _A:1)*:1):1
+            1 (NOT (COND vA:1 _A:a vB:a)*:a):a
+            1 (NOT (OR vA:1 vB:1)*:1):1
+            1 (NOT (OR vA:1 vB:1):1):1
+            1 (NOT (REDAND _A:a)*:1):1
+            1 (NOT (REDOR _A:a):1):1
+            1 (NOT (SEL@0 vA:a):1)*:1
+            1 (NOT (SEL@0 vA:a):1):1
+            1 (NOT (SEL@A _A:A)*:1)*:1
+            1 (NOT (SEL@A vA:A)*:1)*:1
+            1 (NOT (XOR vA:a vB:a):a):a
+            1 (OR (AND _A:1 _B:1)*:1 (AND _A:1 _C:1)*:1):1
+            1 (OR (AND _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1)*:1
+            1 (OR (AND _A:1 _B:1)*:1 (AND _C:1 vA:1):1)*:1
+            1 (OR (AND _A:1 _B:1)*:1 (AND vA:1 _B:1)*:1):1
+            1 (OR (AND _A:1 _B:1)*:1 (AND vA:1 _C:1)*:1):1
+            1 (OR (AND _A:1 _B:1)*:1 (EQ '0:a _C:a)*:1):1
+            1 (OR (AND _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1):1
+            1 (OR (AND _A:1 _B:1)*:1 (OR _C:1 _D:1):1):1
+            1 (OR (AND _A:1 _B:1)*:1 (OR vA:1 _C:1)*:1):1
+            1 (OR (AND _A:1 _B:1)*:1 (SEL@A vA:a)*:1):1
+            1 (OR (AND _A:1 _B:1)*:1 vA:1):1
+            1 (OR (AND _A:1 _B:1):1 (AND _C:1 _B:1):1)*:1
+            1 (OR (AND _A:1 _B:1):1 (OR _C:1 _D:1):1)*:1
+            1 (OR (AND _A:1 _B:1):1 vA:1):1
+            1 (OR (AND _A:1 vA:1)*:1 vB:1):1
+            1 (OR (AND _A:1 vA:1):1 (AND vB:1 vC:1):1):1
+            1 (OR (AND _A:1 vA:1):1 (OR _B:1 vB:1):1)*:1
+            1 (OR (AND _A:1 vA:1):1 vB:1):1
+            1 (OR (AND vA:1 _A:1)*:1 (AND vA:1 _B:1)*:1):1
+            1 (OR (AND vA:1 vB:1):1 (OR _A:1 _B:1)*:1):1
+            1 (OR (COND _A:1 _B:1 _C:1)*:1 (COND _A:1 _D:1 _E:1)*:1):1
+            1 (OR (COND _A:1 _B:a '0:a):a (COND _C:1 _D:a '0:a):a)*:a
+            1 (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1
+            1 (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1):1
+            1 (OR (EQ '0:a _A:a):1 (EQ cA:a _A:a):1):1
+            1 (OR (EQ '0:a vA:a):1 (AND _A:1 vB:1):1)*:1
+            1 (OR (EQ '0:a vA:a):1 (EQ cA:a vA:a)*:1):1
+            1 (OR (EQ '1:a vA:a)*:1 (SEL@0 vB:b):1):1
+            1 (OR (EQ _A:a vA:a):1 (EQ _B:a vA:a):1):1
+            1 (OR (EQ cA:a _A:a)*:1 (EQ cB:a _A:a)*:1)*:1
+            1 (OR (EQ cA:a _A:a)*:1 (EQ cB:a _A:a):1)*:1
+            1 (OR (EQ cA:a _A:a)*:1 (EQ cB:a _A:a):1):1
+            1 (OR (EQ cA:a _A:a)*:1 (EQ cB:b _B:b)*:1)*:1
+            1 (OR (EQ cA:a _A:a)*:1 (OR _B:1 _C:1)*:1):1
+            1 (OR (EQ cA:a _A:a)*:1 (OR _B:1 _C:1):1)*:1
+            1 (OR (EQ cA:a _A:a)*:1 (OR _B:1 _C:1):1):1
+            1 (OR (EQ cA:a _A:a):1 (EQ cB:a _A:a):1):1
+            1 (OR (EQ cA:a vA:a):1 (AND vB:1 _A:1)*:1):1
+            1 (OR (EQ cA:a vA:a):1 (OR _A:1 _B:1):1):1
+            1 (OR (NEQ '1:a vA:a):1 vB:1)*:1
+            1 (OR (NOT _A:1)*:1 (SEL@A _B:a)*:1):1
+            1 (OR (NOT _A:1):1 vA:1):1
+            1 (OR (NOT _A:a):a vA:a):a
+            1 (OR (NOT vA:1):1 vB:1):1
+            1 (OR (OR _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1)*:1
+            1 (OR (OR _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1):1
+            1 (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1):1
+            1 (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a):1):1
+            1 (OR (OR _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1
+            1 (OR (OR _A:1 _B:1)*:1 (OR vA:1 vB:1):1)*:1
+            1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1)*:1)*:1
+            1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1)*:1):1
+            1 (OR (OR _A:1 vA:1)*:1 (OR _B:1 vB:1)*:1)*:1
+            1 (OR (OR _A:1 vA:1)*:1 vB:1):1
+            1 (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1)*:1
+            1 (OR (OR vA:1 _A:1)*:1 vB:1)*:1
+            1 (OR (OR vA:1 _A:1):1 (OR _B:1 _C:1):1)*:1
+            1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 _A:1):1)*:1
+            1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 _A:1):1):1
+            1 (OR (OR vA:1 vB:1)*:1 vC:1)*:1
+            1 (OR (OR vA:1 vB:1):1 (OR vC:1 _A:1):1):1
+            1 (OR (OR vA:1 vB:1):1 (OR vC:1 vD:1):1)*:1
+            1 (OR (SEL@0 vA:a):1 vB:1)*:1
+            1 (OR (SEL@0 vA:a):1 vB:1):1
+            1 (OR (SEL@A vA:a)*:1 (AND _A:1 _B:1):1):1
+            1 (OR (SEL@A vA:a)*:1 (EQ cA:b _A:b)*:1):1
+            1 (OR (SEL@A vA:a)*:1 (OR _A:1 _B:1):1)*:1
+            1 (OR (SEL@A vA:a)*:1 (SEL@B vA:a)*:1):1
+            1 (OR (SEL@A vA:a)*:1 (SEL@B vA:a):1)*:1
+            1 (OR (SEL@A vA:a)*:1 vB:1)*:1
+            1 (OR (SEL@A vA:a):1 (SEL@B vA:a)*:1)*:1
+            1 (OR (SEL@A vA:a):1 vB:1)*:1
+            1 (OR vA:1 (AND _A:1 vB:1)*:1):1
+            1 (OR vA:1 (OR _A:1 _B:1):1):1
+            1 (OR vA:1 (OR _A:1 vB:1):1):1
+            1 (OR vA:1 (OR vB:1 vC:1)*:1):1
+            1 (OR vA:1 (OR vB:1 vC:1):1)*:1
+            1 (OR vA:1 (OR vB:1 vC:1):1):1
+            1 (OR vA:1 (SEL@A vB:a):1):1
+            1 (REDAND (OR _A:a vA:a):a)*:1
+            1 (REDAND (SEL@0 vA:a):b)*:1
+            1 (REDAND (SEL@A vA:a):b):1
+            1 (REDOR (AND vA:a vB:a)*:a):1
+            1 (REDOR (CONCAT vA:1 _A:a)*:b):1
+            1 (REDOR (OR _A:a _B:a)*:a):1
+            1 (REDOR (XOR vA:a _A:a):a):1
+            1 (REPLICATE (AND _A:1 vA:1)*:1 cA:a):b
+            1 (REPLICATE (AND _A:1 vA:1):1 cA:a):a
+            1 (REPLICATE (SEL@A vA:a)*:1 cA:a)*:b
+            1 (SEL@0 (SHIFTR _A:A _B:a)*:A):b
+            1 (SEL@0 (SUB _A:a cA:a):a):b
+            1 (SEL@A (ADD _A:A _B:A):A)*:1
+            1 (SEL@A (ADD vA:a _A:a)*:a)*:1
+            1 (SEL@A (CONCAT _A:a _B:b)*:c):d
+            1 (SEL@A (COND vA:1 vB:a vC:a)*:a):b
+            1 (SHIFTL (SEL@0 _A:a):b vA:c):b
+            1 (SHIFTL cA:a (SHIFTL cA:a vA:b):a):a
+            1 (SHIFTR (COND vA:1 _A:A _B:A)*:A (COND vA:1 _C:a _D:a)*:a)*:A
+            1 (SUB (SHIFTL cA:a _A:a):a cA:a):a
+            1 (XOR (AND vA:1 _A:1)*:1 (AND vA:1 _B:1)*:1)*:1
+            1 (XOR (SEL@A vA:a)*:1 (AND vB:1 _A:1)*:1):1
+            1 (XOR vA:1 (SEL@A vB:a):1)*:1
+            1 (XOR vA:a (CONCAT _A:1 _B:b):a):a
+
+DFG 'pre inline' patterns with depth 3
+           19 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 _A:a):b):c):d
+            7 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (EQ cB:c (SEL@B vA:b)*:c):1):1
+            6 (SEL@A (OR (COND _A:1 _B:a '0:a):a (COND _C:1 _D:a '0:a):a)*:a):1
+            5 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c cB:d)*:e):f
+            5 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ADD (ARRAYSEL vD:(w64)u[6:0] cB:c):b (CONCAT '0:d _A:1):b)*:b):b
+            4 (ADD (ARRAYSEL vA:(w64)u[6:0] cA:a):b (CONCAT '0:c (AND _A:1 _B:1)*:1):b)*:b
+            4 (CONCAT '0:a (CONCAT (SEL@A vA:b)*:c cA:d)*:e):f
+            4 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a _A:c)*:d (CONCAT cB:c _B:e):f):g):h
+            4 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT _A:d cC:e)*:f):g):h
+            4 (CONCAT cA:a (CONCAT (CONCAT cB:b _A:a)*:c cC:d)*:e):f
+            4 (CONCAT cA:a (CONCAT (CONCAT cB:b _A:c)*:d (CONCAT _B:d _C:e):f):g):h
+            3 (AND (NOT (OR _A:1 vA:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1)*:1
+            3 (AND (NOT (OR _A:1 vA:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1):1
+            3 (AND (NOT (SEL@A vA:a):1):1 (AND (NOT _A:1)*:1 (SEL@A _B:a):1)*:1):1
+            3 (AND (NOT (SEL@A vA:a):1):1 (NEQ '0:b (ARRAYSEL vB:(w64)u[6:3] cA:c)*:b):1):1
+            3 (CONCAT '0:a (CONCAT vA:1 (CONCAT vB:1 _A:b):c):d):e
+            3 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d cB:e)*:f
+            3 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 vD:1):a):b):c
+            3 (COND (AND (NOT _A:1)*:1 (SEL@A _B:a):1):1 cA:b (COND (AND _C:1 _D:1):1 cB:b (COND _E:1 cC:b _F:b):b):b):b
+            3 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ARRAYSEL vD:(w64)u[6:3] cB:c)*:b):b
+            3 (COND (EQ '0:a vA:a):1 '0:b (CONDBOUND (GTE cA:a _A:a):1 (ARRAYSEL vB:(w64)u[31:1] _A:a):b '0:b):b):b
+            3 (COND vA:1 cA:a (COND vB:1 cB:a (COND vC:1 cC:a _A:a):a):a):a
+            3 (CONDBOUND (GTE cA:a (SUB vA:a cB:a)*:a):1 (ARRAYSEL vB:(w64)u[31:1] (SUB vA:a cB:a)*:a):b '0:b):b
+            3 (EQ cA:a (AND cB:a (SEL@A vA:b):a):a):1
+            3 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (OR (EQ cB:a _A:a):1 (OR _B:1 _C:1):1):1):1
+            3 (OR vA:1 (AND vB:1 (EQ cA:a vC:a):1):1):1
+            2 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (EQ '0:c (SEL@B vA:b)*:c)*:1):1
+            2 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (AND (EQ '0:c _A:c)*:1 (EQ '0:c _B:c)*:1)*:1):1
+            2 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (EQ '0:c (SEL@B vA:b):c)*:1):1
+            2 (AND (NOT (OR _A:1 _B:1)*:1):1 (OR (AND _C:1 _D:1)*:1 (OR _A:1 _B:1)*:1)*:1)*:1
+            2 (AND (REPLICATE (SEL@A vA:a)*:1 cA:b):c (SEL@0 vB:a)*:c)*:c
+            2 (AND (SEL@A vA:a)*:1 (AND (OR _A:1 _B:1):1 (NEQ '0:b vB:b):1)*:1)*:1
+            2 (AND vA:1 (AND (EQ cA:a _A:a):1 (EQ '0:b _B:b)*:1):1)*:1
+            2 (AND vA:1 (AND (NOT vB:1):1 vC:1)*:1):1
+            2 (CONCAT '0:a (AND (AND _A:1 vA:1)*:1 (AND _B:1 _C:1):1)*:1):b
+            2 (CONCAT '0:a (CONCAT (COND _A:1 _B:b _C:b):b '0:b):A):B
+            2 (CONCAT '1:1 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT _B:1 _C:d):e):f):g
+            2 (CONCAT '1:1 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT cA:d _B:c):e):f):g
+            2 (CONCAT '1:1 (CONCAT (CONCAT _A:a _B:a)*:b (CONCAT _C:c _D:d):e):f):g
+            2 (CONCAT '1:1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT '0:d _C:e):f):g):h
+            2 (CONCAT '1:1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:b _D:d):e):f):g
+            2 (CONCAT '1:a (CONCAT (CONCAT cA:b _A:a)*:c cB:d)*:e):f
+            2 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:b):c):d):e
+            2 (CONCAT (CONCAT (REPLICATE _A:1 cA:a)*:b (CONCAT _B:c _C:1):d)*:e (CONCAT '0:f (CONCAT _D:f _E:g):h):i):a
+            2 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT '0:c (CONCAT _A:d cB:e)*:f):g):h
+            2 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT '1:c (CONCAT _A:d cB:e)*:f):g):h
+            2 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d cB:e):f
+            2 (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (SEL@B vA:a)*:c)*:d
+            2 (CONCAT (REPLICATE (SEL@A vA:a):1 cA:b):b (SEL@0 vA:a):b):a
+            2 (CONCAT (SEL@A vA:a)*:1 (CONCAT (CONCAT cA:b _A:c)*:d (CONCAT _B:d _C:e):f):g):h
+            2 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:b (CONCAT cA:c _A:d):e):f):g
+            2 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c (CONCAT _A:b cA:d)*:e):f):g
+            2 (CONCAT (XOR (SEL@A vA:a):1 vB:1):1 (SEL@0 vA:a):b)*:a
+            2 (CONCAT cA:a (CONCAT (CONCAT _A:1 _B:b)*:c (CONCAT _C:b _D:d):e)*:f):g
+            2 (CONCAT cA:a (CONCAT (CONCAT cB:b _A:c)*:d (CONCAT _B:d _C:e):f)*:g):h
+            2 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c cB:d):e):f
+            2 (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:1 _A:a):b):c):d
+            2 (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:1 _A:a):b):c):d
+            2 (CONCAT vA:a (CONCAT '0:b (CONCAT vB:1 _A:c):d):e):f
+            2 (COND (AND (NOT _A:1)*:1 (SEL@A _B:a):1)*:1 cA:b (COND (AND _C:1 _D:1)*:1 cB:b (COND _E:1 cC:b _F:b):b):b):b
+            2 (COND (AND (NOT _A:1):1 (AND _B:1 _C:1)*:1):1 cA:a (COND (AND _D:1 _E:1):1 cB:a (COND _F:1 cC:a _G:a):a):a):a
+            2 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT '1:1 (CONCAT _A:c _B:d):b):e cA:e):e
+            2 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT cA:c (CONCAT _A:a _B:d):e):f cB:f):f
+            2 (COND (SEL@A vA:a):1 (COND (SEL@0 vA:a)*:1 vB:b vC:b):b (COND (SEL@0 vA:a)*:1 vD:b vE:b):b):b
+            2 (EQ cA:a (CONCAT (SEL@0 vA:b)*:c (SEL@A vA:b):d)*:a)*:1
+            2 (NOT (AND (REPLICATE _A:1 cA:a):b (SEL@0 vA:c)*:b)*:b):b
+            2 (OR (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1
+            2 (OR vA:1 (OR vB:1 (OR vC:1 _A:1):1):1):1
+            1 (ADD (ARRAYSEL vA:(w64)u[6:0] '0:a):b (CONCAT '0:c (NOT _A:1)*:1):b)*:b
+            1 (ADD (ARRAYSEL vA:(w64)u[6:0] cA:a):b (CONCAT '0:c (AND _A:1 vB:1)*:1):b)*:b
+            1 (ADD (CONCAT '0:1 (COND vA:1 _A:a vB:a)*:a):A (CONCAT '0:a vA:1):A):A
+            1 (ADD (CONCAT '0:1 vA:a):A (ADD (CONCAT '0:1 _A:a):A (CONCAT '0:a vB:1):A):A):A
+            1 (ADD (COND vA:1 (NOT vB:a):a vB:a)*:a (CONCAT '0:b vA:1):a):a
+            1 (ADD vA:a (ADD (COND vB:1 _A:a vC:a)*:a (CONCAT '0:b vB:1):a):a)*:a
+            1 (AND (AND (AND _A:1 _B:1):1 (AND _C:1 _D:1)*:1)*:1 (EQ cA:a (AND cB:a _E:a):a)*:1):1
+            1 (AND (AND (EQ cA:a _A:a)*:1 (SEL@A vA:b)*:1):1 (AND (EQ '0:a _B:a):1 (NEQ '0:a _C:a):1)*:1)*:1
+            1 (AND (AND (NOT _A:1):1 (AND _B:1 _C:1):1)*:1 (EQ cA:a (AND cB:a _D:a):a)*:1):1
+            1 (AND (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (EQ cA:b (SEL@B vC:c)*:b):1)*:1
+            1 (AND (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1)*:1):1)*:1
+            1 (AND (AND (NOT vA:1):1 vB:1)*:1 vC:1):1
+            1 (AND (AND (REDAND _A:a)*:1 vA:1):1 (AND vB:1 (MUX vC:b vD:c)*:1):1):1
+            1 (AND (AND (SEL@0 vA:a):1 vB:1)*:1 (AND (NOT _A:1):1 (NEQ '0:b _B:b):1):1)*:1
+            1 (AND (AND (SEL@A vA:a)*:1 vB:1)*:1 (AND (NOT _A:1):1 (NEQ '0:b _B:b):1):1)*:1
+            1 (AND (AND (SEL@A vA:a):1 (AND _A:1 vB:1):1)*:1 (AND (NOT _B:1):1 (NEQ '0:b _C:b):1):1)*:1
+            1 (AND (AND vA:1 (AND _A:1 _B:1):1)*:1 (AND (NOT vB:1):1 (NOT vC:1):1):1)*:1
+            1 (AND (AND vA:1 (EQ '1:a vB:a)*:1)*:1 (AND vC:1 (AND _A:1 _B:1):1)*:1):1
+            1 (AND (AND vA:1 (EQ cA:a _A:a):1):1 (AND (EQ '0:b _B:b)*:1 (EQ '1:c vB:c):1):1)*:1
+            1 (AND (AND vA:1 vB:1)*:1 (AND (NOT _A:1):1 (NEQ '0:a _B:a):1):1)*:1
+            1 (AND (COND vA:1 (REDAND _A:a):1 (SEL@A vB:b)*:1)*:1 (AND (NOT _B:1):1 (AND _C:1 _D:1):1):1):1
+            1 (AND (EQ '0:a (SEL@0 vA:b)*:a):1 (EQ '0:c (SEL@A vA:b)*:c):1):1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a)*:1 (AND (SEL@B vA:b)*:1 (SEL@C vA:b):1):1)*:1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a)*:1 (EQ '0:c (SEL@B vA:b)*:c):1):1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a)*:1 (EQ cA:c (SEL@B vA:b)*:c):1):1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a)*:1 (SEL@B vA:b):1):1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a):1 (AND (EQ '0:c _A:c):1 (EQ '0:d _B:d):1):1):1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a):1 (EQ '0:a (SEL@B vA:b)*:a)*:1):1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a):1 (EQ '0:c (SEL@B vA:b):c)*:1):1
+            1 (AND (EQ '0:a (SEL@A vA:b):a)*:1 (EQ '0:a (SEL@0 vA:b):a)*:1)*:1
+            1 (AND (EQ '0:a (SEL@A vA:b):a)*:1 (EQ '1:c vB:c):1):1
+            1 (AND (EQ '0:a (SEL@A vA:b):a):1 (NEQ '0:a (SEL@B vA:b)*:a):1)*:1
+            1 (AND (EQ '0:a vA:a)*:1 (OR (AND _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1):1
+            1 (AND (EQ '0:a vA:a):1 (AND (REDAND _A:a)*:1 (AND _B:1 _C:1):1)*:1)*:1
+            1 (AND (EQ '1:a (SEL@A vA:b)*:a):1 (NEQ '1:a vB:a):1):1
+            1 (AND (EQ cA:a (AND cB:a _A:a):a):1 (EQ '0:a (SEL@A vA:b)*:a):1):1
+            1 (AND (EQ cA:a (CONCAT _A:b _B:c)*:a)*:1 (AND (EQ '0:a _C:a):1 (NEQ '0:a _D:a):1)*:1):1
+            1 (AND (EQ cA:a (CONCAT _A:b _B:c)*:a)*:1 (SEL@A vA:d)*:1):1
+            1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ '0:c _A:c)*:1 (EQ cB:a _B:a):1):1)*:1
+            1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ cB:c _A:c):1 (EQ '0:c _B:c):1):1):1
+            1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (OR _A:1 _B:1)*:1 (EQ cB:a _C:a)*:1):1)*:1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (COND (SEL@B vA:b)*:1 (EQ '0:c _A:c)*:1 (EQ '0:d _B:d):1)*:1):1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (COND _A:1 _B:1 _C:1)*:1 (COND _A:1 _D:1 _E:1)*:1):1):1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (SEL@B vA:b)*:1)*:1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (SEL@B vA:b):1):1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (EQ '0:a vB:a):1):1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (EQ '0:c (SEL@0 vA:b):c)*:1)*:1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (EQ '0:c (SEL@0 vA:b):c)*:1):1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (EQ cB:c (SEL@B vA:b)*:c):1):1
+            1 (AND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (EQ '0:a (SEL@B vA:b)*:a)*:1)*:1
+            1 (AND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (NEQ '0:a (SEL@B vA:b)*:a):1)*:1
+            1 (AND (NEQ '1:a (SEL@A vA:b):a):1 (SEL@B vA:b)*:1):1
+            1 (AND (NEQ cA:a (SEL@A vA:b)*:a):1 (NEQ cB:a (SEL@A vA:b)*:a):1)*:1
+            1 (AND (NOT (AND _A:1 _B:1):1):1 (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1)*:1
+            1 (AND (NOT (AND vA:1 _A:1)*:1):1 vA:1):1
+            1 (AND (NOT (OR _A:1 _B:1)*:1):1 (OR vA:1 vB:1)*:1)*:1
+            1 (AND (NOT (OR _A:1 _B:1)*:1):1 vA:1)*:1
+            1 (AND (NOT (OR _A:1 _B:1)*:1):1 vA:1):1
+            1 (AND (NOT (OR _A:1 _B:1):1):1 (EQ cA:a (SEL@A vA:b)*:a)*:1):1
+            1 (AND (NOT (OR _A:1 _B:1):1):1 vA:1)*:1
+            1 (AND (NOT (OR _A:1 vA:1)*:1)*:1 (AND (REDOR _B:a):1 vB:1):1)*:1
+            1 (AND (NOT (OR _A:1 vA:1)*:1)*:1 (OR vB:1 vC:1):1)*:1
+            1 (AND (NOT (OR _A:1 vA:1)*:1)*:1 vB:1):1
+            1 (AND (NOT (OR vA:1 vB:1)*:1):1 vC:1):1
+            1 (AND (NOT (OR vA:1 vB:1):1):1 (AND (NOT vC:1):1 (NOT vD:1):1):1):1
+            1 (AND (NOT (SEL@A vA:a)*:1)*:1 (SEL@A (ADD vB:a _A:a)*:a)*:1):1
+            1 (AND (NOT (SEL@A vA:a)*:1):1 (AND (EQ cA:b _A:b)*:1 (AND _B:1 _C:1)*:1):1)*:1
+            1 (AND (NOT (SEL@A vA:a)*:1):1 vB:1):1
+            1 (AND (NOT (SEL@A vA:a):1):1 (EQ cA:b (AND cB:b _A:b):b):1):1
+            1 (AND (NOT (SEL@A vA:a):1):1 (NEQ '0:b (ARRAYSEL vB:(w64)u[6:3] '0:c)*:b):1):1
+            1 (AND (NOT (SEL@A vA:a):1):1 vB:1)*:1
+            1 (AND (NOT vA:1)*:1 (AND (EQ '0:a vB:a):1 (AND _A:1 _B:1)*:1)*:1):1
+            1 (AND (NOT vA:1)*:1 (AND (SEL@A vB:a):1 (SEL@B vC:b):1):1)*:1
+            1 (AND (NOT vA:1)*:1 (OR (AND _A:1 _B:1)*:1 (AND _C:1 vB:1):1)*:1):1
+            1 (AND (NOT vA:1):1 (AND (NOT vB:1):1 vC:1)*:1):1
+            1 (AND (NOT vA:1):1 (OR (AND _A:1 _B:1):1 (OR _C:1 _D:1):1)*:1):1
+            1 (AND (NOT vA:1):1 (OR (OR vB:1 _A:1):1 (OR _B:1 _C:1):1)*:1):1
+            1 (AND (OR (AND vA:1 vB:1):1 (OR _A:1 _B:1)*:1):1 vC:1):1
+            1 (AND (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1):1 (EQ cB:b (SEL@A vA:c)*:b)*:1)*:1
+            1 (AND (OR (EQ _A:a vA:a):1 (EQ _B:a vA:a):1):1 (NEQ '0:a vA:a):1)*:1
+            1 (AND (OR (EQ cA:a _A:a)*:1 (EQ cB:a _A:a):1)*:1 (EQ cC:b (AND cD:b _B:b):b)*:1):1
+            1 (AND (OR (OR _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1)*:1 (OR (OR _E:1 _F:1)*:1 (EQ cA:a _G:a)*:1)*:1):1
+            1 (AND (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ '0:b (SEL@A vA:c)*:b)*:1):1
+            1 (AND (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ cB:b (SEL@A vA:c)*:b)*:1):1
+            1 (AND (OR (SEL@0 vA:a):1 vB:1):1 (OR (OR vC:1 vD:1)*:1 (OR vE:1 _A:1):1)*:1):1
+            1 (AND (OR (SEL@A vA:a)*:1 (EQ cA:b _A:b)*:1):1 (AND (OR _B:1 _C:1):1 (NEQ '0:c vB:c):1)*:1)*:1
+            1 (AND (OR vA:1 (REDOR vB:a)*:1):1 (OR (AND _A:1 _B:1):1 (OR _C:1 _D:1):1)*:1):1
+            1 (AND (REDAND (OR _A:a vA:a):a)*:1 vB:1):1
+            1 (AND (REDAND (SEL@0 vA:a):b)*:1 (AND (COND vB:1 _A:1 _B:1)*:1 (AND _C:1 _D:1):1):1)*:1
+            1 (AND (REDOR (OR _A:a _B:a)*:a):1 vA:1):1
+            1 (AND (REDOR vA:a):1 (AND vB:1 (AND _A:1 _B:1):1)*:1):1
+            1 (AND (SEL@A vA:a)*:1 (OR (NOT _A:1)*:1 (SEL@A _B:a)*:1):1):1
+            1 (AND (SEL@A vA:a)*:1 (XOR vB:1 (SEL@B vA:a):1)*:1):1
+            1 (AND (SEL@A vA:a):1 (AND (NOT _A:1):1 vB:1):1)*:1
+            1 (AND vA:1 (AND (EQ '0:a _A:a):1 (EQ '0:b _B:b)*:1):1)*:1
+            1 (AND vA:1 (AND (NOT _A:1):1 (EQ cA:a _B:a):1):1)*:1
+            1 (AND vA:1 (AND (NOT vB:1)*:1 (EQ '1:a vC:a)*:1):1):1
+            1 (AND vA:1 (AND (NOT vB:1)*:1 (NOT vC:1):1):1)*:1
+            1 (AND vA:1 (AND (NOT vB:1):1 (EQ '0:a vC:a):1):1)*:1
+            1 (AND vA:1 (AND (NOT vB:1):1 (OR _A:1 _B:1)*:1):1):1
+            1 (AND vA:1 (AND (OR _A:1 _B:1):1 (NEQ '0:a vB:a):1)*:1)*:1
+            1 (AND vA:1 (AND (REDOR vB:a):1 (AND vC:1 _A:1)*:1):1):1
+            1 (AND vA:1 (AND vB:1 (AND _A:1 _B:1):1)*:1):1
+            1 (AND vA:1 (EQ cA:a (AND cB:a _A:a):a):1)*:1
+            1 (AND vA:1 (EQ cA:a (SEL@0 vB:b):a):1):1
+            1 (AND vA:1 (EQ cA:a (SEL@A vB:b)*:a):1):1
+            1 (AND vA:1 (EQ cA:a (SEL@A vB:b):a):1)*:1
+            1 (AND vA:1 (OR (AND _A:1 _B:1)*:1 vB:1):1):1
+            1 (AND vA:1 (OR (AND _A:1 _B:1):1 (OR _C:1 _D:1):1)*:1):1
+            1 (AND vA:1 (OR (EQ cA:a vB:a):1 (OR _A:1 _B:1):1):1):1
+            1 (AND vA:a (COND vB:1 (NOT vC:a):a vC:a)*:a):a
+            1 (CONCAT '0:1 (CONCAT (AND _A:1 _B:1)*:1 '0:A):B):C
+            1 (CONCAT '0:1 (CONCAT (CONCAT _A:1 _B:a):b (CONCAT _C:1 _D:c):d):e):f
+            1 (CONCAT '0:1 (CONCAT (OR vA:1 _A:1):1 (CONCAT '0:1 _B:a):b):c):d
+            1 (CONCAT '0:1 (CONCAT (SEL@0 vA:a):b (SEL@A vB:a):1)*:a):A
+            1 (CONCAT '0:1 (CONCAT (SEL@A vA:a):1 '0:1):b):c
+            1 (CONCAT '0:1 (CONCAT vA:1 (CONCAT '0:1 _A:a):b):c):d
+            1 (CONCAT '0:1 (CONCAT vA:1 (CONCAT '0:a _A:b):c):d):e
+            1 (CONCAT '0:1 (CONCAT vA:1 (CONCAT vB:1 _A:a):b):c):d
+            1 (CONCAT '0:1 (CONCAT vA:a (CONCAT vB:a _A:b):c):d):e
+            1 (CONCAT '0:1 (COND vA:1 (NOT vB:a):a vB:a)*:a):A
+            1 (CONCAT '0:a (AND (AND _A:1 _B:1)*:1 (AND _C:1 _D:1):1)*:1):b
+            1 (CONCAT '0:a (AND (AND vA:1 vB:1)*:1 (AND _A:1 _B:1):1)*:1):b
+            1 (CONCAT '0:a (AND (NOT _A:1):1 vA:1)*:1):b
+            1 (CONCAT '0:a (CONCAT (CONCAT _A:b _B:a)*:c cA:d)*:e):f
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b _A:a)*:c cB:d)*:e):f
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b _A:a)*:c cB:d):e):f
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b _A:c)*:a (CONCAT '0:c _B:d):e):f):g
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b _A:c)*:a (CONCAT cA:c _B:d):e):f):g
+            1 (CONCAT '0:a (CONCAT (CONCAT vA:1 _A:b):c (CONCAT '0:d _B:e):f):g):h
+            1 (CONCAT '0:a (CONCAT (OR vA:1 vB:1):1 (CONCAT _A:1 _B:b):c):d):e
+            1 (CONCAT '0:a (CONCAT (SEL@A vA:b)*:a (CONCAT _A:1 _B:c):d):e)*:f
+            1 (CONCAT '0:a (CONCAT (SEL@A vA:b)*:c cA:d):e):f
+            1 (CONCAT '0:a (CONCAT (SEL@A vA:b):c (CONCAT _A:1 _B:d):e):f)*:g
+            1 (CONCAT '0:a (CONCAT (SEL@A vA:b):c (CONCAT _A:a _B:c):d):e)*:f
+            1 (CONCAT '0:a (CONCAT vA:1 (CONCAT '0:1 _A:b):a):c):d
+            1 (CONCAT '0:a (CONCAT vA:1 (CONCAT '0:1 _A:b):c):d):e
+            1 (CONCAT '0:a (CONCAT vA:1 (CONCAT vB:1 _A:b):a):c):d
+            1 (CONCAT '0:a (CONCAT vA:b (CONCAT '0:c _A:d):e):f):g
+            1 (CONCAT '0:a (NOT (SEL@0 vA:b):1)*:1):c
+            1 (CONCAT '0:a (NOT (SEL@A _A:A)*:1)*:1):b
+            1 (CONCAT '0:a (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1):1)*:1):b
+            1 (CONCAT '1:1 (CONCAT (AND _A:1 _B:1)*:1 cA:A):B):C
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a _A:1)*:b (CONCAT _B:1 _C:c):d):e):f
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a _A:a)*:b (CONCAT _B:1 _C:c):d):e):f
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT cA:b _B:c):d):e):f
+            1 (CONCAT '1:1 (CONCAT (CONCAT _A:1 _B:a)*:b cA:c):d):e
+            1 (CONCAT '1:1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT '0:d _C:c):e):f):g
+            1 (CONCAT '1:1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:b _D:d)*:e):f):g
+            1 (CONCAT '1:1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:b cA:d):e):f):g
+            1 (CONCAT '1:1 (CONCAT (CONCAT _A:a _B:b)*:c (CONCAT _C:d _D:e)*:f):g):h
+            1 (CONCAT '1:1 (CONCAT (NOT _A:1):1 cA:A):B):C
+            1 (CONCAT (ADD cA:a (SEL@A vA:b)*:a)*:a '0:c):b
+            1 (CONCAT (ADD cA:a (SEL@A vA:b)*:a)*:a (SEL@0 vA:b):c):b
+            1 (CONCAT (AND (AND _A:1 _B:1)*:1 (OR _C:1 _D:1):1)*:1 (CONCAT (COND vA:1 '0:a _E:a):a '0:b):c):d
+            1 (CONCAT (AND (AND _A:1 vA:1)*:1 vB:1):1 (CONCAT (AND vC:1 vD:1):1 (CONCAT _B:1 _C:a):b):c):d
+            1 (CONCAT (AND (NOT _A:1):1 (AND _B:1 _C:1)*:1)*:1 (CONCAT (AND _B:1 _D:1)*:1 (CONCAT _E:a _F:b):c):d):e
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT '0:1 (CONCAT _A:b _B:c):d):e):f
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:b _D:c):d):e):f
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (COND vA:1 '0:b _A:b)*:b (CONCAT _B:c _C:d):e):f):g
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (COND vA:1 '0:b _A:b):b (CONCAT _B:1 _C:c):d):e):f
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (SEL@B vC:b)*:c (CONCAT _A:d _B:e):f):g):h
+            1 (CONCAT (AND (NOT vA:1):1 (AND _A:1 vB:1)*:1):1 (CONCAT (AND _B:1 vA:1):1 (CONCAT _C:1 _D:a):b):c):d
+            1 (CONCAT (AND (SEL@0 vA:a):1 vB:1)*:1 (CONCAT vB:1 cA:b):c):a
+            1 (CONCAT (AND (SEL@A vA:a)*:1 (SEL@A vB:a)*:1)*:1 '0:A):B
+            1 (CONCAT (AND (SEL@A vA:a)*:1 (SEL@A vB:a)*:1)*:1 cA:A):B
+            1 (CONCAT (AND (SEL@A vA:a)*:1 (SEL@B vA:a)*:1)*:1 (CONCAT (SEL@C vA:a)*:b (SEL@D vA:a)*:1):c):d
+            1 (CONCAT (AND (SEL@A vA:a)*:1 vB:1)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:b):a):c):d
+            1 (CONCAT (AND (SEL@A vA:a):1 (AND _A:1 vB:1):1)*:1 (CONCAT (AND _B:1 vB:1)*:1 (CONCAT vB:1 cA:b):c):a):d
+            1 (CONCAT (AND vA:1 (AND _A:1 _B:1):1)*:1 (CONCAT vA:1 vB:1):a):b
+            1 (CONCAT (AND vA:1 (EQ cA:a _A:a):1)*:1 (AND vA:1 (AND _B:1 _C:1):1)*:1):b
+            1 (CONCAT (AND vA:1 (EQ cA:a _A:a):1)*:1 (CONCAT (AND vA:1 _B:1)*:1 (CONCAT vA:1 vB:1):b):c):d
+            1 (CONCAT (AND vA:1 vB:1)*:1 (CONCAT (AND _A:1 vB:1)*:1 (CONCAT _B:1 _C:a):b):c):d
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vA:1 vC:1):1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vB:1 vC:1):1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vA:1):1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vA:1):1 (CONCAT vD:1 _A:a):b):c):d
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vB:1)*:1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vB:1):1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT vC:1 (CONCAT vD:1 _A:a):b):c):d
+            1 (CONCAT (CONCAT '0:a (CONCAT _A:a _B:b):c)*:d (CONCAT cA:e (CONCAT _C:f cB:g)*:d):h):i
+            1 (CONCAT (CONCAT '0:a (CONCAT _A:b _B:c):d)*:e (CONCAT cA:d (CONCAT _C:f cB:g)*:e):h):i
+            1 (CONCAT (CONCAT '0:a (CONCAT _A:b _B:c):d)*:e (CONCAT cA:f (CONCAT _C:g cB:h):e):i):j
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:1)*:c (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:a _B:d):e):f):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:1)*:c (CONCAT (SEL@B vA:b)*:d (CONCAT _A:1 '0:e)*:d):c)*:f
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:a)*:c (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:d _B:e):f):g):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:a)*:c (CONCAT (SEL@B vA:b)*:a '0:a)*:c):d
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:c)*:d (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:e _B:f):g):h):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:c)*:d (CONCAT (SEL@B vA:b)*:e '0:e)*:d)*:f
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b):c)*:d (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:e _B:f):g):h):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b):c)*:d (CONCAT (SEL@B vA:b):a '0:c):d):e
+            1 (CONCAT (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:a '0:b):c):d (CONCAT (OR _D:1 _E:1)*:1 (CONCAT '0:e _F:c):f):g):h
+            1 (CONCAT (CONCAT (CONCAT '0:a _A:1)*:b (CONCAT _B:c _C:c):b)*:d (CONCAT (CONCAT cA:e _D:c)*:a (CONCAT cB:c _E:d):f):g):h
+            1 (CONCAT (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT _B:d '0:d)*:c)*:e (CONCAT (CONCAT cA:b _C:d)*:f (CONCAT cB:d _D:e):g):h):i
+            1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (CONCAT _B:c _C:d):e)*:f (CONCAT (SEL@A vA:a)*:g (CONCAT '0:b _D:f):h)*:i):a
+            1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT '0:e (CONCAT _B:c cB:b)*:d):f):a
+            1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (CONCAT cB:e _B:f)*:c (CONCAT '1:f _C:d):g):h):a
+            1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (SEL@B vA:a)*:c (CONCAT '0:e _B:d):f)*:g):a
+            1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (SEL@B vA:a)*:c (CONCAT '0:e _B:d):f):g):a
+            1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (SEL@B vA:a)*:c cB:e):f):a
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:1 _B:b):c)*:d cA:e):a
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:1 (SEL@B vA:a)*:b)*:c (CONCAT (CONCAT cA:d _A:e)*:b (CONCAT cB:e _B:f):g):h)*:i
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:1 (SEL@B vA:a)*:b)*:c (CONCAT (SEL@C vA:a)*:b (CONCAT cA:d _A:e):f):g):h
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:b (CONCAT _A:b _B:1):c)*:d cA:e)*:f
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT '0:c (CONCAT _A:d cB:e):f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a _A:c)*:d (CONCAT '0:c _B:e):f):g)*:h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a _A:c)*:d (CONCAT '0:c _B:e):f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a _A:c)*:d (CONCAT '1:c _B:e):f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cA:c (CONCAT _A:d cB:e)*:f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT _A:a _B:e):f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT _A:a cC:e)*:f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT _A:d cB:e)*:f):g):h
+            1 (CONCAT (CONCAT vA:1 (CONCAT vB:1 _A:a):b)*:c (NOT (REDOR _B:c):1):1):d
+            1 (CONCAT (CONCAT vA:1 (CONCAT vB:1 _A:a):b):c (CONCAT '0:d (CONCAT vC:1 _B:e):f):g):h
+            1 (CONCAT (COND (AND _A:1 _B:1)*:1 (SEL@A vA:a)*:b '0:b)*:b (CONCAT (AND _A:1 _C:1)*:1 (CONCAT _D:b _E:c):d):e):f
+            1 (CONCAT (COND (EQ cA:a vA:a)*:1 (NOT _A:b):b (AND _B:b _C:b)*:b):b '0:b):A
+            1 (CONCAT (COND (OR _A:1 _B:1):1 (NOT _C:a):a (AND _D:a _E:a)*:a):a '0:a):A
+            1 (CONCAT (COND vA:1 '0:a (SEL@A vB:b):a)*:a (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:c):d):e):f
+            1 (CONCAT (COND vA:1 '0:a (SEL@A vB:b):a)*:a (CONCAT (COND vA:1 '0:c _A:c)*:c (CONCAT _B:1 _C:d):e):f):g
+            1 (CONCAT (COND vA:1 '0:a (SEL@A vB:b):a):a '0:c):d
+            1 (CONCAT (COND vA:1 '0:a (SEL@A vB:b):a):a (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:c):d):e):f
+            1 (CONCAT (COND vA:1 cA:a (SEL@A vB:b)*:a):a (CONCAT vC:1 (CONCAT _A:c _B:d):e):f):g
+            1 (CONCAT (EQ '0:a vA:a)*:1 (AND vB:1 (SEL@A vC:a):1)*:1):b
+            1 (CONCAT (EQ '0:a vA:a)*:1 (CONCAT (XOR _A:1 _B:1)*:1 (AND vB:1 _C:1)*:1):b):c
+            1 (CONCAT (EQ '1:a vA:a)*:1 (CONCAT '0:b (CONCAT _A:c _B:d):e):f):g
+            1 (CONCAT (EQ '1:a vA:a)*:1 (CONCAT '0:b (CONCAT vB:a _A:c):d):e):f
+            1 (CONCAT (EQ vA:a vB:a)*:1 (LT (CONCAT _A:1 _B:b)*:a (CONCAT _C:1 _D:b)*:a)*:1):c
+            1 (CONCAT (NOT (AND _A:1 _B:1)*:1):1 cA:A):B
+            1 (CONCAT (OR (AND _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1)*:1 (CONCAT '0:a (CONCAT vA:1 _E:a):b):c):d
+            1 (CONCAT (OR (AND _A:1 _B:1):1 (AND _C:1 _B:1):1)*:1 (CONCAT (OR _D:1 _E:1)*:1 (CONCAT _F:1 _G:1):a):b):c
+            1 (CONCAT (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1):1)*:1 (CONCAT (OR _E:1 _F:1)*:1 (OR _G:1 _H:1)*:1):a):b
+            1 (CONCAT (OR (OR _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1 (OR (EQ cA:a _E:a)*:1 (EQ cB:b _F:b)*:1)*:1):c
+            1 (CONCAT (OR (SEL@A vA:a)*:1 vB:1)*:1 (CONCAT (SEL@B vA:a):b (CONCAT _A:c _B:d):e):f):g
+            1 (CONCAT (OR vA:1 (SEL@A vB:a):1):1 (CONCAT '0:1 (CONCAT vC:1 _A:b):c):d):e
+            1 (CONCAT (OR vA:1 vB:1):1 (CONCAT (AND _A:1 _B:1):1 (CONCAT _C:1 _D:a):b):c):d
+            1 (CONCAT (REPLICATE (AND _A:1 vA:1)*:1 cA:a):b vB:c):A
+            1 (CONCAT (REPLICATE (AND _A:1 vA:1):1 cA:a):a (SEL@0 vB:b):a):b
+            1 (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a)*:b (CONCAT (SEL@B vA:a)*:c (CONCAT _A:1 _B:d):e):f):g
+            1 (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a)*:b (CONCAT (SEL@B vA:a)*:c (SEL@C vA:a)*:1):d)*:e
+            1 (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (CONCAT (SEL@B vA:a)*:c (CONCAT _A:1 _B:d):e):f)*:g
+            1 (CONCAT (REPLICATE (SEL@A vA:a):1 cA:b):b (SEL@0 vA:a)*:b):a
+            1 (CONCAT (SEL@0 vA:a)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:b _D:1):c):d):e
+            1 (CONCAT (SEL@0 vA:a):b (NOT (SEL@A vB:A)*:1)*:1):a
+            1 (CONCAT (SEL@A (COND vA:1 vB:a vC:a)*:a):b '0:1):a
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:1 '0:b)*:c):d
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:1 '0:b):c):d
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:1 '0:b):c):d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:b '0:c):d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:b (CONCAT _A:b _B:1):c)*:d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:b (SEL@C vA:a)*:1):c):d
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):1 (CONCAT _A:1 _B:b):c):d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):1 (CONCAT _A:b _B:c):d):e)*:f
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):1 (CONCAT _A:b _B:c):d):e):f
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):b '0:c):d):e
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c (CONCAT _A:b cA:d)*:e):f)*:g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c (CONCAT _A:b cA:d):e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (AND _A:1 _B:1)*:1 (CONCAT '0:1 _C:c):d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 '0:c)*:b):d
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:1 _B:c):d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:b _B:c)*:d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:c '0:b):d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 cA:c):d):e
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:b (CONCAT '0:c _A:d):e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:b (SEL@C vA:a)*:1):c)*:d
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:c (CONCAT _A:1 _B:d):e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT cA:c (CONCAT _A:b cB:d)*:e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT cA:c (CONCAT _A:d cB:e)*:f):g):h
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT cA:c (CONCAT _A:d cB:e):f):g):h
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT '0:b (SEL@0 vA:a):c):d):e
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:1 _B:b):c):d):e
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT (SEL@B vA:a):b (CONCAT _A:1 _B:c):d):e):f
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT (SEL@B vA:a):b (REPLICATE _A:1 cA:a):c):d):e
+            1 (CONCAT (SEL@A vA:a):b (AND (NOT vB:1):1 (SEL@0 vA:a):1):1):a
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (COND vB:1 cA:b _A:b):b (CONCAT vC:1 _B:c):d):e):f
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@0 vA:a)*:1 (CONCAT _A:1 _B:b):c):d):e
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@0 vB:c):d '0:e):f):a
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:1 '0:b)*:c):d):e
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:1 _B:c):d):e):f
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a)*:1 (CONCAT _A:c '0:b):d):e):f
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a):c (CONCAT _A:1 _B:d):b):e):f
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a):c (CONCAT _A:c _B:d):e):f):g
+            1 (CONCAT (SEL@A vA:a):b (REPLICATE (SEL@B vA:a)*:1 cA:a):c):d
+            1 (CONCAT (XOR (AND vA:1 _A:1)*:1 (AND vA:1 _B:1)*:1)*:1 (AND vA:1 (SEL@A vB:a):1)*:1):b
+            1 (CONCAT cA:a (CONCAT (CONCAT _A:1 _B:b)*:c (CONCAT _C:b _D:d):e):f):g
+            1 (CONCAT cA:a (CONCAT (CONCAT _A:b _B:a)*:c cB:d)*:e):f
+            1 (CONCAT cA:a (CONCAT (CONCAT cB:b _A:a)*:c cA:d)*:e):f
+            1 (CONCAT cA:a (CONCAT (CONCAT cB:b _A:c)*:d cC:e):f):g
+            1 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c (CONCAT '0:a _A:d):e):f):g
+            1 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c (CONCAT _A:1 cB:d):e):f):g
+            1 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c (CONCAT _A:c _B:d):e):f):g
+            1 (CONCAT cA:a (CONCAT (SEL@A vA:b):c cB:d):e):f
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT _A:1 '0:1):a):b):c
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:1 '0:1)*:a):b):c
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:a _A:b):c):d):e
+            1 (CONCAT vA:1 (CONCAT '0:a (CONCAT vB:1 '0:1)*:b):c):d
+            1 (CONCAT vA:1 (CONCAT '0:a (CONCAT vB:1 _A:a):b):c):d
+            1 (CONCAT vA:1 (CONCAT (AND vB:1 vC:1):1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT vA:1 (CONCAT (SEL@A vB:a):b (CONCAT _A:1 _B:c):d):e):f
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:a _A:b):c):d):e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:a vC:1):b):c):d
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT _A:1 _B:a):b):c):d
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 _A:a):b):c)*:d
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:a _A:b):c):d):e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:a vD:a):b):c):d
+            1 (CONCAT vA:1 (CONCAT vB:a (CONCAT vC:a _A:b):c):d):e
+            1 (CONCAT vA:a (CONCAT '0:a (CONCAT vB:1 _A:b):c):d):e
+            1 (CONCAT vA:a (CONCAT vB:a (CONCAT '0:a _A:b):c):d):e
+            1 (CONCAT vA:a (CONCAT vB:a (CONCAT '0:b _A:c):d):e):f
+            1 (CONCAT vA:a (CONCAT vB:a (CONCAT vC:a _A:b):c):d):e
+            1 (COND (AND (NOT _A:1)*:1 (SEL@A _B:a):1)*:1 cA:b (COND (OR vA:1 vB:1)*:1 cB:b (COND _C:1 cC:b _D:b):b):b):b
+            1 (COND (AND (NOT _A:1):1 (AND _B:1 _C:1)*:1):1 cA:a (COND (AND _B:1 _D:1)*:1 cB:a (COND _E:1 cC:a _F:a):a):a):a
+            1 (COND (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (SEL@B vC:b)*:c '0:c)*:c
+            1 (COND (AND (REDAND _A:a)*:1 (AND _B:1 _C:1):1)*:1 cA:a '0:a):a
+            1 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ADD '0:b (ARRAYSEL vD:(w64)u[6:0] cB:c):b)*:b):b
+            1 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ADD (ARRAYSEL vD:(w64)u[6:0] '0:c):b (CONCAT '0:d _A:1):b)*:b):b
+            1 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ARRAYSEL vD:(w64)u[6:3] '0:c)*:b):b
+            1 (COND (EQ '0:a (CONCAT _A:1 _B:b)*:a):1 cA:c (CONCAT '1:1 (CONCAT _C:d _D:e):f):c):c
+            1 (COND (EQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT cA:c (CONCAT _A:d _B:e):f):g (COND (EQ cB:a _C:a)*:1 (CONCAT cC:c _D:f):g (COND _E:1 _F:g _G:g):g):g):g
+            1 (COND (EQ '0:a (SEL@A vA:b)*:a):1 cA:c (CONCAT cB:d (CONCAT _A:a cC:e):f):c):c
+            1 (COND (EQ '0:a vA:a)*:1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1)*:1)*:1 (EQ cA:a vA:a):1):1
+            1 (COND (EQ '1:a (SEL@A vA:b):a):1 '1:a vB:a):a
+            1 (COND (EQ cA:a (SEL@A vA:b)*:a)*:1 (CONCAT cB:c (CONCAT _A:d _B:e):f):g (COND (EQ cC:a _C:a):1 (CONCAT cB:c _D:f):g (CONCAT cB:c _E:f):g):g):g
+            1 (COND (EQ cA:a (SEL@A vA:b)*:a):1 (CONCAT cB:c (CONCAT _A:d _B:e):f):g (CONCAT cB:c (CONCAT _A:d _C:e):f):g):g
+            1 (COND (EQ cA:a vA:a)*:1 (CONCAT '1:1 (CONCAT _A:1 cB:A):B):C (CONCAT '0:1 (CONCAT _B:1 '0:A):B):C):C
+            1 (COND (EQ cA:a vA:a)*:1 (CONCAT '1:1 (CONCAT _A:1 cB:A):B):C (COND (EQ cC:a vA:a)*:1 (CONCAT '1:1 _B:B):C (CONCAT '0:1 _C:B):C):C)*:C
+            1 (COND (EQ cA:a vA:a)*:1 (NOT (AND _A:b _B:b)*:b):b (AND (REPLICATE _C:1 cB:c):b (SEL@0 vB:d)*:b)*:b):b
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT cA:c (CONCAT _A:d _B:e):f):g cB:g):g
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (COND (EQ '0:c _A:c):1 cA:d (CONCAT '1:1 _B:b):d):d cA:d):d
+            1 (COND (OR (EQ '0:a vA:a):1 (AND _A:1 vB:1):1)*:1 (AND (AND vC:b vD:b)*:b vE:b):b '0:b):b
+            1 (COND (OR (EQ cA:a vA:a)*:1 (EQ cB:a vA:a)*:1):1 (NOT (AND _A:b _B:b)*:b):b (AND (REPLICATE _C:1 cC:c):b (SEL@0 vB:d)*:b)*:b):b
+            1 (COND (OR (NEQ '1:a vA:a):1 vB:1)*:1 (AND (NOT vC:b):b (AND vD:b vE:b)*:b):b '0:b):b
+            1 (COND (OR (OR vA:1 vB:1)*:1 vC:1)*:1 '0:a (OR (COND _A:1 _B:a '0:a):a (COND _C:1 _D:a '0:a):a)*:a):a
+            1 (COND (OR vA:1 vB:1)*:1 cA:a (COND (OR vC:1 vD:1)*:1 cB:a (COND vE:1 cC:a _A:a):a):a):a
+            1 (COND (OR vA:1 vB:1)*:1 cA:a (COND vC:1 cB:a (COND vD:1 '0:a _A:a):a):a):a
+            1 (COND (SEL@0 vA:a):1 (CONCAT (SEL@A vA:a):b cA:c):a (CONCAT (SEL@B vA:a):d '0:e):a):a
+            1 (COND (SEL@A vA:a)*:1 (EQ '0:b (SEL@B vA:a)*:b)*:1 (EQ '0:c (SEL@C vA:a)*:c):1)*:1
+            1 (COND (SEL@A vA:a)*:1 (EQ cA:b (SEL@B vA:a)*:b)*:1 (EQ cB:c (SEL@C vA:a)*:c):1)*:1
+            1 (COND (SEL@A vA:a):1 (CONCAT (ADD cA:b _A:b)*:b '0:c):a (CONCAT (SEL@B vA:a)*:b cB:c):a):a
+            1 (COND (SEL@A vA:a):1 vB:b (COND (SEL@0 vA:a):1 vC:b vD:b):b):b
+            1 (COND (SEL@A vA:a):1 vB:b (COND (SEL@B vA:a):1 (COND _A:1 vC:b vD:b):b (COND _A:1 vE:b vF:b):b):b):b
+            1 (COND vA:1 '0:a (COND (AND _A:1 _B:1):1 cA:a (COND _C:1 cB:a _D:a):a):a):a
+            1 (COND vA:1 '0:a (COND vB:1 cA:a (COND vC:1 _A:a _B:a):a):a):a
+            1 (COND vA:1 (CONCAT '0:1 (SEL@0 vB:a):b):a vB:a)*:a
+            1 (COND vA:1 (CONCAT (REPLICATE _A:1 cA:a):a (SEL@0 vB:b):a):b vB:b)*:b
+            1 (COND vA:1 (CONCAT (REPLICATE _A:1 cA:a):a (SEL@0 vB:b):a):b vB:b):b
+            1 (COND vA:1 (CONCAT (REPLICATE _A:1 cA:a):b vB:c):A (CONCAT vB:c '0:b):A)*:A
+            1 (COND vA:1 (CONCAT cA:a vB:b):c (COND vC:1 cB:c (COND vD:1 cC:c _A:c):c):c):c
+            1 (COND vA:1 (CONCAT vB:1 vC:a):b (CONCAT (SEL@A vD:c):1 (SEL@0 vD:c):a):b):b
+            1 (COND vA:1 (COND (SEL@A vB:a):1 (CONCAT _A:b '0:c):a (CONCAT _B:b cA:c):a):a (CONCAT (ADD cB:b _B:b)*:b (SEL@0 vB:a):c):a):a
+            1 (COND vA:1 (COND vB:1 (CONCAT '0:1 _A:a):b vC:b)*:b (NOT (COND vB:1 _B:b vC:b)*:b):b)*:b
+            1 (COND vA:1 (REDAND (SEL@A vB:a):b):1 (SEL@A vB:a)*:1)*:1
+            1 (COND vA:1 cA:a (COND vB:1 '0:a (COND vC:1 cB:a _A:a):a):a):a
+            1 (COND vA:1 cA:a (COND vB:1 (CONCAT cB:b vC:c):a (COND vD:1 cC:a _A:a):a):a):a
+            1 (COND vA:1 cA:a (COND vB:1 cB:a (COND vC:1 cC:a '0:a):a):a):a
+            1 (COND vA:1 vB:a (CONCAT '0:1 (SEL@0 vB:a):b):a):a
+            1 (EQ '0:a (CONCAT (SEL@A vA:b)*:1 (SEL@B vA:b)*:c)*:a):1
+            1 (EQ cA:a (AND cB:a (SEL@A vA:b)*:a):a)*:1
+            1 (EQ cA:a (CONCAT (SEL@0 vA:b)*:c (SEL@A vA:b):c):a)*:1
+            1 (LT (CONCAT (XOR _A:1 vA:1):1 (SEL@0 vB:a):b)*:a (CONCAT (XOR _B:1 vA:1):1 (SEL@0 vC:a):b)*:a)*:1
+            1 (MUL (CONCAT '0:A (SEL@0 vA:a)*:b):B (CONCAT '0:A (SEL@0 vB:a)*:b):B):B
+            1 (NEQ '0:a (CONCAT '0:b (CONCAT _A:c _B:d):e)*:a):1
+            1 (NEQ '0:a (CONCAT (SEL@A vA:b)*:1 (SEL@B vA:b)*:c)*:a)*:1
+            1 (NEQ '0:a (SEL@A (CONCAT _A:b _B:c)*:d):a):1
+            1 (NOT (AND (EQ '0:a _A:a)*:1 (SEL@A vA:b):1):1):1
+            1 (NOT (AND (NOT vA:1):1 vB:1)*:1):1
+            1 (NOT (AND (SEL@A vA:a)*:1 (SEL@A vB:a)*:1)*:1):1
+            1 (NOT (AND vA:1 (EQ cA:a _A:a):1)*:1):1
+            1 (NOT (COND vA:1 (CONCAT '0:1 _A:a):b vB:b)*:b):b
+            1 (NOT (OR (AND _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1):1
+            1 (NOT (OR (AND _A:1 vA:1):1 (OR _B:1 vB:1):1)*:1):1
+            1 (NOT (OR (EQ cA:a _A:a)*:1 (OR _B:1 _C:1)*:1):1):1
+            1 (NOT (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1
+            1 (NOT (OR (OR _A:1 vA:1)*:1 (OR _B:1 vB:1)*:1)*:1):1
+            1 (NOT (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1)*:1):1
+            1 (NOT (OR (OR vA:1 _A:1)*:1 vB:1)*:1)*:1
+            1 (NOT (OR (OR vA:1 vB:1)*:1 vC:1)*:1)*:1
+            1 (NOT (OR (SEL@A vA:a)*:1 (OR _A:1 _B:1):1)*:1):1
+            1 (NOT (REDAND (SEL@0 vA:a):b)*:1):1
+            1 (NOT (REDOR (CONCAT vA:1 _A:a)*:b):1):1
+            1 (NOT (SEL@A (ADD _A:A _B:A):A)*:1)*:1
+            1 (OR (AND (AND _A:1 _B:1)*:1 (EQ cA:a _C:a):1)*:1 (AND (NOT vA:1)*:1 (SEL@A vB:b):1)*:1)*:1
+            1 (OR (AND (AND vA:1 _A:1)*:1 (AND _B:1 _C:1):1)*:1 vB:1):1
+            1 (OR (AND (AND vA:1 _A:1):1 (AND _B:1 _C:1):1)*:1 (AND vA:1 (AND _D:1 _B:1):1)*:1):1
+            1 (OR (AND (EQ '0:a _A:a)*:1 (AND _B:1 _C:1):1)*:1 (AND (EQ cA:a _A:a)*:1 (SEL@A vA:b)*:1)*:1):1
+            1 (OR (AND (EQ '0:a vA:a):1 (AND _A:1 _B:1)*:1)*:1 (AND (EQ cA:a vA:a)*:1 vB:1):1)*:1
+            1 (OR (AND (EQ '1:a _A:a):1 (NEQ '1:a vA:a):1):1 (AND (EQ cA:a _A:a):1 (EQ '0:a vA:a):1):1)*:1
+            1 (OR (AND (EQ cA:a _A:a)*:1 (AND _B:1 _C:1):1)*:1 (AND (EQ cA:a _A:a)*:1 (AND _D:1 _E:1):1)*:1):1
+            1 (OR (AND (EQ cA:a _A:a)*:1 (AND _B:1 _C:1):1):1 (AND (AND _D:1 _E:1)*:1 (EQ cB:b _F:b)*:1):1)*:1
+            1 (OR (AND (EQ cA:a _A:a)*:1 (COND _B:1 _C:1 _D:1)*:1):1 (AND (EQ cB:a _A:a)*:1 (OR _E:1 _F:1):1):1)*:1
+            1 (OR (AND (NOT _A:1)*:1 (OR vA:1 vB:1):1)*:1 (OR (AND _B:1 _C:1)*:1 (OR _D:1 _E:1)*:1)*:1)*:1
+            1 (OR (AND (NOT _A:1)*:1 vA:1):1 (OR (AND _B:1 _C:1):1 vB:1):1)*:1
+            1 (OR (AND (NOT _A:1):1 (AND _B:1 _C:1):1)*:1 (AND (AND _B:1 _A:1):1 (AND _D:1 _E:1)*:1)*:1):1
+            1 (OR (AND (NOT _A:1):1 (OR _B:1 _A:1)*:1)*:1 (OR (OR vA:1 _C:1)*:1 (AND _D:1 vB:1):1)*:1):1
+            1 (OR (AND (NOT _A:1):1 (OR _B:1 _A:1)*:1)*:1 (OR vA:1 (OR vB:1 vC:1):1)*:1):1
+            1 (OR (AND (NOT _A:1):1 (OR vA:1 vB:1)*:1)*:1 (OR (AND _B:1 vC:1):1 (OR _C:1 vD:1):1)*:1)*:1
+            1 (OR (AND (NOT _A:1):1 vA:1)*:1 vB:1):1
+            1 (OR (AND (NOT _A:1):1 vA:1):1 (AND vB:1 vC:1):1):1
+            1 (OR (AND (NOT vA:1)*:1 (AND _A:1 _B:1):1)*:1 (AND (SEL@A vB:a)*:1 (AND _C:1 _D:1)*:1)*:1):1
+            1 (OR (AND (NOT vA:1):1 (OR _A:1 _B:1)*:1):1 (AND (NOT _C:1)*:1 (AND _D:1 vB:1):1)*:1):1
+            1 (OR (AND (NOT vA:1):1 (OR vB:1 vC:1):1):1 vD:1):1
+            1 (OR (AND (NOT vA:1):1 (SEL@A vB:a):1)*:1 (OR (SEL@B vB:a):1 (SEL@C vB:a)*:1)*:1)*:1
+            1 (OR (AND (NOT vA:1):1 (SEL@A vB:a):1)*:1 (SEL@B vB:a)*:1):1
+            1 (OR (AND (OR _A:1 _B:1)*:1 (EQ '0:a _C:a)*:1):1 (AND (OR _D:1 _B:1):1 (EQ cA:a _C:a)*:1)*:1):1
+            1 (OR (AND (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1):1 (AND (AND _D:1 _E:1)*:1 (EQ cA:a _C:a)*:1):1)*:1
+            1 (OR (AND (OR _A:1 _B:1):1 (AND _C:1 _D:1)*:1)*:1 (OR (OR _E:1 _F:1):1 (OR _G:1 _H:1):1):1):1
+            1 (OR (AND (OR _A:1 _B:1):1 (EQ cA:a _C:a)*:1)*:1 (EQ '0:a (SEL@A vA:b)*:a)*:1):1
+            1 (OR (AND (OR _A:1 _B:1):1 vA:1):1 vB:1):1
+            1 (OR (AND (OR _A:1 vA:1):1 (OR _B:1 _C:1)*:1):1 (OR (AND _D:1 vB:1):1 (AND vC:1 vD:1):1):1)*:1
+            1 (OR (AND (SEL@A vA:a)*:1 (AND _A:1 _B:1)*:1)*:1 (AND vB:1 (AND _A:1 _B:1)*:1)*:1):1
+            1 (OR (AND (SEL@A vA:a)*:1 (OR _A:1 _B:1):1):1 (AND (NOT _C:1)*:1 (SEL@A _D:a)*:1):1)*:1
+            1 (OR (AND vA:1 (AND _A:1 _B:1):1)*:1 (AND vA:1 (AND _C:1 _B:1):1)*:1):1
+            1 (OR (AND vA:1 vB:1):1 (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1):1)*:1):1
+            1 (OR (COND (OR _A:1 vA:1)*:1 (AND _B:a _C:a):a '0:a):a (COND (OR _D:1 _E:1)*:1 (AND _C:a vB:a):a '0:a):a)*:a
+            1 (OR (COND (SEL@A vA:a)*:1 (EQ '0:b _A:b)*:1 (EQ '0:c _B:c):1)*:1 (COND (SEL@A vA:a)*:1 (EQ cA:b _A:b)*:1 (EQ cB:c _B:c):1)*:1):1
+            1 (OR (EQ '0:a (SEL@A vA:b)*:a)*:1 (EQ cA:a (SEL@A vA:b)*:a)*:1)*:1
+            1 (OR (EQ '0:a (SEL@A vA:b)*:a)*:1 (EQ cA:a (SEL@A vA:b)*:a)*:1):1
+            1 (OR (EQ '0:a (SEL@A vA:b)*:a):1 (EQ cA:a (SEL@A vA:b)*:a):1):1
+            1 (OR (EQ '0:a vA:a):1 (AND (EQ cA:a vA:a):1 vB:1):1)*:1
+            1 (OR (EQ (SEL@A vA:a)*:b vB:b):1 (EQ (SEL@B vA:a)*:b vB:b):1):1
+            1 (OR (EQ cA:a (CONCAT _A:b _B:c)*:a)*:1 (OR (AND _C:1 _D:1)*:1 (AND _E:1 _F:1)*:1):1)*:1
+            1 (OR (EQ cA:a (SEL@0 vA:b)*:a)*:1 (EQ cB:a (SEL@0 vA:b)*:a):1)*:1
+            1 (OR (EQ cA:a (SEL@0 vA:b)*:a)*:1 (EQ cB:c (CONCAT _A:d _B:d):c)*:1)*:1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (EQ cB:a (SEL@A vA:b)*:a):1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (EQ cB:a _A:a)*:1 (EQ cC:a _A:a)*:1)*:1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (EQ cB:a _A:a)*:1 (EQ cC:a _A:a):1):1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (EQ cB:a (SEL@A vA:b)*:a):1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (OR (EQ cB:a _A:a):1 (EQ cC:a _A:a):1):1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1
+            1 (OR (EQ cA:a vA:a):1 (AND vB:1 (AND _A:1 _B:1):1)*:1):1
+            1 (OR (EQ cA:a vA:a):1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1
+            1 (OR (NOT (AND _A:1 vA:1)*:1):1 vB:1):1
+            1 (OR (NOT (SEL@A vA:a)*:1)*:1 (SEL@A (ADD vB:a _A:a)*:a)*:1):1
+            1 (OR (NOT (XOR vA:a vB:a):a):a vC:a):a
+            1 (OR (OR (AND _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1):1 (OR (AND _E:1 _D:1)*:1 (AND vA:1 _D:1)*:1):1):1
+            1 (OR (OR (AND _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1):1 (OR (EQ cA:a _E:a)*:1 (EQ cB:a _E:a)*:1)*:1):1
+            1 (OR (OR (AND _A:1 _B:1)*:1 (AND vA:1 _C:1)*:1):1 (OR (AND vA:1 _D:1)*:1 (AND vA:1 _E:1)*:1):1):1
+            1 (OR (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1):1)*:1 (AND (NEQ cA:a _E:a):1 (NEQ cB:a _E:a):1)*:1)*:1
+            1 (OR (OR (EQ '0:a _A:a):1 (EQ cA:a _A:a):1):1 (OR (EQ cB:a _A:a):1 (OR _B:1 _C:1):1):1):1
+            1 (OR (OR (EQ '0:a vA:a):1 (EQ cA:a vA:a)*:1):1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1
+            1 (OR (OR (EQ cA:a _A:a)*:1 (EQ cB:a _A:a):1)*:1 (OR (EQ cC:b _B:b)*:1 (OR _C:1 _D:1):1)*:1)*:1
+            1 (OR (OR (EQ cA:a vA:a):1 (EQ cB:a vA:a):1):1 (OR (EQ cC:a vA:a)*:1 (EQ cD:a vA:a)*:1):1):1
+            1 (OR (OR (EQ cA:a vA:a):1 (EQ cB:a vA:a):1):1 (OR (EQ cC:a vA:a):1 (EQ cD:a vA:a):1):1):1
+            1 (OR (OR (OR _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1):1 (OR (SEL@A vA:a):1 (SEL@B vA:a)*:1)*:1)*:1
+            1 (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1):1
+            1 (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a):1):1
+            1 (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a):1):1 (OR (EQ cB:a _C:a)*:1 (OR _D:1 _E:1):1):1):1
+            1 (OR (OR (OR vA:1 _A:1)*:1 vB:1)*:1 vC:1):1
+            1 (OR (OR (OR vA:1 vB:1):1 (OR vC:1 vD:1):1)*:1 (OR vE:1 vF:1):1)*:1
+            1 (OR (OR (SEL@A vA:a)*:1 (SEL@B vA:a):1)*:1 (AND (NOT vB:1):1 (SEL@C vA:a):1)*:1):1
+            1 (OR (OR (SEL@A vA:a):1 vB:1)*:1 (OR (SEL@0 vA:a):1 vC:1)*:1)*:1
+            1 (OR (OR vA:1 (OR vB:1 vC:1)*:1):1 (OR (OR vD:1 vE:1):1 (OR vF:1 _A:1):1):1)*:1
+            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _A:1):1 vD:1):1)*:1
+            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1)*:1
+            1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 (OR vD:1 _A:1):1):1):1
+            1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 (REDOR vD:a)*:1):1)*:1
+            1 (OR (OR vA:1 vB:1):1 (OR vC:1 (OR _A:1 _B:1):1):1):1
+            1 (OR (SEL@A vA:a)*:1 (AND (SEL@B vA:a)*:1 (XOR vB:1 _A:1)*:1):1):1
+            1 (OR (SEL@A vA:a)*:1 (EQ cA:b (SEL@B vA:a)*:b)*:1):1
+            1 (OR (SEL@A vA:a)*:1 (OR (AND _A:1 _B:1)*:1 (SEL@B vA:a)*:1):1)*:1
+            1 (OR vA:1 (AND (NOT _A:1):1 vB:1)*:1):1
+            1 (OR vA:1 (OR (AND _A:1 vB:1)*:1 vC:1):1):1
+            1 (OR vA:1 (OR (OR _A:1 _B:1)*:1 (OR vB:1 vC:1):1)*:1):1
+            1 (OR vA:1 (OR (OR _A:1 vB:1)*:1 (OR _B:1 vC:1)*:1)*:1):1
+            1 (OR vA:1 (OR (OR vB:1 vC:1)*:1 (OR vD:1 _A:1):1):1):1
+            1 (OR vA:1 (OR vB:1 (OR _A:1 _B:1)*:1):1):1
+            1 (OR vA:1 (OR vB:1 (OR vC:1 vD:1):1):1):1
+            1 (REDAND (OR (NOT _A:a):a vA:a):a)*:1
+            1 (REDOR (CONCAT vA:1 (CONCAT vB:1 _A:a):b)*:c):1
+            1 (REDOR (OR (COND _A:1 _B:a '0:a):a (COND _C:1 _D:a '0:a):a)*:a):1
+            1 (REDOR (XOR vA:a (CONCAT _A:1 _B:b):a):a):1
+            1 (REPLICATE (AND (SEL@A vA:a):1 vB:1)*:1 cA:b):c
+            1 (REPLICATE (AND (SEL@A vA:a):1 vB:1):1 cA:b):b
+            1 (SEL@0 (SHIFTR (COND vA:1 _A:A _B:A)*:A (COND vA:1 _C:a _D:a)*:a)*:A):b
+            1 (SEL@0 (SUB (SHIFTL cA:a _A:a):a cA:a):a):b
+            1 (SEL@A (ADD (CONCAT '0:1 vA:a):A (ADD _A:A _B:A):A):A)*:1
+            1 (SEL@A (ADD vA:a (ADD _A:a _B:a):a)*:a)*:1
+            1 (SEL@A (CONCAT (REPLICATE _A:1 cA:a):b (CONCAT _B:c _C:d):e)*:f):g
+            1 (SHIFTL (SEL@0 (SUB _A:a cA:a):a):b vA:c):b
+            1 (SHIFTR (COND vA:1 (CONCAT _A:a vB:b):A (CONCAT vB:b '0:a):A)*:A (COND vA:1 (COND vC:1 _B:c vD:c)*:c (NOT _C:c):c)*:c)*:A
+            1 (SUB (SHIFTL cA:a (SHIFTL cA:a vA:b):a):a cA:a):a
+            1 (XOR (AND vA:1 (SEL@A vB:a):1)*:1 (AND vA:1 (SEL@A vC:a):1)*:1)*:1
+            1 (XOR (SEL@A vA:a)*:1 (AND vB:1 (AND _A:1 _B:1):1)*:1):1
+            1 (XOR vA:a (CONCAT (AND vB:1 _A:1)*:1 (CONCAT _B:1 _C:b):c):a):a
+
+DFG 'pre inline' patterns with depth 4
+           15 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 (CONCAT vD:1 _A:a):b):c):d):e
+            6 (SEL@A (OR (COND (OR _A:1 vA:1)*:1 (AND _B:a _C:a):a '0:a):a (COND (OR _D:1 _E:1)*:1 (AND _C:a vB:a):a '0:a):a)*:a):1
+            4 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT (CONCAT cA:a _A:c)*:d cC:e)*:f):g):h
+            4 (CONCAT cA:a (CONCAT (CONCAT cB:b (SEL@A vA:c)*:a)*:d cC:e)*:f):g
+            4 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ADD (ARRAYSEL vD:(w64)u[6:0] cB:c):b (CONCAT '0:d (AND _A:1 _B:1)*:1):b)*:b):b
+            3 (AND (NOT (OR (OR vA:1 vB:1)*:1 vC:1)*:1)*:1 (SEL@A (OR (COND _A:1 _B:a '0:a):a (COND _C:1 _D:a '0:a):a)*:a):1)*:1
+            3 (AND (NOT (OR (OR vA:1 vB:1)*:1 vC:1)*:1)*:1 (SEL@A (OR (COND _A:1 _B:a '0:a):a (COND _C:1 _D:a '0:a):a)*:a):1):1
+            3 (AND (NOT (SEL@A vA:a):1):1 (AND (NOT (OR _A:1 vB:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1)*:1):1
+            3 (COND (EQ '0:a vA:a):1 '0:b (CONDBOUND (GTE cA:a (SUB vA:a cB:a)*:a):1 (ARRAYSEL vB:(w64)u[31:1] (SUB vA:a cB:a)*:a):b '0:b):b):b
+            2 (ADD (ARRAYSEL vA:(w64)u[6:0] cA:a):b (CONCAT '0:c (AND (AND _A:1 vB:1)*:1 (AND _B:1 _C:1):1)*:1):b)*:b
+            2 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (AND (EQ '0:c (SEL@B vA:b):c)*:1 (EQ '0:c (SEL@0 vA:b):c)*:1)*:1):1
+            2 (AND (SEL@A vA:a)*:1 (AND (OR (EQ _A:b vB:b):1 (EQ _B:b vB:b):1):1 (NEQ '0:b vB:b):1)*:1)*:1
+            2 (AND vA:1 (AND (EQ cA:a (SEL@A vB:b)*:a):1 (EQ '0:c (SEL@B vB:b):c)*:1):1)*:1
+            2 (CONCAT '0:a (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 _A:b):c):d):e):f
+            2 (CONCAT '1:1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a)*:b (CONCAT _B:c _C:1):d)*:e (CONCAT '0:f (CONCAT _D:f _E:g):h):i):a):j
+            2 (CONCAT '1:a (CONCAT (CONCAT cA:b (SEL@A vA:c)*:a)*:d cB:e)*:f):g
+            2 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT '1:c (CONCAT (CONCAT cA:a _A:c)*:d cB:e)*:f):g):h
+            2 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a (SEL@B vA:b)*:c)*:d (CONCAT cB:c (CONCAT _A:d cC:e)*:f):g):h):i
+            2 (CONCAT (SEL@A vA:a)*:1 (CONCAT (CONCAT cA:b (SEL@B vA:a)*:c)*:d (CONCAT (CONCAT cA:b _A:c)*:d (CONCAT cB:c _B:e):f):g):h):i
+            2 (CONCAT cA:a (CONCAT (CONCAT (SEL@A vA:b)*:1 (SEL@B vA:b)*:c)*:d (CONCAT (CONCAT cB:e _A:f)*:c (CONCAT cC:f _B:g):h):i)*:j):k
+            2 (CONCAT cA:a (CONCAT (CONCAT cB:b (SEL@A vA:c)*:d)*:e (CONCAT (CONCAT cB:b _A:d)*:e (CONCAT '0:d _B:f):g):h)*:i):j
+            2 (CONCAT cA:a (CONCAT (CONCAT cB:b (SEL@A vA:c)*:d)*:e (CONCAT (CONCAT cB:b _A:d)*:e (CONCAT cC:d _B:f):g):h):i):j
+            2 (COND (AND (NOT (OR _A:1 vA:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1):1 cA:b (COND (AND (NOT _D:1)*:1 (SEL@B _E:a):1):1 cB:b (COND (AND _F:1 _G:1):1 cC:b (COND _H:1 cD:b _I:b):b):b):b):b
+            2 (COND vA:1 cA:a (COND vB:1 cB:a (COND vC:1 cC:a (COND vD:1 cD:a _A:a):a):a):a):a
+            2 (NOT (AND (REPLICATE (SEL@A vA:a)*:1 cA:b):c (SEL@0 vB:a)*:c)*:c):c
+            2 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (OR (EQ cB:a (SEL@A vA:b)*:a):1 (OR (EQ cC:a _A:a):1 (OR _B:1 _C:1):1):1):1):1
+            2 (OR (OR (EQ '0:a (SEL@A vA:b)*:a)*:1 (EQ cA:a (SEL@A vA:b)*:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1
+            1 (ADD (ARRAYSEL vA:(w64)u[6:0] '0:a):b (CONCAT '0:c (NOT (SEL@0 vB:d):1)*:1):b)*:b
+            1 (ADD (ARRAYSEL vA:(w64)u[6:0] cA:a):b (CONCAT '0:c (AND (AND _A:1 _B:1)*:1 (AND _C:1 _D:1):1)*:1):b)*:b
+            1 (ADD (ARRAYSEL vA:(w64)u[6:0] cA:a):b (CONCAT '0:c (AND (AND vB:1 vC:1)*:1 (AND _A:1 _B:1):1)*:1):b)*:b
+            1 (ADD (ARRAYSEL vA:(w64)u[6:0] cA:a):b (CONCAT '0:c (AND (NOT _A:1):1 vB:1)*:1):b)*:b
+            1 (ADD (CONCAT '0:1 (COND vA:1 (NOT vB:a):a vB:a)*:a):A (CONCAT '0:a vA:1):A):A
+            1 (ADD (CONCAT '0:1 vA:a):A (ADD (CONCAT '0:1 (COND vB:1 _A:a vC:a)*:a):A (CONCAT '0:a vB:1):A):A):A
+            1 (ADD vA:a (ADD (COND vB:1 (NOT vC:a):a vC:a)*:a (CONCAT '0:b vB:1):a):a)*:a
+            1 (AND (AND (AND (EQ cA:a _A:a)*:1 (SEL@A vA:b)*:1):1 (AND (EQ '0:a _B:a):1 (NEQ '0:a _C:a):1)*:1)*:1 (EQ cB:a (AND cC:a (SEL@B vA:b)*:a):a)*:1):1
+            1 (AND (AND (EQ cA:a (CONCAT _A:b _B:c)*:a)*:1 (SEL@A vA:d)*:1):1 (AND (EQ '0:a (SEL@B vA:d):a):1 (NEQ '0:a (SEL@C vA:d)*:a):1)*:1)*:1
+            1 (AND (AND (NOT (SEL@A vA:a)*:1):1 (AND (EQ cA:b _A:b)*:1 (AND _B:1 _C:1)*:1):1)*:1 (EQ cB:b (AND cC:b (SEL@B vA:a)*:b):b)*:1):1
+            1 (AND (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (OR (OR (AND _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1):1 (OR (EQ cA:b _E:b)*:1 (EQ cB:b _E:b)*:1)*:1):1)*:1
+            1 (AND (AND (REDAND (OR _A:a vA:a):a)*:1 vB:1):1 (AND vC:1 (MUX vD:b vE:c)*:1):1):1
+            1 (AND (AND (SEL@0 vA:a):1 vB:1)*:1 (AND (NOT (SEL@A vC:b):1):1 (NEQ '0:c (ARRAYSEL vD:(w64)u[6:3] '0:d)*:c):1):1)*:1
+            1 (AND (AND (SEL@A vA:a)*:1 vB:1)*:1 (AND (NOT (SEL@B vC:b):1):1 (NEQ '0:c (ARRAYSEL vD:(w64)u[6:3] cA:d)*:c):1):1)*:1
+            1 (AND (AND (SEL@A vA:a):1 (AND (NOT _A:1):1 vB:1):1)*:1 (AND (NOT (SEL@B vC:b):1):1 (NEQ '0:c (ARRAYSEL vD:(w64)u[6:3] cA:d)*:c):1):1)*:1
+            1 (AND (AND vA:1 (AND (EQ cA:a _A:a):1 (EQ '0:b _B:b)*:1):1)*:1 (AND (NOT vB:1):1 (NOT vC:1):1):1)*:1
+            1 (AND (AND vA:1 (EQ '1:a vB:a)*:1)*:1 (AND vC:1 (AND (NOT vD:1)*:1 (NOT vE:1):1):1)*:1):1
+            1 (AND (AND vA:1 (EQ cA:a (SEL@A vB:b)*:a):1):1 (AND (EQ '0:c (SEL@B vB:b):c)*:1 (EQ '1:d vC:d):1):1)*:1
+            1 (AND (AND vA:1 vB:1)*:1 (AND (NOT (SEL@A vC:a):1):1 (NEQ '0:b (ARRAYSEL vD:(w64)u[6:3] cA:c)*:b):1):1)*:1
+            1 (AND (COND vA:1 (REDAND (SEL@A vB:a):b):1 (SEL@A vB:a)*:1)*:1 (AND (NOT (OR vC:1 vD:1):1):1 (AND (NOT vE:1):1 (NOT vF:1):1):1):1):1
+            1 (AND (EQ '0:a (SEL@A vA:b)*:a):1 (AND (EQ '0:c (SEL@0 vA:b)*:c):1 (EQ '0:d (SEL@B vA:b)*:d):1):1):1
+            1 (AND (EQ '0:a vA:a)*:1 (OR (AND (NOT vB:1):1 (SEL@A vC:b):1)*:1 (OR (SEL@B vC:b):1 (SEL@C vC:b)*:1)*:1)*:1):1
+            1 (AND (EQ '0:a vA:a):1 (AND (REDAND (SEL@0 vB:b):a)*:1 (AND (COND vC:1 _A:1 _B:1)*:1 (AND _C:1 _D:1):1):1)*:1)*:1
+            1 (AND (EQ cA:a (AND cB:a (SEL@A vA:b):a):a):1 (EQ '0:a (SEL@B vA:b)*:a):1):1
+            1 (AND (EQ cA:a (CONCAT (SEL@0 vA:b)*:c (SEL@A vA:b):d)*:a)*:1 (AND (EQ '0:a (SEL@B vA:b):a):1 (NEQ '0:a (SEL@C vA:b)*:a):1)*:1):1
+            1 (AND (EQ cA:a (CONCAT (SEL@0 vA:b)*:c (SEL@A vA:b):d)*:a)*:1 (SEL@B vA:b)*:1):1
+            1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ '0:c (SEL@A vA:b)*:c)*:1 (EQ cB:a (SEL@B vA:b)*:a):1):1)*:1
+            1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ cB:c (AND cC:c _A:c):c):1 (EQ '0:c (SEL@A vA:b)*:c):1):1):1
+            1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (OR (OR _A:1 _B:1)*:1 (EQ cB:c _C:c)*:1)*:1 (EQ cC:a (SEL@A vA:b)*:a)*:1):1)*:1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (COND (SEL@B vA:b)*:1 (EQ '0:c (SEL@C vA:b)*:c)*:1 (EQ '0:d (SEL@D vA:b)*:d):1)*:1):1
+            1 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (COND (SEL@B vA:b)*:1 (EQ '0:c _A:c)*:1 (EQ '0:d _B:d):1)*:1 (COND (SEL@B vA:b)*:1 (EQ cB:c _A:c)*:1 (EQ cC:d _B:d):1)*:1):1):1
+            1 (AND (NOT (AND (EQ '0:a _A:a)*:1 (SEL@A vA:b):1):1):1 (AND (NOT vB:1)*:1 (SEL@B vC:c):1)*:1)*:1
+            1 (AND (NOT (AND vA:1 (EQ cA:a _A:a):1)*:1):1 vA:1):1
+            1 (AND (NOT (OR (AND _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1):1 (OR (AND (NOT _E:1)*:1 (OR vA:1 vB:1):1)*:1 (OR (AND _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1)*:1)*:1
+            1 (AND (NOT (OR (AND _A:1 vA:1):1 (OR _B:1 vB:1):1)*:1):1 (OR (AND (NOT _C:1):1 (OR vC:1 vD:1)*:1)*:1 (OR (AND _A:1 vA:1):1 (OR _B:1 vB:1):1)*:1)*:1)*:1
+            1 (AND (NOT (OR (EQ cA:a _A:a)*:1 (OR _B:1 _C:1)*:1):1):1 (EQ cA:b (SEL@A vA:c)*:b)*:1):1
+            1 (AND (NOT (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1 vA:1)*:1
+            1 (AND (NOT (OR (OR _A:1 vA:1)*:1 (OR _B:1 vB:1)*:1)*:1):1 vC:1)*:1
+            1 (AND (NOT (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1)*:1):1 (OR vC:1 vD:1)*:1)*:1
+            1 (AND (NOT (OR (OR vA:1 _A:1)*:1 vB:1)*:1)*:1 (OR vC:1 vD:1):1)*:1
+            1 (AND (NOT (OR (OR vA:1 _A:1)*:1 vB:1)*:1)*:1 vC:1):1
+            1 (AND (NOT (OR (OR vA:1 vB:1)*:1 vC:1)*:1)*:1 (AND (REDOR (OR _A:a _B:a)*:a):1 vD:1):1)*:1
+            1 (AND (NOT (OR (SEL@A vA:a)*:1 (OR _A:1 _B:1):1)*:1):1 vB:1):1
+            1 (AND (NOT (SEL@A vA:a)*:1)*:1 (SEL@A (ADD vB:a (ADD _A:a _B:a):a)*:a)*:1):1
+            1 (AND (NOT (SEL@A vA:a)*:1):1 (AND (EQ cA:b (CONCAT _A:c _B:d)*:b)*:1 (AND (EQ '0:b _C:b):1 (NEQ '0:b _D:b):1)*:1):1)*:1
+            1 (AND (NOT (SEL@A vA:a):1):1 (EQ cA:b (AND cB:b (SEL@B vA:a):b):b):1):1
+            1 (AND (NOT vA:1)*:1 (AND (EQ '0:a vB:a):1 (AND (REDAND _A:a)*:1 (AND _B:1 _C:1):1)*:1)*:1):1
+            1 (AND (NOT vA:1)*:1 (OR (AND (EQ '0:a vB:a):1 (AND _A:1 _B:1)*:1)*:1 (AND (EQ cA:a vB:a)*:1 vC:1):1)*:1):1
+            1 (AND (NOT vA:1):1 (OR (AND (OR _A:1 vB:1):1 (OR _B:1 _C:1)*:1):1 (OR (AND _D:1 vC:1):1 (AND vD:1 vE:1):1):1)*:1):1
+            1 (AND (NOT vA:1):1 (OR (OR vB:1 (OR vC:1 vD:1)*:1):1 (OR (OR vE:1 vF:1):1 (OR vG:1 _A:1):1):1)*:1):1
+            1 (AND (OR (AND vA:1 vB:1):1 (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1):1)*:1):1 vC:1):1
+            1 (AND (OR (EQ '0:a (SEL@A vA:b)*:a)*:1 (EQ cA:a (SEL@A vA:b)*:a)*:1):1 (EQ cB:c (SEL@B vA:b)*:c)*:1)*:1
+            1 (AND (OR (EQ (SEL@A vA:a)*:b vB:b):1 (EQ (SEL@B vA:a)*:b vB:b):1):1 (NEQ '0:b vB:b):1)*:1
+            1 (AND (OR (EQ cA:a (SEL@0 vA:b)*:a)*:1 (EQ cB:a (SEL@0 vA:b)*:a):1)*:1 (EQ cC:c (AND cD:c (SEL@A vA:b)*:c):c)*:1):1
+            1 (AND (OR (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1):1)*:1 (AND (NEQ cA:a _E:a):1 (NEQ cB:a _E:a):1)*:1)*:1 (OR (OR (EQ '0:a _E:a)*:1 (EQ cA:a _E:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1):1
+            1 (AND (OR (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1 (EQ '0:c (SEL@B vA:b)*:c)*:1):1
+            1 (AND (OR (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1 (EQ cA:c (SEL@B vA:b)*:c)*:1):1
+            1 (AND (OR (SEL@0 vA:a):1 vB:1):1 (OR (OR vC:1 vD:1)*:1 (OR vE:1 (REDOR vF:b)*:1):1)*:1):1
+            1 (AND (OR (SEL@A vA:a)*:1 (EQ cA:b (SEL@B vA:a)*:b)*:1):1 (AND (OR (EQ _A:c vB:c):1 (EQ _B:c vB:c):1):1 (NEQ '0:c vB:c):1)*:1)*:1
+            1 (AND (OR vA:1 (REDOR vB:a)*:1):1 (OR (AND (OR _A:1 vC:1):1 (OR _B:1 _C:1)*:1):1 (OR (AND _D:1 vD:1):1 (AND vE:1 vF:1):1):1)*:1):1
+            1 (AND (REDAND (OR (NOT _A:a):a vA:a):a)*:1 vB:1):1
+            1 (AND (REDAND (SEL@0 vA:a):b)*:1 (AND (COND vB:1 (REDAND _A:c):1 (SEL@A vC:d)*:1)*:1 (AND (NOT _B:1):1 (AND _C:1 _D:1):1):1):1)*:1
+            1 (AND (REDOR (OR (COND _A:1 _B:a '0:a):a (COND _C:1 _D:a '0:a):a)*:a):1 vA:1):1
+            1 (AND (REDOR vA:a):1 (AND vB:1 (AND (NOT vC:1)*:1 (NOT vD:1):1):1)*:1):1
+            1 (AND (SEL@A vA:a)*:1 (OR (NOT (SEL@A vB:a)*:1)*:1 (SEL@A (ADD vA:a _A:a)*:a)*:1):1):1
+            1 (AND (SEL@A vA:a):1 (AND (NOT (SEL@B vA:a)*:1):1 vB:1):1)*:1
+            1 (AND vA:1 (AND (EQ '0:a (SEL@A vB:b)*:a):1 (EQ '0:c (SEL@B vB:b):c)*:1):1)*:1
+            1 (AND vA:1 (AND (NOT (SEL@A vB:a):1):1 (EQ cA:b (AND cB:b _A:b):b):1):1)*:1
+            1 (AND vA:1 (AND (NOT vB:1):1 (OR (AND _A:1 _B:1):1 (OR _C:1 _D:1):1)*:1):1):1
+            1 (AND vA:1 (AND (OR (EQ _A:a vB:a):1 (EQ _B:a vB:a):1):1 (NEQ '0:a vB:a):1)*:1)*:1
+            1 (AND vA:1 (AND (REDOR vB:a):1 (AND vC:1 (AND _A:1 _B:1):1)*:1):1):1
+            1 (AND vA:1 (AND vB:1 (AND (NOT vC:1)*:1 (NOT vD:1):1):1)*:1):1
+            1 (AND vA:1 (EQ cA:a (AND cB:a (SEL@A vB:b):a):a):1)*:1
+            1 (AND vA:1 (OR (AND (AND vB:1 _A:1)*:1 (AND _B:1 _C:1):1)*:1 vC:1):1):1
+            1 (AND vA:1 (OR (AND (OR _A:1 vB:1):1 (OR _B:1 _C:1)*:1):1 (OR (AND _D:1 vC:1):1 (AND vA:1 vD:1):1):1)*:1):1
+            1 (AND vA:1 (OR (EQ cA:a vB:a):1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1):1
+            1 (CONCAT '0:1 (CONCAT (AND (SEL@A vA:a)*:1 (SEL@A vB:a)*:1)*:1 '0:A):B):C
+            1 (CONCAT '0:1 (CONCAT (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:a '0:b):c):d (CONCAT (OR _D:1 _E:1)*:1 (CONCAT '0:e _F:c):f):g):h):i
+            1 (CONCAT '0:1 (CONCAT (OR vA:1 (SEL@A vB:a):1):1 (CONCAT '0:1 (CONCAT vC:1 _A:b):c):d):e):f
+            1 (CONCAT '0:1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:1 '0:1)*:a):b):c):d
+            1 (CONCAT '0:1 (CONCAT vA:1 (CONCAT '0:a (CONCAT vB:1 _A:a):b):c):d):e
+            1 (CONCAT '0:1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:a _A:b):c):d):e):f
+            1 (CONCAT '0:1 (CONCAT vA:a (CONCAT vB:a (CONCAT '0:b _A:c):d):e):f):g
+            1 (CONCAT '0:a (AND (AND (SEL@0 vA:b):1 vB:1)*:1 (AND (NOT _A:1):1 (NEQ '0:c _B:c):1):1)*:1):c
+            1 (CONCAT '0:a (AND (AND (SEL@A vA:b)*:1 vB:1)*:1 (AND (NOT _A:1):1 (NEQ '0:c _B:c):1):1)*:1):c
+            1 (CONCAT '0:a (AND (AND (SEL@A vA:b):1 (AND _A:1 vB:1):1)*:1 (AND (NOT _B:1):1 (NEQ '0:c _C:c):1):1)*:1):c
+            1 (CONCAT '0:a (AND (AND vA:1 vB:1)*:1 (AND (NOT _A:1):1 (NEQ '0:b _B:b):1):1)*:1):b
+            1 (CONCAT '0:a (AND (NOT (SEL@A vA:b):1):1 vB:1)*:1):c
+            1 (CONCAT '0:a (CONCAT (CONCAT (SEL@A vA:b)*:c (CONCAT _A:c _B:1):a)*:d cA:e)*:f):g
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b (SEL@A vA:c)*:a)*:d cB:e)*:f):g
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b (SEL@A vA:c)*:a)*:d cB:e):f):g
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b (SEL@A vA:c)*:d)*:a (CONCAT '0:d (CONCAT _A:a cB:e)*:f):g):h):i
+            1 (CONCAT '0:a (CONCAT (CONCAT cA:b (SEL@A vA:c)*:d)*:a (CONCAT cA:d (CONCAT _A:a cB:e)*:f):g):h):i
+            1 (CONCAT '0:a (CONCAT (CONCAT vA:1 (CONCAT vB:1 _A:b):c):d (CONCAT '0:e (CONCAT vC:1 _B:f):g):h):i):j
+            1 (CONCAT '0:a (CONCAT (COND (EQ cA:b vA:b)*:1 (NOT _A:c):c (AND _B:c _C:c)*:c):c '0:c):A):B
+            1 (CONCAT '0:a (CONCAT (COND (OR _A:1 _B:1):1 (NOT _C:b):b (AND _D:b _E:b)*:b):b '0:b):A):B
+            1 (CONCAT '0:a (CONCAT (OR vA:1 vB:1):1 (CONCAT (AND _A:1 _B:1):1 (CONCAT _C:1 _D:b):c):d):e):f
+            1 (CONCAT '0:a (CONCAT (SEL@A vA:b)*:a (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:c '0:a):d):e):f)*:g
+            1 (CONCAT '0:a (CONCAT (SEL@A vA:b):c (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:d '0:c):e):f):g)*:h
+            1 (CONCAT '0:a (CONCAT (SEL@A vA:b):c (CONCAT (SEL@B vA:b):a (CONCAT _A:1 _B:d):c):e):f)*:g
+            1 (CONCAT '0:a (CONCAT vA:1 (CONCAT '0:1 (CONCAT _A:1 '0:1):b):a):c):d
+            1 (CONCAT '0:a (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:1 _A:b):c):d):e):f
+            1 (CONCAT '0:a (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:1 _A:b):c):d):e):f
+            1 (CONCAT '0:a (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:b vC:1):c):a):d):e
+            1 (CONCAT '0:a (CONCAT vA:b (CONCAT '0:c (CONCAT vB:1 _A:d):e):f):g):h
+            1 (CONCAT '0:a (NOT (SEL@A (ADD _A:A _B:A):A)*:1)*:1):b
+            1 (CONCAT '0:a (OR (AND (SEL@A vA:b)*:1 (OR _A:1 _B:1):1):1 (AND (NOT _C:1)*:1 (SEL@A _D:b)*:1):1)*:1):b
+            1 (CONCAT '1:1 (CONCAT (AND (SEL@A vA:a)*:1 (SEL@A vB:a)*:1)*:1 cA:A):B):C
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a (CONCAT _A:a _B:b):c)*:d (CONCAT cA:e (CONCAT _C:f cB:g)*:d):h):i):j
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a (CONCAT _A:b _B:c):d)*:e (CONCAT cA:d (CONCAT _C:f cB:g)*:e):h):i):j
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a (CONCAT _A:b _B:c):d)*:e (CONCAT cA:f (CONCAT _C:g cB:h):e):i):j):k
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:1)*:c (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:a _B:d):e):f):b):g
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:a)*:c (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:d _B:e):f):g):b):h
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:c)*:d (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:e _B:f):g):h):b):i
+            1 (CONCAT '1:1 (CONCAT (CONCAT '0:a (SEL@A vA:b):c)*:d (CONCAT (SEL@B vA:b)*:1 (CONCAT _A:e _B:f):g):h):b):i
+            1 (CONCAT '1:1 (CONCAT (CONCAT (CONCAT '0:a _A:1)*:b (CONCAT _B:c _C:c):b)*:d (CONCAT (CONCAT cA:e _D:c)*:a (CONCAT cB:c _E:d):f):g):h):i
+            1 (CONCAT '1:1 (CONCAT (CONCAT (CONCAT '0:a _A:b)*:c (CONCAT _B:d '0:d)*:c)*:e (CONCAT (CONCAT cA:b _C:d)*:f (CONCAT cB:d _D:e):g):h):i):j
+            1 (CONCAT '1:1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (CONCAT _B:c _C:d):e)*:f (CONCAT (SEL@A vA:a)*:g (CONCAT '0:b _D:f):h)*:i):a):j
+            1 (CONCAT '1:1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT '0:e (CONCAT _B:c cB:b)*:d):f):a):g
+            1 (CONCAT '1:1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (CONCAT cB:e _B:f)*:c (CONCAT '1:f _C:d):g):h):a):i
+            1 (CONCAT '1:1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (SEL@B vA:a)*:c (CONCAT '0:e _B:d):f)*:g):a):h
+            1 (CONCAT '1:1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (SEL@B vA:a)*:c (CONCAT '0:e _B:d):f):g):a):h
+            1 (CONCAT '1:1 (CONCAT (CONCAT (REPLICATE _A:1 cA:a):b (SEL@A vA:a)*:c)*:d (CONCAT (SEL@B vA:a)*:c cB:e):f):a):g
+            1 (CONCAT '1:1 (CONCAT (CONCAT (SEL@A vA:a)*:1 (CONCAT _A:1 _B:b):c)*:d cA:e):a):f
+            1 (CONCAT '1:1 (CONCAT (NOT (AND _A:1 _B:1)*:1):1 cA:A):B):C
+            1 (CONCAT (AND (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1)*:1):1)*:1 (CONCAT (COND vA:1 '0:b (SEL@B vB:a):b):b '0:c):d):e
+            1 (CONCAT (AND (AND (NOT vA:1):1 vB:1)*:1 vC:1):1 (CONCAT (AND vD:1 vE:1):1 (CONCAT (AND vD:1 vF:1):1 (CONCAT _A:1 _B:a):b):c):d):e
+            1 (CONCAT (AND (NOT (AND _A:1 _B:1):1):1 (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1)*:1 (CONCAT (AND (NOT vA:1)*:1 (SEL@B vB:a):1)*:1 (CONCAT (SEL@C vC:b)*:c (CONCAT _C:d _D:e):f):g):h):i
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT '0:1 (CONCAT (CONCAT _A:1 _B:b):c (CONCAT _C:1 _D:d):e):f):g):h
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (AND (NOT _A:1):1 (AND _B:1 _C:1)*:1)*:1 (CONCAT (AND _B:1 _D:1)*:1 (CONCAT _E:b _F:c):d):e):f):g
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (AND (NOT vA:1)*:1 (SEL@B vB:a):1)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:b):c):d):e):f
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (AND (NOT vA:1)*:1 (SEL@B vB:a):1)*:1 (CONCAT (COND vA:1 '0:b _A:b):b (CONCAT _B:1 _C:c):d):e):f):g
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (COND vA:1 '0:b (SEL@B vB:a):b)*:b (CONCAT (COND vA:1 '0:c _A:c)*:c (CONCAT _B:1 _C:d):e):f):g):h
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (COND vA:1 '0:b (SEL@B vB:a):b):b (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:c):d):e):f):g
+            1 (CONCAT (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (CONCAT (SEL@B vC:b)*:c (CONCAT (SEL@C vC:b)*:d (CONCAT _A:1 _B:e):f):g):h):i
+            1 (CONCAT (AND (NOT vA:1):1 (AND (NOT vB:1):1 vC:1)*:1):1 (CONCAT (AND (AND _A:1 vC:1)*:1 vA:1):1 (CONCAT (AND vD:1 vE:1):1 (CONCAT _B:1 _C:a):b):c):d):e
+            1 (CONCAT (AND (SEL@A vA:a)*:1 vB:1)*:1 (CONCAT (AND (SEL@B vA:a):1 (AND _A:1 vB:1):1)*:1 (CONCAT (AND _B:1 vB:1)*:1 (CONCAT vB:1 cA:b):c):a):d):e
+            1 (CONCAT (AND (SEL@A vA:a):1 (AND (NOT _A:1):1 vB:1):1)*:1 (CONCAT (AND (SEL@0 vA:a):1 vB:1)*:1 (CONCAT vB:1 cA:b):c):a):d
+            1 (CONCAT (AND vA:1 (AND (NOT _A:1):1 (EQ cA:a _B:a):1):1)*:1 (CONCAT vA:1 vB:1):b):c
+            1 (CONCAT (AND vA:1 (EQ cA:a (AND cB:a _A:a):a):1)*:1 (AND vA:1 (AND (NOT _B:1):1 (EQ cA:a _C:a):1):1)*:1):b
+            1 (CONCAT (AND vA:1 (EQ cA:a (AND cB:a _A:a):a):1)*:1 (CONCAT (AND vA:1 (AND _B:1 _C:1):1)*:1 (CONCAT vA:1 vB:1):b):c):d
+            1 (CONCAT (AND vA:1 vB:1)*:1 (CONCAT (AND (SEL@A vC:a)*:1 vB:1)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:b):a):c):d):e
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vA:1 vC:1):1 (CONCAT (AND vD:1 vA:1):1 (CONCAT vE:1 _A:a):b):c):d):e
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vB:1 vC:1):1 (CONCAT (AND vD:1 vB:1):1 (CONCAT _A:1 _B:a):b):c):d):e
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vA:1):1 (CONCAT (AND vD:1 vA:1):1 (CONCAT _A:1 _B:a):b):c):d):e
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vA:1):1 (CONCAT vD:1 (CONCAT vE:1 _A:a):b):c):d):e
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vB:1)*:1 (CONCAT (AND _A:1 vB:1)*:1 (CONCAT _B:1 _C:a):b):c):d):e
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT (AND vC:1 vB:1):1 (CONCAT (AND vD:1 vB:1)*:1 (CONCAT _A:1 _B:a):b):c):d):e
+            1 (CONCAT (AND vA:1 vB:1):1 (CONCAT vC:1 (CONCAT vD:1 (CONCAT vE:1 _A:a):b):c):d):e
+            1 (CONCAT (CONCAT '0:a (CONCAT (SEL@A vA:b)*:a (CONCAT _A:1 _B:c):d):e)*:f (CONCAT cA:g (CONCAT (SEL@B vA:b)*:c cB:h)*:f):i):b
+            1 (CONCAT (CONCAT '0:a (CONCAT (SEL@A vA:b):c (CONCAT _A:1 _B:d):e):f)*:g (CONCAT cA:f (CONCAT (SEL@B vA:b)*:d cB:h)*:g):i):b
+            1 (CONCAT (CONCAT '0:a (CONCAT (SEL@A vA:b):c (CONCAT _A:a _B:c):d):e)*:f (CONCAT cA:g (CONCAT (CONCAT cB:a _C:h)*:i cC:j):f):k):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:1)*:c (CONCAT (SEL@B vA:b)*:1 (CONCAT (CONCAT cA:d _A:e)*:a (CONCAT _B:a _C:f):g):h):i):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:1)*:c (CONCAT (SEL@B vA:b)*:d (CONCAT (SEL@C vA:b)*:1 '0:e)*:d):c)*:f
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:a)*:c (CONCAT (SEL@B vA:b)*:1 (CONCAT (SEL@C vA:b)*:d (CONCAT cA:e _A:f):g):h):i):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b)*:c)*:d (CONCAT (SEL@B vA:b)*:1 (CONCAT (CONCAT cA:c _A:e)*:f (CONCAT _B:f _C:g):h):i):j):b
+            1 (CONCAT (CONCAT '0:a (SEL@A vA:b):c)*:d (CONCAT (SEL@B vA:b)*:1 (CONCAT (SEL@C vA:b)*:e (CONCAT cA:f _A:g):h):i):j):b
+            1 (CONCAT (CONCAT (AND (AND _A:1 _B:1)*:1 (OR _C:1 _D:1):1)*:1 (CONCAT (COND vA:1 '0:a _E:a):a '0:b):c):d (CONCAT (OR (AND _F:1 _G:1)*:1 (AND _A:1 _H:1)*:1)*:1 (CONCAT '0:e (CONCAT vB:1 _I:e):c):f):g):h
+            1 (CONCAT (CONCAT (CONCAT '0:a (SEL@A vA:b)*:1)*:c (CONCAT (SEL@B vA:b)*:d (CONCAT _A:1 '0:e)*:d):c)*:f (CONCAT (CONCAT cA:e (SEL@C vA:b)*:d)*:a (CONCAT cB:d (CONCAT _B:a cC:g)*:f):h):i):b
+            1 (CONCAT (CONCAT (CONCAT '0:a (SEL@A vA:b)*:c)*:d (CONCAT (SEL@B vA:b)*:e '0:e)*:d)*:f (CONCAT (CONCAT cA:c (SEL@C vA:b)*:e)*:g (CONCAT cB:e (CONCAT _A:g cB:h)*:f):i):j):b
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a)*:b (CONCAT (SEL@B vA:a)*:c (SEL@C vA:a)*:1):d)*:e (CONCAT '0:f (CONCAT (CONCAT cB:c _A:d)*:f (CONCAT '0:d _B:g):h):i):j):a
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a)*:b (CONCAT (SEL@B vA:a)*:c (SEL@C vA:a)*:1):d)*:e (CONCAT '0:f (CONCAT (CONCAT cB:c _A:d)*:f (CONCAT cB:d _B:g):h):i):j):a
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (CONCAT (SEL@B vA:a)*:c (CONCAT _A:1 _B:d):e):f)*:g (CONCAT (SEL@C vA:a)*:h (CONCAT '0:b (CONCAT _C:h cB:e)*:g):i)*:j):a
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (SEL@B vA:a)*:c)*:d (CONCAT '0:e (CONCAT (SEL@C vA:a)*:c cB:b)*:d):f):a
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (SEL@B vA:a)*:c)*:d (CONCAT (CONCAT cB:e (SEL@C vA:a)*:f)*:c (CONCAT '1:f (CONCAT _A:c cC:b)*:d):g):h):a
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (SEL@B vA:a)*:c)*:d (CONCAT (SEL@C vA:a)*:c (CONCAT '0:e (CONCAT _A:c cB:b)*:d):f)*:g):a
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (SEL@B vA:a)*:c)*:d (CONCAT (SEL@C vA:a)*:c (CONCAT '0:e (CONCAT _A:c cB:b):d):f):g):a
+            1 (CONCAT (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (SEL@B vA:a)*:c)*:d (CONCAT (SEL@C vA:a)*:c cB:e):f):a
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):1 (CONCAT _A:b _B:c):d):e)*:f cA:g):a
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:1 (SEL@B vA:a)*:b)*:c (CONCAT (CONCAT cA:d (SEL@C vA:a)*:e)*:b (CONCAT cB:e (CONCAT _A:b cC:f)*:g):h):i)*:j
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:1 (SEL@B vA:a)*:b)*:c (CONCAT (SEL@C vA:a)*:b (CONCAT cA:d (CONCAT _A:b cB:e)*:f):g):h):i
+            1 (CONCAT (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:b (SEL@C vA:a)*:1):c)*:d cA:e)*:f
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT '0:c (CONCAT (CONCAT _A:a _B:c)*:d cB:e)*:f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT '0:c (CONCAT (CONCAT cA:a _A:c)*:d cB:e)*:f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT '0:c (CONCAT (CONCAT cA:a _A:c)*:d cB:e):f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a (SEL@B vA:b)*:c)*:d (CONCAT '0:c (CONCAT _A:d cB:e)*:f):g):h):i
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a (SEL@B vA:b)*:c)*:d (CONCAT '0:c (CONCAT _A:d cB:e):f):g):h)*:i
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a (SEL@B vA:b)*:c)*:d (CONCAT '1:c (CONCAT _A:d cB:e)*:f):g):h):i
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a (SEL@B vA:b)*:c)*:d (CONCAT cB:c (CONCAT _A:a _B:e):f):g):h):i
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT (CONCAT cA:a (SEL@B vA:b)*:c)*:d (CONCAT cB:c (CONCAT _A:a cC:e)*:f):g):h):i
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cA:c (CONCAT (CONCAT _A:a _B:c)*:d cB:e)*:f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT (CONCAT cA:a _A:c)*:d cB:e)*:f):g):h
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT (SEL@B vA:b)*:a (CONCAT _A:1 cC:e):f):g):h):i
+            1 (CONCAT (CONCAT cA:a (SEL@A vA:b)*:c)*:d (CONCAT cB:c (CONCAT (SEL@B vA:b)*:a cC:e)*:f):g):h
+            1 (CONCAT (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 _A:a):b):c)*:d (NOT (REDOR (CONCAT vA:1 _B:c)*:d):1):1):e
+            1 (CONCAT (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:a vD:a):b):c):d (CONCAT '0:e (CONCAT vE:1 (CONCAT vF:1 _A:f):g):h):i):j
+            1 (CONCAT (COND (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (SEL@B vC:b)*:c '0:c)*:c (CONCAT (AND (NOT vA:1)*:1 (SEL@C vB:a):1)*:1 (CONCAT (COND vA:1 '0:c _A:c)*:c (CONCAT _B:d _C:e):f):g):h):i
+            1 (CONCAT (COND (EQ cA:a vA:a)*:1 (NOT (AND _A:b _B:b)*:b):b (AND (REPLICATE _C:1 cB:c):b (SEL@0 vB:d)*:b)*:b):b '0:b):A
+            1 (CONCAT (COND (OR (EQ cA:a vA:a)*:1 (EQ cB:a vA:a)*:1):1 (NOT (AND _A:b _B:b)*:b):b (AND (REPLICATE _C:1 cC:c):b (SEL@0 vB:d)*:b)*:b):b '0:b):A
+            1 (CONCAT (COND vA:1 '0:a (SEL@A vB:b):a)*:a (CONCAT (AND (NOT vA:1)*:1 (SEL@B vB:b):1)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:a _D:c):d):e):f):g
+            1 (CONCAT (COND vA:1 '0:a (SEL@A vB:b):a)*:a (CONCAT (COND vA:1 '0:c (SEL@B vB:b):c)*:c (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:d):e):f):g):h
+            1 (CONCAT (COND vA:1 '0:a (SEL@A vB:b):a):a (CONCAT (AND (NOT vA:1)*:1 (SEL@B vB:b):1)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:1 _D:c):d):e):f):g
+            1 (CONCAT (COND vA:1 cA:a (SEL@A vB:b)*:a):a (CONCAT vC:1 (CONCAT (SEL@B vB:b):c (CONCAT _A:1 _B:d):e):f):g):h
+            1 (CONCAT (EQ '0:a vA:a)*:1 (CONCAT (XOR (AND vB:1 _A:1)*:1 (AND vB:1 _B:1)*:1)*:1 (AND vB:1 (SEL@A vC:a):1)*:1):b):c
+            1 (CONCAT (EQ '1:a vA:a)*:1 (CONCAT '0:b (CONCAT (CONCAT vB:1 _A:c):d (CONCAT '0:e _B:f):g):h):i):j
+            1 (CONCAT (EQ '1:a vA:a)*:1 (CONCAT '0:b (CONCAT vB:a (CONCAT '0:c _A:d):e):f):g):h
+            1 (CONCAT (EQ vA:a vB:a)*:1 (LT (CONCAT (XOR _A:1 vC:1):1 (SEL@0 vA:a):b)*:a (CONCAT (XOR _B:1 vC:1):1 (SEL@0 vB:a):b)*:a)*:1):c
+            1 (CONCAT (NOT (AND (SEL@A vA:a)*:1 (SEL@A vB:a)*:1)*:1):1 cA:A):B
+            1 (CONCAT (OR (AND (AND _A:1 _B:1)*:1 (EQ cA:a _C:a):1)*:1 (AND (NOT vA:1)*:1 (SEL@A vB:b):1)*:1)*:1 (CONCAT '0:c (CONCAT vC:1 (CONCAT vD:1 _D:d):c):e):f):g
+            1 (CONCAT (OR (AND (EQ cA:a _A:a)*:1 (AND _B:1 _C:1):1):1 (AND (AND _D:1 _E:1)*:1 (EQ cB:b _F:b)*:1):1)*:1 (CONCAT (OR (OR _G:1 _H:1)*:1 (OR _I:1 _J:1)*:1)*:1 (OR (EQ cC:a _A:a)*:1 (EQ cD:c _K:c)*:1)*:1):d):e
+            1 (CONCAT (OR (AND (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1):1 (AND (AND _D:1 _E:1)*:1 (EQ cA:a _C:a)*:1):1)*:1 (CONCAT (OR (AND _A:1 _F:1):1 (AND _G:1 _H:1):1)*:1 (CONCAT (OR _I:1 _J:1)*:1 (OR _K:1 _L:1)*:1):b):c):d
+            1 (CONCAT (OR (OR (EQ cA:a _A:a)*:1 (EQ cB:a _A:a):1)*:1 (OR (EQ cC:b _B:b)*:1 (OR _C:1 _D:1):1)*:1)*:1 (OR (EQ cD:a (SEL@0 vA:c)*:a)*:1 (EQ cE:d (CONCAT _E:e _F:e):d)*:1)*:1):e
+            1 (CONCAT (OR (SEL@A vA:a)*:1 vB:1)*:1 (CONCAT (SEL@B vA:a):b (CONCAT (SEL@C vA:a):c (CONCAT _A:c _B:d):e):f):g):h
+            1 (CONCAT (OR vA:1 (SEL@A vB:a):1):1 (CONCAT '0:1 (CONCAT vC:1 (CONCAT '0:b _A:c):d):e):f):g
+            1 (CONCAT (OR vA:1 vB:1):1 (CONCAT (AND (NOT vC:1):1 (AND _A:1 vD:1)*:1):1 (CONCAT (AND _B:1 vC:1):1 (CONCAT _C:1 _D:a):b):c):d):e
+            1 (CONCAT (REPLICATE (AND (SEL@A vA:a):1 vB:1)*:1 cA:b):c vC:a):A
+            1 (CONCAT (REPLICATE (AND (SEL@A vA:a):1 vB:1):1 cA:b):b (SEL@0 vA:a):b):a
+            1 (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a)*:b (CONCAT (SEL@B vA:a)*:c (CONCAT (SEL@C vA:a)*:1 (CONCAT _A:c _B:d)*:e):f):g):h
+            1 (CONCAT (REPLICATE (SEL@A vA:a)*:1 cA:a):b (CONCAT (SEL@B vA:a)*:c (CONCAT (SEL@C vA:a)*:1 (CONCAT _A:1 _B:d):e):f):g)*:h
+            1 (CONCAT (SEL@0 vA:a)*:1 (CONCAT (AND (SEL@A vA:a)*:1 (SEL@B vA:a)*:1)*:1 (CONCAT (SEL@C vA:a)*:b (SEL@D vA:a)*:1):c):d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a)*:1 '0:b):c):d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:b (CONCAT (SEL@C vA:a)*:b (SEL@D vA:a)*:1):c)*:d):e
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:b (CONCAT cA:c (CONCAT _A:d cB:e)*:f):g):h):i
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a)*:b (CONCAT cA:c (CONCAT _A:d cB:e):f):g):h):i
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):1 (CONCAT (SEL@C vA:a)*:1 (CONCAT _A:1 _B:b):c):d):e):f
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):1 (CONCAT (SEL@C vA:a):b (CONCAT _A:1 _B:c):d):e):f)*:g
+            1 (CONCAT (SEL@A vA:a)*:1 (CONCAT (SEL@B vA:a):1 (CONCAT (SEL@C vA:a):b (REPLICATE _A:1 cA:a):c):d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c (CONCAT (SEL@A vA:a)*:b cA:d)*:e):f)*:g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c (CONCAT (SEL@A vA:a)*:b cA:d)*:e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c (CONCAT (SEL@A vA:a)*:b cA:d):e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT '0:c (CONCAT (SEL@B vA:a)*:b cA:d)*:e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (AND (NOT vB:1)*:1 (SEL@B vC:c):1)*:1 (CONCAT '0:1 (CONCAT _A:d _B:e):f):g):h):i
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a)*:1 (CONCAT _A:1 '0:c):d):e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a)*:b (CONCAT _A:b _B:1):c)*:d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a)*:c '0:b):d):e):f
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:b (CONCAT '0:c (CONCAT _A:b cA:d)*:e):f):g):h
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT (SEL@B vA:a)*:c (CONCAT (AND _A:1 _B:1)*:1 (CONCAT '0:1 _C:d):e):f):g):h
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT cA:c (CONCAT (SEL@A vA:a)*:b cB:d)*:e):f):g
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT cA:c (CONCAT (SEL@B vA:a)*:d cB:e)*:f):g):h
+            1 (CONCAT (SEL@A vA:a)*:b (CONCAT cA:c (CONCAT (SEL@B vA:a):d cB:e):f):g):h
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a):1 (CONCAT _A:b _B:c):d):e):f):g
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT (SEL@B vA:a):b (CONCAT (SEL@C vA:a)*:1 (CONCAT _A:1 _B:c):d):e):f):g
+            1 (CONCAT (SEL@A vA:a):1 (CONCAT (SEL@B vA:a):b (REPLICATE (SEL@C vA:a)*:1 cA:a):c):d):e
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (COND vB:1 cA:b (SEL@B vA:a)*:b):b (CONCAT vC:1 (CONCAT _A:c _B:d):e):f):g):h
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@0 vA:a)*:1 (CONCAT (AND _A:1 _B:1)*:1 (CONCAT _C:c _D:1):b):d):e):f
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a)*:1 '0:b)*:c):d):e
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a):1 (CONCAT _A:1 _B:c):d):e):f):g
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a)*:1 (CONCAT (SEL@C vA:a):c '0:b):d):e):f
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a):c (CONCAT (COND vB:1 cA:c _A:c):c (CONCAT vC:1 _B:d):e):f):g):h
+            1 (CONCAT (SEL@A vA:a):b (CONCAT (SEL@B vA:a):c (CONCAT (SEL@C vA:a)*:1 (CONCAT _A:1 '0:c)*:d):b):e):f
+            1 (CONCAT (XOR (AND vA:1 (SEL@A vB:a):1)*:1 (AND vA:1 (SEL@A vC:a):1)*:1)*:1 (AND vA:1 (SEL@A vC:a):1)*:1):b
+            1 (CONCAT cA:a (CONCAT (CONCAT (SEL@A vA:b)*:1 (SEL@B vA:b)*:c)*:d (CONCAT (SEL@C vA:b)*:c (CONCAT cB:e _A:f):g):h):i):j
+            1 (CONCAT cA:a (CONCAT (CONCAT (SEL@A vA:b)*:c (CONCAT _A:c _B:1):a)*:d cB:e)*:f):g
+            1 (CONCAT cA:a (CONCAT (CONCAT cB:b (SEL@A vA:c)*:a)*:d cA:e)*:f):g
+            1 (CONCAT cA:a (CONCAT (CONCAT cB:b (SEL@A vA:c)*:d)*:e (CONCAT (CONCAT cB:b _A:d)*:e (CONCAT '0:d _B:f):g):h):i):j
+            1 (CONCAT cA:a (CONCAT (CONCAT cB:b (SEL@A vA:c)*:d)*:e (CONCAT (CONCAT cB:b _A:d)*:e (CONCAT '1:d _B:f):g):h):i):j
+            1 (CONCAT cA:a (CONCAT (CONCAT cB:b (SEL@A vA:c)*:d)*:e cC:f):g):h
+            1 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c (CONCAT '0:a (CONCAT _A:c cB:d)*:e):f):g):h
+            1 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c (CONCAT (SEL@B vA:b)*:1 cB:d):e):f):g
+            1 (CONCAT cA:a (CONCAT (SEL@A vA:b)*:c (CONCAT (SEL@B vA:b)*:c (CONCAT '0:d _A:e):f):g):h):i
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT (OR vB:1 _A:1):1 (CONCAT '0:1 _B:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT (SEL@A vB:a):1 '0:1):b):c):d
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:1 (CONCAT '0:1 _A:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:1 (CONCAT vC:1 _A:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT '0:1 (CONCAT vB:a (CONCAT vC:a _A:b):c):d):e):f
+            1 (CONCAT vA:1 (CONCAT '0:a (CONCAT vB:1 (CONCAT '0:1 _A:b):a):c):d):e
+            1 (CONCAT vA:1 (CONCAT (AND vB:1 vC:1):1 (CONCAT (AND vC:1 vD:1):1 (CONCAT _A:1 _B:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT (SEL@A vB:a):b (CONCAT (SEL@0 vB:a)*:1 (CONCAT _A:1 _B:b):c):d):e):f
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:1 (CONCAT vC:1 _A:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:1 (CONCAT vC:a _A:b):c):d):e):f
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT '0:a (CONCAT vC:1 '0:1)*:b):c):d):e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT (AND vC:1 vD:1):1 (CONCAT _A:1 _B:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 (CONCAT '0:1 _A:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 (CONCAT _A:1 _B:a):b):c):d):e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 (CONCAT vD:1 _A:a):b):c):d)*:e
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 (CONCAT vD:1 vE:1):a):b):c):d
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 (CONCAT vD:a _A:b):c):d):e):f
+            1 (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:a (CONCAT vD:a _A:b):c):d):e):f
+            1 (CONCAT vA:1 (CONCAT vB:a (CONCAT vC:a (CONCAT vD:a _A:b):c):d):e):f
+            1 (CONCAT vA:a (CONCAT '0:a (CONCAT vB:1 (CONCAT vC:1 _A:b):c):d):e):f
+            1 (CONCAT vA:a (CONCAT '0:b (CONCAT vB:1 (CONCAT '0:1 _A:c):d):e):f):g
+            1 (CONCAT vA:a (CONCAT '0:b (CONCAT vB:1 (CONCAT vC:1 _A:c):d):e):f):g
+            1 (CONCAT vA:a (CONCAT vB:a (CONCAT '0:a (CONCAT vC:1 _A:b):c):d):e):f
+            1 (CONCAT vA:a (CONCAT vB:a (CONCAT '0:b (CONCAT vC:1 _A:c):d):e):f):g
+            1 (CONCAT vA:a (CONCAT vB:a (CONCAT vC:a (CONCAT '0:a _A:b):c):d):e):f
+            1 (COND (AND (NOT (OR _A:1 vA:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1)*:1 cA:b (COND (AND (NOT _D:1)*:1 (SEL@B _E:a):1)*:1 cB:b (COND (AND _F:1 _G:1)*:1 cC:b (COND _H:1 cD:b _I:b):b):b):b):b
+            1 (COND (AND (NOT (OR _A:1 vA:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1)*:1 cA:b (COND (AND (NOT _D:1)*:1 (SEL@B _E:a):1)*:1 cB:b (COND (OR vB:1 vC:1)*:1 cC:b (COND _F:1 cA:b _G:b):b):b):b):b
+            1 (COND (AND (NOT (OR _A:1 vA:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1)*:1 cA:b (COND (OR vB:1 vC:1)*:1 cB:b (COND (OR vD:1 vE:1)*:1 cC:b (COND vF:1 cD:b _D:b):b):b):b):b
+            1 (COND (AND (NOT (OR _A:1 vA:1)*:1)*:1 (SEL@A (OR _B:a _C:a)*:a):1):1 cA:b (COND (AND (NOT _D:1):1 (AND _E:1 _F:1)*:1):1 cB:b (COND (AND _G:1 _H:1):1 cC:b (COND _I:1 cD:b _J:b):b):b):b):b
+            1 (COND (AND (NOT (SEL@A vA:a):1):1 (AND (NOT _A:1)*:1 (SEL@A _B:a):1)*:1):1 cA:b (COND (AND (NOT _A:1)*:1 (SEL@B _B:a):1)*:1 cB:b (COND (AND _C:1 _D:1)*:1 cC:b (COND _E:1 cA:b _F:b):b):b):b):b
+            1 (COND (AND (NOT (SEL@A vA:a):1):1 (AND (NOT _A:1)*:1 (SEL@A _B:a):1)*:1):1 cA:b (COND (AND (NOT _C:1):1 (AND _D:1 _E:1)*:1):1 cB:b (COND (AND _D:1 _F:1)*:1 cC:b (COND _G:1 cA:b _H:b):b):b):b):b
+            1 (COND (AND (NOT (SEL@A vA:a):1):1 (AND (NOT _A:1)*:1 (SEL@A _B:a):1)*:1):1 cA:b (COND (AND (NOT _C:1):1 (AND _D:1 _E:1)*:1):1 cB:b (COND (AND _F:1 _G:1):1 cC:b (COND _H:1 cA:b _I:b):b):b):b):b
+            1 (COND (AND (REDAND (SEL@0 vA:a):b)*:1 (AND (COND vB:1 _A:1 _B:1)*:1 (AND _C:1 _D:1):1):1)*:1 cA:b '0:b):b
+            1 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ADD (ARRAYSEL vD:(w64)u[6:0] '0:c):b (CONCAT '0:d (NOT _A:1)*:1):b)*:b):b
+            1 (COND (AND vA:1 (EQ cA:a vB:a):1)*:1 vC:b (ADD (ARRAYSEL vD:(w64)u[6:0] cB:c):b (CONCAT '0:d (AND _A:1 vE:1)*:1):b)*:b):b
+            1 (COND (EQ '0:a (CONCAT (SEL@A vA:b)*:1 (SEL@B vA:b)*:c)*:a):1 cA:d (CONCAT '1:1 (CONCAT (CONCAT _A:e _B:c)*:f (CONCAT _C:c _D:g)*:h):b):d):d
+            1 (COND (EQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT cA:c (CONCAT (CONCAT cB:a _A:d)*:e (CONCAT _B:e _C:f):g):h):i (COND (EQ cB:a (SEL@A vA:b)*:a)*:1 (CONCAT cC:c (CONCAT _D:e _E:g):h):i (COND (EQ cD:a _F:a):1 (CONCAT cC:c _G:h):i (CONCAT cC:c _H:h):i):i):i):i
+            1 (COND (EQ '0:a (SEL@A vA:b)*:a):1 cA:c (CONCAT cB:d (CONCAT (SEL@A vA:b)*:a cC:e):f):c):c
+            1 (COND (EQ '0:a vA:a)*:1 (OR (OR (OR _A:1 _B:1)*:1 (AND _C:1 _D:1)*:1):1 (OR (SEL@A vB:b):1 (SEL@B vB:b)*:1)*:1)*:1 (EQ cA:a vA:a):1):1
+            1 (COND (EQ cA:a (SEL@A vA:b)*:a)*:1 (CONCAT cB:c (CONCAT (CONCAT cA:a _A:d)*:e (CONCAT _B:e _C:f):g):h):i (COND (EQ cC:a (SEL@A vA:b)*:a):1 (CONCAT cB:c (CONCAT _D:e _E:g):h):i (CONCAT cB:c (CONCAT _D:e _F:g):h):i):i):i
+            1 (COND (EQ cA:a (SEL@A vA:b)*:a):1 (CONCAT cB:c (CONCAT (CONCAT cC:a _A:d)*:e (CONCAT _B:e _C:f):g):h):i (CONCAT cB:c (CONCAT (CONCAT cC:a _A:d)*:e (CONCAT _B:e _D:f):g):h):i):i
+            1 (COND (EQ cA:a vA:a)*:1 (CONCAT '1:1 (CONCAT (AND _A:1 _B:1)*:1 cB:A):B):C (COND (EQ cC:a vA:a)*:1 (CONCAT '1:1 (CONCAT _C:1 cD:A):B):C (CONCAT '0:1 (CONCAT _D:1 '0:A):B):C):C)*:C
+            1 (COND (EQ cA:a vA:a)*:1 (CONCAT '1:1 (CONCAT (NOT _A:1):1 cB:A):B):C (CONCAT '0:1 (CONCAT (AND _B:1 _C:1)*:1 '0:A):B):C):C
+            1 (COND (EQ cA:a vA:a)*:1 (NOT (AND (REPLICATE _A:1 cB:b):c (SEL@0 vB:d)*:c)*:c):c (AND (REPLICATE (SEL@A vC:d)*:1 cB:b):c (SEL@0 vB:d)*:c)*:c):c
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT '1:1 (CONCAT (CONCAT _A:c _B:a)*:d (CONCAT '0:e _C:d):f):b):g cA:g):g
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT '1:1 (CONCAT (CONCAT _A:c _B:a)*:d (CONCAT _C:a cA:e):f):b):g cB:g):g
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT cA:c (CONCAT (CONCAT _A:1 _B:a)*:d (CONCAT _C:a _D:e):f):g):h cB:h):h
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT cA:c (CONCAT (SEL@B vA:b)*:a (CONCAT '0:c _A:d):e):f):g cB:g):g
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (CONCAT cA:c (CONCAT (SEL@B vA:b)*:a (CONCAT _A:a _B:d):e):f):g cB:g):g
+            1 (COND (NEQ '0:a (SEL@A vA:b)*:a)*:1 (COND (EQ '0:c (CONCAT _A:1 _B:a)*:c):1 cA:d (CONCAT '1:1 (CONCAT _C:e _D:f):b):d):d cA:d):d
+            1 (COND (OR (EQ '0:a vA:a):1 (AND (EQ cA:a vA:a):1 vB:1):1)*:1 (AND (AND vC:b vD:b)*:b vE:b):b '0:b):b
+            1 (COND (OR (EQ cA:a vA:a)*:1 (EQ cB:a vA:a)*:1):1 (NOT (AND (REPLICATE _A:1 cC:b):c (SEL@0 vB:d)*:c)*:c):c (AND (REPLICATE (SEL@A vC:d)*:1 cC:b):c (SEL@0 vB:d)*:c)*:c):c
+            1 (COND (OR (OR vA:1 vB:1)*:1 vC:1)*:1 '0:a (OR (COND (OR _A:1 vD:1)*:1 (AND _B:a _C:a):a '0:a):a (COND (OR _D:1 _E:1)*:1 (AND _C:a vE:a):a '0:a):a)*:a):a
+            1 (COND (OR vA:1 vB:1)*:1 cA:a (COND (OR vC:1 vD:1)*:1 cB:a (COND vE:1 cC:a (COND vF:1 '0:a _A:a):a):a):a):a
+            1 (COND (OR vA:1 vB:1)*:1 cA:a (COND vC:1 cB:a (COND vD:1 '0:a (COND vE:1 cC:a _A:a):a):a):a):a
+            1 (COND (SEL@A vA:a):1 (CONCAT (ADD cA:b (SEL@B vA:a)*:b)*:b '0:c):a (CONCAT (SEL@B vA:a)*:b cB:c):a):a
+            1 (COND (SEL@A vA:a):1 vB:b (COND (SEL@B vA:a):1 (COND (SEL@0 vA:a)*:1 vC:b vD:b):b (COND (SEL@0 vA:a)*:1 vE:b vF:b):b):b):b
+            1 (COND vA:1 '0:a (COND (AND (NOT _A:1)*:1 (SEL@A _B:b):1):1 cA:a (COND (AND _C:1 _D:1):1 cB:a (COND _E:1 cC:a _F:a):a):a):a):a
+            1 (COND vA:1 '0:a (COND vB:1 cA:a (COND vC:1 (CONCAT cB:b vD:c):a (COND vE:1 cC:a _A:a):a):a):a):a
+            1 (COND vA:1 (CONCAT (REPLICATE (AND _A:1 vB:1)*:1 cA:a):b vC:c):A (CONCAT vC:c '0:b):A)*:A
+            1 (COND vA:1 (CONCAT (REPLICATE (SEL@A vB:a):1 cA:b):b (SEL@0 vB:a):b):a vB:a)*:a
+            1 (COND vA:1 (CONCAT (REPLICATE (SEL@A vB:a):1 cA:b):b (SEL@0 vB:a):b):a vB:a):a
+            1 (COND vA:1 (CONCAT cA:a vB:b):c (COND vC:1 cB:c (COND vD:1 cC:c (COND vE:1 cD:c _A:c):c):c):c):c
+            1 (COND vA:1 (COND (SEL@A vB:a):1 (CONCAT (ADD cA:b _A:b)*:b '0:c):a (CONCAT (SEL@B vB:a)*:b cB:c):a):a (CONCAT (ADD cA:b (SEL@B vB:a)*:b)*:b (SEL@0 vB:a):c):a):a
+            1 (COND vA:1 (COND vB:1 (CONCAT '0:1 (SEL@0 vC:a):b):a vC:a)*:a (NOT (COND vB:1 (CONCAT '0:1 _A:b):a vC:a)*:a):a)*:a
+            1 (COND vA:1 cA:a (COND vB:1 '0:a (COND vC:1 cB:a (COND vD:1 _A:a _B:a):a):a):a):a
+            1 (COND vA:1 cA:a (COND vB:1 (CONCAT cB:b vC:c):a (COND vD:1 cC:a (COND vE:1 cD:a _A:a):a):a):a):a
+            1 (COND vA:1 cA:a (COND vB:1 cB:a (COND vC:1 cC:a (COND vD:1 cD:a '0:a):a):a):a):a
+            1 (LT (CONCAT (XOR (SEL@A vA:a):1 vB:1):1 (SEL@0 vA:a):b)*:a (CONCAT (XOR (SEL@A vC:a):1 vB:1):1 (SEL@0 vC:a):b)*:a)*:1
+            1 (NEQ '0:a (CONCAT '0:b (CONCAT (SEL@A vA:c):d (CONCAT _A:b _B:d):e):f)*:a):1
+            1 (NEQ '0:a (SEL@A (CONCAT (REPLICATE _A:1 cA:b):c (CONCAT _B:d _C:e):f)*:g):a):1
+            1 (NOT (AND (EQ '0:a (SEL@A vA:b)*:a)*:1 (SEL@B vA:b):1):1):1
+            1 (NOT (AND vA:1 (EQ cA:a (SEL@A vB:b):a):1)*:1):1
+            1 (NOT (COND vA:1 (CONCAT '0:1 (SEL@0 vB:a):b):a vB:a)*:a):a
+            1 (NOT (OR (AND (NOT _A:1)*:1 vA:1):1 (OR (AND _B:1 _C:1):1 vB:1):1)*:1):1
+            1 (NOT (OR (AND (NOT _A:1):1 (OR vA:1 vB:1)*:1)*:1 (OR (AND _B:1 vC:1):1 (OR _C:1 vD:1):1)*:1)*:1):1
+            1 (NOT (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (EQ cB:a _A:a)*:1 (EQ cC:a _A:a)*:1)*:1):1):1
+            1 (NOT (OR (OR (AND _A:1 _B:1)*:1 (AND vA:1 _C:1)*:1):1 (OR (AND vA:1 _D:1)*:1 (AND vA:1 _E:1)*:1):1):1):1
+            1 (NOT (OR (OR (SEL@A vA:a):1 vB:1)*:1 (OR (SEL@0 vA:a):1 vC:1)*:1)*:1):1
+            1 (NOT (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _A:1):1 vD:1):1)*:1):1
+            1 (NOT (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1)*:1)*:1
+            1 (NOT (OR (SEL@A vA:a)*:1 (OR (AND _A:1 _B:1)*:1 (SEL@B vA:a)*:1):1)*:1):1
+            1 (NOT (REDOR (CONCAT vA:1 (CONCAT vB:1 _A:a):b)*:c):1):1
+            1 (NOT (SEL@A (ADD (CONCAT '0:1 vA:a):A (ADD _A:A _B:A):A):A)*:1)*:1
+            1 (OR (AND (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1 (EQ cA:b (SEL@B vC:c)*:b):1)*:1 (AND (NOT vA:1)*:1 (SEL@C vB:a):1)*:1)*:1
+            1 (OR (AND (AND vA:1 (AND _A:1 _B:1):1)*:1 (AND (NOT vB:1):1 (NOT vC:1):1):1)*:1 vD:1):1
+            1 (OR (AND (AND vA:1 (EQ cA:a _A:a):1):1 (AND (EQ '0:b _B:b)*:1 (EQ '1:c vB:c):1):1)*:1 (AND vA:1 (AND (EQ '0:a _A:a):1 (EQ '0:b _B:b)*:1):1)*:1):1
+            1 (OR (AND (EQ '0:a (SEL@A vA:b)*:a)*:1 (AND (SEL@B vA:b)*:1 (SEL@C vA:b):1):1)*:1 (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (SEL@B vA:b)*:1)*:1):1
+            1 (OR (AND (EQ '0:a vA:a):1 (AND (REDAND _A:a)*:1 (AND _B:1 _C:1):1)*:1)*:1 (AND (EQ cA:a vA:a)*:1 vB:1):1)*:1
+            1 (OR (AND (EQ '1:a (SEL@A vA:b)*:a):1 (NEQ '1:a vB:a):1):1 (AND (EQ cA:a (SEL@A vA:b)*:a):1 (EQ '0:a vB:a):1):1)*:1
+            1 (OR (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ cB:c _A:c):1 (EQ '0:c _B:c):1):1):1 (AND (AND (NOT _C:1):1 (AND _D:1 _E:1):1)*:1 (EQ cB:c (AND cC:c _B:c):c)*:1):1)*:1
+            1 (OR (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (OR _A:1 _B:1)*:1 (EQ cB:a _C:a)*:1):1)*:1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ '0:c _D:c)*:1 (EQ cC:a _C:a):1):1)*:1):1
+            1 (OR (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (COND (SEL@B vA:b)*:1 (EQ '0:c _A:c)*:1 (EQ '0:d _B:d):1)*:1):1 (AND (EQ cB:a (SEL@A vA:b)*:a)*:1 (OR (COND _C:1 _D:1 _E:1)*:1 (COND _C:1 _F:1 _G:1)*:1):1):1)*:1
+            1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 (OR (AND _C:1 _D:1)*:1 (OR _A:1 _B:1)*:1)*:1)*:1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _E:1):1 vD:1):1)*:1):1
+            1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 (OR (AND _C:1 _D:1)*:1 (OR _A:1 _B:1)*:1)*:1)*:1 (OR vA:1 (OR vB:1 vC:1):1)*:1):1
+            1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 (OR vA:1 vB:1)*:1)*:1 (OR (AND (NOT _C:1)*:1 vC:1):1 (OR (AND _D:1 _E:1):1 vD:1):1)*:1)*:1
+            1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 vA:1):1 (AND vB:1 vC:1):1):1
+            1 (OR (AND (NOT (OR _A:1 _B:1):1):1 vA:1)*:1 vB:1):1
+            1 (OR (AND (NOT (OR _A:1 vA:1)*:1)*:1 (OR vB:1 vC:1):1)*:1 (OR (AND (NOT _B:1):1 (OR vD:1 vE:1)*:1)*:1 (OR (AND _C:1 vF:1):1 (OR _D:1 vG:1):1)*:1)*:1)*:1
+            1 (OR (AND (NOT (OR _A:1 vA:1)*:1)*:1 vB:1):1 (OR (AND (NOT vC:1):1 (OR vD:1 vE:1):1):1 vF:1):1)*:1
+            1 (OR (AND (NOT (SEL@A vA:a)*:1):1 (AND (EQ cA:b _A:b)*:1 (AND _B:1 _C:1)*:1):1)*:1 (AND (AND (EQ cA:b _A:b)*:1 (SEL@A vA:a)*:1):1 (AND (EQ '0:b _D:b):1 (NEQ '0:b _E:b):1)*:1)*:1):1
+            1 (OR (AND (NOT vA:1)*:1 (AND (SEL@A vB:a):1 (SEL@B vC:b):1):1)*:1 (AND (SEL@C vC:b)*:1 (AND (OR _A:1 _B:1):1 (NEQ '0:c vD:c):1)*:1)*:1):1
+            1 (OR (AND (NOT vA:1):1 (OR (OR vB:1 _A:1):1 (OR _B:1 _C:1):1)*:1):1 (AND (NOT (OR _D:1 vC:1)*:1)*:1 (AND (REDOR _E:a):1 vD:1):1)*:1):1
+            1 (OR (AND (OR (AND vA:1 vB:1):1 (OR _A:1 _B:1)*:1):1 vC:1):1 vD:1):1
+            1 (OR (AND (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1):1 (EQ cB:b (SEL@A vA:c)*:b)*:1)*:1 (EQ '0:b (SEL@A vA:c)*:b)*:1):1
+            1 (OR (AND (OR (EQ cA:a _A:a)*:1 (EQ cB:a _A:a):1)*:1 (EQ cC:b (AND cD:b _B:b):b)*:1):1 (AND (AND (AND _C:1 _D:1):1 (AND _E:1 _F:1)*:1)*:1 (EQ cC:b (AND cD:b _B:b):b)*:1):1)*:1
+            1 (OR (AND (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ '0:b (SEL@A vA:c)*:b)*:1):1 (AND (OR (EQ '0:a _C:a)*:1 (EQ cA:a _C:a)*:1):1 (EQ cB:b (SEL@A vA:c)*:b)*:1)*:1):1
+            1 (OR (AND (OR (SEL@0 vA:a):1 vB:1):1 (OR (OR vC:1 vD:1)*:1 (OR vE:1 _A:1):1)*:1):1 (OR (AND (NOT _B:1):1 vF:1):1 (AND vE:1 vG:1):1):1)*:1
+            1 (OR (AND (OR (SEL@A vA:a)*:1 (EQ cA:b _A:b)*:1):1 (AND (OR _B:1 _C:1):1 (NEQ '0:c vB:c):1)*:1)*:1 (OR (OR (AND _D:1 _E:1)*:1 (AND _F:1 _G:1)*:1):1 (OR (AND _H:1 _G:1)*:1 (AND vC:1 _G:1)*:1):1):1):1
+            1 (OR (AND (SEL@A vA:a)*:1 (AND (OR _A:1 _B:1):1 (NEQ '0:b vB:b):1)*:1)*:1 (AND vC:1 (AND (OR _A:1 _B:1):1 (NEQ '0:b vB:b):1)*:1)*:1):1
+            1 (OR (AND (SEL@A vA:a)*:1 (OR (NOT _A:1)*:1 (SEL@A _B:a)*:1):1):1 (AND (NOT (SEL@A vB:a)*:1)*:1 (SEL@A (ADD vA:a _C:a)*:a)*:1):1)*:1
+            1 (OR (AND vA:1 (AND (EQ cA:a _A:a):1 (EQ '0:b _B:b)*:1):1)*:1 (AND vA:1 (AND (EQ cB:a _A:a):1 (EQ '0:b _B:b)*:1):1)*:1):1
+            1 (OR (AND vA:1 vB:1):1 (OR (AND (EQ '1:a _A:a):1 (NEQ '1:a vC:a):1):1 (AND (EQ cA:a _A:a):1 (EQ '0:a vC:a):1):1)*:1):1
+            1 (OR (COND (OR (NEQ '1:a vA:a):1 vB:1)*:1 (AND (NOT vC:b):b (AND vD:b vE:b)*:b):b '0:b):b (COND (OR (EQ '0:a vA:a):1 (AND _A:1 vF:1):1)*:1 (AND (AND vD:b vE:b)*:b vC:b):b '0:b):b)*:b
+            1 (OR (COND (SEL@A vA:a)*:1 (EQ '0:b (SEL@B vA:a)*:b)*:1 (EQ '0:c (SEL@C vA:a)*:c):1)*:1 (COND (SEL@A vA:a)*:1 (EQ cA:b (SEL@B vA:a)*:b)*:1 (EQ cB:c (SEL@C vA:a)*:c):1)*:1):1
+            1 (OR (EQ cA:a (CONCAT (SEL@0 vA:b)*:c (SEL@A vA:b):d)*:a)*:1 (OR (AND (NOT _A:1):1 (AND _B:1 _C:1):1)*:1 (AND (AND _B:1 _A:1):1 (AND _D:1 _E:1)*:1)*:1):1)*:1
+            1 (OR (EQ cA:a (SEL@0 vA:b)*:a)*:1 (EQ cB:c (CONCAT (SEL@0 vA:b)*:d (SEL@A vA:b):d):c)*:1)*:1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (EQ cB:a (SEL@A vA:b)*:a)*:1 (EQ cC:a (SEL@A vA:b)*:a)*:1)*:1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (EQ cB:a (SEL@A vA:b)*:a)*:1 (EQ cC:a (SEL@A vA:b)*:a):1):1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (OR (EQ cB:a (SEL@A vA:b)*:a):1 (EQ cC:a (SEL@A vA:b)*:a):1):1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (OR (EQ cB:a (SEL@A vA:b)*:a):1 (OR (EQ cC:a _A:a):1 (EQ cD:a _A:a):1):1):1):1
+            1 (OR (EQ cA:a (SEL@A vA:b)*:a):1 (OR (OR (EQ '0:a _A:a):1 (EQ cB:a _A:a):1):1 (OR (EQ cC:a _A:a):1 (OR _B:1 _C:1):1):1):1):1
+            1 (OR (EQ cA:a vA:a):1 (AND vB:1 (AND (NOT vC:1):1 (EQ '0:a vA:a):1):1)*:1):1
+            1 (OR (EQ cA:a vA:a):1 (OR (OR (EQ cB:a vA:a):1 (EQ cC:a vA:a):1):1 (OR (EQ cD:a vA:a):1 (EQ cE:a vA:a):1):1):1):1
+            1 (OR (NOT (AND (NOT vA:1):1 vB:1)*:1):1 vC:1):1
+            1 (OR (NOT (SEL@A vA:a)*:1)*:1 (SEL@A (ADD vB:a (ADD _A:a _B:a):a)*:a)*:1):1
+            1 (OR (OR (AND (AND vA:1 _A:1):1 (AND _B:1 _C:1):1)*:1 (AND vA:1 (AND _D:1 _B:1):1)*:1):1 (OR (AND vA:1 (AND _E:1 _B:1):1)*:1 (AND vA:1 (AND _F:1 _B:1):1)*:1):1):1
+            1 (OR (OR (AND (EQ '0:a _A:a)*:1 (AND _B:1 _C:1):1)*:1 (AND (EQ cA:a _A:a)*:1 (SEL@A vA:b)*:1)*:1):1 (OR (EQ cB:a (SEL@B vA:b)*:a)*:1 (EQ cC:a (SEL@B vA:b)*:a)*:1)*:1):1
+            1 (OR (OR (AND (EQ cA:a _A:a)*:1 (COND _B:1 _C:1 _D:1)*:1):1 (AND (EQ cB:a _A:a)*:1 (OR _E:1 _F:1):1):1)*:1 (AND (NEQ cA:a (SEL@A vA:b)*:a):1 (NEQ cB:a (SEL@A vA:b)*:a):1)*:1)*:1
+            1 (OR (OR (AND (NOT vA:1)*:1 (AND _A:1 _B:1):1)*:1 (AND (SEL@A vB:a)*:1 (AND _C:1 _D:1)*:1)*:1):1 (OR (AND (SEL@B vB:a)*:1 (AND _C:1 _D:1)*:1)*:1 (AND vC:1 (AND _C:1 _D:1)*:1)*:1):1):1
+            1 (OR (OR (EQ '0:a (SEL@A vA:b)*:a):1 (EQ cA:a (SEL@A vA:b)*:a):1):1 (OR (EQ cB:a (SEL@A vA:b)*:a):1 (OR (EQ cC:a _A:a):1 (OR _B:1 _C:1):1):1):1):1
+            1 (OR (OR (EQ '0:a vA:a):1 (EQ cA:a vA:a)*:1):1 (OR (OR (EQ cB:a vA:a):1 (EQ cC:a vA:a):1):1 (OR (EQ cD:a vA:a)*:1 (EQ cE:a vA:a)*:1):1):1):1
+            1 (OR (OR (EQ cA:a (SEL@0 vA:b)*:a)*:1 (EQ cB:a (SEL@0 vA:b)*:a):1)*:1 (OR (EQ cC:c (CONCAT _A:d _B:e)*:c)*:1 (OR (AND _C:1 _D:1)*:1 (AND _E:1 _F:1)*:1):1)*:1)*:1
+            1 (OR (OR (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1 (EQ cC:a (SEL@A vA:b)*:a)*:1):1
+            1 (OR (OR (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1 (EQ cC:a (SEL@A vA:b)*:a):1):1
+            1 (OR (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a):1):1 (OR (EQ cC:a (SEL@A vA:b)*:a)*:1 (OR (EQ cD:a _C:a)*:1 (EQ cE:a _C:a):1):1):1):1
+            1 (OR (OR (OR (SEL@A vA:a)*:1 (SEL@B vA:a):1)*:1 (AND (NOT vB:1):1 (SEL@C vA:a):1)*:1):1 (OR (SEL@D vA:a):1 (SEL@E vA:a)*:1)*:1)*:1
+            1 (OR (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1)*:1 vE:1):1
+            1 (OR (OR vA:1 (OR vB:1 vC:1)*:1):1 (OR (OR vD:1 vE:1):1 (OR vF:1 (OR _A:1 _B:1):1):1):1)*:1
+            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT (OR vD:1 vE:1)*:1):1 vF:1):1)*:1
+            1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 (OR vD:1 (OR vE:1 _A:1):1):1):1):1
+            1 (OR (OR vA:1 vB:1):1 (OR vC:1 (OR (OR vD:1 vE:1)*:1 (OR vF:1 _A:1):1):1):1):1
+            1 (OR (SEL@A vA:a)*:1 (AND (SEL@B vA:a)*:1 (XOR vB:1 (SEL@C vA:a):1)*:1):1):1
+            1 (OR (SEL@A vA:a)*:1 (OR (AND (NOT vB:1):1 (SEL@B vA:a):1)*:1 (SEL@C vA:a)*:1):1)*:1
+            1 (OR vA:1 (AND (NOT (OR _A:1 _B:1)*:1):1 vB:1)*:1):1
+            1 (OR vA:1 (OR (AND (NOT _A:1):1 vB:1)*:1 vC:1):1):1
+            1 (OR vA:1 (OR (OR (OR vB:1 vC:1):1 (OR vD:1 vE:1):1)*:1 (OR vF:1 vG:1):1)*:1):1
+            1 (OR vA:1 (OR (OR (SEL@A vB:a):1 vC:1)*:1 (OR (SEL@0 vB:a):1 vD:1)*:1)*:1):1
+            1 (OR vA:1 (OR (OR vB:1 vC:1)*:1 (OR vD:1 (OR vE:1 _A:1):1):1):1):1
+            1 (OR vA:1 (OR vB:1 (OR (OR _A:1 vC:1)*:1 (OR _B:1 vD:1)*:1)*:1):1):1
+            1 (OR vA:1 (OR vB:1 (OR vC:1 (OR vD:1 _A:1):1):1):1):1
+            1 (OR vA:1 (OR vB:1 (OR vC:1 (OR vD:1 vE:1):1):1):1):1
+            1 (REDAND (OR (NOT (XOR vA:a vB:a):a):a vC:a):a)*:1
+            1 (REDOR (CONCAT vA:1 (CONCAT vB:1 (CONCAT vC:1 _A:a):b):c)*:d):1
+            1 (REDOR (OR (COND (OR _A:1 vA:1)*:1 (AND _B:a _C:a):a '0:a):a (COND (OR _D:1 _E:1)*:1 (AND _C:a vB:a):a '0:a):a)*:a):1
+            1 (REDOR (XOR vA:a (CONCAT (AND vB:1 _A:1)*:1 (CONCAT _B:1 _C:b):c):a):a):1
+            1 (SEL@0 (SHIFTR (COND vA:1 (CONCAT _A:a vB:b):A (CONCAT vB:b '0:a):A)*:A (COND vA:1 (COND vC:1 _B:c vD:c)*:c (NOT _C:c):c)*:c)*:A):b
+            1 (SEL@0 (SUB (SHIFTL cA:a (SHIFTL cA:a vA:b):a):a cA:a):a):c
+            1 (SEL@A (ADD (CONCAT '0:1 vA:a):A (ADD (CONCAT '0:1 _A:a):A (CONCAT '0:a vB:1):A):A):A)*:1
+            1 (SEL@A (ADD vA:a (ADD (COND vB:1 _A:a vC:a)*:a (CONCAT '0:b vB:1):a):a)*:a)*:1
+            1 (SEL@A (CONCAT (REPLICATE (SEL@B vA:a)*:1 cA:a):b (CONCAT (SEL@C vA:a)*:c (CONCAT _A:1 _B:d):e):f)*:g):d
+            1 (SHIFTL (SEL@0 (SUB (SHIFTL cA:a _A:a):a cA:a):a):b vA:c):b
+            1 (SHIFTR (COND vA:1 (CONCAT (REPLICATE _A:1 cA:a):b vB:c):A (CONCAT vB:c '0:b):A)*:A (COND vA:1 (COND vC:1 (CONCAT '0:1 _B:d):e vD:e)*:e (NOT (COND vC:1 _C:e vD:e)*:e):e)*:e)*:A
+            1 (XOR (SEL@A vA:a)*:1 (AND vB:1 (AND (NOT _A:1):1 (EQ cA:b _B:b):1):1)*:1):1
+            1 (XOR vA:a (CONCAT (AND vB:1 (EQ cA:b _A:b):1)*:1 (CONCAT (AND vB:1 _B:1)*:1 (CONCAT vB:1 vC:1):c):d):a):a
+

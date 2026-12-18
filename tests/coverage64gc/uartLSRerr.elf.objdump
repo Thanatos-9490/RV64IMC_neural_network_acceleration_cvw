@@ -1,0 +1,1432 @@
+
+uartLSRerr.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080000000 <rvtest_entry_point>:
+
+.section .text.init
+.global rvtest_entry_point
+
+rvtest_entry_point:
+    la sp, topofstack       # Initialize stack pointer (not used)
+    80000000:	00005117          	auipc	sp,0x5
+    80000004:	20010113          	addi	sp,sp,512 # 80005200 <topofstack>
+
+#Set up interrupts
+    la t0, trap_handler
+    80000008:	00000297          	auipc	t0,0x0
+    8000000c:	04828293          	addi	t0,t0,72 # 80000050 <trap_handler>
+    csrw mtvec, t0      # Initialize MTVEC to trap_handler
+    80000010:	30529073          	csrw	mtvec,t0
+    csrw mideleg, zero  # Don't delegate interrupts
+    80000014:	30301073          	csrw	mideleg,zero
+    csrw medeleg, zero  # Don't delegate exceptions
+    80000018:	30201073          	csrw	medeleg,zero
+#causing it to fail.Ideally, pmp.S would become more robust or be replaced by
+#functional coverage tests, and these three lines will be restored.
+#li t0, -1 #set mtimecmp to biggest number so it doesnt interrupt again
+#li t1, 0x02004000 #MTIMECMP in CLINT
+#sd t0, 0(t1)
+    li t0, 0x80
+    8000001c:	08000293          	li	t0,128
+#li t0, 0x00
+    csrw mie, t0        # Enable machine timer interrupt
+    80000020:	30429073          	csrw	mie,t0
+    la t0, topoftrapstack
+    80000024:	00005297          	auipc	t0,0x5
+    80000028:	3dc28293          	addi	t0,t0,988 # 80005400 <topoftrapstack>
+    csrw mscratch, t0   # MSCRATCH holds trap stack pointer
+    8000002c:	34029073          	csrw	mscratch,t0
+    csrsi mstatus, 0x8  # Turn on mstatus.MIE global interrupt enable
+    80000030:	30046073          	csrsi	mstatus,8
+#set up PMP so user and supervisor mode can access full address space
+    csrw pmpcfg0, 0xF   # configure PMP0 to TOR RWX
+    80000034:	3a07d073          	csrwi	pmpcfg0,15
+    li t0, 0xFFFFFFFF
+    80000038:	0010029b          	addiw	t0,zero,1
+    8000003c:	1282                	slli	t0,t0,0x20
+    8000003e:	12fd                	addi	t0,t0,-1
+    csrw pmpaddr0, t0   # configure PMP0 top of range to 0xFFFFFFFF to allow all 32-bit addresses
+    80000040:	3b029073          	csrw	pmpaddr0,t0
+    j main              # Call main function in user test program
+    80000044:	0220606f          	j	80006066 <main>
+
+0000000080000048 <done>:
+
+done:
+    li a0, 4            # argument to finish program
+    80000048:	4511                	li	a0,4
+    ecall               # system call to finish program
+    8000004a:	00000073          	ecall
+    j self_loop         # wait forever (not taken)
+    8000004e:	a06d                	j	800000f8 <self_loop>
+
+0000000080000050 <trap_handler>:
+
+.align 4                # trap handlers must be aligned to multiple of 4
+trap_handler:
+#Load trap handler stack pointer tp
+    csrrw tp, mscratch, tp  # swap MSCRATCH and tp
+    80000050:	34021273          	csrrw	tp,mscratch,tp
+    sd t0, 0(tp)        # Save t0 and t1 on the stack
+    80000054:	00523023          	sd	t0,0(tp) # 0 <UART_RBR>
+    sd t1, -8(tp)
+    80000058:	fe623c23          	sd	t1,-8(tp) # fffffffffffffff8 <_end+0xffffffff7fff9996>
+    csrr t0, mcause     # Check the cause
+    8000005c:	342022f3          	csrr	t0,mcause
+    csrr t1, mtval      # And the trap value
+    80000060:	34302373          	csrr	t1,mtval
+    bgez t0, exception  # if msb is clear, it is an exception
+    80000064:	0002de63          	bgez	t0,80000080 <exception>
+
+0000000080000068 <interrupt>:
+
+interrupt:              # must be a timer interrupt
+    li t0, -1           # set mtimecmp to biggest number so it doesnt interrupt again
+    80000068:	52fd                	li	t0,-1
+    li t1, 0x02004000   # MTIMECMP in CLIN
+    8000006a:	02004337          	lui	t1,0x2004
+    sd t0, 0(t1)
+    8000006e:	00533023          	sd	t0,0(t1) # 2004000 <XLEN+0x2003fc0>
+    csrw stimecmp, t0   # sets stimecmp to big number so it doesnt interrupt
+    80000072:	14d29073          	csrw	stimecmp,t0
+    li t0, 32
+    80000076:	02000293          	li	t0,32
+    csrc sip, t0        # clears stimer interrupt
+    8000007a:	1442b073          	csrc	sip,t0
+    j trap_return       # clean up and return
+    8000007e:	a03d                	j	800000ac <trap_return>
+
+0000000080000080 <exception>:
+
+exception:
+    csrr t0, mcause
+    80000080:	342022f3          	csrr	t0,mcause
+    li t1, 8            # is it an ecall trap?
+    80000084:	4321                	li	t1,8
+    andi t0, t0, 0xFC # if CAUSE = 8, 9, or 11
+    80000086:	0fc2f293          	andi	t0,t0,252
+    bne t0, t1, trap_return # ignore other exceptions
+    8000008a:	02629163          	bne	t0,t1,800000ac <trap_return>
+
+000000008000008e <ecall>:
+
+ecall:
+    li t0, 4
+    8000008e:	4291                	li	t0,4
+    beq a0, t0, write_tohost    # call 4: terminate program
+    80000090:	04550d63          	beq	a0,t0,800000ea <write_tohost>
+    bltu a0, t0, changeprivilege    # calls 0-3: change privilege level
+    80000094:	00556363          	bltu	a0,t0,8000009a <changeprivilege>
+    j trap_return       # ignore other ecalls
+    80000098:	a811                	j	800000ac <trap_return>
+
+000000008000009a <changeprivilege>:
+
+changeprivilege:
+    li t0, 0x00001800   # mask off mstatus.MPP in bits 11-12
+    8000009a:	6289                	lui	t0,0x2
+    8000009c:	8002829b          	addiw	t0,t0,-2048 # 1800 <XLEN+0x17c0>
+    csrc mstatus, t0
+    800000a0:	3002b073          	csrc	mstatus,t0
+    andi a0, a0, 0x003  # only keep bottom two bits of argument
+    800000a4:	890d                	andi	a0,a0,3
+    slli a0, a0, 11     # move into mstatus.MPP position
+    800000a6:	052e                	slli	a0,a0,0xb
+    csrs mstatus, a0    # set mstatus.MPP with desired privilege
+    800000a8:	30052073          	csrs	mstatus,a0
+
+00000000800000ac <trap_return>:
+
+trap_return:            # return from trap handler
+    csrr t0, mepc  # get address of instruction that caused exception
+    800000ac:	341022f3          	csrr	t0,mepc
+    li t1, 0x20000
+    800000b0:	00020337          	lui	t1,0x20
+    csrs mstatus, t1    # set mprv bit to fetch instruction with permission of code that trapped
+    800000b4:	30032073          	csrs	mstatus,t1
+    lh t0, 0(t0)   # get instruction that caused exception
+    800000b8:	00029283          	lh	t0,0(t0)
+    csrc mstatus, t1    # clear mprv bit to restore normal operation
+    800000bc:	30033073          	csrc	mstatus,t1
+    li t1, 3
+    800000c0:	430d                	li	t1,3
+    and t0, t0, t1  # mask off upper bits
+    800000c2:	0062f2b3          	and	t0,t0,t1
+    beq t0, t1, instr32  # if lower 2 bits are 11, instruction is uncompresssed
+    800000c6:	00628463          	beq	t0,t1,800000ce <instr32>
+    li t0, 2        # increment PC by 2 for compressed instruction
+    800000ca:	4289                	li	t0,2
+    j updateepc
+    800000cc:	a011                	j	800000d0 <updateepc>
+
+00000000800000ce <instr32>:
+instr32:
+    li t0, 4
+    800000ce:	4291                	li	t0,4
+
+00000000800000d0 <updateepc>:
+updateepc:
+    csrr t1, mepc   # add 2 or 4 (from t0) to MEPC to determine return Address
+    800000d0:	34102373          	csrr	t1,mepc
+    add t1, t1, t0
+    800000d4:	9316                	add	t1,t1,t0
+    csrw mepc, t1
+    800000d6:	34131073          	csrw	mepc,t1
+
+    ld t1, -8(tp)       # restore t1 and t0
+    800000da:	ff823303          	ld	t1,-8(tp) # fffffffffffffff8 <_end+0xffffffff7fff9996>
+    ld t0, 0(tp)
+    800000de:	00023283          	ld	t0,0(tp) # 0 <UART_RBR>
+    csrrw tp, mscratch, tp  # restore tp
+    800000e2:	34021273          	csrrw	tp,mscratch,tp
+    mret                # return from trap
+    800000e6:	30200073          	mret
+
+00000000800000ea <write_tohost>:
+
+write_tohost:
+    la t1, tohost
+    800000ea:	00001317          	auipc	t1,0x1
+    800000ee:	f1630313          	addi	t1,t1,-234 # 80001000 <tohost>
+    li t0, 1            # 1 for success, 3 for failure
+    800000f2:	4285                	li	t0,1
+    sd t0, 0(t1)        # send success code
+    800000f4:	00533023          	sd	t0,0(t1)
+
+00000000800000f8 <self_loop>:
+
+self_loop:
+    j self_loop         # wait
+    800000f8:	a001                	j	800000f8 <self_loop>
+    800000fa:	00000013          	nop
+    800000fe:	00000013          	nop
+
+Disassembly of section .tohost:
+
+0000000080001000 <tohost>:
+	...
+
+0000000080001008 <fromhost>:
+	...
+
+0000000080001010 <begin_signature>:
+    80001010:	deadbeef          	jal	t4,7ffdc5fa <UART+0x6ffdc5fa>
+    80001014:	deadbeef          	jal	t4,7ffdc5fe <UART+0x6ffdc5fe>
+    80001018:	deadbeef          	jal	t4,7ffdc602 <UART+0x6ffdc602>
+    8000101c:	deadbeef          	jal	t4,7ffdc606 <UART+0x6ffdc606>
+    80001020:	deadbeef          	jal	t4,7ffdc60a <UART+0x6ffdc60a>
+    80001024:	deadbeef          	jal	t4,7ffdc60e <UART+0x6ffdc60e>
+    80001028:	deadbeef          	jal	t4,7ffdc612 <UART+0x6ffdc612>
+    8000102c:	deadbeef          	jal	t4,7ffdc616 <UART+0x6ffdc616>
+    80001030:	deadbeef          	jal	t4,7ffdc61a <UART+0x6ffdc61a>
+    80001034:	deadbeef          	jal	t4,7ffdc61e <UART+0x6ffdc61e>
+    80001038:	deadbeef          	jal	t4,7ffdc622 <UART+0x6ffdc622>
+    8000103c:	deadbeef          	jal	t4,7ffdc626 <UART+0x6ffdc626>
+
+Disassembly of section .data:
+
+0000000080004000 <selfcheck_record-0x8>:
+	...
+
+0000000080004008 <selfcheck_record>:
+	...
+
+Disassembly of section .text:
+
+0000000080006000 <sc_trap_handler>:
+.endm
+
+.section .text.main
+.align 4
+sc_trap_handler:
+    csrrw t0, mscratch, t0      # t0 = trap stack pointer, mscratch = saved t0
+    80006000:	340292f3          	csrrw	t0,mscratch,t0
+    sd t1, -16(t0)
+    80006004:	fe62b823          	sd	t1,-16(t0)
+    csrr t1, mcause
+    80006008:	34202373          	csrr	t1,mcause
+    addi t1, t1, -8             # ecall from U (8), S (9), M (11)?
+    8000600c:	1361                	addi	t1,t1,-8
+    beqz t1, sc_trap_ecall
+    8000600e:	04030663          	beqz	t1,8000605a <sc_trap_ecall>
+    addi t1, t1, -1
+    80006012:	137d                	addi	t1,t1,-1
+    beqz t1, sc_trap_ecall
+    80006014:	04030363          	beqz	t1,8000605a <sc_trap_ecall>
+    addi t1, t1, -2
+    80006018:	1379                	addi	t1,t1,-2
+    beqz t1, sc_trap_ecall
+    8000601a:	04030063          	beqz	t1,8000605a <sc_trap_ecall>
+    # unexpected exception or interrupt: fail
+    la t0, selfcheck_record
+    8000601e:	ffffe297          	auipc	t0,0xffffe
+    80006022:	fea28293          	addi	t0,t0,-22 # 80004008 <selfcheck_record>
+    li t1, 2
+    80006026:	4309                	li	t1,2
+    sd t1, 0(t0)
+    80006028:	0062b023          	sd	t1,0(t0)
+    li t1, 0xF0
+    8000602c:	0f000313          	li	t1,240
+    sd t1, 8(t0)
+    80006030:	0062b423          	sd	t1,8(t0)
+    csrr t1, mepc
+    80006034:	34102373          	csrr	t1,mepc
+    sd t1, 16(t0)
+    80006038:	0062b823          	sd	t1,16(t0)
+    sd zero, 24(t0)
+    8000603c:	0002bc23          	sd	zero,24(t0)
+    csrr t1, mcause
+    80006040:	34202373          	csrr	t1,mcause
+    sd t1, 32(t0)
+    80006044:	0262b023          	sd	t1,32(t0)
+    SC_REPORT_FAIL
+    80006048:	ffffb297          	auipc	t0,0xffffb
+    8000604c:	fb828293          	addi	t0,t0,-72 # 80001000 <tohost>
+    80006050:	4315                	li	t1,5
+    80006052:	0062b023          	sd	t1,0(t0)
+    j done
+    80006056:	ff3f906f          	j	80000048 <done>
+
+000000008000605a <sc_trap_ecall>:
+sc_trap_ecall:
+    ld t1, -16(t0)
+    8000605a:	ff02b303          	ld	t1,-16(t0)
+    csrrw t0, mscratch, t0      # restore t0 and the trap stack pointer
+    8000605e:	340292f3          	csrrw	t0,mscratch,t0
+    j trap_handler
+    80006062:	feff906f          	j	80000050 <trap_handler>
+
+0000000080006066 <main>:
+    sb a1, UART_LCR(s0)
+    WAITCHAR
+.endm
+
+main:
+    li s0, UART
+    80006066:	10000437          	lui	s0,0x10000
+    li a1, LCR_8N1
+    8000606a:	458d                	li	a1,3
+    sb a1, UART_LCR(s0)         // 8 data bits, no parity, DLAB = 0
+    8000606c:	886c                	sb	a1,3(s0)
+    li a1, 0x10
+    8000606e:	45c1                	li	a1,16
+    sb a1, UART_MCR(s0)         // loopback
+    80006070:	00b40223          	sb	a1,4(s0) # 10000004 <UART+0x4>
+    sb zero, UART_IER(s0)       // no interrupts
+    80006074:	000400a3          	sb	zero,1(s0)
+    li a1, 0x07
+    80006078:	459d                	li	a1,7
+    sb a1, UART_FCR(s0)         // enable the FIFOs and reset them, receive trigger level 1
+    8000607a:	882c                	sb	a1,2(s0)
+    CHECKREG UART_LSR, 0x60, 0  // idle: THRE and TEMT
+    8000607c:	00544583          	lbu	a1,5(s0)
+    80006080:	06000613          	li	a2,96
+    80006084:	02c58b63          	beq	a1,a2,800060ba <main+0x54>
+    80006088:	ffffe297          	auipc	t0,0xffffe
+    8000608c:	f8028293          	addi	t0,t0,-128 # 80004008 <selfcheck_record>
+    80006090:	4309                	li	t1,2
+    80006092:	0062b023          	sd	t1,0(t0)
+    80006096:	4301                	li	t1,0
+    80006098:	0062b423          	sd	t1,8(t0)
+    8000609c:	0002b823          	sd	zero,16(t0)
+    800060a0:	00c2bc23          	sd	a2,24(t0)
+    800060a4:	02b2b023          	sd	a1,32(t0)
+    800060a8:	ffffb297          	auipc	t0,0xffffb
+    800060ac:	f5828293          	addi	t0,t0,-168 # 80001000 <tohost>
+    800060b0:	4315                	li	t1,5
+    800060b2:	0062b023          	sd	t1,0(t0)
+    800060b6:	f93f906f          	j	80000048 <done>
+
+    // One character with a parity error
+    SEND LCR_8E1, LCR_8O1, 0x6A
+    800060ba:	45ed                	li	a1,27
+    800060bc:	886c                	sb	a1,3(s0)
+    800060be:	06a00593          	li	a1,106
+    800060c2:	880c                	sb	a1,0(s0)
+    800060c4:	45ad                	li	a1,11
+    800060c6:	886c                	sb	a1,3(s0)
+    800060c8:	c00023f3          	rdcycle	t2
+    800060cc:	6e15                	lui	t3,0x5
+    800060ce:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    800060d2:	93f2                	add	t2,t2,t3
+    800060d4:	c0002e73          	rdcycle	t3
+    800060d8:	fe7e6ee3          	bltu	t3,t2,800060d4 <main+0x6e>
+    CHECKREG UART_LSR, 0xE5, 1  // error in FIFO, THRE, TEMT, parity error, data ready
+    800060dc:	00544583          	lbu	a1,5(s0)
+    800060e0:	0e500613          	li	a2,229
+    800060e4:	02c58b63          	beq	a1,a2,8000611a <main+0xb4>
+    800060e8:	ffffe297          	auipc	t0,0xffffe
+    800060ec:	f2028293          	addi	t0,t0,-224 # 80004008 <selfcheck_record>
+    800060f0:	4309                	li	t1,2
+    800060f2:	0062b023          	sd	t1,0(t0)
+    800060f6:	4305                	li	t1,1
+    800060f8:	0062b423          	sd	t1,8(t0)
+    800060fc:	0002b823          	sd	zero,16(t0)
+    80006100:	00c2bc23          	sd	a2,24(t0)
+    80006104:	02b2b023          	sd	a1,32(t0)
+    80006108:	ffffb297          	auipc	t0,0xffffb
+    8000610c:	ef828293          	addi	t0,t0,-264 # 80001000 <tohost>
+    80006110:	4315                	li	t1,5
+    80006112:	0062b023          	sd	t1,0(t0)
+    80006116:	f33f906f          	j	80000048 <done>
+    CHECKREG UART_RBR, 0x6A, 2
+    8000611a:	800c                	lbu	a1,0(s0)
+    8000611c:	06a00613          	li	a2,106
+    80006120:	02c58b63          	beq	a1,a2,80006156 <main+0xf0>
+    80006124:	ffffe297          	auipc	t0,0xffffe
+    80006128:	ee428293          	addi	t0,t0,-284 # 80004008 <selfcheck_record>
+    8000612c:	4309                	li	t1,2
+    8000612e:	0062b023          	sd	t1,0(t0)
+    80006132:	4309                	li	t1,2
+    80006134:	0062b423          	sd	t1,8(t0)
+    80006138:	0002b823          	sd	zero,16(t0)
+    8000613c:	00c2bc23          	sd	a2,24(t0)
+    80006140:	02b2b023          	sd	a1,32(t0)
+    80006144:	ffffb297          	auipc	t0,0xffffb
+    80006148:	ebc28293          	addi	t0,t0,-324 # 80001000 <tohost>
+    8000614c:	4315                	li	t1,5
+    8000614e:	0062b023          	sd	t1,0(t0)
+    80006152:	ef7f906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0x60, 3  // the LSR read at check 1 reported the only error, so LSR[7] is clear
+    80006156:	00544583          	lbu	a1,5(s0)
+    8000615a:	06000613          	li	a2,96
+    8000615e:	02c58b63          	beq	a1,a2,80006194 <main+0x12e>
+    80006162:	ffffe297          	auipc	t0,0xffffe
+    80006166:	ea628293          	addi	t0,t0,-346 # 80004008 <selfcheck_record>
+    8000616a:	4309                	li	t1,2
+    8000616c:	0062b023          	sd	t1,0(t0)
+    80006170:	430d                	li	t1,3
+    80006172:	0062b423          	sd	t1,8(t0)
+    80006176:	0002b823          	sd	zero,16(t0)
+    8000617a:	00c2bc23          	sd	a2,24(t0)
+    8000617e:	02b2b023          	sd	a1,32(t0)
+    80006182:	ffffb297          	auipc	t0,0xffffb
+    80006186:	e7e28293          	addi	t0,t0,-386 # 80001000 <tohost>
+    8000618a:	4315                	li	t1,5
+    8000618c:	0062b023          	sd	t1,0(t0)
+    80006190:	eb9f906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0x60, 4
+    80006194:	00544583          	lbu	a1,5(s0)
+    80006198:	06000613          	li	a2,96
+    8000619c:	02c58b63          	beq	a1,a2,800061d2 <main+0x16c>
+    800061a0:	ffffe297          	auipc	t0,0xffffe
+    800061a4:	e6828293          	addi	t0,t0,-408 # 80004008 <selfcheck_record>
+    800061a8:	4309                	li	t1,2
+    800061aa:	0062b023          	sd	t1,0(t0)
+    800061ae:	4311                	li	t1,4
+    800061b0:	0062b423          	sd	t1,8(t0)
+    800061b4:	0002b823          	sd	zero,16(t0)
+    800061b8:	00c2bc23          	sd	a2,24(t0)
+    800061bc:	02b2b023          	sd	a1,32(t0)
+    800061c0:	ffffb297          	auipc	t0,0xffffb
+    800061c4:	e4028293          	addi	t0,t0,-448 # 80001000 <tohost>
+    800061c8:	4315                	li	t1,5
+    800061ca:	0062b023          	sd	t1,0(t0)
+    800061ce:	e7bf906f          	j	80000048 <done>
+
+    // A clean character afterwards reports no error
+    SEND LCR_8O1, LCR_8O1, 0x55
+    800061d2:	45ad                	li	a1,11
+    800061d4:	886c                	sb	a1,3(s0)
+    800061d6:	05500593          	li	a1,85
+    800061da:	880c                	sb	a1,0(s0)
+    800061dc:	45ad                	li	a1,11
+    800061de:	886c                	sb	a1,3(s0)
+    800061e0:	c00023f3          	rdcycle	t2
+    800061e4:	6e15                	lui	t3,0x5
+    800061e6:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    800061ea:	93f2                	add	t2,t2,t3
+    800061ec:	c0002e73          	rdcycle	t3
+    800061f0:	fe7e6ee3          	bltu	t3,t2,800061ec <main+0x186>
+    CHECKREG UART_LSR, 0x61, 5
+    800061f4:	00544583          	lbu	a1,5(s0)
+    800061f8:	06100613          	li	a2,97
+    800061fc:	02c58b63          	beq	a1,a2,80006232 <main+0x1cc>
+    80006200:	ffffe297          	auipc	t0,0xffffe
+    80006204:	e0828293          	addi	t0,t0,-504 # 80004008 <selfcheck_record>
+    80006208:	4309                	li	t1,2
+    8000620a:	0062b023          	sd	t1,0(t0)
+    8000620e:	4315                	li	t1,5
+    80006210:	0062b423          	sd	t1,8(t0)
+    80006214:	0002b823          	sd	zero,16(t0)
+    80006218:	00c2bc23          	sd	a2,24(t0)
+    8000621c:	02b2b023          	sd	a1,32(t0)
+    80006220:	ffffb297          	auipc	t0,0xffffb
+    80006224:	de028293          	addi	t0,t0,-544 # 80001000 <tohost>
+    80006228:	4315                	li	t1,5
+    8000622a:	0062b023          	sd	t1,0(t0)
+    8000622e:	e1bf906f          	j	80000048 <done>
+    CHECKREG UART_RBR, 0x55, 6
+    80006232:	800c                	lbu	a1,0(s0)
+    80006234:	05500613          	li	a2,85
+    80006238:	02c58b63          	beq	a1,a2,8000626e <main+0x208>
+    8000623c:	ffffe297          	auipc	t0,0xffffe
+    80006240:	dcc28293          	addi	t0,t0,-564 # 80004008 <selfcheck_record>
+    80006244:	4309                	li	t1,2
+    80006246:	0062b023          	sd	t1,0(t0)
+    8000624a:	4319                	li	t1,6
+    8000624c:	0062b423          	sd	t1,8(t0)
+    80006250:	0002b823          	sd	zero,16(t0)
+    80006254:	00c2bc23          	sd	a2,24(t0)
+    80006258:	02b2b023          	sd	a1,32(t0)
+    8000625c:	ffffb297          	auipc	t0,0xffffb
+    80006260:	da428293          	addi	t0,t0,-604 # 80001000 <tohost>
+    80006264:	4315                	li	t1,5
+    80006266:	0062b023          	sd	t1,0(t0)
+    8000626a:	ddff906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0x60, 7
+    8000626e:	00544583          	lbu	a1,5(s0)
+    80006272:	06000613          	li	a2,96
+    80006276:	02c58b63          	beq	a1,a2,800062ac <main+0x246>
+    8000627a:	ffffe297          	auipc	t0,0xffffe
+    8000627e:	d8e28293          	addi	t0,t0,-626 # 80004008 <selfcheck_record>
+    80006282:	4309                	li	t1,2
+    80006284:	0062b023          	sd	t1,0(t0)
+    80006288:	431d                	li	t1,7
+    8000628a:	0062b423          	sd	t1,8(t0)
+    8000628e:	0002b823          	sd	zero,16(t0)
+    80006292:	00c2bc23          	sd	a2,24(t0)
+    80006296:	02b2b023          	sd	a1,32(t0)
+    8000629a:	ffffb297          	auipc	t0,0xffffb
+    8000629e:	d6628293          	addi	t0,t0,-666 # 80001000 <tohost>
+    800062a2:	4315                	li	t1,5
+    800062a4:	0062b023          	sd	t1,0(t0)
+    800062a8:	da1f906f          	j	80000048 <done>
+
+    // An error character behind a clean one: LSR[7] is set, but the parity error is revealed only when the
+    // error character reaches the top of the FIFO
+    SEND LCR_8O1, LCR_8O1, 0x33
+    800062ac:	45ad                	li	a1,11
+    800062ae:	886c                	sb	a1,3(s0)
+    800062b0:	03300593          	li	a1,51
+    800062b4:	880c                	sb	a1,0(s0)
+    800062b6:	45ad                	li	a1,11
+    800062b8:	886c                	sb	a1,3(s0)
+    800062ba:	c00023f3          	rdcycle	t2
+    800062be:	6e15                	lui	t3,0x5
+    800062c0:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    800062c4:	93f2                	add	t2,t2,t3
+    800062c6:	c0002e73          	rdcycle	t3
+    800062ca:	fe7e6ee3          	bltu	t3,t2,800062c6 <main+0x260>
+    SEND LCR_8E1, LCR_8O1, 0x0F
+    800062ce:	45ed                	li	a1,27
+    800062d0:	886c                	sb	a1,3(s0)
+    800062d2:	45bd                	li	a1,15
+    800062d4:	880c                	sb	a1,0(s0)
+    800062d6:	45ad                	li	a1,11
+    800062d8:	886c                	sb	a1,3(s0)
+    800062da:	c00023f3          	rdcycle	t2
+    800062de:	6e15                	lui	t3,0x5
+    800062e0:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    800062e4:	93f2                	add	t2,t2,t3
+    800062e6:	c0002e73          	rdcycle	t3
+    800062ea:	fe7e6ee3          	bltu	t3,t2,800062e6 <main+0x280>
+    CHECKREG UART_LSR, 0xE1, 8  // error in FIFO, THRE, TEMT, data ready; no parity error for 0x33
+    800062ee:	00544583          	lbu	a1,5(s0)
+    800062f2:	0e100613          	li	a2,225
+    800062f6:	02c58b63          	beq	a1,a2,8000632c <main+0x2c6>
+    800062fa:	ffffe297          	auipc	t0,0xffffe
+    800062fe:	d0e28293          	addi	t0,t0,-754 # 80004008 <selfcheck_record>
+    80006302:	4309                	li	t1,2
+    80006304:	0062b023          	sd	t1,0(t0)
+    80006308:	4321                	li	t1,8
+    8000630a:	0062b423          	sd	t1,8(t0)
+    8000630e:	0002b823          	sd	zero,16(t0)
+    80006312:	00c2bc23          	sd	a2,24(t0)
+    80006316:	02b2b023          	sd	a1,32(t0)
+    8000631a:	ffffb297          	auipc	t0,0xffffb
+    8000631e:	ce628293          	addi	t0,t0,-794 # 80001000 <tohost>
+    80006322:	4315                	li	t1,5
+    80006324:	0062b023          	sd	t1,0(t0)
+    80006328:	d21f906f          	j	80000048 <done>
+    CHECKREG UART_RBR, 0x33, 9
+    8000632c:	800c                	lbu	a1,0(s0)
+    8000632e:	03300613          	li	a2,51
+    80006332:	02c58b63          	beq	a1,a2,80006368 <main+0x302>
+    80006336:	ffffe297          	auipc	t0,0xffffe
+    8000633a:	cd228293          	addi	t0,t0,-814 # 80004008 <selfcheck_record>
+    8000633e:	4309                	li	t1,2
+    80006340:	0062b023          	sd	t1,0(t0)
+    80006344:	4325                	li	t1,9
+    80006346:	0062b423          	sd	t1,8(t0)
+    8000634a:	0002b823          	sd	zero,16(t0)
+    8000634e:	00c2bc23          	sd	a2,24(t0)
+    80006352:	02b2b023          	sd	a1,32(t0)
+    80006356:	ffffb297          	auipc	t0,0xffffb
+    8000635a:	caa28293          	addi	t0,t0,-854 # 80001000 <tohost>
+    8000635e:	4315                	li	t1,5
+    80006360:	0062b023          	sd	t1,0(t0)
+    80006364:	ce5f906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0xE5, 10 // error character now at the top: parity error
+    80006368:	00544583          	lbu	a1,5(s0)
+    8000636c:	0e500613          	li	a2,229
+    80006370:	02c58b63          	beq	a1,a2,800063a6 <main+0x340>
+    80006374:	ffffe297          	auipc	t0,0xffffe
+    80006378:	c9428293          	addi	t0,t0,-876 # 80004008 <selfcheck_record>
+    8000637c:	4309                	li	t1,2
+    8000637e:	0062b023          	sd	t1,0(t0)
+    80006382:	4329                	li	t1,10
+    80006384:	0062b423          	sd	t1,8(t0)
+    80006388:	0002b823          	sd	zero,16(t0)
+    8000638c:	00c2bc23          	sd	a2,24(t0)
+    80006390:	02b2b023          	sd	a1,32(t0)
+    80006394:	ffffb297          	auipc	t0,0xffffb
+    80006398:	c6c28293          	addi	t0,t0,-916 # 80001000 <tohost>
+    8000639c:	4315                	li	t1,5
+    8000639e:	0062b023          	sd	t1,0(t0)
+    800063a2:	ca7f906f          	j	80000048 <done>
+    CHECKREG UART_RBR, 0x0F, 11
+    800063a6:	800c                	lbu	a1,0(s0)
+    800063a8:	463d                	li	a2,15
+    800063aa:	02c58b63          	beq	a1,a2,800063e0 <main+0x37a>
+    800063ae:	ffffe297          	auipc	t0,0xffffe
+    800063b2:	c5a28293          	addi	t0,t0,-934 # 80004008 <selfcheck_record>
+    800063b6:	4309                	li	t1,2
+    800063b8:	0062b023          	sd	t1,0(t0)
+    800063bc:	432d                	li	t1,11
+    800063be:	0062b423          	sd	t1,8(t0)
+    800063c2:	0002b823          	sd	zero,16(t0)
+    800063c6:	00c2bc23          	sd	a2,24(t0)
+    800063ca:	02b2b023          	sd	a1,32(t0)
+    800063ce:	ffffb297          	auipc	t0,0xffffb
+    800063d2:	c3228293          	addi	t0,t0,-974 # 80001000 <tohost>
+    800063d6:	4315                	li	t1,5
+    800063d8:	0062b023          	sd	t1,0(t0)
+    800063dc:	c6df906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0x60, 12 // the read at check 10 reported the only error, so LSR[7] is clear
+    800063e0:	00544583          	lbu	a1,5(s0)
+    800063e4:	06000613          	li	a2,96
+    800063e8:	02c58b63          	beq	a1,a2,8000641e <main+0x3b8>
+    800063ec:	ffffe297          	auipc	t0,0xffffe
+    800063f0:	c1c28293          	addi	t0,t0,-996 # 80004008 <selfcheck_record>
+    800063f4:	4309                	li	t1,2
+    800063f6:	0062b023          	sd	t1,0(t0)
+    800063fa:	4331                	li	t1,12
+    800063fc:	0062b423          	sd	t1,8(t0)
+    80006400:	0002b823          	sd	zero,16(t0)
+    80006404:	00c2bc23          	sd	a2,24(t0)
+    80006408:	02b2b023          	sd	a1,32(t0)
+    8000640c:	ffffb297          	auipc	t0,0xffffb
+    80006410:	bf428293          	addi	t0,t0,-1036 # 80001000 <tohost>
+    80006414:	4315                	li	t1,5
+    80006416:	0062b023          	sd	t1,0(t0)
+    8000641a:	c2ff906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0x60, 13
+    8000641e:	00544583          	lbu	a1,5(s0)
+    80006422:	06000613          	li	a2,96
+    80006426:	02c58b63          	beq	a1,a2,8000645c <main+0x3f6>
+    8000642a:	ffffe297          	auipc	t0,0xffffe
+    8000642e:	bde28293          	addi	t0,t0,-1058 # 80004008 <selfcheck_record>
+    80006432:	4309                	li	t1,2
+    80006434:	0062b023          	sd	t1,0(t0)
+    80006438:	4335                	li	t1,13
+    8000643a:	0062b423          	sd	t1,8(t0)
+    8000643e:	0002b823          	sd	zero,16(t0)
+    80006442:	00c2bc23          	sd	a2,24(t0)
+    80006446:	02b2b023          	sd	a1,32(t0)
+    8000644a:	ffffb297          	auipc	t0,0xffffb
+    8000644e:	bb628293          	addi	t0,t0,-1098 # 80001000 <tohost>
+    80006452:	4315                	li	t1,5
+    80006454:	0062b023          	sd	t1,0(t0)
+    80006458:	bf1f906f          	j	80000048 <done>
+
+    // An error character read before the LSR: LSR[7] is still reported once, then clears
+    SEND LCR_8E1, LCR_8O1, 0x5A
+    8000645c:	45ed                	li	a1,27
+    8000645e:	886c                	sb	a1,3(s0)
+    80006460:	05a00593          	li	a1,90
+    80006464:	880c                	sb	a1,0(s0)
+    80006466:	45ad                	li	a1,11
+    80006468:	886c                	sb	a1,3(s0)
+    8000646a:	c00023f3          	rdcycle	t2
+    8000646e:	6e15                	lui	t3,0x5
+    80006470:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    80006474:	93f2                	add	t2,t2,t3
+    80006476:	c0002e73          	rdcycle	t3
+    8000647a:	fe7e6ee3          	bltu	t3,t2,80006476 <main+0x410>
+    CHECKREG UART_RBR, 0x5A, 14
+    8000647e:	800c                	lbu	a1,0(s0)
+    80006480:	05a00613          	li	a2,90
+    80006484:	02c58b63          	beq	a1,a2,800064ba <main+0x454>
+    80006488:	ffffe297          	auipc	t0,0xffffe
+    8000648c:	b8028293          	addi	t0,t0,-1152 # 80004008 <selfcheck_record>
+    80006490:	4309                	li	t1,2
+    80006492:	0062b023          	sd	t1,0(t0)
+    80006496:	4339                	li	t1,14
+    80006498:	0062b423          	sd	t1,8(t0)
+    8000649c:	0002b823          	sd	zero,16(t0)
+    800064a0:	00c2bc23          	sd	a2,24(t0)
+    800064a4:	02b2b023          	sd	a1,32(t0)
+    800064a8:	ffffb297          	auipc	t0,0xffffb
+    800064ac:	b5828293          	addi	t0,t0,-1192 # 80001000 <tohost>
+    800064b0:	4315                	li	t1,5
+    800064b2:	0062b023          	sd	t1,0(t0)
+    800064b6:	b93f906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0xE4, 15 // parity error of the character just read
+    800064ba:	00544583          	lbu	a1,5(s0)
+    800064be:	0e400613          	li	a2,228
+    800064c2:	02c58b63          	beq	a1,a2,800064f8 <main+0x492>
+    800064c6:	ffffe297          	auipc	t0,0xffffe
+    800064ca:	b4228293          	addi	t0,t0,-1214 # 80004008 <selfcheck_record>
+    800064ce:	4309                	li	t1,2
+    800064d0:	0062b023          	sd	t1,0(t0)
+    800064d4:	433d                	li	t1,15
+    800064d6:	0062b423          	sd	t1,8(t0)
+    800064da:	0002b823          	sd	zero,16(t0)
+    800064de:	00c2bc23          	sd	a2,24(t0)
+    800064e2:	02b2b023          	sd	a1,32(t0)
+    800064e6:	ffffb297          	auipc	t0,0xffffb
+    800064ea:	b1a28293          	addi	t0,t0,-1254 # 80001000 <tohost>
+    800064ee:	4315                	li	t1,5
+    800064f0:	0062b023          	sd	t1,0(t0)
+    800064f4:	b55f906f          	j	80000048 <done>
+    CHECKREG UART_LSR, 0x60, 16
+    800064f8:	00544583          	lbu	a1,5(s0)
+    800064fc:	06000613          	li	a2,96
+    80006500:	02c58b63          	beq	a1,a2,80006536 <main+0x4d0>
+    80006504:	ffffe297          	auipc	t0,0xffffe
+    80006508:	b0428293          	addi	t0,t0,-1276 # 80004008 <selfcheck_record>
+    8000650c:	4309                	li	t1,2
+    8000650e:	0062b023          	sd	t1,0(t0)
+    80006512:	4341                	li	t1,16
+    80006514:	0062b423          	sd	t1,8(t0)
+    80006518:	0002b823          	sd	zero,16(t0)
+    8000651c:	00c2bc23          	sd	a2,24(t0)
+    80006520:	02b2b023          	sd	a1,32(t0)
+    80006524:	ffffb297          	auipc	t0,0xffffb
+    80006528:	adc28293          	addi	t0,t0,-1316 # 80001000 <tohost>
+    8000652c:	4315                	li	t1,5
+    8000652e:	0062b023          	sd	t1,0(t0)
+    80006532:	b17f906f          	j	80000048 <done>
+
+    // Overrun: the receive FIFO holds 16 characters; a 17th is lost and sets the overrun error
+    li a1, LCR_8N1
+    80006536:	458d                	li	a1,3
+    sb a1, UART_LCR(s0)
+    80006538:	886c                	sb	a1,3(s0)
+    li a1, 0x07
+    8000653a:	459d                	li	a1,7
+    sb a1, UART_FCR(s0)         // reset both FIFOs
+    8000653c:	882c                	sb	a1,2(s0)
+    li a1, 0x40                 // transmit 0x40-0x4F, which fill the receive FIFO
+    8000653e:	04000593          	li	a1,64
+    li a2, 0x50
+    80006542:	05000613          	li	a2,80
+1:  sb a1, UART_THR(s0)
+    80006546:	880c                	sb	a1,0(s0)
+    addi a1, a1, 1
+    80006548:	0585                	addi	a1,a1,1
+    bne a1, a2, 1b
+    8000654a:	fec59ee3          	bne	a1,a2,80006546 <main+0x4e0>
+    WAITCHAR
+    8000654e:	c00023f3          	rdcycle	t2
+    80006552:	6e15                	lui	t3,0x5
+    80006554:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    80006558:	93f2                	add	t2,t2,t3
+    8000655a:	c0002e73          	rdcycle	t3
+    8000655e:	fe7e6ee3          	bltu	t3,t2,8000655a <main+0x4f4>
+    WAITCHAR
+    80006562:	c00023f3          	rdcycle	t2
+    80006566:	6e15                	lui	t3,0x5
+    80006568:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    8000656c:	93f2                	add	t2,t2,t3
+    8000656e:	c0002e73          	rdcycle	t3
+    80006572:	fe7e6ee3          	bltu	t3,t2,8000656e <main+0x508>
+    sb a2, UART_THR(s0)         // 0x50 overruns the full FIFO
+    80006576:	8810                	sb	a2,0(s0)
+    WAITCHAR
+    80006578:	c00023f3          	rdcycle	t2
+    8000657c:	6e15                	lui	t3,0x5
+    8000657e:	e20e0e1b          	addiw	t3,t3,-480 # 4e20 <XLEN+0x4de0>
+    80006582:	93f2                	add	t2,t2,t3
+    80006584:	c0002e73          	rdcycle	t3
+    80006588:	fe7e6ee3          	bltu	t3,t2,80006584 <main+0x51e>
+    CHECKREG UART_LSR, 0x63, 17 // THRE, TEMT, overrun, data ready
+    8000658c:	00544583          	lbu	a1,5(s0)
+    80006590:	06300613          	li	a2,99
+    80006594:	02c58b63          	beq	a1,a2,800065ca <main+0x564>
+    80006598:	ffffe297          	auipc	t0,0xffffe
+    8000659c:	a7028293          	addi	t0,t0,-1424 # 80004008 <selfcheck_record>
+    800065a0:	4309                	li	t1,2
+    800065a2:	0062b023          	sd	t1,0(t0)
+    800065a6:	4345                	li	t1,17
+    800065a8:	0062b423          	sd	t1,8(t0)
+    800065ac:	0002b823          	sd	zero,16(t0)
+    800065b0:	00c2bc23          	sd	a2,24(t0)
+    800065b4:	02b2b023          	sd	a1,32(t0)
+    800065b8:	ffffb297          	auipc	t0,0xffffb
+    800065bc:	a4828293          	addi	t0,t0,-1464 # 80001000 <tohost>
+    800065c0:	4315                	li	t1,5
+    800065c2:	0062b023          	sd	t1,0(t0)
+    800065c6:	a83f906f          	j	80000048 <done>
+    li a3, 0x40                 // the FIFO still holds 0x40-0x4F in order
+    800065ca:	04000693          	li	a3,64
+    li a4, 0x50
+    800065ce:	05000713          	li	a4,80
+2:  lbu a1, UART_RBR(s0)
+    800065d2:	800c                	lbu	a1,0(s0)
+    SC_CHECK_EQ a1, a3, 18
+    800065d4:	02d58b63          	beq	a1,a3,8000660a <main+0x5a4>
+    800065d8:	ffffe297          	auipc	t0,0xffffe
+    800065dc:	a3028293          	addi	t0,t0,-1488 # 80004008 <selfcheck_record>
+    800065e0:	4309                	li	t1,2
+    800065e2:	0062b023          	sd	t1,0(t0)
+    800065e6:	4349                	li	t1,18
+    800065e8:	0062b423          	sd	t1,8(t0)
+    800065ec:	0002b823          	sd	zero,16(t0)
+    800065f0:	00d2bc23          	sd	a3,24(t0)
+    800065f4:	02b2b023          	sd	a1,32(t0)
+    800065f8:	ffffb297          	auipc	t0,0xffffb
+    800065fc:	a0828293          	addi	t0,t0,-1528 # 80001000 <tohost>
+    80006600:	4315                	li	t1,5
+    80006602:	0062b023          	sd	t1,0(t0)
+    80006606:	a43f906f          	j	80000048 <done>
+    addi a3, a3, 1
+    8000660a:	0685                	addi	a3,a3,1
+    bne a3, a4, 2b
+    8000660c:	fce693e3          	bne	a3,a4,800065d2 <main+0x56c>
+    CHECKREG UART_LSR, 0x60, 19 // empty, overrun cleared by the LSR read above
+    80006610:	00544583          	lbu	a1,5(s0)
+    80006614:	06000613          	li	a2,96
+    80006618:	02c58b63          	beq	a1,a2,8000664e <main+0x5e8>
+    8000661c:	ffffe297          	auipc	t0,0xffffe
+    80006620:	9ec28293          	addi	t0,t0,-1556 # 80004008 <selfcheck_record>
+    80006624:	4309                	li	t1,2
+    80006626:	0062b023          	sd	t1,0(t0)
+    8000662a:	434d                	li	t1,19
+    8000662c:	0062b423          	sd	t1,8(t0)
+    80006630:	0002b823          	sd	zero,16(t0)
+    80006634:	00c2bc23          	sd	a2,24(t0)
+    80006638:	02b2b023          	sd	a1,32(t0)
+    8000663c:	ffffb297          	auipc	t0,0xffffb
+    80006640:	9c428293          	addi	t0,t0,-1596 # 80001000 <tohost>
+    80006644:	4315                	li	t1,5
+    80006646:	0062b023          	sd	t1,0(t0)
+    8000664a:	9fff906f          	j	80000048 <done>
+
+    sb zero, UART_MCR(s0)       // leave loopback
+    8000664e:	00040223          	sb	zero,4(s0)
+    j done
+    80006652:	9f7f906f          	j	80000048 <done>
+    80006656:	00000013          	nop
+    8000665a:	00000013          	nop
+    8000665e:	00000013          	nop
+
+Disassembly of section .riscv.attributes:
+
+0000000000000000 <.riscv.attributes>:
+   0:	0641                	addi	a2,a2,16
+   2:	0001                	nop
+   4:	7200                	ld	s0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <LCR_8O1+0x9>
+   c:	00fc                	addi	a5,sp,76
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3676                	fld	fa2,376(sp)
+  14:	6934                	ld	a3,80(a0)
+  16:	7032                	.insn	2, 0x7032
+  18:	5f31                	li	t5,-20
+  1a:	326d                	addiw	tp,tp,-5 # fffffffffffe0ffb <_end+0xffffffff7ffda999>
+  1c:	3070                	fld	fa2,224(s0)
+  1e:	615f 7032 5f31      	.insn	6, 0x5f317032615f
+  24:	3266                	fld	ft4,120(sp)
+  26:	3270                	fld	fa2,224(a2)
+  28:	645f 7032 5f32      	.insn	6, 0x5f327032645f
+  2e:	3271                	addiw	tp,tp,-4 # fffffffffffffffc <_end+0xffffffff7fff999a>
+  30:	3270                	fld	fa2,224(a2)
+  32:	635f 7032 5f30      	.insn	6, 0x5f307032635f
+  38:	697a                	ld	s2,408(sp)
+  3a:	6d6f6263          	bltu	t5,s6,6fe <XLEN+0x6be>
+  3e:	7031                	c.lui	zero,0xfffec
+  40:	5f30                	lw	a2,120(a4)
+  42:	697a                	ld	s2,408(sp)
+  44:	706f6263          	bltu	t5,t1,748 <XLEN+0x708>
+  48:	7031                	c.lui	zero,0xfffec
+  4a:	5f30                	lw	a2,120(a4)
+  4c:	697a                	ld	s2,408(sp)
+  4e:	7a6f6263          	bltu	t5,t1,7f2 <XLEN+0x7b2>
+  52:	7031                	c.lui	zero,0xfffec
+  54:	5f30                	lw	a2,120(a4)
+  56:	697a                	ld	s2,408(sp)
+  58:	32727363          	bgeu	tp,t2,37e <XLEN+0x33e>
+  5c:	3070                	fld	fa2,224(s0)
+  5e:	7a5f 6669 6e65      	.insn	6, 0x6e6566697a5f
+  64:	32696563          	bltu	s2,t1,38e <XLEN+0x34e>
+  68:	3070                	fld	fa2,224(s0)
+  6a:	7a5f 6d6d 6c75      	.insn	6, 0x6c756d6d7a5f
+  70:	7031                	c.lui	zero,0xfffec
+  72:	5f30                	lw	a2,120(a4)
+  74:	617a                	ld	sp,408(sp)
+  76:	6d61                	lui	s10,0x18
+  78:	3070316f          	jal	sp,3b7e <XLEN+0x3b3e>
+  7c:	7a5f 6c61 7372      	.insn	6, 0x73726c617a5f
+  82:	30703163          	.insn	4, 0x30703163
+  86:	7a5f 6166 7031      	.insn	6, 0x703161667a5f
+  8c:	5f30                	lw	a2,120(a4)
+  8e:	667a                	ld	a2,408(sp)
+  90:	3168                	fld	fa0,224(a0)
+  92:	3070                	fld	fa2,224(s0)
+  94:	7a5f 6866 696d      	.insn	6, 0x696d68667a5f
+  9a:	316e                	fld	ft2,248(sp)
+  9c:	3070                	fld	fa2,224(s0)
+  9e:	7a5f 6163 7031      	.insn	6, 0x703161637a5f
+  a4:	5f30                	lw	a2,120(a4)
+  a6:	637a                	ld	t1,408(sp)
+  a8:	3162                	fld	ft2,56(sp)
+  aa:	3070                	fld	fa2,224(s0)
+  ac:	7a5f 6463 7031      	.insn	6, 0x703164637a5f
+  b2:	5f30                	lw	a2,120(a4)
+  b4:	627a                	ld	tp,408(sp)
+  b6:	3161                	addiw	sp,sp,-8
+  b8:	3070                	fld	fa2,224(s0)
+  ba:	7a5f 6262 7031      	.insn	6, 0x703162627a5f
+  c0:	5f30                	lw	a2,120(a4)
+  c2:	627a                	ld	tp,408(sp)
+  c4:	30703163          	.insn	4, 0x30703163
+  c8:	7a5f 6b62 3162      	.insn	6, 0x31626b627a5f
+  ce:	3070                	fld	fa2,224(s0)
+  d0:	7a5f 6b62 3178      	.insn	6, 0x31786b627a5f
+  d6:	3070                	fld	fa2,224(s0)
+  d8:	7a5f 7362 7031      	.insn	6, 0x703173627a5f
+  de:	5f30                	lw	a2,120(a4)
+  e0:	6b7a                	ld	s6,408(sp)
+  e2:	646e                	ld	s0,216(sp)
+  e4:	7031                	c.lui	zero,0xfffec
+  e6:	5f30                	lw	a2,120(a4)
+  e8:	6b7a                	ld	s6,408(sp)
+  ea:	656e                	ld	a0,216(sp)
+  ec:	7031                	c.lui	zero,0xfffec
+  ee:	5f30                	lw	a2,120(a4)
+  f0:	6b7a                	ld	s6,408(sp)
+  f2:	686e                	ld	a6,216(sp)
+  f4:	7031                	c.lui	zero,0xfffec
+  f6:	5f30                	lw	a2,120(a4)
+  f8:	6e697673          	csrrci	a2,0x6e6,18
+  fc:	6176                	ld	sp,344(sp)
+  fe:	316c                	fld	fa1,224(a0)
+ 100:	3070                	fld	fa2,224(s0)
+ 102:	0800                	addi	s0,sp,16
+ 104:	0a01                	addi	s4,s4,0
+ 106:	0b                	.byte	0x0b
+
+Disassembly of section .debug_line:
+
+0000000000000000 <.debug_line>:
+   0:	03c4                	addi	s1,sp,452
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	0049                	c.nop	18
+   8:	0000                	unimp
+   a:	0101                	addi	sp,sp,0
+   c:	000a0efb          	.insn	4, 0x000a0efb
+  10:	0101                	addi	sp,sp,0
+  12:	0101                	addi	sp,sp,0
+  14:	0000                	unimp
+  16:	0100                	addi	s0,sp,128
+  18:	5700                	lw	s0,40(a4)
+  1a:	4c41                	li	s8,16
+  1c:	594c                	lw	a1,52(a0)
+  1e:	692d                	lui	s2,0xb
+  20:	696e                	ld	s2,216(sp)
+  22:	2d74                	fld	fa3,216(a0)
+  24:	696c                	ld	a1,208(a0)
+  26:	2e62                	fld	ft8,24(sp)
+  28:	0068                	addi	a0,sp,12
+  2a:	0000                	unimp
+  2c:	5700                	lw	s0,40(a4)
+  2e:	4c41                	li	s8,16
+  30:	594c                	lw	a1,52(a0)
+  32:	732d                	lui	t1,0xfffeb
+  34:	6c65                	lui	s8,0x19
+  36:	6366                	ld	t1,88(sp)
+  38:	6568                	ld	a0,200(a0)
+  3a:	682e6b63          	bltu	t3,sp,6d0 <XLEN+0x690>
+  3e:	0000                	unimp
+  40:	0000                	unimp
+  42:	6175                	addi	sp,sp,368
+  44:	7472                	ld	s0,312(sp)
+  46:	534c                	lw	a1,36(a4)
+  48:	6552                	ld	a0,272(sp)
+  4a:	7272                	ld	tp,312(sp)
+  4c:	532e                	lw	t1,232(sp)
+  4e:	0000                	unimp
+  50:	0000                	unimp
+  52:	0000                	unimp
+  54:	0209                	addi	tp,tp,2 # 2 <UART_FCR>
+  56:	0000                	unimp
+  58:	8000                	lbu	s0,0(s0)
+  5a:	0000                	unimp
+  5c:	0000                	unimp
+  5e:	03011703          	lh	a4,48(sp)
+  62:	00080903          	lb	s2,0(a6)
+  66:	0301                	addi	t1,t1,0 # fffffffffffeb000 <_end+0xffffffff7ffe499e>
+  68:	0901                	addi	s2,s2,0 # b000 <XLEN+0xafc0>
+  6a:	0008                	.insn	2, 0x0008
+  6c:	0301                	addi	t1,t1,0
+  6e:	0901                	addi	s2,s2,0
+  70:	0004                	.insn	2, 0x0004
+  72:	0301                	addi	t1,t1,0
+  74:	0901                	addi	s2,s2,0
+  76:	0004                	.insn	2, 0x0004
+  78:	0301                	addi	t1,t1,0
+  7a:	0909                	addi	s2,s2,2
+  7c:	0004                	.insn	2, 0x0004
+  7e:	0301                	addi	t1,t1,0
+  80:	0902                	c.slli	s2,0x0
+  82:	0004                	.insn	2, 0x0004
+  84:	0301                	addi	t1,t1,0
+  86:	0901                	addi	s2,s2,0
+  88:	0004                	.insn	2, 0x0004
+  8a:	0301                	addi	t1,t1,0
+  8c:	0901                	addi	s2,s2,0
+  8e:	0008                	.insn	2, 0x0008
+  90:	0301                	addi	t1,t1,0
+  92:	0901                	addi	s2,s2,0
+  94:	0004                	.insn	2, 0x0004
+  96:	0301                	addi	t1,t1,0
+  98:	0902                	c.slli	s2,0x0
+  9a:	0004                	.insn	2, 0x0004
+  9c:	0301                	addi	t1,t1,0
+  9e:	0901                	addi	s2,s2,0
+  a0:	0004                	.insn	2, 0x0004
+  a2:	0301                	addi	t1,t1,0
+  a4:	0901                	addi	s2,s2,0
+  a6:	0008                	.insn	2, 0x0008
+  a8:	0301                	addi	t1,t1,0
+  aa:	0901                	addi	s2,s2,0
+  ac:	0004                	.insn	2, 0x0004
+  ae:	0301                	addi	t1,t1,0
+  b0:	00040903          	lb	s2,0(s0)
+  b4:	0301                	addi	t1,t1,0
+  b6:	0901                	addi	s2,s2,0
+  b8:	0002                	c.slli	zero,0x0
+  ba:	0301                	addi	t1,t1,0
+  bc:	0901                	addi	s2,s2,0
+  be:	0004                	.insn	2, 0x0004
+  c0:	0301                	addi	t1,t1,0
+  c2:	0905                	addi	s2,s2,1
+  c4:	0002                	c.slli	zero,0x0
+  c6:	0301                	addi	t1,t1,0
+  c8:	0901                	addi	s2,s2,0
+  ca:	0004                	.insn	2, 0x0004
+  cc:	0301                	addi	t1,t1,0
+  ce:	0901                	addi	s2,s2,0
+  d0:	0004                	.insn	2, 0x0004
+  d2:	0301                	addi	t1,t1,0
+  d4:	0901                	addi	s2,s2,0
+  d6:	0004                	.insn	2, 0x0004
+  d8:	0301                	addi	t1,t1,0
+  da:	0901                	addi	s2,s2,0
+  dc:	0004                	.insn	2, 0x0004
+  de:	0301                	addi	t1,t1,0
+  e0:	0901                	addi	s2,s2,0
+  e2:	0004                	.insn	2, 0x0004
+  e4:	0301                	addi	t1,t1,0
+  e6:	00040903          	lb	s2,0(s0)
+  ea:	0301                	addi	t1,t1,0
+  ec:	0901                	addi	s2,s2,0
+  ee:	0002                	c.slli	zero,0x0
+  f0:	0301                	addi	t1,t1,0
+  f2:	0901                	addi	s2,s2,0
+  f4:	0004                	.insn	2, 0x0004
+  f6:	0301                	addi	t1,t1,0
+  f8:	0901                	addi	s2,s2,0
+  fa:	0004                	.insn	2, 0x0004
+  fc:	0301                	addi	t1,t1,0
+  fe:	0901                	addi	s2,s2,0
+ 100:	0004                	.insn	2, 0x0004
+ 102:	0301                	addi	t1,t1,0
+ 104:	0901                	addi	s2,s2,0
+ 106:	0004                	.insn	2, 0x0004
+ 108:	0301                	addi	t1,t1,0
+ 10a:	0901                	addi	s2,s2,0
+ 10c:	0004                	.insn	2, 0x0004
+ 10e:	0301                	addi	t1,t1,0
+ 110:	00020903          	lb	s2,0(tp) # 0 <UART_RBR>
+ 114:	0301                	addi	t1,t1,0
+ 116:	0901                	addi	s2,s2,0
+ 118:	0004                	.insn	2, 0x0004
+ 11a:	0301                	addi	t1,t1,0
+ 11c:	0901                	addi	s2,s2,0
+ 11e:	0002                	c.slli	zero,0x0
+ 120:	0301                	addi	t1,t1,0
+ 122:	0901                	addi	s2,s2,0
+ 124:	0004                	.insn	2, 0x0004
+ 126:	0301                	addi	t1,t1,0
+ 128:	00040903          	lb	s2,0(s0)
+ 12c:	0301                	addi	t1,t1,0
+ 12e:	0901                	addi	s2,s2,0
+ 130:	0002                	c.slli	zero,0x0
+ 132:	0301                	addi	t1,t1,0
+ 134:	0901                	addi	s2,s2,0
+ 136:	0004                	.insn	2, 0x0004
+ 138:	0301                	addi	t1,t1,0
+ 13a:	0901                	addi	s2,s2,0
+ 13c:	0004                	.insn	2, 0x0004
+ 13e:	0301                	addi	t1,t1,0
+ 140:	00020903          	lb	s2,0(tp) # 0 <UART_RBR>
+ 144:	0301                	addi	t1,t1,0
+ 146:	0901                	addi	s2,s2,0
+ 148:	0006                	c.slli	zero,0x1
+ 14a:	0301                	addi	t1,t1,0
+ 14c:	0901                	addi	s2,s2,0
+ 14e:	0004                	.insn	2, 0x0004
+ 150:	0301                	addi	t1,t1,0
+ 152:	0901                	addi	s2,s2,0
+ 154:	0002                	c.slli	zero,0x0
+ 156:	0301                	addi	t1,t1,0
+ 158:	0901                	addi	s2,s2,0
+ 15a:	0002                	c.slli	zero,0x0
+ 15c:	0301                	addi	t1,t1,0
+ 15e:	00040903          	lb	s2,0(s0)
+ 162:	0301                	addi	t1,t1,0
+ 164:	0901                	addi	s2,s2,0
+ 166:	0004                	.insn	2, 0x0004
+ 168:	0301                	addi	t1,t1,0
+ 16a:	0901                	addi	s2,s2,0
+ 16c:	0004                	.insn	2, 0x0004
+ 16e:	0301                	addi	t1,t1,0
+ 170:	0901                	addi	s2,s2,0
+ 172:	0004                	.insn	2, 0x0004
+ 174:	0301                	addi	t1,t1,0
+ 176:	0901                	addi	s2,s2,0
+ 178:	0004                	.insn	2, 0x0004
+ 17a:	0301                	addi	t1,t1,0
+ 17c:	0901                	addi	s2,s2,0
+ 17e:	0004                	.insn	2, 0x0004
+ 180:	0301                	addi	t1,t1,0
+ 182:	0901                	addi	s2,s2,0
+ 184:	0002                	c.slli	zero,0x0
+ 186:	0301                	addi	t1,t1,0
+ 188:	0901                	addi	s2,s2,0
+ 18a:	0004                	.insn	2, 0x0004
+ 18c:	0301                	addi	t1,t1,0
+ 18e:	0901                	addi	s2,s2,0
+ 190:	0004                	.insn	2, 0x0004
+ 192:	0301                	addi	t1,t1,0
+ 194:	0901                	addi	s2,s2,0
+ 196:	0002                	c.slli	zero,0x0
+ 198:	0301                	addi	t1,t1,0
+ 19a:	0902                	c.slli	s2,0x0
+ 19c:	0002                	c.slli	zero,0x0
+ 19e:	0301                	addi	t1,t1,0
+ 1a0:	0902                	c.slli	s2,0x0
+ 1a2:	0002                	c.slli	zero,0x0
+ 1a4:	0301                	addi	t1,t1,0
+ 1a6:	0901                	addi	s2,s2,0
+ 1a8:	0004                	.insn	2, 0x0004
+ 1aa:	0301                	addi	t1,t1,0
+ 1ac:	0901                	addi	s2,s2,0
+ 1ae:	0002                	c.slli	zero,0x0
+ 1b0:	0301                	addi	t1,t1,0
+ 1b2:	0902                	c.slli	s2,0x0
+ 1b4:	0004                	.insn	2, 0x0004
+ 1b6:	0301                	addi	t1,t1,0
+ 1b8:	0901                	addi	s2,s2,0
+ 1ba:	0004                	.insn	2, 0x0004
+ 1bc:	0301                	addi	t1,t1,0
+ 1be:	0901                	addi	s2,s2,0
+ 1c0:	0004                	.insn	2, 0x0004
+ 1c2:	0301                	addi	t1,t1,0
+ 1c4:	0901                	addi	s2,s2,0
+ 1c6:	0004                	.insn	2, 0x0004
+ 1c8:	0301                	addi	t1,t1,0
+ 1ca:	00040903          	lb	s2,0(s0)
+ 1ce:	0301                	addi	t1,t1,0
+ 1d0:	0901                	addi	s2,s2,0
+ 1d2:	0008                	.insn	2, 0x0008
+ 1d4:	0301                	addi	t1,t1,0
+ 1d6:	0901                	addi	s2,s2,0
+ 1d8:	0002                	c.slli	zero,0x0
+ 1da:	0301                	addi	t1,t1,0
+ 1dc:	00040903          	lb	s2,0(s0)
+ 1e0:	0901                	addi	s2,s2,0
+ 1e2:	0002                	c.slli	zero,0x0
+ 1e4:	0100                	addi	s0,sp,128
+ 1e6:	0401                	addi	s0,s0,0
+ 1e8:	0002                	c.slli	zero,0x0
+ 1ea:	0209                	addi	tp,tp,2 # 2 <UART_FCR>
+ 1ec:	6000                	ld	s0,0(s0)
+ 1ee:	8000                	lbu	s0,0(s0)
+ 1f0:	0000                	unimp
+ 1f2:	0000                	unimp
+ 1f4:	0100d903          	lhu	s2,16(ra)
+ 1f8:	04090103          	lb	sp,64(s2)
+ 1fc:	0100                	addi	s0,sp,128
+ 1fe:	04090103          	lb	sp,64(s2)
+ 202:	0100                	addi	s0,sp,128
+ 204:	04090103          	lb	sp,64(s2)
+ 208:	0100                	addi	s0,sp,128
+ 20a:	02090103          	lb	sp,32(s2)
+ 20e:	0100                	addi	s0,sp,128
+ 210:	04090103          	lb	sp,64(s2)
+ 214:	0100                	addi	s0,sp,128
+ 216:	02090103          	lb	sp,32(s2)
+ 21a:	0100                	addi	s0,sp,128
+ 21c:	04090103          	lb	sp,64(s2)
+ 220:	0100                	addi	s0,sp,128
+ 222:	02090103          	lb	sp,32(s2)
+ 226:	0100                	addi	s0,sp,128
+ 228:	04090203          	lb	tp,64(s2)
+ 22c:	0100                	addi	s0,sp,128
+ 22e:	08090103          	lb	sp,128(s2)
+ 232:	0100                	addi	s0,sp,128
+ 234:	02090103          	lb	sp,32(s2)
+ 238:	0100                	addi	s0,sp,128
+ 23a:	04090103          	lb	sp,64(s2)
+ 23e:	0100                	addi	s0,sp,128
+ 240:	04090103          	lb	sp,64(s2)
+ 244:	0100                	addi	s0,sp,128
+ 246:	04090103          	lb	sp,64(s2)
+ 24a:	0100                	addi	s0,sp,128
+ 24c:	04090103          	lb	sp,64(s2)
+ 250:	0100                	addi	s0,sp,128
+ 252:	04090103          	lb	sp,64(s2)
+ 256:	0100                	addi	s0,sp,128
+ 258:	04090103          	lb	sp,64(s2)
+ 25c:	0100                	addi	s0,sp,128
+ 25e:	04090103          	lb	sp,64(s2)
+ 262:	0100                	addi	s0,sp,128
+ 264:	04090103          	lb	sp,64(s2)
+ 268:	0100                	addi	s0,sp,128
+ 26a:	0e090103          	lb	sp,224(s2)
+ 26e:	0100                	addi	s0,sp,128
+ 270:	04090203          	lb	tp,64(s2)
+ 274:	0100                	addi	s0,sp,128
+ 276:	04090103          	lb	sp,64(s2)
+ 27a:	0100                	addi	s0,sp,128
+ 27c:	04090103          	lb	sp,64(s2)
+ 280:	0100                	addi	s0,sp,128
+ 282:	0304                	addi	s1,sp,384
+ 284:	04095003          	lhu	zero,64(s2)
+ 288:	0100                	addi	s0,sp,128
+ 28a:	04090103          	lb	sp,64(s2)
+ 28e:	0100                	addi	s0,sp,128
+ 290:	02090103          	lb	sp,32(s2)
+ 294:	0100                	addi	s0,sp,128
+ 296:	02090103          	lb	sp,32(s2)
+ 29a:	0100                	addi	s0,sp,128
+ 29c:	02090103          	lb	sp,32(s2)
+ 2a0:	0100                	addi	s0,sp,128
+ 2a2:	04090103          	lb	sp,64(s2)
+ 2a6:	0100                	addi	s0,sp,128
+ 2a8:	04090103          	lb	sp,64(s2)
+ 2ac:	0100                	addi	s0,sp,128
+ 2ae:	02090103          	lb	sp,32(s2)
+ 2b2:	0100                	addi	s0,sp,128
+ 2b4:	02090103          	lb	sp,32(s2)
+ 2b8:	0100                	addi	s0,sp,128
+ 2ba:	3e090303          	lb	t1,992(s2)
+ 2be:	0100                	addi	s0,sp,128
+ 2c0:	22090103          	lb	sp,544(s2)
+ 2c4:	0100                	addi	s0,sp,128
+ 2c6:	3e090103          	lb	sp,992(s2)
+ 2ca:	0100                	addi	s0,sp,128
+ 2cc:	3c090103          	lb	sp,960(s2)
+ 2d0:	0100                	addi	s0,sp,128
+ 2d2:	3e090103          	lb	sp,992(s2)
+ 2d6:	0100                	addi	s0,sp,128
+ 2d8:	3e090303          	lb	t1,992(s2)
+ 2dc:	0100                	addi	s0,sp,128
+ 2de:	22090103          	lb	sp,544(s2)
+ 2e2:	0100                	addi	s0,sp,128
+ 2e4:	3e090103          	lb	sp,992(s2)
+ 2e8:	0100                	addi	s0,sp,128
+ 2ea:	3c090103          	lb	sp,960(s2)
+ 2ee:	0100                	addi	s0,sp,128
+ 2f0:	3e090403          	lb	s0,992(s2)
+ 2f4:	0100                	addi	s0,sp,128
+ 2f6:	22090103          	lb	sp,544(s2)
+ 2fa:	0100                	addi	s0,sp,128
+ 2fc:	20090103          	lb	sp,512(s2)
+ 300:	0100                	addi	s0,sp,128
+ 302:	3e090103          	lb	sp,992(s2)
+ 306:	0100                	addi	s0,sp,128
+ 308:	3c090103          	lb	sp,960(s2)
+ 30c:	0100                	addi	s0,sp,128
+ 30e:	3e090103          	lb	sp,992(s2)
+ 312:	0100                	addi	s0,sp,128
+ 314:	3a090103          	lb	sp,928(s2)
+ 318:	0100                	addi	s0,sp,128
+ 31a:	3e090103          	lb	sp,992(s2)
+ 31e:	0100                	addi	s0,sp,128
+ 320:	3e090303          	lb	t1,992(s2)
+ 324:	0100                	addi	s0,sp,128
+ 326:	22090103          	lb	sp,544(s2)
+ 32a:	0100                	addi	s0,sp,128
+ 32c:	3c090103          	lb	sp,960(s2)
+ 330:	0100                	addi	s0,sp,128
+ 332:	3e090103          	lb	sp,992(s2)
+ 336:	0100                	addi	s0,sp,128
+ 338:	3e090303          	lb	t1,992(s2)
+ 33c:	0100                	addi	s0,sp,128
+ 33e:	02090103          	lb	sp,32(s2)
+ 342:	0100                	addi	s0,sp,128
+ 344:	02090103          	lb	sp,32(s2)
+ 348:	0100                	addi	s0,sp,128
+ 34a:	02090103          	lb	sp,32(s2)
+ 34e:	0100                	addi	s0,sp,128
+ 350:	02090103          	lb	sp,32(s2)
+ 354:	0100                	addi	s0,sp,128
+ 356:	04090103          	lb	sp,64(s2)
+ 35a:	0100                	addi	s0,sp,128
+ 35c:	04090103          	lb	sp,64(s2)
+ 360:	0100                	addi	s0,sp,128
+ 362:	02090103          	lb	sp,32(s2)
+ 366:	0100                	addi	s0,sp,128
+ 368:	02090103          	lb	sp,32(s2)
+ 36c:	0100                	addi	s0,sp,128
+ 36e:	04090103          	lb	sp,64(s2)
+ 372:	0100                	addi	s0,sp,128
+ 374:	14090103          	lb	sp,320(s2)
+ 378:	0100                	addi	s0,sp,128
+ 37a:	14090103          	lb	sp,320(s2)
+ 37e:	0100                	addi	s0,sp,128
+ 380:	02090103          	lb	sp,32(s2)
+ 384:	0100                	addi	s0,sp,128
+ 386:	14090103          	lb	sp,320(s2)
+ 38a:	0100                	addi	s0,sp,128
+ 38c:	3e090103          	lb	sp,992(s2)
+ 390:	0100                	addi	s0,sp,128
+ 392:	04090103          	lb	sp,64(s2)
+ 396:	0100                	addi	s0,sp,128
+ 398:	04090103          	lb	sp,64(s2)
+ 39c:	0100                	addi	s0,sp,128
+ 39e:	02090103          	lb	sp,32(s2)
+ 3a2:	0100                	addi	s0,sp,128
+ 3a4:	36090103          	lb	sp,864(s2)
+ 3a8:	0100                	addi	s0,sp,128
+ 3aa:	02090103          	lb	sp,32(s2)
+ 3ae:	0100                	addi	s0,sp,128
+ 3b0:	04090103          	lb	sp,64(s2)
+ 3b4:	0100                	addi	s0,sp,128
+ 3b6:	3e090203          	lb	tp,992(s2)
+ 3ba:	0100                	addi	s0,sp,128
+ 3bc:	04090103          	lb	sp,64(s2)
+ 3c0:	0100                	addi	s0,sp,128
+ 3c2:	0409                	addi	s0,s0,2
+ 3c4:	0000                	unimp
+ 3c6:	0101                	addi	sp,sp,0
+
+Disassembly of section .debug_info:
+
+0000000000000000 <.debug_info>:
+   0:	001e                	c.slli	zero,0x7
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0108                	addi	a0,sp,128
+	...
+  18:	0011                	c.nop	4
+  1a:	0000                	unimp
+  1c:	00000057          	.insn	4, 0x0057
+  20:	8001                	c.srli	s0,0x0
+
+Disassembly of section .debug_abbrev:
+
+0000000000000000 <.debug_abbrev>:
+   0:	1101                	addi	sp,sp,-32
+   2:	1000                	addi	s0,sp,32
+   4:	5506                	lw	a0,96(sp)
+   6:	0306                	slli	t1,t1,0x1
+   8:	1b0e                	slli	s6,s6,0x23
+   a:	250e                	fld	fa0,192(sp)
+   c:	130e                	slli	t1,t1,0x23
+   e:	0005                	c.nop	1
+	...
+
+Disassembly of section .debug_aranges:
+
+0000000000000000 <.debug_aranges>:
+   0:	003c                	addi	a5,sp,8
+   2:	0000                	unimp
+   4:	0002                	c.slli	zero,0x0
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0008                	.insn	2, 0x0008
+   c:	0000                	unimp
+   e:	0000                	unimp
+  10:	0000                	unimp
+  12:	8000                	lbu	s0,0(s0)
+  14:	0000                	unimp
+  16:	0000                	unimp
+  18:	00fa                	slli	ra,ra,0x1e
+  1a:	0000                	unimp
+  1c:	0000                	unimp
+  1e:	0000                	unimp
+  20:	6000                	ld	s0,0(s0)
+  22:	8000                	lbu	s0,0(s0)
+  24:	0000                	unimp
+  26:	0000                	unimp
+  28:	0656                	slli	a2,a2,0x15
+	...
+
+Disassembly of section .debug_str:
+
+0000000000000000 <.debug_str>:
+   0:	4c4c4157          	.insn	4, 0x4c4c4157
+   4:	2d59                	addiw	s10,s10,22 # 18016 <XLEN+0x17fd6>
+   6:	6e69                	lui	t3,0x1a
+   8:	7469                	lui	s0,0xffffa
+   a:	6c2d                	lui	s8,0xb
+   c:	6269                	lui	tp,0x1a
+   e:	682e                	ld	a6,200(sp)
+  10:	2f00                	fld	fs0,24(a4)
+  12:	6f68                	ld	a0,216(a4)
+  14:	656d                	lui	a0,0x1b
+  16:	6573752f          	.insn	4, 0x6573752f
+  1a:	2f72                	fld	ft10,280(sp)
+  1c:	5652                	lw	a2,52(sp)
+  1e:	3436                	fld	fs0,360(sp)
+  20:	4d49                	li	s10,18
+  22:	656e5f43          	fmadd.h	ft10,ft8,fs6,fa2,unknown
+  26:	7275                	lui	tp,0xffffd
+  28:	6c61                	lui	s8,0x18
+  2a:	6e5f 7465 6f77      	.insn	6, 0x6f7774656e5f
+  30:	6b72                	ld	s6,280(sp)
+  32:	615f 6363 6c65      	.insn	6, 0x6c656363615f
+  38:	7265                	lui	tp,0xffff9
+  3a:	7461                	lui	s0,0xffff8
+  3c:	6f69                	lui	t5,0x1a
+  3e:	5f6e                	lw	t5,248(sp)
+  40:	2f777663          	bgeu	a4,s7,32c <XLEN+0x2ec>
+  44:	6574                	ld	a3,200(a0)
+  46:	2f737473          	csrrci	s0,0x2f7,6
+  4a:	65766f63          	bltu	a2,s7,6a8 <XLEN+0x668>
+  4e:	6172                	ld	sp,280(sp)
+  50:	34366567          	.insn	4, 0x34366567
+  54:	47006367          	.insn	4, 0x47006367
+  58:	554e                	lw	a0,240(sp)
+  5a:	4120                	lw	s0,64(a0)
+  5c:	2e322053          	fminm.q	ft0,ft4,ft3
+  60:	3734                	fld	fa3,104(a4)
+	...
+
+Disassembly of section .debug_ranges:
+
+0000000000000000 <.debug_ranges>:
+   0:	ffff                	.insn	2, 0xffff
+   2:	ffff                	.insn	2, 0xffff
+   4:	ffff                	.insn	2, 0xffff
+   6:	ffff                	.insn	2, 0xffff
+	...
+  10:	0000                	unimp
+  12:	8000                	lbu	s0,0(s0)
+  14:	0000                	unimp
+  16:	0000                	unimp
+  18:	00fa                	slli	ra,ra,0x1e
+  1a:	8000                	lbu	s0,0(s0)
+  1c:	0000                	unimp
+  1e:	0000                	unimp
+  20:	6000                	ld	s0,0(s0)
+  22:	8000                	lbu	s0,0(s0)
+  24:	0000                	unimp
+  26:	0000                	unimp
+  28:	6656                	ld	a2,336(sp)
+  2a:	8000                	lbu	s0,0(s0)
+	...

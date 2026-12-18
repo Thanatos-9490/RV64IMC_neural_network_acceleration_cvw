@@ -1,0 +1,1 @@
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/layer_c2_r1.elf
