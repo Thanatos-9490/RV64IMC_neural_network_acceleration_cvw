@@ -1,42 +1,22 @@
-# Build SAED32 Standard Cell NDM Library
-# This script creates the NDM reference library for SAED32 standard cells
-# For EE Workstation only (NTHUCAD users should use pre-built NDM)
+set saed32 $::env(SAED32)
 
-set SAED32 $::env(SAED32)
+set tech_file "$saed32/tech/milkyway/saed32nm_1p9m_mw.tf"
+set lef_file "$saed32/lib/stdcell_rvt/lef/saed32nm_rvt_1p9m.lef"
+set db_file "$saed32/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db"
 
-# EE Workstation paths (comment/uncomment based on workstation)
-set LEF_FILE $SAED32/lib/stdcell_rvt/lef/saed32nm_rvt_1p9m.lef
-set DB_FILE  $SAED32/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db
+# Create output directory
+file mkdir lib/ndm
 
-# NTHUCAD paths (uncomment if using NTHUCAD - should use pre-built NDM)
-# set LEF_FILE $SAED32/lib/stdcell_rvt/lef/saed32nm_rvt_1p9m.lef
-# set DB_FILE  $SAED32/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db
+# Create library workspace
+create_workspace saed32rvt -technology $tech_file -flow normal
 
-# Check if files exist
-if {![file exists $LEF_FILE]} {
-    puts "ERROR: LEF file not found: $LEF_FILE"
-    exit 1
-}
+# Import physical and timing libraries
+read_lef $lef_file
+read_db $db_file
 
-if {![file exists $DB_FILE]} {
-    puts "ERROR: DB file not found: $DB_FILE"
-    exit 1
-}
+# Check and generate NDM
+check_workspace
+commit_workspace -output lib/ndm/saed32rvt.ndm
 
-# Create NDM workspace
-puts "Creating standard-cell NDM workspace..."
-create_workspace lib/ndm/saed32_stdcell.ndm -technology $LEF_FILE
-
-# Read timing library
-puts "Reading timing library..."
-read_db $DB_FILE
-
-# Commit and close
-puts "Committing workspace..."
-commit_workspace
-
-puts "Closing workspace..."
-close_workspace
-
-puts "Workspace check succeeded!"
-puts "Created standard-cell NDM: lib/ndm/saed32_stdcell.ndm"
+echo "Created standard-cell NDM: lib/ndm/saed32rvt.ndm"
+exit

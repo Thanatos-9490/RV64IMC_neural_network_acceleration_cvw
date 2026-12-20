@@ -1,5 +1,5 @@
-// Config way_4_4096_512_rv64gc automatically derived from way_1_4096_512_rv64gc on Fri Dec 18 21:48:13 2026 using derivgen.pl
-// Config way_1_4096_512_rv64gc automatically derived from rv64gc on Fri Dec 18 21:48:13 2026 using derivgen.pl
+// Config way_4_4096_512_rv64gc automatically derived from way_1_4096_512_rv64gc on Sun Dec 20 16:18:03 2026 using derivgen.pl
+// Config way_1_4096_512_rv64gc automatically derived from rv64gc on Sun Dec 20 16:18:03 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

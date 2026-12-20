@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
  * run_layers.c - bit-exact check + benchmark of REAL ResNet-18 W8A8 layers.
  *
- *   -DCFG=0..3     B0 / B1 / X0 / X1
+ *   -DCFG=0..7     B0 / B1 / X0 / X1 / X1T / X2 / X2T / X3
  *   -DONLY_LAYER=i run only layer i (per-layer instruction counts)
  *
  * Each selected layer is executed and compared byte-for-byte with the TFLite

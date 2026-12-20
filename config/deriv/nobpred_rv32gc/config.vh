@@ -1,4 +1,4 @@
-// Config nobpred_rv32gc automatically derived from rv32gc on Fri Dec 18 21:48:12 2026 using derivgen.pl
+// Config nobpred_rv32gc automatically derived from rv32gc on Sun Dec 20 16:18:01 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

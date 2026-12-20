@@ -1,16 +1,20 @@
 /* ---------------------------------------------------------------------------
  * layer_kernels.h - quantized GEMM-form layer kernels (conv via im2col, FC)
- * run on REAL ResNet-18 W8A8 layers (gen/layers.h).  Four configurations,
- * same semantics, bit-identical output:
+ * run on REAL ResNet-18 W8A8 layers (gen/layers.h).  Same semantics,
+ * bit-identical output for every configuration:
  *
- *   B0  baseline RV64IMC        naive scalar MAC loop, software requant
+ *   B0  baseline RV64IMC        naive scalar MAC loop, software requant        (RTL: rv64imc)
  *   B1  software-optimised      2-channel register tile, 4x unrolled K,
- *                               software requant (no custom instructions)
- *   X0  RV64IMC + qmac8         same tile as B1, qmac8 MAC, software requant
- *   X1  RV64IMC + qmac8 + qreq  same tile as B1, qmac8 MAC, qreq requant
+ *                               software requant (no custom instructions)      (RTL: rv64imc)
+ *   X0  B1 + qmac8              same tile as B1, qmac8 MAC, software requant   (RTL: rv64imcx)
+ *   X1  X0 + qreq               same tile, qmac8 MAC, qreq (HW requant)        (RTL: rv64imcx)
+ *   X2  X1 + ldpi               post-increment 64-bit load                     (RTL: rv64imcx2)
+ *   X3  X1 + 2x2 blocking       2x2 register blocking + 2x K unroll, no ldpi   (RTL: rv64imcx)
+ *   W16 qmac16 (INT16 act x INT8 weight), software requant                     (RTL: rv64imcx)
+ *   X1T / X2T: X1 / X2 with a cache-blocked loop order (software only).
  *
  * B1, X0, X1 share one loop structure, so B1 -> X0 isolates qmac8 and
- * X0 -> X1 isolates qreq.
+ * X0 -> X1 isolates qreq; X1 -> X2 isolates ldpi.
  *
  *   out[m][n] = requant( bias'[n] + sum_k A[m][k] * W[n][k] )
  *

@@ -1,7 +1,7 @@
 # RV64IMC Quantized-NN Acceleration Project
 #
 #   make            extlib + host_test + spike_verify + layers  (no TensorFlow)
-#   make profile    per-layer instruction profile, 4 configs (minutes)
+#   make profile    per-layer instruction profile, B0/B1/X0/X1 (minutes)
 #   make micro      dot-product microbenchmark (B0 vs X1)
 #   make model|quantize|export   need: conda activate aca_term_prj
 
@@ -83,7 +83,7 @@ spike_verify_gemm: ext/libqmac8.so build/verify_gemm_random.elf
 	@echo "=== Spike: randomized GEMM (all 7 configs) vs plain-C reference ==="
 	@$(SPIKE) $(SPIKE_FLAGS) build/verify_gemm_random.elf && echo "--- PASSED ---"
 
-# CFG: 0=B0 1=B1 2=X0 3=X1   (ONLY_LAYER=i for single-layer ELFs used by profiling)
+# CFG: 0=B0 1=B1 2=X0 3=X1 4=X1T 5=X2 6=X2T 7=X3 8=W16 (ONLY_LAYER=i for single-layer ELFs used by profiling)
 build/layers_%.elf: src/benchmarks/run_layers.c src/layer_kernels.c src/layer_kernels.h src/nnaccel.h src/tfl_requant.h src/startup.S gen/layers.S gen/layers.h $(wildcard gen/*.bin)
 	@mkdir -p build
 	@$(RISCV_GCC) $(RISCV_FLAGS) $(INC) -DCFG=$(CFGNUM_$*) $(RISCV_LDFLAGS) src/startup.S src/layer_kernels.c src/benchmarks/run_layers.c gen/layers.S -o $@

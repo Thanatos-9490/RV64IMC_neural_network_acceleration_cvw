@@ -1,0 +1,272 @@
+ 
+****************************************
+Report : area
+Design : wallypipelinedcore__938949
+Version: X-2025.06
+Date   : Sun Dec 20 13:24:48 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+
+Number of ports:                        30409
+Number of nets:                         68700
+Number of cells:                        41393
+Number of combinational cells:          36048
+Number of sequential cells:              5098
+Number of macros/black boxes:               0
+Number of buf/inv:                       6029
+Number of references:                      11
+
+Combinational area:              96489.073739
+Buf/Inv area:                    12705.421148
+Noncombinational area:           34019.208597
+Macro/Black Box area:                0.000000
+Net Interconnect area:           59756.539409
+
+Total cell area:                130508.282335
+Total area:                     190264.821745
+Information: Core area and utilization/aspect ratio were not calculated because there are no site rows. (DCT-008)
+
+
+
+
+
+The above information was reported from the logical library. The following are from the physical library:
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area             Local cell area
+                                  --------------------  ------------------------------ 
+Hierarchical cell                 Absolute     Percent  Combi-      Noncombi-   Black-
+                                  Total        Total    national    national    boxes   Design
+--------------------------------  -----------  -------  ----------  ----------  ------  ---------------------------------------
+wallypipelinedcore__938949        130508.2823    100.0    417.3045      0.0000  0.0000  wallypipelinedcore__938949
+ebu.ebu                             1176.4326      0.9    320.4756      0.0000  0.0000  ebu__938949
+ebu.ebu/IFUInput                     688.4761      0.5      6.6077      0.0000  0.0000  controllerinput_PA_BITS56
+ebu.ebu/IFUInput/genblk1.RestoreMux    153.5030     0.1   153.5030      0.0000  0.0000  mux2_WIDTH65
+ebu.ebu/IFUInput/genblk1.SaveReg     528.3654      0.4    158.3317    370.0337  0.0000  flopenr_WIDTH65
+ebu.ebu/LSUInput                     128.5969      0.1    128.5969      0.0000  0.0000  controllerinput_PA_BITS56_SAVE_ENABLED0
+ebu.ebu/ebufsmarb                     38.8840      0.0     19.0608      0.0000  0.0000  ebufsmarb
+ebu.ebu/ebufsmarb/busreg               9.9116      0.0      3.3039      6.6077  0.0000  flopenl_534242
+ebu.ebu/ebufsmarb/ifureqreg            9.9116      0.0      3.3039      6.6077  0.0000  flopr_WIDTH1_1
+hzu                                   39.3923      0.0     39.3923      0.0000  0.0000  hazard
+ieu                                63559.1279     48.7    100.3869      0.0000  0.0000  ieu__938949
+ieu/c                               1622.4553      1.2    692.7965      0.0000  0.0000  controller__938949
+ieu/c/PtrWMReg                        16.0111      0.0      9.4033      6.6077  0.0000  flopenrc_WIDTH1_4
+ieu/c/RdEReg                          54.3868      0.0     19.3149     35.0719  0.0000  flopenrc_WIDTH5_5
+ieu/c/RdMReg                          52.3537      0.0     19.3149     33.0387  0.0000  flopenrc_WIDTH5_4
+ieu/c/RdWReg                          52.3537      0.0     19.3149     33.0387  0.0000  flopenrc_WIDTH5_2
+ieu/c/Rs1EReg                         52.3537      0.0     19.3149     33.0387  0.0000  flopenrc_WIDTH5_7
+ieu/c/Rs1MReg                         54.3868      0.0     19.3149     35.0719  0.0000  flopenrc_WIDTH5_9
+ieu/c/Rs1WReg                         52.3537      0.0     19.3149     33.0387  0.0000  flopenrc_WIDTH5_8
+ieu/c/Rs2EReg                         52.3537      0.0     19.3149     33.0387  0.0000  flopenrc_WIDTH5_6
+ieu/c/XldpiEReg                       14.4862      0.0      7.3702      7.1160  0.0000  flopenrc_WIDTH1_6
+ieu/c/XldpiMReg                       13.9779      0.0      7.3702      6.6077  0.0000  flopenrc_WIDTH1_5
+ieu/c/XqnnEReg                        25.4144      0.0     11.6906     13.7238  0.0000  flopenrc_WIDTH2_0
+ieu/c/branchflagmux                    3.8122      0.0      3.8122      0.0000  0.0000  mux2_WIDTH1
+ieu/c/controlregD                     12.1989      0.0      5.5912      6.6077  0.0000  flopenrc_WIDTH1_7
+ieu/c/controlregE                    293.2822      0.2     86.9172    206.3649  0.0000  flopenrc_WIDTH45
+ieu/c/controlregM                    136.7295      0.1     43.7128     93.0167  0.0000  flopenrc_WIDTH25
+ieu/c/controlregW                     43.2045      0.0     16.7735     26.4310  0.0000  flopenrc_WIDTH5_3
+ieu/dp                             61836.2857     47.4   1652.9526      0.0000  0.0000  datapath__938949
+ieu/dp/IEUResultMReg                 602.3213      0.5    179.4257    422.8956  0.0000  flopenrc_WIDTH64_3
+ieu/dp/IFResultWReg                  603.5920      0.5    180.6964    422.8956  0.0000  flopenrc_WIDTH64_1
+ieu/dp/ImmExtEReg                    620.6197      0.5    184.0003    436.6194  0.0000  flopenrc_WIDTH64_8
+ieu/dp/PtrMReg                       607.4042      0.5    184.5085    422.8956  0.0000  flopenrc_WIDTH64_7
+ieu/dp/PtrWReg                       648.5755      0.5    202.2986    446.2769  0.0000  flopenrc_WIDTH64_6
+ieu/dp/RD1EReg                       644.7633      0.5    221.8677    422.8956  0.0000  flopenrc_WIDTH64_10
+ieu/dp/RD2EReg                       634.8517      0.5    211.9561    422.8956  0.0000  flopenrc_WIDTH64_9
+ieu/dp/SrcAMReg                      605.3710      0.5    182.4754    422.8956  0.0000  flopenrc_WIDTH64_4
+ieu/dp/WriteDataMReg                 614.2661      0.5    187.3041    426.9619  0.0000  flopenrc_WIDTH64_2
+ieu/dp/altresultmux                  177.3925      0.1    177.3925      0.0000  0.0000  mux2_WIDTH64_13
+ieu/dp/alu                          4186.7683      3.2   1599.0740      0.0000  0.0000  alu__938949
+ieu/dp/alu/sh                       2587.6942      2.0   2383.8707      0.0000  0.0000  shifter__938949
+ieu/dp/alu/sh/genblk1.extendmux      203.8235      0.2    203.8235      0.0000  0.0000  mux3_WIDTH64_0
+ieu/dp/comp                          545.9013      0.4    545.9013      0.0000  0.0000  comparator_WIDTH64
+ieu/dp/ext                           170.7848      0.1    170.7848      0.0000  0.0000  extend__938949
+ieu/dp/faemux                        239.9119      0.2    239.9119      0.0000  0.0000  mux3_WIDTH64_6
+ieu/dp/fbemux                        246.0114      0.2    246.0114      0.0000  0.0000  mux3_WIDTH64_5
+ieu/dp/ieuresultmux                  177.3925      0.1    177.3925      0.0000  0.0000  mux2_WIDTH64_12
+ieu/dp/regf                        33068.7096     25.3  19791.7184  13276.9912  0.0000  regfile_64_0_0
+ieu/dp/resultmuxW                    402.8182      0.3    402.8182      0.0000  0.0000  mux5_WIDTH64
+ieu/dp/srcamux                       210.9395      0.2    210.9395      0.0000  0.0000  mux2_WIDTH64_15
+ieu/dp/srcbmux                       179.6798      0.1    179.6798      0.0000  0.0000  mux2_WIDTH64_14
+ieu/dp/xqnn.RD3EReg                  639.4263      0.5    216.5307    422.8956  0.0000  flopenrc_WIDTH64_5
+ieu/dp/xqnn.fcemux                   295.3153      0.2    295.3153      0.0000  0.0000  mux3_WIDTH64_4
+ieu/dp/xqnn.xqnnunit               14060.5167     10.8  14060.5167      0.0000  0.0000  xqnn_XLEN64
+ifu                                 9523.2841      7.3   1373.3942      0.0000  0.0000  ifu__938949
+ifu/AlignedInstrRawDFlop             307.5142      0.2     90.9836    216.5307  0.0000  flopenl_WIDTH32
+ifu/FlushInstrEMux                    67.0940      0.1     67.0940      0.0000  0.0000  mux2_WIDTH32_4
+ifu/InstrEReg                        300.1441      0.2     88.6963    211.4478  0.0000  flopenr_WIDTH32_2
+ifu/PCDReg                           595.7136      0.5    179.4257    416.2879  0.0000  flopenrc_WIDTH64_13
+ifu/PCEReg                           623.4152      0.5    178.6632    444.7520  0.0000  flopenr_WIDTH64_7
+ifu/Spill.SpillDReg                   12.1989      0.0      5.5912      6.6077  0.0000  flopenr_WIDTH1_2
+ifu/Spill.SpillEReg                   12.1989      0.0      5.5912      6.6077  0.0000  flopenr_WIDTH1_1
+ifu/Spill.SpillMReg                   12.7072      0.0      5.5912      7.1160  0.0000  flopenr_WIDTH1_0
+ifu/Spill.pcspillmmux                174.3428      0.1    174.3428      0.0000  0.0000  mux2_WIDTH64_23
+ifu/Spill.spill                     1358.1456      1.0     27.1934      7.1160  0.0000  spill__938949
+ifu/Spill.spill/SpillInstrReg        152.7405      0.1     47.0166    105.7239  0.0000  flopenr_WIDTH16
+ifu/Spill.spill/pcnextspillmux       174.8511      0.1    174.8511      0.0000  0.0000  mux2_WIDTH64_17
+ifu/Spill.spill/pcplus2mux           177.9008      0.1    177.9008      0.0000  0.0000  mux2_WIDTH64_18
+ifu/Spill.spill/pcplus2reg           550.4759      0.4    134.1880    416.2879  0.0000  flopr_WIDTH64
+ifu/Spill.spill/pcspillmux           176.3759      0.1    176.3759      0.0000  0.0000  mux2_WIDTH64_16
+ifu/Spill.spill/postspillmux          91.4918      0.1     91.4918      0.0000  0.0000  mux2_WIDTH32_1
+ifu/bpred.PCSrcMReg                   13.9779      0.0      7.3702      6.6077  0.0000  flopenrc_WIDTH1_15
+ifu/bpred.icpred                     271.6799      0.2     89.2045      0.0000  0.0000  icpred_0_938949
+ifu/bpred.icpred/BPClassWrongRegM     13.9779      0.0      7.3702      6.6077  0.0000  flopenrc_WIDTH1_9
+ifu/bpred.icpred/InstrClassRegE       24.9061      0.0     11.6906     13.2155  0.0000  flopenrc_WIDTH2_1
+ifu/bpred.icpred/InstrClassRegM       43.2045      0.0     16.7735     26.4310  0.0000  flopenrc_WIDTH4_3
+ifu/bpred.icpred/InstrClassRegW       43.2045      0.0     16.7735     26.4310  0.0000  flopenrc_WIDTH4_2
+ifu/bpred.icpred/PredInstrClassRegD     43.2045     0.0    16.7735     26.4310  0.0000  flopenrc_WIDTH4_1
+ifu/bpred.icpred/WrongInstrClassRegE     13.9779     0.0     7.3702     6.6077  0.0000  flopenrc_WIDTH1_8
+ifu/bpred.pcmux1                     176.1218      0.1    176.1218      0.0000  0.0000  mux2_WIDTH64_20
+ifu/bus.genblk2.UncachedShiftInstrMux    159.6024     0.1   159.6024     0.0000 0.0000  mux4_WIDTH32
+ifu/bus.passthrough.ahbinterface     668.1446      0.5      1.2707      0.0000  0.0000  ahbinterface_64_0
+ifu/bus.passthrough.ahbinterface/busfsm     64.0443     0.0    44.2211    19.8232 0.0000 busfsm_186242
+ifu/bus.passthrough.ahbinterface/genblk1.fb    602.8296     0.5   179.9340   422.8956 0.0000 flopenr_WIDTH64_5
+ifu/decomp.decomp                    669.6694      0.5    669.6694      0.0000  0.0000  decompress__938949
+ifu/genblk10.PCMReg                  593.6804      0.5    177.3925    416.2879  0.0000  flopenr_WIDTH64_6
+ifu/genblk11.CompressedDReg           13.9779      0.0      7.3702      6.6077  0.0000  flopenrc_WIDTH1_13
+ifu/genblk11.CompressedEReg           13.9779      0.0      7.3702      6.6077  0.0000  flopenrc_WIDTH1_12
+ifu/genblk12.CompressedMReg           13.9779      0.0      7.3702      6.6077  0.0000  flopenrc_WIDTH1_11
+ifu/genblk12.InstrOrigMux             78.2764      0.1     78.2764      0.0000  0.0000  mux2_WIDTH32_2
+ifu/genblk12.InstrRawEReg            153.5030      0.1     47.7791    105.7239  0.0000  flopenrc_WIDTH16_1
+ifu/genblk12.InstrRawMReg            153.5030      0.1     47.7791    105.7239  0.0000  flopenrc_WIDTH16_0
+ifu/genblk5.pcmux2                   176.1218      0.1    176.1218      0.0000  0.0000  mux2_WIDTH64_22
+ifu/genblk9.FlushInstrMMux            67.0940      0.1     67.0940      0.0000  0.0000  mux2_WIDTH32_3
+ifu/genblk9.InstrMReg                303.1938      0.2     88.6963    214.4975  0.0000  flopenr_WIDTH32_1
+ifu/immu.StallMReg                     9.9116      0.0      3.3039      6.6077  0.0000  flopr_WIDTH1_2
+ifu/immu.immu                        181.2047      0.1     40.6630      0.0000  0.0000  mmu_0_1_938949
+ifu/immu.immu/addressmux              89.4587      0.1     89.4587      0.0000  0.0000  mux2_WIDTH44_1
+ifu/immu.immu/pmachecker              51.0829      0.0      4.0663      0.0000  0.0000  pmachecker__938949_1
+ifu/immu.immu/pmachecker/adrdecs      47.0166      0.0      1.2707      0.0000  0.0000  adrdecs__938949_1
+ifu/immu.immu/pmachecker/adrdecs/uncoreramdec     45.7459     0.0    45.7459     0.0000 0.0000 adrdec_PA_BITS56_19
+ifu/pcmux3                           230.5086      0.2    230.5086      0.0000  0.0000  mux3_WIDTH64_7
+ifu/pcreg                            605.8793      0.5    174.3428    431.5365  0.0000  flopen_WIDTH64_5
+ifu/pcresetmux                       132.4090      0.1    132.4090      0.0000  0.0000  mux2_WIDTH64_21
+lsu                                 3935.1658      3.0    384.2657      0.0000  0.0000  lsu__938949
+lsu/AddressMReg                      606.8959      0.5    181.9671    424.9288  0.0000  flopenrc_WIDTH64_12
+lsu/ReadDataMWReg                    603.5920      0.5    180.6964    422.8956  0.0000  flopen_WIDTH64_4
+lsu/bus.passthrough.ahbinterface    1153.5596      0.9      2.0332      0.0000  0.0000  ahbinterface_64_1
+lsu/bus.passthrough.ahbinterface/busfsm     75.4808     0.1    55.6575    19.8232 0.0000 busfsm_537242
+lsu/bus.passthrough.ahbinterface/genblk1.fb    600.2881     0.5   177.3925   422.8956 0.0000 flopen_WIDTH64_3
+lsu/bus.passthrough.ahbinterface/genblk2.HWSTRBReg     52.8620     0.0     0.0000    52.8620 0.0000 flop_WIDTH8
+lsu/bus.passthrough.ahbinterface/genblk2.wdreg    422.8956     0.3     0.0000   422.8956 0.0000 flop_WIDTH64
+lsu/dmmu.dmmu                        289.9783      0.2    137.7461      0.0000  0.0000  mmu_0_0_938949
+lsu/dmmu.dmmu/addressmux              90.2211      0.1     90.2211      0.0000  0.0000  mux2_WIDTH44_0
+lsu/dmmu.dmmu/pmachecker              62.0111      0.0     13.9779      0.0000  0.0000  pmachecker__938949_0
+lsu/dmmu.dmmu/pmachecker/adrdecs      48.0332      0.0      1.2707      0.0000  0.0000  adrdecs__938949_0
+lsu/dmmu.dmmu/pmachecker/adrdecs/uncoreramdec     46.7625     0.0    46.7625     0.0000 0.0000 adrdec_PA_BITS56_7
+lsu/readdataselmux                   130.1217      0.1    130.1217      0.0000  0.0000  mux2_WIDTH64_19
+lsu/subwordread                      442.7188      0.3    289.9783      0.0000  0.0000  subwordread__938949
+lsu/subwordread/bytemux               21.6022      0.0     21.6022      0.0000  0.0000  mux2_WIDTH8
+lsu/subwordread/genblk3.wordmux       88.9504      0.1     88.9504      0.0000  0.0000  mux2_WIDTH32_0
+lsu/subwordread/halfwordmux           42.1879      0.0     42.1879      0.0000  0.0000  mux2_WIDTH16
+lsu/subwordwrite                     264.8180      0.2    264.8180      0.0000  0.0000  subwordwrite_LLEN64
+lsu/swbytemask                        59.2156      0.0     59.2156      0.0000  0.0000  swbytemask_64_0
+mdu.mdu                            35742.8122     27.4    527.3488      0.0000  0.0000  mdu__938949
+mdu.mdu/MDUResultWReg                613.5036      0.5    182.9837    430.5199  0.0000  flopenrc_WIDTH64_11
+mdu.mdu/W64MReg                       13.9779      0.0      7.3702      6.6077  0.0000  flopenrc_WIDTH1_10
+mdu.mdu/div.div                     7445.6569      5.7    162.3980     46.2542  0.0000  div__938949
+mdu.mdu/div.div/Div0MReg              28.7183      0.0      8.8950     19.8232  0.0000  flopen_WIDTH3
+mdu.mdu/div.div/dabsmux              176.6301      0.1    176.6301      0.0000  0.0000  mux2_WIDTH64_6
+mdu.mdu/div.div/dabsreg              634.3434      0.5    179.4257    454.9178  0.0000  flopen_WIDTH64_0
+mdu.mdu/div.div/genblk2[0].divstep    623.6694     0.5    129.6134      0.0000  0.0000  divstep_XLEN64_3
+mdu.mdu/div.div/genblk2[0].divstep/wdsub    310.8181     0.2   310.8181     0.0000 0.0000 adder_WIDTH65_3
+mdu.mdu/div.div/genblk2[0].divstep/wrestoremux    183.2378     0.1   183.2378     0.0000 0.0000 mux2_WIDTH64_3
+mdu.mdu/div.div/genblk2[1].divstep    619.3489     0.5    130.3759      0.0000  0.0000  divstep_XLEN64_2
+mdu.mdu/div.div/genblk2[1].divstep/wdsub    310.8181     0.2   310.8181     0.0000 0.0000 adder_WIDTH65_2
+mdu.mdu/div.div/genblk2[1].divstep/wrestoremux    178.1549     0.1   178.1549     0.0000 0.0000 mux2_WIDTH64_2
+mdu.mdu/div.div/genblk2[2].divstep    619.6031     0.5    131.9007      0.0000  0.0000  divstep_XLEN64_1
+mdu.mdu/div.div/genblk2[2].divstep/wdsub    310.8181     0.2   310.8181     0.0000 0.0000 adder_WIDTH65_1
+mdu.mdu/div.div/genblk2[2].divstep/wrestoremux    176.8842     0.1   176.8842     0.0000 0.0000 mux2_WIDTH64_1
+mdu.mdu/div.div/genblk2[3].divstep    623.9235     0.5    129.6134      0.0000  0.0000  divstep_XLEN64_0
+mdu.mdu/div.div/genblk2[3].divstep/wdsub    310.8181     0.2   310.8181     0.0000 0.0000 adder_WIDTH65_0
+mdu.mdu/div.div/genblk2[3].divstep/wrestoremux    183.4920     0.1   183.4920     0.0000 0.0000 mux2_WIDTH64_0
+mdu.mdu/div.div/negd                 336.7408      0.3    336.7408      0.0000  0.0000  neg_WIDTH64_3
+mdu.mdu/div.div/negx                 336.7408      0.3    336.7408      0.0000  0.0000  neg_WIDTH64_2
+mdu.mdu/div.div/qmux                 215.5141      0.2    215.5141      0.0000  0.0000  mux3_WIDTH64_2
+mdu.mdu/div.div/qneg                 336.7408      0.3    336.7408      0.0000  0.0000  neg_WIDTH64_1
+mdu.mdu/div.div/remmux               236.3539      0.2    236.3539      0.0000  0.0000  mux3_WIDTH64_1
+mdu.mdu/div.div/rv64.dinmux          180.6964      0.1    180.6964      0.0000  0.0000  mux2_WIDTH64_7
+mdu.mdu/div.div/rv64.xinmux          155.5361      0.1    155.5361      0.0000  0.0000  mux2_WIDTH64_8
+mdu.mdu/div.div/wmux                 136.2212      0.1    136.2212      0.0000  0.0000  mux2_WIDTH64_5
+mdu.mdu/div.div/wneg                 336.7408      0.3    336.7408      0.0000  0.0000  neg_WIDTH64_0
+mdu.mdu/div.div/wreg                 607.4042      0.5    179.9340    427.4702  0.0000  flopen_WIDTH64_2
+mdu.mdu/div.div/xabsmux              234.0666      0.2    234.0666      0.0000  0.0000  mux3_WIDTH64_3
+mdu.mdu/div.div/xmux                 179.9340      0.1    179.9340      0.0000  0.0000  mux2_WIDTH64_4
+mdu.mdu/div.div/xreg                 618.0782      0.5    178.4091    439.6691  0.0000  flopen_WIDTH64_1
+mdu.mdu/mul                        27142.3250     20.8  24726.9404      0.0000  0.0000  mul_XLEN64
+mdu.mdu/mul/PP1Reg                  1183.2945      0.9    350.7187    832.5758  0.0000  flopenrc_WIDTH128_3
+mdu.mdu/mul/PP2Reg                   595.7136      0.5    179.4257    416.2879  0.0000  flopenrc_WIDTH128_2
+mdu.mdu/mul/PP3Reg                   593.1721      0.5    176.8842    416.2879  0.0000  flopenrc_WIDTH128_1
+mdu.mdu/mul/PP4Reg                    43.2045      0.0     16.7735     26.4310  0.0000  flopenrc_WIDTH128_0
+priv.priv                          16114.7630     12.3      4.0663      0.0000  0.0000  privileged__938949
+priv.priv/csr                      15917.0389     12.2   1654.4774      0.0000  0.0000  csr__938949
+priv.priv/csr/CSRValWReg             607.4042      0.5    184.5085    422.8956  0.0000  flopenrc_WIDTH64_0
+priv.priv/csr/counters              9943.6383      7.6   5662.3283   4228.9563  0.0000  csrc__938949
+priv.priv/csr/counters/LoadStallEReg     12.1989     0.0     5.5912     6.6077  0.0000  flopenrc_WIDTH1_3
+priv.priv/csr/counters/LoadStallMReg     13.9779     0.0     7.3702     6.6077  0.0000  flopenrc_WIDTH1_2
+priv.priv/csr/counters/StoreStallEReg     12.1989     0.0     5.5912     6.6077 0.0000  flopenrc_WIDTH1_1
+priv.priv/csr/counters/StoreStallMReg     13.9779     0.0     7.3702     6.6077 0.0000  flopenrc_WIDTH1_0
+priv.priv/csr/csri                    54.3868      0.0     34.5636     19.8232  0.0000  csri__938949
+priv.priv/csr/csrm                  3176.8001      2.4    665.8573      0.0000  0.0000  csrm__938949
+priv.priv/csr/csrm/MCAUSEreg          60.7404      0.0     21.0940     39.6465  0.0000  flopenr_WIDTH64_1
+priv.priv/csr/csrm/MCOUNTINHIBITreg     61.2487     0.0    21.0940     40.1548  0.0000  flopenr_WIDTH32_0
+priv.priv/csr/csrm/MEPCreg           593.4263      0.5    176.1218    417.3045  0.0000  flopenr_WIDTH64_2
+priv.priv/csr/csrm/MSCRATCHreg       601.5589      0.5    178.6632    422.8956  0.0000  flopenr_WIDTH64_3
+priv.priv/csr/csrm/MTVALreg          601.5589      0.5    178.6632    422.8956  0.0000  flopenr_WIDTH64_0
+priv.priv/csr/csrm/MTVECreg          592.4097      0.5    176.1218    416.2879  0.0000  flopenr_WIDTH64_4
+priv.priv/csr/csrsr                   44.2211      0.0     31.0056     13.2155  0.0000  csrsr__938949
+priv.priv/csr/epcmux                 133.1715      0.1    133.1715      0.0000  0.0000  mux2_WIDTH64_9
+priv.priv/csr/tvecmux                128.0886      0.1    128.0886      0.0000  0.0000  mux2_WIDTH64_11
+priv.priv/csr/vec.trapvecmux         174.8511      0.1    174.8511      0.0000  0.0000  mux2_WIDTH64_10
+priv.priv/pmd                         59.9780      0.0     50.0664      0.0000  0.0000  privdec__938949
+priv.priv/pmd/waitedreg                9.9116      0.0      3.3039      6.6077  0.0000  flopr_WIDTH1_0
+priv.priv/ppr                         67.8564      0.1      3.8122      0.0000  0.0000  privpiperegs
+priv.priv/ppr/faultregD               14.2321      0.0      7.6243      6.6077  0.0000  flopenrc_WIDTH4_0
+priv.priv/ppr/faultregE               24.9061      0.0     11.6906     13.2155  0.0000  flopenrc_WIDTH5_1
+priv.priv/ppr/faultregM               24.9061      0.0     11.6906     13.2155  0.0000  flopenrc_WIDTH5_0
+priv.priv/trap                        65.8233      0.1     65.8233      0.0000  0.0000  trap__938949
+--------------------------------  -----------  -------  ----------  ----------  ------  ---------------------------------------
+Total                                                   96489.0737  34019.2086  0.0000
+
+
+Area of detected synthetic parts
+--------------------------------
+  No DW parts to report!
+
+Estimated area of ungrouped synthetic parts
+-------------------------------------------
+                                        Estimated  Perc. of
+  Module               Implem.  Count        Area cell area
+  -------------------- -------  ----- ----------- ---------
+  DP_OP_127J8_122_7825     str      1   5972.1187      4.6%
+  DP_OP_128J8_123_7285     str      1    275.4922      0.2%
+  DP_OP_129J8_124_8223     str      1    352.4977      0.3%
+  DP_OP_136J8_125_9874     str      1   2590.0581      2.0%
+  DP_OP_137J8_126_3205     str      1    390.7870      0.3%
+  DP_OP_138J8_127_3205     str      1    390.7870      0.3%
+  DP_OP_139J8_128_3205     str      1    393.4319      0.3%
+  DP_OP_140J8_129_3205     str      1    401.3667      0.3%
+  DP_OP_16J18_122_6720     str      1    309.0391      0.2%
+  DP_OP_17J6_122_8164      str      1   1036.1445      0.8%
+  DW01_add             apparch     14   3332.8455      2.6%
+  DW01_dec             apparch      2    227.2048      0.2%
+  DW01_inc             apparch      2    216.0225      0.2%
+  DW01_sub             apparch      5   1176.1792      0.9%
+  DW_cmp               apparch     40    738.0346      0.6%
+  DW_leftsh               astr      5    540.0849      0.4%
+  DW_mult_uns          apparch      1  19690.1738     15.1%
+  DW_rightsh              astr      2   2987.9515      2.3%
+  -------------------- -------  ----- ----------- ---------
+  DP_OP Subtotal:                  10  12111.7229      9.3%
+  Total:                           81  41020.2197     31.4%
+
+Subtotal of datapath(DP_OP) cell area:  12111.7229  9.3%  (estimated)
+Total synthetic cell area:              41020.2197  31.4%  (estimated)
+
+1

@@ -35,15 +35,21 @@
 ### Design Compiler:
 
 ```bash
+cd $WALLY/
+#Generate necessary configs for synthesis progress
+make deriv
+
+
 cd $WALLY/synthDC
 
 # Full synthesis (1 GHz target)
 make synth DESIGN=wallypipelinedcore \
-           CONFIG=syn_xqnn \
+           CONFIG=syn_rv64imc \
            TECH=saed32psyn \
-           FREQ=1000 \
-           USESRAM=1 \
-           MAXOPT=1
+           FREQ=50 \
+           USESRAM=0 \
+           MAXOPT=1 \
+           MAXCORES=4
 ```
 
 ### RTL Architect:

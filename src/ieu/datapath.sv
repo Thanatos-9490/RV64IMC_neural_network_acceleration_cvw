@@ -27,6 +27,7 @@ module datapath import cvw::*; #(parameter cvw_t P) (
   input  logic              XldpiE,                  // Xqnn: ldpi in Execute stage
   input  logic              PtrWriteW,               // Xqnn: ldpi base-register write enable in Writeback
   input  logic [4:0]        PtrRdW,                  // Xqnn: ldpi base register in Writeback
+  output logic [P.XLEN-1:0] PtrW,                    // Xqnn: ldpi updated base pointer in Writeback
   // Execute stage signals
   input  logic [P.XLEN-1:0] PCE,                     // PC in Execute stage
   input  logic [P.XLEN-1:0] PCLinkE,                 // PC + 4 (of instruction in Execute stage)
@@ -103,7 +104,7 @@ module datapath import cvw::*; #(parameter cvw_t P) (
   mux2  #(P.XLEN)  srcbmux(ForwardedSrcBE, ImmExtE, ALUSrcBE, SrcBEPre);
   // ldpi: the load address is rs1 itself (offset 0); rs1 + imm is the updated base, carried to W
   assign SrcBE = (P.XQNN_LDPI_SUPPORTED & XldpiE) ? '0 : SrcBEPre;
-  logic [P.XLEN-1:0] PtrE, PtrM, PtrW;
+  logic [P.XLEN-1:0] PtrE, PtrM;
   assign PtrE = ForwardedSrcAE + ImmExtE;
   flopenrc #(P.XLEN) PtrMReg(clk, reset, FlushM, ~StallM, PtrE, PtrM);
   flopenrc #(P.XLEN) PtrWReg(clk, reset, FlushW, ~StallW, PtrM, PtrW);

@@ -101,8 +101,9 @@ localparam logic SVINVAL_SUPPORTED = 0;
 localparam logic SVADU_SUPPORTED   = 0;
 
 // LSU microarchitectural Features
-localparam logic BUS_SUPPORTED = 0;
-// Use SRAM-based caches for synthesis
+localparam logic BUS_SUPPORTED = 1;
+// Use SRAM-based I/D caches (SAED32 SRAM macros, USESRAM=1) backed by the bus + uncore RAM.
+// The core needs at least one memory path (cache+bus, or IROM+DTIM); with none, DC removes everything.
 localparam logic DCACHE_SUPPORTED = 1;
 localparam logic ICACHE_SUPPORTED = 1;
 localparam logic VECTORED_INTERRUPTS_SUPPORTED = 1;
@@ -144,14 +145,14 @@ localparam WFI_TIMEOUT_BIT = 32'd16;
 localparam logic DTIM_SUPPORTED = 0;
 localparam logic [63:0] DTIM_BASE        = 64'h80000000;
 localparam logic [63:0] DTIM_RANGE       = 64'h007FFFFF;
-localparam logic IROM_SUPPORTED = 1;
+localparam logic IROM_SUPPORTED = 0;
 localparam logic [63:0] IROM_BASE        = 64'h80000000;
 localparam logic [63:0] IROM_RANGE       = 64'h007FFFFF;
 localparam logic BOOTROM_SUPPORTED = 0;
 localparam logic [63:0] BOOTROM_BASE     = 64'h00001000;
 localparam logic [63:0] BOOTROM_RANGE    = 64'h00000FFF;
 localparam logic BOOTROM_PRELOAD = 1'b0;
-localparam logic UNCORE_RAM_SUPPORTED = 0;
+localparam logic UNCORE_RAM_SUPPORTED = 1;
 localparam logic [63:0] UNCORE_RAM_BASE  = 64'h80000000;
 localparam logic [63:0] UNCORE_RAM_RANGE = 64'h07FFFFFF;
 localparam logic UNCORE_RAM_PRELOAD = 1'b0;

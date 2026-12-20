@@ -1,0 +1,5 @@
+set_app_options -name hdlin.gensys.enable_info -value true
+set_app_options -list hdlin.extract_rtl_constructs_xinfo true hdlin.gensys.enable_phase2 true hdlin.ff_assign_xinfo true hdlin.ff_assign_xinfo_bit_level true
+set_app_options -list hdlin.extract_rtl_constructs_xinfo true hdlin.gensys.enable_phase2 true hdlin.ff_assign_xinfo true hdlin.ff_assign_xinfo_bit_level true
+set_app_options -list hdlin.extract_rtl_constructs_xinfo true hdlin.gensys.enable_phase2 true hdlin.ff_assign_xinfo true hdlin.ff_assign_xinfo_bit_level true
+set_app_options -list hdlin.extract_rtl_constructs_xinfo true hdlin.gensys.enable_phase2 true hdlin.ff_assign_xinfo true hdlin.ff_assign_xinfo_bit_level true

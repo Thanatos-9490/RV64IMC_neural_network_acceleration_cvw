@@ -1,5 +1,5 @@
-// Config syn_sram_rv64gc_pmp0 automatically derived from syn_sram_rv64gc on Fri Dec 18 21:48:12 2026 using derivgen.pl
-// Config syn_sram_rv64gc automatically derived from rv64gc on Fri Dec 18 21:48:12 2026 using derivgen.pl
+// Config syn_sram_rv64gc_pmp0 automatically derived from syn_sram_rv64gc on Sun Dec 20 16:17:59 2026 using derivgen.pl
+// Config syn_sram_rv64gc automatically derived from rv64gc on Sun Dec 20 16:17:59 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

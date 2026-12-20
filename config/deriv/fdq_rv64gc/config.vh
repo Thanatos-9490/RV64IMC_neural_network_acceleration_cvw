@@ -1,4 +1,4 @@
-// Config fdq_rv64gc automatically derived from rv64gc on Fri Dec 18 21:48:13 2026 using derivgen.pl
+// Config fdq_rv64gc automatically derived from rv64gc on Sun Dec 20 16:18:06 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

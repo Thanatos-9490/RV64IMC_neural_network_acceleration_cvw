@@ -1,0 +1,50 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -nets
+        -max_paths 1
+        -transition_time
+        -capacitance
+Design : wallypipelinedcore__875949
+Version: X-2025.06
+Date   : Sun Dec 20 13:30:48 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+
+  Startpoint: ifu/AlignedInstrRawDFlop/q_reg[16]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: ifu/AlignedInstrRawDFlop/q_reg[16]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                   0.000000   0.000000
+  clock network delay (ideal)                                             0.000000   0.000000
+  ifu/AlignedInstrRawDFlop/q_reg[16]/CLK (DFFX1_RVT)            0.000000  0.000000 # 0.000000 r
+  ifu/AlignedInstrRawDFlop/q_reg[16]/Q (DFFX1_RVT)              0.017556  0.083351   0.083351 f
+  ifu/AlignedInstrRawDFlop/q[16] (net)          2     0.764822            0.000000   0.083351 f
+  ifu/AlignedInstrRawDFlop/U26/Y (AO22X1_RVT)                   0.012947  0.037909   0.121261 f
+  ifu/AlignedInstrRawDFlop/n21 (net)            1     0.437648            0.000000   0.121261 f
+  ifu/AlignedInstrRawDFlop/q_reg[16]/D (DFFX1_RVT)              0.012947  0.009595   0.130856 f
+  data arrival time                                                                  0.130856
+
+  clock clk (rise edge)                                                   0.000000   0.000000
+  clock network delay (ideal)                                             0.000000   0.000000
+  ifu/AlignedInstrRawDFlop/q_reg[16]/CLK (DFFX1_RVT)                      0.000000   0.000000 r
+  library hold time                                                       -0.006180  -0.006180
+  data required time                                                                 -0.006180
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                 -0.006180
+  data arrival time                                                                  -0.130856
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                        0.137035
+
+
+1

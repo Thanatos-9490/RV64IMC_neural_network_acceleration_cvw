@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
  * run_model.c - FULL ResNet-18 W8A8 inference, all 37 ops chained, bare-metal.
  *
- *   -DCFG=0..3     B0 / B1 / X0 / X1 (GEMM kernels of layer_kernels.c)
+ *   -DCFG=0..7     B0 / B1 / X0 / X1 / X1T / X2 / X2T / X3 (GEMM kernels of layer_kernels.c)
  *   -DNIMG=n       number of images run (<= M_NUM_IMAGES, default all)
  *
  * Image 0 is checked op by op: a (sum, position-weighted sum) checksum of every

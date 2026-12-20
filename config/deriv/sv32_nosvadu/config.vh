@@ -1,4 +1,4 @@
-// Config sv32_nosvadu automatically derived from rv32gc on Fri Dec 18 21:48:13 2026 using derivgen.pl
+// Config sv32_nosvadu automatically derived from rv32gc on Sun Dec 20 16:18:12 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

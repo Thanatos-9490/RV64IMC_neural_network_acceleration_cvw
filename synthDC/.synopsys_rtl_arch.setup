@@ -1,45 +1,45 @@
-# Synopsys RTL Architect Setup File
-# For CVW RV64IMC Quantized NN Acceleration Project
 
-# Set multicore processing
-if {[info exists ::env(MAXCORES)]} {
-    set_host_options -max_cores $::env(MAXCORES)
-} else {
-    set_host_options -max_cores 4
-}
+set tech $::env(TECH)
 
-# Search paths
-set search_path [list . $::env(SAED32)/lib/stdcell_rvt/db_nldm]
+if {$tech == "saed32"} {
+    # -- following is for EE Workstation --#
+    set STDCELL_NDM "$::env(WALLY)/synthDC/lib/ndm/saed32rvt.ndm"
+    set TECH_FILE "$::env(SAED32)/tech/milkyway/saed32nm_1p9m_mw.tf"
+    set REFERENCE_LIBRARY [list $STDCELL_NDM]
 
-# Target library
-set target_library [list saed32rvt_tt1p05v25c.db]
+    # -- NTHUCAD server uncomment these and comment EE settings --#
+    # set STDCELL_NDM  $::env(SAED32)/lib/stdcell_rvt/ndm/saed32rvt_base_frame_timing.ndm
+    # set TECH_FILE $::env(SAED32)/tech/tf/saed32nm_1p9m.tf
+    # set REFERENCE_LIBRARY [list $STDCELL_NDM]
+    # -----------------------------------#
 
-# Link library
-set link_library [list * saed32rvt_tt1p05v25c.db dw_foundation.sldb]
+    set RTLARCH_POWER 0
+    # set RTLARCH_POWER 1
 
-# Optional: Add SRAM libraries if USESRAM=1
-if {[info exists ::env(USESRAM)] && $::env(USESRAM) == 1} {
-    if {[file exists $::env(SAED32)/lib/sram/db_nldm]} {
-        set sram_path $::env(SAED32)/lib/sram/db_nldm
-        if {[file exists $sram_path/SRAM1RW64x8.db]} {
-            lappend target_library $sram_path/SRAM1RW64x8.db
-            lappend link_library $sram_path/SRAM1RW64x8.db
-        }
-        if {[file exists $sram_path/SRAM2RW64x4.db]} {
-            lappend target_library $sram_path/SRAM2RW64x4.db
-            lappend link_library $sram_path/SRAM2RW64x4.db
-        }
-        if {[file exists $sram_path/SRAM2RW128x32.db]} {
-            lappend target_library $sram_path/SRAM2RW128x32.db
-            lappend link_library $sram_path/SRAM2RW128x32.db
-        }
+    # PVT of the selected TT timing views; verify ic53 NDM views separately.
+    set PROCESS_NUMBER 1.0
+    set VOLTAGE 1.05
+    set TEMPERATURE 25
+
+    # -- following is for EE Workstation --#
+    # TLU+ files used for physical parasitic estimation.
+    set MAX_TLU_FILE "$::env(SAED32)/tech/star_rcxt/saed32nm_1p9m_Cmax.tluplus"
+    set MIN_TLU_FILE "$::env(SAED32)/tech/star_rcxt/saed32nm_1p9m_Cmin.tluplus"
+    set MAP_FILE "$::env(SAED32)/tech/star_rcxt/saed32nm_tf_itf_tluplus.map"
+    
+    # -- NTHUCAD server (ic53): uncomment these and comment EE settings --#
+    # set MAX_TLU_FILE  $::env(SAED32)/tech/starrc/max/saed32nm_1p9m_Cmax.tluplus
+    # set MIN_TLU_FILE  $::env(SAED32)/tech/starrc/min/saed32nm_1p9m_Cmin.tluplus
+    # set MAP_FILE   $::env(SAED32)/tech/starrc/saed32nm_tf_itf_tluplus.map
+    # -----------------------------------#
+    
+    set use_sram 0
+    if {[info exists ::env(USESRAM)]} {
+        set use_sram $::env(USESRAM)
+    }
+    if {$use_sram == 1} {
+        set SRAM_REFERENCE_LIBRARY \
+            $::env(WALLY)/synthDC/lib/ndm/saed32sram_base_frame_timing.ndm
+        lappend REFERENCE_LIBRARY $SRAM_REFERENCE_LIBRARY
     }
 }
-
-# Suppress messages
-suppress_message {UID-401}
-suppress_message {VER-130}
-suppress_message {VER-281}
-suppress_message {VER-173}
-suppress_message {VER-274}
-suppress_message {VER-209}

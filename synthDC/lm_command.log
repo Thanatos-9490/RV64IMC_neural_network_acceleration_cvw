@@ -1,0 +1,7 @@
+#@ # 
+#@ # Running lm_shell Version U-2022.12-SP6 for linux64 -- Aug 25, 2023
+#@ # Date:   Sat Dec 19 08:20:54 2026
+#@ # Run by: ee645510@ws27
+#@ 
+
+source -echo -verbose scripts/build_saed32_stdcell_ndm.tcl
