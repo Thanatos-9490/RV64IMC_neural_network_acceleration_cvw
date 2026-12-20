@@ -35,11 +35,10 @@ network acceleration instructions. All extensions have been thoroughly tested an
 
 ## Performance Results (Verilator RTL)
 
-| Config | Time | Speedup |
-|--------|------|----------|
-| rv64imc (baseline) | 5 µs | 1.0x |
-| rv64imcx (Xqnn) | 1 µs | 5.0x |
-| rv64imcx2 (Xqnn+ldpi) | 194 ns | 25.8x |
+Superseded: the earlier table in this file (5.0x / 25.8x, times rounded to us/ns) does not match the benchmark and is
+replaced by the cycle counts of `tests/xqnn/results/rtl_layer.md` (op13, M=2, N=16): B0 371,118 cycles; X1 (rv64imcx) 25,926
+= 14.31x; X2 (rv64imcx2) 18,962 = 19.57x; X3 13,795 = 26.90x.  See `BENCHMARK_RESULTS.md` and `docs/xqnn/SYNTHESIS.md`
+(area, Fmax, speedup/area).
 
 ## Test Commands
 

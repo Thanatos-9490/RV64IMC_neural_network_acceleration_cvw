@@ -149,9 +149,9 @@ measures the miss side, section 7 turns it into a stated model.
 
 ## 5. Limitations (read before citing any number)
 
-- **Instruction counts, not cycles.**  No CPI, cycle, Fmax or area exist yet.
-  Speedups in sections 3-4 are dynamic-instruction ratios.  A `qmac8` that takes more
-  cycles than an `add` would reduce the real speedup.
+- **Instruction counts, not cycles (sections 3-4 only).**  Speedups in sections 3-4 are
+  dynamic-instruction ratios.  Cycles/CPI (RTL, one layer slice) are in `results/rtl_layer.md`;
+  Fmax, area and power (Synopsys DC, SAED32) are in `SYNTHESIS.md`, which also has speedup/area.
 - **Ten images** for the logits check, **one image** for per-op checksums and for all
   instruction/cache counts (the network has no data-dependent control flow except
   max-pool/clamp, so counts vary by only a few instructions between images, but this
@@ -355,7 +355,9 @@ versus 8, so the gain over B1 is smaller.
 vs X0 30045 / CPI 1.319 and X1 25926: W16 is 1.23x slower than X0 and 1.42x slower than X1, still 10.05x
 faster than B0.
 
-**Cost not measured**: area/Fmax of the qmac16 mode (Synopsys DC unavailable).  The gain of W8A16 is
+**Cost**: qmac16 is part of the Xqnn unit in every rv64imcx / rv64imcx2 synthesis run (`SYNTHESIS.md`
+section 2: unit = 14.07 k um^2, 11% of the core; imcx = +14% area at 40-50 MHz maxopt 0, +20% with maxopt 1).
+Its isolated cost is measured on branch `xqnn-w16-cost` (`SYNTHESIS.md` sections 6-7).  The gain of W8A16 is
 numerical headroom, not speed; use it only if W8A8 loses accuracy (not the case for ResNet-18 here).
 
 ## 10. Regression of the stock CV-Wally configurations (after the Xqnn RTL changes)

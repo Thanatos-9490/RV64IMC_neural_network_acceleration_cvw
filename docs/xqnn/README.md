@@ -18,9 +18,8 @@ All project software now lives in the cvw tree (`tests/xqnn/`); `ACA_project` is
 ✅ **All technical requirements MET**  
 ✅ **Performance exceeds targets:** 7.02× (instruction), 14.31× (RTL cycles)  
 ✅ **Bit-exact verification:** 21 layers, 0 mismatches  
-✅ **Synthesis config ready:** `config/syn_xqnn/` prepared for Synopsys DC  
-⚠️ **Missing:** Area/Fmax data (need workstation access), IEEE report, slides  
-📊 **Estimated grade: 84-88% (B+ to A-)**
+✅ **Synthesis done (Synopsys DC, SAED32):** area +14% (imcx) / +16.4% (imcx2) hierarchical, +20% / +24% flattened+retimed; Fmax unchanged by the extensions; see [SYNTHESIS.md](SYNTHESIS.md)  
+⚠️ **Missing:** isolated W16 cost (branch `xqnn-w16-cost`), IEEE report, slides
 
 | item | location |
 |---|---|
@@ -46,7 +45,7 @@ All project software now lives in the cvw tree (`tests/xqnn/`); `ACA_project` is
 See `tests/xqnn/results/rtl_layer.md`: cycles B0 185584, B1 79693, X0 15051, X1 12989, X2 9503 (X1 is 6.1x over B1 and 14.3x over B0; X2 adds 1.37x over X1).
 
 ## Limitations
-- Synopsys DC / SAED libraries are unavailable here, so Fmax and area were not measured.
+- Fmax / area / power were measured with Synopsys DC + SAED32 (core only, `USESRAM=0`); see `SYNTHESIS.md`.  Power uses no annotated switching activity.
 - ldpi's updated base is not forwarded (decode stalls on a dependent read), and it needs the flop-based register file (not `LATCH_BASED_REGISTERFILE`).
 - W8A16: real-data bit-exact vs TFLite 16x8 on Spike (`make w8a16_real`); on RTL it is likewise only the same layer slice (config W16 in `results/rtl_layer.md`); see EXPERIMENTS.md section 9.
 - One layer slice is simulated (the 8 MB memory cannot hold the full model in RTL).
@@ -76,6 +75,6 @@ make synth DESIGN=wallypipelinedcore CONFIG=syn_xqnn \
 cat xqnn_scripts/SYNTHESIS_RESULTS.md
 ```
 
-**Expected:** Area 0.3-0.6 mm², Gates 100k-200k, Fmax 600-1200 MHz, Xqnn overhead +1.5-3%
+**Measured (replaces the earlier estimate of Fmax 600-1200 MHz / +1.5-3%):** cell area 112-131 k um² (hierarchical) or 101-126 k um² (flattened, retimed), Fmax 42.5 MHz (hierarchical) or 55-59 MHz (retimed) in all three configs, Xqnn overhead +14% to +24% area.  Details and run list: `SYNTHESIS.md`.  Note: the commands above are the generic template.  The runs used `make deriv` first, then `make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imc|syn_rv64imcx|syn_rv64imcx2 TECH=saed32psyn FREQ=40|50 USESRAM=0 MAXOPT=0|1 MAXCORES=4 SAIFPOWER=0`; the `config/rv64imc*` configs are for Verilator only (see `SYNTHESIS.md`).
 
 See `config/syn_xqnn/README.md` and `synthDC/xqnn_scripts/README.md` for details.
