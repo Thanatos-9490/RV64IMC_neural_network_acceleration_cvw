@@ -1643,7 +1643,7 @@ VL_INLINE_OPT void Vtestbench___024root___nba_sequent__TOP__1(Vtestbench___024ro
     if (vlSelfRef.testbench__DOT__dut__DOT__resetsync__DOT__sync) {
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__csr__DOT__MEPC_REGW = 0ULL;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__csr__DOT__csrm__DOT__MTVAL_REGW = 0ULL;
-        vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrW = 0ULL;
+        vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrW = 0ULL;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrWriteW = 0U;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrRdW = 0U;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__RdW = 0U;
@@ -1698,12 +1698,12 @@ VL_INLINE_OPT void Vtestbench___024root___nba_sequent__TOP__1(Vtestbench___024ro
         }
         if ((1U & (~ (IData)(vlSelfRef.testbench__DOT__dut__DOT__core__DOT__StallM)))) {
             if (vlSelfRef.testbench__DOT__dut__DOT__core__DOT__FlushW) {
-                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrW = 0ULL;
+                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrW = 0ULL;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrRdW = 0U;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__RdW = 0U;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellout__controlregW____pinNumber6 = 0U;
             } else {
-                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrW 
+                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrW 
                     = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrM;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrRdW 
                     = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__Rs1M;

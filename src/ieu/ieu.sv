@@ -91,6 +91,7 @@ module ieu import cvw::*; #(parameter cvw_t P) (
   logic [4:0] Rs2E;                                           // Source registers
   logic [1:0] ForwardAE, ForwardBE, ForwardCE;                // Select signals for forwarding multiplexers
   logic       XldpiE, PtrWriteW;                              // Xqnn ldpi
+  logic [P.XLEN-1:0] PtrW;                                    // Xqnn ldpi updated base pointer (Writeback)
   logic [4:0] PtrRdW;
   logic       XqmacE, XqreqE;                                 // Xqnn instructions in Execute stage
   logic       RegWriteW;                                      // Register will be written in Writeback stage
@@ -113,7 +114,7 @@ module ieu import cvw::*; #(parameter cvw_t P) (
     .RdW, .RdE, .RdM);
 
   datapath #(P) dp(
-    .clk, .reset, .ImmSrcD, .InstrD, .Rs1D, .Rs2D, .Rs2E, .ForwardCE, .XqmacE, .XqreqE, .XldpiE, .PtrWriteW, .PtrRdW, .StallE, .FlushE, .ForwardAE, .ForwardBE, .W64E, .UW64E, .SubArithE,
+    .clk, .reset, .ImmSrcD, .InstrD, .Rs1D, .Rs2D, .Rs2E, .ForwardCE, .XqmacE, .XqreqE, .XldpiE, .PtrWriteW, .PtrRdW, .PtrW, .StallE, .FlushE, .ForwardAE, .ForwardBE, .W64E, .UW64E, .SubArithE,
     .Funct3E, .Funct7E, .ALUSrcAE, .ALUSrcBE, .ALUResultSrcE, .ALUSelectE, .JumpE, .BranchSignedE,
     .PCE, .PCLinkE, .FlagsE, .IEUAdrE, .ForwardedSrcAE, .ForwardedSrcBE, .BSelectE, .ZBBSelectE, .BALUControlE, .BMUActiveE, .CZeroE,
     .StallM, .FlushM, .FWriteIntM, .FIntResM, .SrcAM, .WriteDataM, .FCvtIntW,

@@ -63,8 +63,6 @@ See [`xqnn_scripts/README.md`](xqnn_scripts/README.md).
 - `Makefile`, `scripts/synth.tcl`, `scripts/wrapperGen.py`: the flow (upstream CVW flow plus the `XQNN_NO_W16` switch, default off).
 - `scripts/extract_synth_summary.sh`, `synth_summary.tsv`: table of all runs.
 - `xqnn_scripts/`: Xqnn-specific scripts (see above).
-- `README_original.md`: original CVW synthesis README (other technologies, PPA sweeps, `wallySynth.py`).
-- `CHANGES_MADE.md`, `QUICKSTART_FIX.md`: **historical** notes of an earlier attempt that synthesized only the IEU. They are not the flow used for the reported numbers.
 - RTL Architect (`make rtlarch`): not used for the reported numbers; it needs NDM libraries (`make stdcellndm sramndm`).
 
 ## Troubleshooting

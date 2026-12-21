@@ -190,6 +190,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__Spill__DOT__spill__DOT__PCPlus2NextF;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__Spill__DOT__spill__DOT__PCPlus2F;
         QData/*32:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__decomp__DOT__decomp__DOT__LInstrD;
+        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrW;
         QData/*44:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellout__controlregE____pinNumber6;
         QData/*44:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellinp__controlregE____pinNumber5;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ImmExtD;
@@ -202,7 +203,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ResultW;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__IFResultW;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrM;
-        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrW;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__regf__DOT____Vlvbound_h2acd0aef__0;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__regf__DOT____Vlvbound_h9f8d2370__0;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__alu__DOT__FullResult;

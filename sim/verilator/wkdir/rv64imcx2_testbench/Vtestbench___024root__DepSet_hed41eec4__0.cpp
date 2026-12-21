@@ -100,7 +100,7 @@ VL_INLINE_OPT void Vtestbench___024root___nba_sequent__TOP__0(Vtestbench___024ro
         if (((IData)(vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrWriteW) 
              & (0U != (IData)(vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrRdW)))) {
             vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__regf__DOT____Vlvbound_h2acd0aef__0 
-                = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrW;
+                = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrW;
             if ((0x1eU >= (0x1fU & ((IData)(vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrRdW) 
                                     - (IData)(1U))))) {
                 __VdlyVal__testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__regf__DOT__rf__v31 

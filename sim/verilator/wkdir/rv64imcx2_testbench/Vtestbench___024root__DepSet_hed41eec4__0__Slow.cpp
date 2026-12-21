@@ -3566,6 +3566,7 @@ VL_ATTR_COLD void Vtestbench___024root___ctor_var_reset(Vtestbench___024root* vl
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__Rs2E = VL_RAND_RESET_I(5);
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__XldpiE = VL_RAND_RESET_I(1);
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrWriteW = VL_RAND_RESET_I(1);
+    vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrW = VL_RAND_RESET_Q(64);
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrRdW = VL_RAND_RESET_I(5);
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__Rs1E = VL_RAND_RESET_I(5);
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__XqmacD = VL_RAND_RESET_I(1);
@@ -3588,7 +3589,6 @@ VL_ATTR_COLD void Vtestbench___024root___ctor_var_reset(Vtestbench___024root* vl
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ResultW = VL_RAND_RESET_Q(64);
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__IFResultW = VL_RAND_RESET_Q(64);
     vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrM = VL_RAND_RESET_Q(64);
-    vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrW = VL_RAND_RESET_Q(64);
     for (int __Vi0 = 0; __Vi0 < 31; ++__Vi0) {
         vlSelf->testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__regf__DOT__rf[__Vi0] = VL_RAND_RESET_Q(64);
     }

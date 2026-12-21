@@ -1,6 +1,6 @@
 # Xqnn: Quantized-NN ISA Extension in CV-Wally
 
-Verification tests were last re-run on December 17 (see `tests/xqnn/TEST_REPORT.md`); synthesis runs are from 2026-12-20.
+Test status (make -j, RTL) is in `tests/xqnn/results/TEST_STATUS.md`; synthesis runs are from 2026-12-20.
 
 All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is left as it was.
 
@@ -10,7 +10,7 @@ All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is lef
 - **[EXPERIMENTS.md](EXPERIMENTS.md)** - Performance measurements
 - **[SYNTHESIS.md](SYNTHESIS.md)** - Area, Fmax, power, speedup/area (Synopsys DC, SAED32)
 - **[AI_USAGE.md](AI_USAGE.md)** - AI tool usage transparency
-- **[../../tests/xqnn/TEST_REPORT.md](../../tests/xqnn/TEST_REPORT.md)** - test results
+- **[../../tests/xqnn/results/TEST_STATUS.md](../../tests/xqnn/results/TEST_STATUS.md)** - test status
 - **[../../experiments/README.md](../../experiments/README.md)**, **[../../results/README.md](../../results/README.md)**, **[../../scripts/README.md](../../scripts/README.md)** - map of the repository layout requested by the term-project brief
 
 ## 🎯 Bottom Line
