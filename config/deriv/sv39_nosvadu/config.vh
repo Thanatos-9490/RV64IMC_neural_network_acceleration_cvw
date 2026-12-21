@@ -1,5 +1,5 @@
-// Config sv39_nosvadu automatically derived from sv39 on Sun Dec 20 16:18:12 2026 using derivgen.pl
-// Config sv39 automatically derived from rv64gc on Sun Dec 20 16:18:12 2026 using derivgen.pl
+// Config sv39_nosvadu automatically derived from sv39 on Mon Dec 21 20:59:49 2026 using derivgen.pl
+// Config sv39 automatically derived from rv64gc on Mon Dec 21 20:59:49 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

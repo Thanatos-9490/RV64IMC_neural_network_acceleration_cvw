@@ -1,4 +1,4 @@
-// Config zknd_rv64gc automatically derived from rv64gc on Sun Dec 20 16:18:05 2026 using derivgen.pl
+// Config zknd_rv64gc automatically derived from rv64gc on Mon Dec 21 20:59:48 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

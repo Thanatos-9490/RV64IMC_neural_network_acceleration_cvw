@@ -34,7 +34,7 @@ weights rs2[31:0], `.hi` rs2[63:32], so one 64-bit weight load feeds two instruc
 qmac8 multipliers (`int16(A)*W = (int8(A_hi)*W << 8) + uint8(A_lo)*W`).  Requantisation stays in
 software (`qreq` takes an int32 accumulator).  Evidence: Spike model `ext/qmac8.cc`, RTL
 `src/ieu/xqnn.sv`, directed + random tests (`spike_verify`, `spike_verify_gemm`), all 21 real
-ResNet-18 layers bit-exact (`make w8a16`), RTL slice bit-exact (`make rtl_layer`, config W16).
+ResNet-18 layers bit-exact (`make w8a16_sext`), RTL slice bit-exact (`make rtl_layer`, config W16).
 Measurements: `results/processed/w8a16_vs_w8a8.md`, `results/rtl_layer.md`.
 
 ## 2. Lowering to GEMM
@@ -148,10 +148,24 @@ ldpi rd, imm(rs1)        # custom-1 (0x2b), I-type, funct3 = 0
 | X2 | qmac8 | qreq | **ldpi** | X1 loop, pointer bumps fused into the loads |
 | X1T | qmac8 | qreq | ld + addi | X1 with cache-blocked loop order (software, not ISA) |
 | X2T | qmac8 | qreq | **ldpi** | X1T + ldpi (the "final" configuration) |
+| X3 | qmac8 | qreq | ld + addi | X1 with 2x2 register blocking + 2x K unroll (no ldpi) |
+| W16 | **qmac16** (`.lo`/`.hi`, 4 INT16 x INT8 MACs per instruction) | software (W16 requantisation stays in software) | ld + addi | W8A16 slice (INT16 activations x INT8 weights) |
 
 B1, X0, X1, X2 share one loop skeleton, so `B1->X0` isolates qmac8, `X0->X1` isolates qreq
 and `X1->X2` isolates ldpi (the brief's "incremental" evaluation).  X1T / X2T change only
 the loop order so that the weights are reused from the D-cache.
+
+### Config inventory (names, splits, ISA strings, base configs, Verilator coverage)
+
+The configuration names used across `tests/xqnn/Makefile` (`CFGNUM_*`) are:
+
+- Build config names: `b0`, `b1`, `x0`, `x1`, `x1t`, `x2`, `x2t`, `x3`, `w16`.
+- Model configs (whole 37-op model, `make model_infer`): `b0`, `b1`, `x0`, `x1`, `x1t`, `x2`, `x2t` (7).
+- Layer configs (21 stand-alone layers, `make layers`): `b0`, `b1`, `x0`, `x1`, `x2`, `x3` (6).
+- Microbenchmark configs: `micro_b0`, `micro_x1`.
+- Spike ISA strings: `rv64imc`, `rv64imc_zicntr`, `rv64imc_zicsr`.
+- Base repo config dirs: `rv32e`, `rv32i`, `rv32imc`, `rv32imcb`, `rv64i`, `rv64gc`, `rv64imc`, `rv64imcx`, `rv64imcx2` (+ `deriv/*`).
+- Verilator testlists (`sim/verilator/testlists/`) exist only for the RTL layer/sanity/xqnn/ldpi tests; there are no Verilator testlists for the model/layer/verify/micro/W8A16 ELFs.
 
 ## 5. Spike integration
 

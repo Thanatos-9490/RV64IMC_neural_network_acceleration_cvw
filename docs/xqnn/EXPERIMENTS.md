@@ -94,8 +94,10 @@ so the earlier numbers (5.78x) remain reproducible; the new ones are below.
 | B1 | 36.7% | 0.2% | 35.5% | 24.1% | 3.5% | - | - |
 | X0 | 29.2% | 0.6% | 40.5% | 0.4% | 11.7% | 17.6% | - |
 | X1 | 31.1% | 0.6% | 37.0% | 0.2% | 11.4% | 19.4% | 0.2% |
+| X1T | 30.9% | 0.7% | 36.9% | 0.2% | 11.5% | 19.6% | 0.2% |
 
 Custom-instruction share in X1: 19.4% qmac8 + 0.2% qreq; in X2: qmac8 28-32%, ldpi 47.7% (of the GEMM code), qreq 0.35%.
+X1T retires 0.8% fewer instructions than X1 (same reason as for X2 vs X1). For X2/X2T, `ldpi` is 41.3% / 41.6% of the whole-model retired instructions (the mix table above has no ldpi column).
 
 ### Requantization (brief section 3: "instructions/output element")
 
@@ -107,6 +109,7 @@ the K=64 layer (op14), 32.7% for conv1, but only 1.8% for the K=4608 layers.
 
 B0 370, B1 814, X0 608, X1 234, X2 206 (X0 was 612 with the int32 carrier).  X1 is the
 smallest because the 8-wide MAC removes the unrolling and tail code.
+Code size was measured only for B0, B1, X0, X1, X2; no code-size entries exist for X1T, X2T, X3 or W16 in the benchmark data.
 
 ### Microbenchmark (brief: "one microbenchmark")
 
@@ -330,7 +333,7 @@ numpy/matplotlib; TensorFlow 2.15 only for export/quantization.
 
 ## 9. W8A16 (qmac16) vs W8A8 (qmac8)
 
-Reproduce: `make -C tests/xqnn w8a16` (Spike, all 21 layers), `make -C tests/xqnn rtl_bench` (RTL).
+Reproduce: `make -C tests/xqnn w8a16_sext` (Spike, all 21 layers), `make -C tests/xqnn rtl_bench` (RTL).
 Full tables: `results/processed/w8a16_vs_w8a8.md`, `results/rtl_layer.md`.
 
 **Accuracy** (TFLite, 500 images): FP32 64.4%, W8A8 65.8%, W8A16 65.2%.  The gap is inside the
@@ -342,7 +345,7 @@ compares with the TFLite interpreter output: **all 21 layers, 0 mismatching int1
 16x8 requantisation `tfl_mulq64`, accumulator not truncated).  Activation range reaches |a| = 32767; the largest
 |acc| is 1.12e9 (op02), below 2^31 for this image, so the 64-bit accumulator was not needed here although the
 worst-case bound K*32768*128 would require it.  Instructions: 1.432 G (`results/processed/w8a16_real.md`).
-The earlier check with int8 activations sign-extended to int16 (`make w8a16`, 21 layers bit-exact vs W8A8 TFLite)
+The earlier check with int8 activations sign-extended to int16 (`make w8a16_sext`, 21 layers bit-exact vs W8A8 TFLite)
 is kept as the like-for-like instruction comparison below.  Remaining limit: one image; accuracy (top-1) is of
 the TFLite model, not re-measured on the bare-metal kernel.
 

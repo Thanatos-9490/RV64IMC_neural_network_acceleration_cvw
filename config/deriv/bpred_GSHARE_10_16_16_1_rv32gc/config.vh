@@ -1,4 +1,4 @@
-// Config bpred_GSHARE_10_16_16_1_rv32gc automatically derived from rv32gc on Sun Dec 20 16:18:02 2026 using derivgen.pl
+// Config bpred_GSHARE_10_16_16_1_rv32gc automatically derived from rv32gc on Mon Dec 21 20:59:48 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

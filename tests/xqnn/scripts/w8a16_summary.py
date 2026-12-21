@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarise results/raw/w8a16_layers.txt (make w8a16) and results/processed/quant_report_resnet18.json
+"""Summarise results/raw/w8a16_layers.txt (make w8a16_sext) and results/processed/quant_report_resnet18.json
 into results/processed/w8a16_vs_w8a8.md."""
 import json
 import os

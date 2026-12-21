@@ -24,9 +24,12 @@ CFGNUM_x3 := 7
 CFGNUM_w16 := 8
 
 .DEFAULT_GOAL := all
-.PHONY: w8a16 w8a16_real spike_verify_gemm spike_verify_ldpi all extlib cachelib host_test spike_verify layers model_infer profile micro model quantize export clean test_cache cache model_profile
+.PHONY: w8a8 w8a16 w8a16_sext w8a16_real spike_verify_gemm spike_verify_ldpi all extlib cachelib host_test spike_verify layers model_infer profile micro model quantize export clean test_cache cache model_profile
 SHELL := /bin/bash
-all: extlib host_test spike_verify spike_verify_ldpi spike_verify_gemm layers model_infer
+# One command runs everything, in order: all W8A8 checks (all 9 configs), then all W8A16 checks.
+#   make -j            (W8A16 targets use an order-only prerequisite on w8a8, so -j keeps the order)
+all: w8a8 w8a16
+w8a8: extlib host_test spike_verify spike_verify_ldpi spike_verify_gemm layers model_infer
 
 ext/libqmac8.so: ext/qmac8.cc src/tfl_requant.h
 	@g++ -std=c++2a -fPIC -shared -O2 -I src -o $@ $< -I/opt/riscv/riscv-isa-sim/riscv -I/opt/riscv/riscv-isa-sim/build
@@ -97,7 +100,7 @@ layers: ext/libqmac8.so $(addprefix build/layers_,$(addsuffix .elf,$(LAYER_CFGS)
 build/layers_w8a16.elf: src/benchmarks/run_layers_w8a16.c src/layer_kernels.c src/layer_kernels.h src/nnaccel.h src/tfl_requant.h src/htif.h src/startup.S gen/layers.S gen/layers.h $(wildcard gen/*.bin)
 	@mkdir -p build
 	@$(RISCV_GCC) -march=rv64imc_zicsr_zicntr -mabi=lp64 -mcmodel=medany -nostdlib -nostartfiles -ffreestanding -O2 $(INC) $(RISCV_LDFLAGS) src/startup.S src/layer_kernels.c src/benchmarks/run_layers_w8a16.c gen/layers.S -o $@
-w8a16: ext/libqmac8.so build/layers_w8a16.elf
+w8a16_sext: ext/libqmac8.so build/layers_w8a16.elf | w8a8
 	@mkdir -p results/raw results/processed
 	@$(SPIKE) --isa=rv64imc_zicntr --extlib=ext/libqmac8.so --extension=qmac8 build/layers_w8a16.elf | tee results/raw/w8a16_layers.txt; r=$${PIPESTATUS[0]}; echo "exit=$$r"; [ $$r -eq 0 ]
 	@python3 scripts/w8a16_summary.py
@@ -106,9 +109,11 @@ w8a16: ext/libqmac8.so build/layers_w8a16.elf
 build/layers16.elf: src/benchmarks/run_layers16.c src/layer16.c src/layer16.h src/nnaccel.h src/htif.h src/startup.S gen16/layers16.S gen16/layers16.h $(wildcard gen16/*.bin)
 	@mkdir -p build
 	@$(RISCV_GCC) -march=rv64imc_zicsr_zicntr -mabi=lp64 -mcmodel=medany -nostdlib -nostartfiles -ffreestanding -O2 -I src -I gen16 $(RISCV_LDFLAGS) src/startup.S src/layer16.c src/benchmarks/run_layers16.c gen16/layers16.S -o $@
-w8a16_real: ext/libqmac8.so build/layers16.elf
+w8a16_real: ext/libqmac8.so build/layers16.elf | w8a8
 	@mkdir -p results/raw
 	@$(SPIKE) --isa=rv64imc_zicntr --extlib=ext/libqmac8.so --extension=qmac8 build/layers16.elf | tee results/raw/w8a16_real.txt; r=$${PIPESTATUS[0]}; echo "exit=$$r"; [ $$r -eq 0 ] && echo "--- W8A16 REAL: BIT-EXACT vs TFLite 16x8 ---"
+
+w8a16: w8a16_sext w8a16_real
 
 # ---- full-network inference (all 37 ops chained) -----------------------------
 # Needs Zicntr (instret) in Spike; the GEMM kernels are the same code as `layers`.
@@ -123,10 +128,11 @@ MODEL_NIMG_x1 := 10
 MODEL_NIMG_x1t := 10
 MODEL_NIMG_x2 := 10
 MODEL_NIMG_x2t := 10
+MODEL_NIMG_x3 := 10
 build/model_%.elf: $(MODEL_SRC) src/layer_kernels.h src/model_ops.h src/htif.h src/nnaccel.h src/tfl_requant.h gen/model.h $(wildcard gen/*.bin)
 	@mkdir -p build
 	@$(RISCV_GCC) $(MODEL_FLAGS) $(INC) -DCFG=$(CFGNUM_$*) -DNIMG=$(MODEL_NIMG_$*) $(RISCV_LDFLAGS) $(MODEL_SRC) -o $@
-MODEL_CFGS := $(CFGNAME) x1t x2 x2t
+MODEL_CFGS := $(CFGNAME) x1t x2 x2t x3
 model_infer: ext/libqmac8.so $(addprefix build/model_,$(addsuffix .elf,$(MODEL_CFGS)))
 	@echo "=== ResNet-18 W8A8: FULL network, chained, vs TFLite (per-op + logits) ==="
 	@for c in $(MODEL_CFGS); do echo "--- config $$c"; $(SPIKE) $(SPIKE_MODEL) build/model_$$c.elf | grep -v '^IMAGE'; r=$${PIPESTATUS[0]}; echo "  config $$c : exit=$$r"; [ $$r -eq 0 ] || exit 1; done
