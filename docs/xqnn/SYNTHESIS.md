@@ -28,11 +28,13 @@ Area unit: um^2 (cell area; the wire load has zero net area, so Design Area = Ce
 | 2 | 50 MHz | 0 | same as run 1 | 13:20 / 13:30 / 13:25 |
 | 3 | 50 MHz | 1 | `ungroup -all -flatten`, `compile_ultra -retime` | 13:32 / 13:42 / 13:37 |
 | explore | 250 MHz | 0 | same as run 1 | 12:43 / 12:49 / 12:56 |
+| W16-1 | 40 MHz | 0 | run 1 for `syn_rv64imcx` with `XQNN_NO_W16=1` (no qmac16), title `nw16_run1` | 17:35 (rv64imcx only) |
+| W16-3 | 50 MHz | 1 | run 3 for `syn_rv64imcx` with `XQNN_NO_W16=1`, title `nw16_run3` | 17:49 (rv64imcx only) |
 
 Configs: `rv64imc` (baseline, `XQNN_SUPPORTED=0`), `rv64imcx` (`XQNN_SUPPORTED=1`: qmac8 + qreq + **qmac16**,
 `XQNN_LDPI_SUPPORTED=0`), `rv64imcx2` (imcx + `XQNN_LDPI_SUPPORTED=1`).
 **qmac16 (W8A16) has no parameter of its own in these runs: it is inside every imcx / imcx2 number below.**
-Its isolated cost is measured on branch `xqnn-w16-cost` (section 6).
+Its isolated cost is measured by synthesizing without it (section 6; result in section 7: 0.81 % of the core).
 The 250 MHz runs miss timing by 14-15 ns; they are exploration only and are not used in any comparison.
 
 ## 2. Area (cell area, um^2) and overhead
@@ -80,9 +82,14 @@ Fmax estimate = 1 / (clock period - slack), ideal clock.
 
 - Hold: no violation in any run (`qor.rep`, hold WNS = 0).
 - Runs 1-2: the critical path is the MDU divider (`mdu.mdu/div.div/dabsreg -> wreg`, ~23.5 ns) in all three configs,
-  so the Xqnn unit and ldpi do **not** lower Fmax.  Run 2 shows that 50 MHz is not reachable without retiming.
+  so the whole-core Fmax is the same.  This only shows that the divider hides the Xqnn unit at 40-50 MHz; the Xqnn path
+  itself is measured in section 7b.  Run 2 shows that 50 MHz is not reachable without retiming.
 - Run 3 (retiming) moves the limit to 17-18.3 ns.  The order imcx2 < imc < imcx (16.99 / 17.98 / 18.28 ns) is within
-  the tool noise of retiming, not an effect of ldpi.  Conclusion: Fmax(imc) ~ Fmax(imcx) ~ Fmax(imcx2).
+  the tool noise of retiming, not an effect of ldpi.
+- **Conclusion (revised after section 7b):** the whole-core Fmax of imc, imcx and imcx2 is equal within tool noise
+  (about 42.5 MHz hierarchical, 55-59 MHz retimed), because other paths (divider; the pointer path) are as long.
+  Xqnn is not free in timing, though: the Execute-result path through the Xqnn unit is 18.5-20.7 ns (48-54 MHz), against
+  8.4-13.0 ns (77-119 MHz) for the same path in the baseline (section 7b).  It would become the limiter once the divider is shortened.
 - Design-rule violations remain in every run (max_capacitance 48-71 nets, max_transition 0-8 nets by a few ps);
   see `constraint_all_violators.rpt`.  They are unbuffered high-fanout nets, not timing violations.
 
@@ -100,7 +107,8 @@ Leakage is more than 90% of the total (run 1 rv64imc: 13.4 mW of 14.7 mW), so po
 
 Cycles come from `tests/xqnn/results/rtl_layer.md` (Verilator, CV-Wally RTL, op13 slice M=2, N=16, real W8A8 data,
 0 mismatches).  Each kernel runs on the RTL config shown.  Speedup is a cycle speedup at equal clock (Fmax of the three
-cores is equal within noise, section 3).  Area ratio = area(RTL config) / area(rv64imc), taken from run 1 and from run 3.
+cores is equal within noise because the divider limits all three, section 3; see section 7b for the caveat that the Xqnn
+path alone is slower than the baseline's Execute path).  Area ratio = area(RTL config) / area(rv64imc), taken from run 1 and from run 3.
 speedup/area = (speedup vs B1) / (area ratio).
 
 | Config | RTL config | cycles | CPI | speedup vs B0 | speedup vs B1 | area ratio (run 1 / run 3) | speedup/area (run 1 / run 3) |
@@ -126,15 +134,90 @@ Reading:
 ## 6. W8A16 (qmac16) cost
 
 qmac16 shares the qmac8 multipliers (`src/ieu/xqnn.sv`: only the operand wiring and the final adder tree change), so
-it is inside the Xqnn unit of section 2 (14.07 k um^2).  The isolated cost is measured on branch `xqnn-w16-cost` with a
-new parameter `XQNN_W16_SUPPORTED` (default 1, so behaviour of `main` is unchanged) and a new synthesis config
-`syn_rv64imcx_nw16` (= `syn_rv64imcx` with `XQNN_W16_SUPPORTED = 0`, recipe appended to `config/derivlist.txt`, generated
-by `make deriv`).  Runs to repeat for it: FREQ=40 MAXOPT=0 (compare with run 1 of rv64imcx)
-and FREQ=50 MAXOPT=1 (compare with run 3).  Results: see section 7 (filled in after those runs).
+it is inside the Xqnn unit of section 2 (14.07 k um^2).  The isolated cost is measured by synthesizing `syn_rv64imcx`
+with the preprocessor macro `XQNN_NO_W16` defined (`src/ieu/xqnn.sv` ties `Mode16`/`HiW` to 0, `src/ieu/controller.sv`
+does not decode funct3 = 1/2).  The macro is defined only by `synthDC/scripts/synth.tcl` when `XQNN_NO_W16=1` is in the
+environment (Makefile default 0), so simulation and every reported run are unchanged (this replaces the earlier plan of a
+parameter on a separate branch: no config or parameter file is touched).  Runs: FREQ=40 MAXOPT=0 (compare with run 1 of
+rv64imcx) and FREQ=50 MAXOPT=1 (compare with run 3), made by `synthDC/xqnn_scripts/run_w16_cost.sh`, compared by
+`w16_cost_compare.sh`.  Results: section 7.
 
 ## 7. W16 isolated-cost result
 
-Not measured yet: waiting for the synthesis runs of `syn_rv64imcx_nw16`.
+Source: runs `nw16_run1` and `nw16_run3` (section 1), compared with `synthDC/xqnn_scripts/w16_cost_compare.sh`.
+Both rows are in `synth_summary.tsv` as `rv64imcx_noW16`.
+
+| | with qmac16 (rv64imcx) | without qmac16 | W16 cost |
+|---|---:|---:|---:|
+| Run 1 (40 MHz, maxopt 0): core cell area | 127,751 | 126,721 | **1,031 um^2 = 0.81 %** of the core |
+| Run 1: Xqnn unit (`xqnn.xqnnunit`) | 14,067 | 13,211 | **857 um^2 = 6.1 %** of the unit |
+| Run 1: worst slack (divider path) | +1.46 ns | +1.48 ns | none |
+| Run 1: sequential cells | 5,095 | 5,095 | 0 |
+| Run 3 (50 MHz, maxopt 1): core cell area | 121,597 | 118,458 | 3,139 um^2 = 2.65 % (noisy, see below) |
+| Run 3: worst slack | +1.69 ns | +2.20 ns | (retiming noise) |
+
+- Reading: the shared multipliers make W8A16 cheap.  The dedicated part (operand selection, the 64-bit adder tree and accumulator path)
+  is about 0.9 k um^2, i.e. **about 0.8 % of the core**.  Without it the X1 speedup/area of run 1 would be 5.44
+  (6.15 / 1.130) instead of 5.39 (6.15 / 1.139), so W8A16 support costs about 1 % of speedup/area.
+- Run 3 (flatten + retime) gives 2.65 %.  It re-optimizes the whole netlist (imcx versus imc already moves by 6 points between
+  run 1 and run 3, section 2), so quote run 1 for the unit cost and treat 2.7 % as an upper bound.  Run 3 has no per-module split.
+- Caveat: "without qmac16" is a synthesis-only experiment (macro `XQNN_NO_W16`: qmac16 is not decoded and `Mode16` is tied to 0);
+  it was not simulated, so it is not covered by the RTL tests.  qmac8 and qreq are the same RTL in both designs.
+
+## 7b. Fmax of the Xqnn unit alone
+
+Source: `synthDC/xqnn_scripts/xqnn_timing.sh` on the 12 runs (reads the `.ddc`, no re-synthesis; per-run output
+`runs/*/reports/xqnn_timing.rep`; table `synthDC/xqnn_timing_summary.tsv`, made by `xqnn_timing_summary.sh`).
+Paths: **A** = worst path through `xqnn.xqnnunit`; **B** = worst path to `IEUResultMReg` (Execute result: ALU, and Xqnn in imcx);
+**C** = worst path to `PtrMReg` (`ForwardedSrcAE + ImmExtE`); **D** = whole core (equals `timing.rep`).
+Data arrival in ns, slack in ns, Fmax = 1000 / (T - slack), ideal clock.
+
+| Run (T) | Path | rv64imc | rv64imcx | rv64imcx2 |
+|---|---|---|---|---|
+| 1 (40 MHz, T=25) | A Xqnn unit | - | 20.28 / +4.69 / 49.2 MHz | 20.66 / +4.32 / 48.4 MHz |
+| | B IEUResultMReg | 8.69 / +16.29 / 114.8 MHz | = A | = A |
+| | C PtrMReg | 22.75 / +2.23 / 43.9 MHz | 23.13 / +1.85 / 43.2 MHz | 23.09 / +1.89 / 43.3 MHz |
+| | D whole core | 23.48 / 42.6 MHz | 23.52 / 42.5 MHz | 23.44 / 42.6 MHz |
+| 2 (50 MHz, T=20) | A Xqnn unit | - | 20.24 / -0.27 / 49.3 MHz | 20.24 / -0.27 / 49.3 MHz |
+| | B IEUResultMReg | 8.40 / +11.57 / 118.6 MHz | = A | = A |
+| | C PtrMReg | 22.51 / -2.54 / 44.4 MHz | 23.58 / -3.60 / 42.4 MHz | 22.91 / -2.93 / 43.6 MHz |
+| | D whole core | 23.53 / 42.4 MHz | 23.58 / 42.4 MHz | 23.51 / 42.5 MHz |
+| 250 MHz (T=4, all violate) | A Xqnn unit | - | 18.49 / -14.52 / 54.0 MHz | 18.81 / -14.84 / 53.1 MHz |
+| | B IEUResultMReg | 13.03 / -9.06 / 76.6 MHz | = A | = A |
+| | C PtrMReg | 18.34 / -14.36 / 54.5 MHz | 17.90 / -13.92 / 55.8 MHz | 19.33 / -15.36 / 51.7 MHz |
+| | D whole core | 18.34 / 54.5 MHz | 18.49 / 54.0 MHz | 19.33 / 51.7 MHz |
+| 3 (50 MHz, retimed) | D whole core | 17.98 / 55.5 MHz | 18.28 / 54.6 MHz | 16.99 / 58.8 MHz |
+
+Run 3 is flattened, so the named cells of A, B and C do not exist there; only D is reported.
+
+What this shows:
+1. **The Xqnn unit is the worst Execute-result path of imcx and imcx2.**  B equals A in every imcx / imcx2 run: the Execute result
+   goes forwarding mux -> `xqnnunit` -> `IEUResultMReg`.  In run 1 the path is 20.28 ns, of which about 18.2 ns are inside the unit
+   (`SrcB` in at 1.78 ns, `ResultE` out at 19.98 ns; the first cell after the input has a 3.6 ns delay from a fanout-31 net).
+   It contains the multiplier / adder chains and the `qreq` rounding chain; this report does not separate qmac8 from qreq, so
+   which of the two is longer is **not** established here.
+2. **It lengthens the Execute-result path of the baseline.**  The same path ends at 8.4-8.7 ns in rv64imc at 40-50 MHz and at 13.03 ns
+   when the tool is pushed to 250 MHz; it ends at 18.5-20.7 ns in imcx / imcx2.  At the 250 MHz target that is 54.0 MHz
+   (imcx) and 53.1 MHz (imcx2) against 76.6 MHz (imc) for this path.
+3. **Whole-core Fmax is nevertheless unchanged, because other paths are as long.**  In runs 1-2 the divider (23.5 ns) is
+   worst in all three configs, and the pointer path C (22.5-23.6 ns) is also longer than A.  At 250 MHz the worst path of the whole core is
+   18.34 / 18.49 / 19.33 ns (imc / imcx / imcx2), the same figures as `synth_summary.tsv`.  So the earlier statement
+   "Xqnn does not lower Fmax" holds for the whole core in this flow, but the margin is the divider and the pointer path, not the
+   Xqnn unit: once those are shortened, Xqnn (about 18.5 ns) is the next limit.
+4. **The 5 % slowdown of imcx2 at 250 MHz is the pointer path, not Xqnn.**  Its worst path (19.33 ns) is C, and A is 18.81 ns.  C also
+   exists in the baseline (`PtrE`, `PtrMReg` are not gated by `XQNN_LDPI_SUPPORTED` in `datapath.sv`) and does not follow the ldpi
+   setting (imcx, without ldpi, has the shortest C: 17.90 ns), so the 17.9 / 18.3 / 19.3 ns spread is more likely synthesis variation on a
+   design that misses timing by 14 ns than an effect of ldpi.  This was not isolated by a controlled experiment.
+5. **Limits.**  At 40-50 MHz the tool stops optimizing a path once its slack is positive, so A = 20.3 ns is "good enough for 25 ns", not
+   a minimum; the 250 MHz row is the best-effort estimate, but there the worst paths also fail by 14 ns.  Ideal clock, no wire load,
+   one corner (TT 1.05 V 25 C).  Use 54 MHz as an order-of-magnitude figure, not a sign-off Fmax.
+
+Consequence for section 5: speedup there is a cycle speedup at equal clock.  That is justified by the whole-core Fmax (42.5 MHz in all
+three configs, divider-limited).  If the divider were removed as the limit, the Xqnn path would set the clock at about 54 MHz against
+about 77 MHz for the baseline Execute path, and the time speedup of X1 would be lower than the cycle speedup (6.15x x 54/77 = 4.3x
+if the baseline could really run at 77 MHz; the baseline would then be limited by its own other paths, so this is a lower bound
+estimate, not a measurement).  Pipelining `qreq` is the obvious fix to evaluate: it is 0.2 % of the retired instructions in X1
+(EXPERIMENTS.md section 3), so an extra cycle there costs little CPI.  Not implemented or measured.
 
 ## 8. Reproduce
 
@@ -145,6 +228,15 @@ cd synthDC
 # run 1: FREQ=40 MAXOPT=0   run 2: FREQ=50 MAXOPT=0   run 3: FREQ=50 MAXOPT=1   (CONFIG = syn_rv64imc | syn_rv64imcx | syn_rv64imcx2)
 make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imcx TECH=saed32psyn FREQ=50 USESRAM=0 MAXOPT=1 MAXCORES=4 SAIFPOWER=0
 bash scripts/extract_synth_summary.sh > synth_summary.tsv   # one row per run directory in synthDC/runs/
+```
+Xqnn-only timing (section 7b) and the isolated W8A16 cost (section 7), both without touching the runs above:
+```bash
+cd $WALLY/synthDC
+./xqnn_scripts/xqnn_timing.sh                      # hierarchical runs (40 and 50 MHz, maxopt 0) of the 3 configs
+./xqnn_scripts/xqnn_timing.sh runs/*_250_MHz_*     # 3 runs at 250 MHz: shows the Xqnn path when every path violates
+./xqnn_scripts/xqnn_timing.sh runs/*_50_MHz_*13-32__* runs/*_50_MHz_*13-37__* runs/*_50_MHz_*13-42__*   # run 3 (flattened: only path D)
+./xqnn_scripts/xqnn_timing_summary.sh | column -t -s$'\t'     # table of section 7b
+./xqnn_scripts/run_w16_cost.sh && ./xqnn_scripts/w16_cost_compare.sh   # section 7 (2 new synthesis runs)
 ```
 The run directory name encodes the config, FREQ and the time stamp; the table in section 1 maps them to runs 1-3.
 `make synth` copies the config from `config/deriv/<CONFIG>/config.vh` into the run directory (`runs/*/config/`),

@@ -1,0 +1,1985 @@
+run: /home/course/ee645510/RV64IMC_neural_network_acceleration_cvw/synthDC/runs/wallypipelinedcore_syn_rv64imcx2_orig_saed32psynnm_50_MHz_2026-12-20-13-25__31fba51
+Current design is 'wallypipelinedcore__938949'.
+design: wallypipelinedcore__938949
+clock: clk  period: 20.000000 ns
+
+################################################################
+## A. worst path THROUGH the Xqnn unit (xqnn.xqnnunit)
+################################################################
+Information: Updating design information... (UID-85)
+Warning: Design 'wallypipelinedcore__938949' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+Design : wallypipelinedcore__938949
+Version: X-2025.06
+Date   : Mon Dec 21 14:50:38 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: ieu/c/controlregW/q_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: ieu/dp/IEUResultMReg/q_reg[47]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  wallypipelinedcore__938949 140000        saed32rvt_tt1p05v25c
+  ieu__938949        70000                 saed32rvt_tt1p05v25c
+  mux5_WIDTH64       8000                  saed32rvt_tt1p05v25c
+  datapath__938949   70000                 saed32rvt_tt1p05v25c
+  xqnn_XLEN64        16000                 saed32rvt_tt1p05v25c
+  flopenrc_WIDTH64_3 8000                  saed32rvt_tt1p05v25c
+
+  Point                                      Fanout     Trans      Incr       Path
+  -----------------------------------------------------------------------------------
+  clock clk (rise edge)                                            0.00       0.00
+  clock network delay (ideal)                                      0.00       0.00
+  ieu/c/controlregW/q_reg[2]/CLK (DFFX1_RVT)             0.00      0.00 #     0.00 r
+  ieu/c/controlregW/q_reg[2]/Q (DFFX1_RVT)               0.02      0.09       0.09 f
+  ieu/c/controlregW/q[2] (net)                 2                   0.00       0.09 f
+  ieu/c/controlregW/q[2] (flopenrc_WIDTH5_3)                       0.00       0.09 f
+  ieu/c/ResultSrcW[1] (net)                                        0.00       0.09 f
+  ieu/c/ResultSrcW[1] (controller__938949)                         0.00       0.09 f
+  ieu/ResultSrcW[1] (net)                                          0.00       0.09 f
+  ieu/U18/Y (NBUFFX2_RVT)                                0.02      0.16       0.24 f
+  ieu/n24 (net)                                4                   0.00       0.24 f
+  ieu/dp/ResultSrcW[1] (datapath__938949)                          0.00       0.24 f
+  ieu/dp/ResultSrcW[1] (net)                                       0.00       0.24 f
+  ieu/dp/resultmuxW/s[1] (mux5_WIDTH64)                            0.00       0.24 f
+  ieu/dp/resultmuxW/s[1] (net)                                     0.00       0.24 f
+  ieu/dp/resultmuxW/U11/Y (NBUFFX8_RVT)                  0.04      0.42       0.67 f
+  ieu/dp/resultmuxW/n77 (net)                 16                   0.00       0.67 f
+  ieu/dp/resultmuxW/U5/Y (MUX41X2_RVT)                   0.03      0.26       0.92 r
+  ieu/dp/resultmuxW/y[2] (net)                 2                   0.00       0.92 r
+  ieu/dp/resultmuxW/y[2] (mux5_WIDTH64)                            0.00       0.92 r
+  ieu/dp/ResultW[2] (net)                                          0.00       0.92 r
+  ieu/dp/U588/Y (NBUFFX8_RVT)                            0.02      0.35       1.27 r
+  ieu/dp/n522 (net)                           33                   0.00       1.27 r
+  ieu/dp/fbemux/d1[2] (mux3_WIDTH64_5)                             0.00       1.27 r
+  ieu/dp/fbemux/d1[2] (net)                                        0.00       1.27 r
+  ieu/dp/fbemux/U13/Y (AO222X1_RVT)                      0.03      0.81       2.08 r
+  ieu/dp/fbemux/y[2] (net)                     1                   0.00       2.08 r
+  ieu/dp/fbemux/y[2] (mux3_WIDTH64_5)                              0.00       2.08 r
+  ieu/dp/n735 (net)                                                0.00       2.08 r
+  ieu/dp/U495/Y (NBUFFX4_RVT)                            0.03      0.18       2.26 r
+  ieu/dp/ForwardedSrcBE[2] (net)              12                   0.00       2.26 r
+  ieu/dp/xqnn.xqnnunit/SrcB[2] (xqnn_XLEN64) <-                    0.00       2.26 r
+  ieu/dp/xqnn.xqnnunit/SrcB[2] (net)                               0.00       2.26 r
+  ieu/dp/xqnn.xqnnunit/U165/Y (INVX4_RVT)                0.03      1.60       3.86 f
+  ieu/dp/xqnn.xqnnunit/n6207 (net)            30                   0.00       3.86 f
+  ieu/dp/xqnn.xqnnunit/U2674/Y (OA22X1_RVT)              0.02      0.10       3.96 f
+  ieu/dp/xqnn.xqnnunit/n2662 (net)             1                   0.00       3.96 f
+  ieu/dp/xqnn.xqnnunit/U2675/Y (AND2X1_RVT)              0.01      0.04       4.00 f
+  ieu/dp/xqnn.xqnnunit/n2666 (net)             1                   0.00       4.00 f
+  ieu/dp/xqnn.xqnnunit/U2677/Y (AND2X1_RVT)              0.03      0.05       4.05 f
+  ieu/dp/xqnn.xqnnunit/n2883 (net)             3                   0.00       4.05 f
+  ieu/dp/xqnn.xqnnunit/U2691/SO (HADDX1_RVT)             0.02      0.07       4.12 f
+  ieu/dp/xqnn.xqnnunit/n2686 (net)             1                   0.00       4.12 f
+  ieu/dp/xqnn.xqnnunit/U2692/Y (INVX1_RVT)               0.01      0.03       4.15 r
+  ieu/dp/xqnn.xqnnunit/n2687 (net)             1                   0.00       4.15 r
+  ieu/dp/xqnn.xqnnunit/U2693/Y (AO22X1_RVT)              0.03      0.05       4.21 r
+  ieu/dp/xqnn.xqnnunit/n2898 (net)             1                   0.00       4.21 r
+  ieu/dp/xqnn.xqnnunit/U2795/CO (FADDX1_RVT)             0.03      0.10       4.31 r
+  ieu/dp/xqnn.xqnnunit/n2878 (net)             1                   0.00       4.31 r
+  ieu/dp/xqnn.xqnnunit/U2784/CO (FADDX1_RVT)             0.03      0.08       4.39 r
+  ieu/dp/xqnn.xqnnunit/n2908 (net)             1                   0.00       4.39 r
+  ieu/dp/xqnn.xqnnunit/U2800/CO (FADDX1_RVT)             0.03      0.08       4.47 r
+  ieu/dp/xqnn.xqnnunit/n2911 (net)             1                   0.00       4.47 r
+  ieu/dp/xqnn.xqnnunit/U2801/CO (FADDX1_RVT)             0.03      0.08       4.56 r
+  ieu/dp/xqnn.xqnnunit/n2905 (net)             1                   0.00       4.56 r
+  ieu/dp/xqnn.xqnnunit/U2799/CO (FADDX1_RVT)             0.03      0.08       4.64 r
+  ieu/dp/xqnn.xqnnunit/n2875 (net)             1                   0.00       4.64 r
+  ieu/dp/xqnn.xqnnunit/U2783/CO (FADDX1_RVT)             0.03      0.08       4.73 r
+  ieu/dp/xqnn.xqnnunit/n2924 (net)             1                   0.00       4.73 r
+  ieu/dp/xqnn.xqnnunit/U2806/CO (FADDX1_RVT)             0.03      0.08       4.81 r
+  ieu/dp/xqnn.xqnnunit/n2927 (net)             1                   0.00       4.81 r
+  ieu/dp/xqnn.xqnnunit/U2807/CO (FADDX1_RVT)             0.03      0.08       4.89 r
+  ieu/dp/xqnn.xqnnunit/n2921 (net)             1                   0.00       4.89 r
+  ieu/dp/xqnn.xqnnunit/U2805/CO (FADDX1_RVT)             0.03      0.08       4.98 r
+  ieu/dp/xqnn.xqnnunit/n2872 (net)             1                   0.00       4.98 r
+  ieu/dp/xqnn.xqnnunit/U2782/CO (FADDX1_RVT)             0.03      0.08       5.06 r
+  ieu/dp/xqnn.xqnnunit/n2943 (net)             1                   0.00       5.06 r
+  ieu/dp/xqnn.xqnnunit/U2813/CO (FADDX1_RVT)             0.03      0.08       5.15 r
+  ieu/dp/xqnn.xqnnunit/n2940 (net)             1                   0.00       5.15 r
+  ieu/dp/xqnn.xqnnunit/U2812/CO (FADDX1_RVT)             0.03      0.08       5.23 r
+  ieu/dp/xqnn.xqnnunit/n2937 (net)             1                   0.00       5.23 r
+  ieu/dp/xqnn.xqnnunit/U2811/CO (FADDX1_RVT)             0.03      0.08       5.31 r
+  ieu/dp/xqnn.xqnnunit/n2869 (net)             1                   0.00       5.31 r
+  ieu/dp/xqnn.xqnnunit/U2781/CO (FADDX1_RVT)             0.03      0.08       5.40 r
+  ieu/dp/xqnn.xqnnunit/n2866 (net)             1                   0.00       5.40 r
+  ieu/dp/xqnn.xqnnunit/U2780/CO (FADDX1_RVT)             0.03      0.08       5.48 r
+  ieu/dp/xqnn.xqnnunit/n2863 (net)             1                   0.00       5.48 r
+  ieu/dp/xqnn.xqnnunit/U2779/CO (FADDX1_RVT)             0.03      0.08       5.57 r
+  ieu/dp/xqnn.xqnnunit/n2860 (net)             1                   0.00       5.57 r
+  ieu/dp/xqnn.xqnnunit/U2778/CO (FADDX1_RVT)             0.03      0.08       5.65 r
+  ieu/dp/xqnn.xqnnunit/n2857 (net)             1                   0.00       5.65 r
+  ieu/dp/xqnn.xqnnunit/U2777/CO (FADDX1_RVT)             0.03      0.08       5.73 r
+  ieu/dp/xqnn.xqnnunit/n2848 (net)             1                   0.00       5.73 r
+  ieu/dp/xqnn.xqnnunit/U2774/CO (FADDX1_RVT)             0.03      0.08       5.82 r
+  ieu/dp/xqnn.xqnnunit/n2854 (net)             1                   0.00       5.82 r
+  ieu/dp/xqnn.xqnnunit/U2776/CO (FADDX1_RVT)             0.03      0.08       5.90 r
+  ieu/dp/xqnn.xqnnunit/n2851 (net)             1                   0.00       5.90 r
+  ieu/dp/xqnn.xqnnunit/U2775/CO (FADDX1_RVT)             0.03      0.08       5.99 r
+  ieu/dp/xqnn.xqnnunit/n2845 (net)             1                   0.00       5.99 r
+  ieu/dp/xqnn.xqnnunit/U2773/CO (FADDX1_RVT)             0.03      0.08       6.07 r
+  ieu/dp/xqnn.xqnnunit/n2833 (net)             1                   0.00       6.07 r
+  ieu/dp/xqnn.xqnnunit/U2769/CO (FADDX1_RVT)             0.03      0.08       6.15 r
+  ieu/dp/xqnn.xqnnunit/n2839 (net)             1                   0.00       6.15 r
+  ieu/dp/xqnn.xqnnunit/U2771/CO (FADDX1_RVT)             0.03      0.08       6.24 r
+  ieu/dp/xqnn.xqnnunit/n2836 (net)             1                   0.00       6.24 r
+  ieu/dp/xqnn.xqnnunit/U2770/CO (FADDX1_RVT)             0.03      0.08       6.32 r
+  ieu/dp/xqnn.xqnnunit/n2967 (net)             1                   0.00       6.32 r
+  ieu/dp/xqnn.xqnnunit/U2824/CO (FADDX1_RVT)             0.03      0.08       6.41 r
+  ieu/dp/xqnn.xqnnunit/n2970 (net)             1                   0.00       6.41 r
+  ieu/dp/xqnn.xqnnunit/U2825/CO (FADDX1_RVT)             0.03      0.08       6.49 r
+  ieu/dp/xqnn.xqnnunit/n2974 (net)             1                   0.00       6.49 r
+  ieu/dp/xqnn.xqnnunit/U2827/CO (FADDX1_RVT)             0.03      0.08       6.57 r
+  ieu/dp/xqnn.xqnnunit/n2829 (net)             1                   0.00       6.57 r
+  ieu/dp/xqnn.xqnnunit/U2767/CO (FADDX1_RVT)             0.03      0.08       6.66 r
+  ieu/dp/xqnn.xqnnunit/n2825 (net)             1                   0.00       6.66 r
+  ieu/dp/xqnn.xqnnunit/U2765/CO (FADDX1_RVT)             0.03      0.08       6.74 r
+  ieu/dp/xqnn.xqnnunit/n2821 (net)             1                   0.00       6.74 r
+  ieu/dp/xqnn.xqnnunit/U2763/CO (FADDX1_RVT)             0.03      0.08       6.83 r
+  ieu/dp/xqnn.xqnnunit/n2817 (net)             1                   0.00       6.83 r
+  ieu/dp/xqnn.xqnnunit/U2761/CO (FADDX1_RVT)             0.03      0.08       6.91 r
+  ieu/dp/xqnn.xqnnunit/n2813 (net)             1                   0.00       6.91 r
+  ieu/dp/xqnn.xqnnunit/U2759/CO (FADDX1_RVT)             0.02      0.08       6.99 r
+  ieu/dp/xqnn.xqnnunit/n2703 (net)             1                   0.00       6.99 r
+  ieu/dp/xqnn.xqnnunit/U2700/Y (INVX1_RVT)               0.02      0.03       7.02 f
+  ieu/dp/xqnn.xqnnunit/n2811 (net)             1                   0.00       7.02 f
+  ieu/dp/xqnn.xqnnunit/U2758/CO (FADDX1_RVT)             0.02      0.08       7.11 f
+  ieu/dp/xqnn.xqnnunit/n2807 (net)             1                   0.00       7.11 f
+  ieu/dp/xqnn.xqnnunit/U2757/CO (FADDX1_RVT)             0.02      0.08       7.18 f
+  ieu/dp/xqnn.xqnnunit/n2804 (net)             1                   0.00       7.18 f
+  ieu/dp/xqnn.xqnnunit/U2756/CO (FADDX1_RVT)             0.02      0.08       7.26 f
+  ieu/dp/xqnn.xqnnunit/n2801 (net)             1                   0.00       7.26 f
+  ieu/dp/xqnn.xqnnunit/U2755/CO (FADDX1_RVT)             0.02      0.08       7.33 f
+  ieu/dp/xqnn.xqnnunit/n2798 (net)             1                   0.00       7.33 f
+  ieu/dp/xqnn.xqnnunit/U2754/CO (FADDX1_RVT)             0.02      0.08       7.41 f
+  ieu/dp/xqnn.xqnnunit/n2795 (net)             1                   0.00       7.41 f
+  ieu/dp/xqnn.xqnnunit/U2753/CO (FADDX1_RVT)             0.02      0.08       7.48 f
+  ieu/dp/xqnn.xqnnunit/n2792 (net)             1                   0.00       7.48 f
+  ieu/dp/xqnn.xqnnunit/U2752/CO (FADDX1_RVT)             0.02      0.08       7.56 f
+  ieu/dp/xqnn.xqnnunit/n2789 (net)             1                   0.00       7.56 f
+  ieu/dp/xqnn.xqnnunit/U2750/CO (FADDX1_RVT)             0.02      0.08       7.63 f
+  ieu/dp/xqnn.xqnnunit/n2786 (net)             1                   0.00       7.63 f
+  ieu/dp/xqnn.xqnnunit/U2749/CO (FADDX1_RVT)             0.02      0.08       7.71 f
+  ieu/dp/xqnn.xqnnunit/n2783 (net)             1                   0.00       7.71 f
+  ieu/dp/xqnn.xqnnunit/U2748/CO (FADDX1_RVT)             0.02      0.08       7.79 f
+  ieu/dp/xqnn.xqnnunit/n2780 (net)             1                   0.00       7.79 f
+  ieu/dp/xqnn.xqnnunit/U2747/CO (FADDX1_RVT)             0.02      0.08       7.86 f
+  ieu/dp/xqnn.xqnnunit/n2777 (net)             1                   0.00       7.86 f
+  ieu/dp/xqnn.xqnnunit/U2746/CO (FADDX1_RVT)             0.02      0.07       7.93 f
+  ieu/dp/xqnn.xqnnunit/n2708 (net)             1                   0.00       7.93 f
+  ieu/dp/xqnn.xqnnunit/U2703/Y (INVX1_RVT)               0.02      0.03       7.97 r
+  ieu/dp/xqnn.xqnnunit/n2774 (net)             1                   0.00       7.97 r
+  ieu/dp/xqnn.xqnnunit/U2744/CO (FADDX1_RVT)             0.03      0.09       8.06 r
+  ieu/dp/xqnn.xqnnunit/n2769 (net)             1                   0.00       8.06 r
+  ieu/dp/xqnn.xqnnunit/U2742/CO (FADDX1_RVT)             0.03      0.08       8.14 r
+  ieu/dp/xqnn.xqnnunit/n2765 (net)             1                   0.00       8.14 r
+  ieu/dp/xqnn.xqnnunit/U2740/CO (FADDX1_RVT)             0.03      0.08       8.23 r
+  ieu/dp/xqnn.xqnnunit/n2761 (net)             1                   0.00       8.23 r
+  ieu/dp/xqnn.xqnnunit/U2738/CO (FADDX1_RVT)             0.03      0.08       8.31 r
+  ieu/dp/xqnn.xqnnunit/n2757 (net)             1                   0.00       8.31 r
+  ieu/dp/xqnn.xqnnunit/U2736/CO (FADDX1_RVT)             0.03      0.08       8.39 r
+  ieu/dp/xqnn.xqnnunit/n2753 (net)             1                   0.00       8.39 r
+  ieu/dp/xqnn.xqnnunit/U2734/CO (FADDX1_RVT)             0.03      0.08       8.48 r
+  ieu/dp/xqnn.xqnnunit/n2749 (net)             1                   0.00       8.48 r
+  ieu/dp/xqnn.xqnnunit/U2732/CO (FADDX1_RVT)             0.03      0.08       8.56 r
+  ieu/dp/xqnn.xqnnunit/n2745 (net)             1                   0.00       8.56 r
+  ieu/dp/xqnn.xqnnunit/U2730/CO (FADDX1_RVT)             0.03      0.08       8.65 r
+  ieu/dp/xqnn.xqnnunit/n2741 (net)             1                   0.00       8.65 r
+  ieu/dp/xqnn.xqnnunit/U2727/CO (FADDX1_RVT)             0.03      0.08       8.73 r
+  ieu/dp/xqnn.xqnnunit/n2737 (net)             1                   0.00       8.73 r
+  ieu/dp/xqnn.xqnnunit/U2725/CO (FADDX1_RVT)             0.03      0.08       8.81 r
+  ieu/dp/xqnn.xqnnunit/n2733 (net)             1                   0.00       8.81 r
+  ieu/dp/xqnn.xqnnunit/U2723/CO (FADDX1_RVT)             0.03      0.08       8.90 r
+  ieu/dp/xqnn.xqnnunit/n2729 (net)             1                   0.00       8.90 r
+  ieu/dp/xqnn.xqnnunit/U2721/CO (FADDX1_RVT)             0.04      0.09       8.99 r
+  ieu/dp/xqnn.xqnnunit/n2713 (net)             2                   0.00       8.99 r
+  ieu/dp/xqnn.xqnnunit/U2706/Y (INVX1_RVT)               0.02      0.03       9.02 f
+  ieu/dp/xqnn.xqnnunit/n2718 (net)             2                   0.00       9.02 f
+  ieu/dp/xqnn.xqnnunit/U2710/Y (NAND2X0_RVT)             0.02      0.04       9.06 r
+  ieu/dp/xqnn.xqnnunit/n2720 (net)             1                   0.00       9.06 r
+  ieu/dp/xqnn.xqnnunit/U2712/Y (NAND2X0_RVT)             0.03      0.04       9.09 f
+  ieu/dp/xqnn.xqnnunit/n2981 (net)             2                   0.00       9.09 f
+  ieu/dp/xqnn.xqnnunit/U2713/Y (INVX1_RVT)               0.02      0.03       9.13 r
+  ieu/dp/xqnn.xqnnunit/n2721 (net)             1                   0.00       9.13 r
+  ieu/dp/xqnn.xqnnunit/U2714/Y (AO21X1_RVT)              0.02      0.04       9.17 r
+  ieu/dp/xqnn.xqnnunit/n2722 (net)             1                   0.00       9.17 r
+  ieu/dp/xqnn.xqnnunit/U2715/Y (XOR2X2_RVT)              0.04      0.10       9.26 r
+  ieu/dp/xqnn.xqnnunit/n2724 (net)             7                   0.00       9.26 r
+  ieu/dp/xqnn.xqnnunit/U1291/Y (INVX1_RVT)               0.02      0.04       9.30 f
+  ieu/dp/xqnn.xqnnunit/n6446 (net)             2                   0.00       9.30 f
+  ieu/dp/xqnn.xqnnunit/U2788/Y (AND3X1_RVT)              0.02      0.05       9.35 f
+  ieu/dp/xqnn.xqnnunit/n2901 (net)             1                   0.00       9.35 f
+  ieu/dp/xqnn.xqnnunit/U2796/Y (AND3X1_RVT)              0.02      0.04       9.40 f
+  ieu/dp/xqnn.xqnnunit/n2902 (net)             1                   0.00       9.40 f
+  ieu/dp/xqnn.xqnnunit/U2797/Y (NAND2X0_RVT)             0.02      0.03       9.43 r
+  ieu/dp/xqnn.xqnnunit/n2904 (net)             1                   0.00       9.43 r
+  ieu/dp/xqnn.xqnnunit/U2798/Y (INVX1_RVT)               0.01      0.03       9.46 f
+  ieu/dp/xqnn.xqnnunit/n2917 (net)             1                   0.00       9.46 f
+  ieu/dp/xqnn.xqnnunit/U2802/Y (AND4X1_RVT)              0.02      0.05       9.51 f
+  ieu/dp/xqnn.xqnnunit/n2918 (net)             1                   0.00       9.51 f
+  ieu/dp/xqnn.xqnnunit/U2803/Y (NAND2X0_RVT)             0.03      0.04       9.54 r
+  ieu/dp/xqnn.xqnnunit/n2920 (net)             1                   0.00       9.54 r
+  ieu/dp/xqnn.xqnnunit/U2804/Y (INVX1_RVT)               0.02      0.03       9.57 f
+  ieu/dp/xqnn.xqnnunit/n2933 (net)             1                   0.00       9.57 f
+  ieu/dp/xqnn.xqnnunit/U2808/Y (AND4X1_RVT)              0.02      0.05       9.62 f
+  ieu/dp/xqnn.xqnnunit/n2934 (net)             1                   0.00       9.62 f
+  ieu/dp/xqnn.xqnnunit/U2809/Y (NAND2X0_RVT)             0.03      0.04       9.66 r
+  ieu/dp/xqnn.xqnnunit/n2936 (net)             1                   0.00       9.66 r
+  ieu/dp/xqnn.xqnnunit/U2810/Y (INVX1_RVT)               0.02      0.03       9.68 f
+  ieu/dp/xqnn.xqnnunit/n2949 (net)             1                   0.00       9.68 f
+  ieu/dp/xqnn.xqnnunit/U2814/Y (AND4X1_RVT)              0.02      0.05       9.73 f
+  ieu/dp/xqnn.xqnnunit/n2950 (net)             1                   0.00       9.73 f
+  ieu/dp/xqnn.xqnnunit/U2815/Y (NAND2X0_RVT)             0.03      0.04       9.77 r
+  ieu/dp/xqnn.xqnnunit/n2952 (net)             1                   0.00       9.77 r
+  ieu/dp/xqnn.xqnnunit/U2816/Y (INVX1_RVT)               0.01      0.03       9.80 f
+  ieu/dp/xqnn.xqnnunit/n2953 (net)             1                   0.00       9.80 f
+  ieu/dp/xqnn.xqnnunit/U2817/Y (AND4X1_RVT)              0.02      0.06       9.86 f
+  ieu/dp/xqnn.xqnnunit/n2957 (net)             1                   0.00       9.86 f
+  ieu/dp/xqnn.xqnnunit/U2818/Y (NAND2X0_RVT)             0.03      0.04       9.89 r
+  ieu/dp/xqnn.xqnnunit/n2959 (net)             1                   0.00       9.89 r
+  ieu/dp/xqnn.xqnnunit/U2819/Y (INVX1_RVT)               0.01      0.03       9.92 f
+  ieu/dp/xqnn.xqnnunit/n2960 (net)             1                   0.00       9.92 f
+  ieu/dp/xqnn.xqnnunit/U2820/Y (AND4X1_RVT)              0.02      0.06       9.98 f
+  ieu/dp/xqnn.xqnnunit/n2964 (net)             1                   0.00       9.98 f
+  ieu/dp/xqnn.xqnnunit/U2821/Y (NAND2X0_RVT)             0.03      0.04      10.02 r
+  ieu/dp/xqnn.xqnnunit/n3061 (net)             2                   0.00      10.02 r
+  ieu/dp/xqnn.xqnnunit/U2822/Y (INVX1_RVT)               0.02      0.03      10.05 f
+  ieu/dp/xqnn.xqnnunit/n2966 (net)             1                   0.00      10.05 f
+  ieu/dp/xqnn.xqnnunit/U2823/Y (AND2X1_RVT)              0.01      0.04      10.09 f
+  ieu/dp/xqnn.xqnnunit/n2973 (net)             1                   0.00      10.09 f
+  ieu/dp/xqnn.xqnnunit/U2826/Y (AOI21X1_RVT)             0.02      0.07      10.16 r
+  ieu/dp/xqnn.xqnnunit/n3042 (net)             1                   0.00      10.16 r
+  ieu/dp/xqnn.xqnnunit/U2867/CO (FADDX1_RVT)             0.03      0.10      10.25 r
+  ieu/dp/xqnn.xqnnunit/n3038 (net)             1                   0.00      10.25 r
+  ieu/dp/xqnn.xqnnunit/U2866/CO (FADDX1_RVT)             0.03      0.08      10.34 r
+  ieu/dp/xqnn.xqnnunit/n3036 (net)             1                   0.00      10.34 r
+  ieu/dp/xqnn.xqnnunit/U2865/CO (FADDX1_RVT)             0.03      0.08      10.42 r
+  ieu/dp/xqnn.xqnnunit/n3034 (net)             1                   0.00      10.42 r
+  ieu/dp/xqnn.xqnnunit/U2864/CO (FADDX1_RVT)             0.03      0.08      10.51 r
+  ieu/dp/xqnn.xqnnunit/n3049 (net)             1                   0.00      10.51 r
+  ieu/dp/xqnn.xqnnunit/U2872/CO (FADDX1_RVT)             0.03      0.08      10.59 r
+  ieu/dp/xqnn.xqnnunit/n3051 (net)             1                   0.00      10.59 r
+  ieu/dp/xqnn.xqnnunit/U2874/CO (FADDX1_RVT)             0.03      0.08      10.67 r
+  ieu/dp/xqnn.xqnnunit/n3043 (net)             1                   0.00      10.67 r
+  ieu/dp/xqnn.xqnnunit/U2869/CO (FADDX1_RVT)             0.03      0.08      10.76 r
+  ieu/dp/xqnn.xqnnunit/n3045 (net)             1                   0.00      10.76 r
+  ieu/dp/xqnn.xqnnunit/U2870/CO (FADDX1_RVT)             0.03      0.08      10.84 r
+  ieu/dp/xqnn.xqnnunit/n3047 (net)             1                   0.00      10.84 r
+  ieu/dp/xqnn.xqnnunit/U2871/CO (FADDX1_RVT)             0.03      0.08      10.93 r
+  ieu/dp/xqnn.xqnnunit/n3030 (net)             1                   0.00      10.93 r
+  ieu/dp/xqnn.xqnnunit/U2862/CO (FADDX1_RVT)             0.03      0.08      11.01 r
+  ieu/dp/xqnn.xqnnunit/n3032 (net)             1                   0.00      11.01 r
+  ieu/dp/xqnn.xqnnunit/U2863/CO (FADDX1_RVT)             0.03      0.08      11.09 r
+  ieu/dp/xqnn.xqnnunit/n3028 (net)             1                   0.00      11.09 r
+  ieu/dp/xqnn.xqnnunit/U2860/CO (FADDX1_RVT)             0.03      0.08      11.18 r
+  ieu/dp/xqnn.xqnnunit/n3025 (net)             1                   0.00      11.18 r
+  ieu/dp/xqnn.xqnnunit/U2858/CO (FADDX1_RVT)             0.03      0.08      11.26 r
+  ieu/dp/xqnn.xqnnunit/n3023 (net)             1                   0.00      11.26 r
+  ieu/dp/xqnn.xqnnunit/U2856/CO (FADDX1_RVT)             0.03      0.08      11.35 r
+  ieu/dp/xqnn.xqnnunit/n3019 (net)             1                   0.00      11.35 r
+  ieu/dp/xqnn.xqnnunit/U2854/CO (FADDX1_RVT)             0.03      0.08      11.43 r
+  ieu/dp/xqnn.xqnnunit/n3017 (net)             1                   0.00      11.43 r
+  ieu/dp/xqnn.xqnnunit/U2852/CO (FADDX1_RVT)             0.03      0.08      11.51 r
+  ieu/dp/xqnn.xqnnunit/n3013 (net)             1                   0.00      11.51 r
+  ieu/dp/xqnn.xqnnunit/U2850/CO (FADDX1_RVT)             0.03      0.08      11.60 r
+  ieu/dp/xqnn.xqnnunit/n3015 (net)             1                   0.00      11.60 r
+  ieu/dp/xqnn.xqnnunit/U2851/CO (FADDX1_RVT)             0.03      0.08      11.68 r
+  ieu/dp/xqnn.xqnnunit/n3011 (net)             1                   0.00      11.68 r
+  ieu/dp/xqnn.xqnnunit/U2849/CO (FADDX1_RVT)             0.03      0.08      11.77 r
+  ieu/dp/xqnn.xqnnunit/n3009 (net)             1                   0.00      11.77 r
+  ieu/dp/xqnn.xqnnunit/U2848/CO (FADDX1_RVT)             0.03      0.08      11.85 r
+  ieu/dp/xqnn.xqnnunit/n3007 (net)             1                   0.00      11.85 r
+  ieu/dp/xqnn.xqnnunit/U2847/CO (FADDX1_RVT)             0.03      0.08      11.94 r
+  ieu/dp/xqnn.xqnnunit/n3002 (net)             1                   0.00      11.94 r
+  ieu/dp/xqnn.xqnnunit/U2843/CO (FADDX1_RVT)             0.03      0.08      12.02 r
+  ieu/dp/xqnn.xqnnunit/n3004 (net)             1                   0.00      12.02 r
+  ieu/dp/xqnn.xqnnunit/U2845/CO (FADDX1_RVT)             0.03      0.08      12.10 r
+  ieu/dp/xqnn.xqnnunit/n3000 (net)             1                   0.00      12.10 r
+  ieu/dp/xqnn.xqnnunit/U2842/CO (FADDX1_RVT)             0.03      0.08      12.19 r
+  ieu/dp/xqnn.xqnnunit/n2998 (net)             1                   0.00      12.19 r
+  ieu/dp/xqnn.xqnnunit/U2841/CO (FADDX1_RVT)             0.03      0.08      12.27 r
+  ieu/dp/xqnn.xqnnunit/n2996 (net)             1                   0.00      12.27 r
+  ieu/dp/xqnn.xqnnunit/U2840/CO (FADDX1_RVT)             0.03      0.08      12.36 r
+  ieu/dp/xqnn.xqnnunit/n2994 (net)             1                   0.00      12.36 r
+  ieu/dp/xqnn.xqnnunit/U2839/CO (FADDX1_RVT)             0.03      0.08      12.44 r
+  ieu/dp/xqnn.xqnnunit/n2992 (net)             1                   0.00      12.44 r
+  ieu/dp/xqnn.xqnnunit/U2838/CO (FADDX1_RVT)             0.03      0.08      12.52 r
+  ieu/dp/xqnn.xqnnunit/n2990 (net)             1                   0.00      12.52 r
+  ieu/dp/xqnn.xqnnunit/U2837/CO (FADDX1_RVT)             0.03      0.08      12.61 r
+  ieu/dp/xqnn.xqnnunit/n2987 (net)             1                   0.00      12.61 r
+  ieu/dp/xqnn.xqnnunit/U2835/CO (FADDX1_RVT)             0.03      0.08      12.69 r
+  ieu/dp/xqnn.xqnnunit/n2985 (net)             1                   0.00      12.69 r
+  ieu/dp/xqnn.xqnnunit/U2834/CO (FADDX1_RVT)             0.03      0.09      12.78 r
+  ieu/dp/xqnn.xqnnunit/n2978 (net)             3                   0.00      12.78 r
+  ieu/dp/xqnn.xqnnunit/U2893/Y (OAI22X1_RVT)             0.03      0.08      12.86 f
+  ieu/dp/xqnn.xqnnunit/n3257 (net)             9                   0.00      12.86 f
+  ieu/dp/xqnn.xqnnunit/U2894/Y (NAND2X0_RVT)             0.04      0.06      12.92 r
+  ieu/dp/xqnn.xqnnunit/n3190 (net)             2                   0.00      12.92 r
+  ieu/dp/xqnn.xqnnunit/U2895/Y (OR2X1_RVT)               0.02      0.05      12.97 r
+  ieu/dp/xqnn.xqnnunit/n3199 (net)             2                   0.00      12.97 r
+  ieu/dp/xqnn.xqnnunit/U2896/Y (OR2X1_RVT)               0.02      0.05      13.02 r
+  ieu/dp/xqnn.xqnnunit/n3203 (net)             3                   0.00      13.02 r
+  ieu/dp/xqnn.xqnnunit/U2897/Y (OR2X1_RVT)               0.02      0.05      13.07 r
+  ieu/dp/xqnn.xqnnunit/n3205 (net)             2                   0.00      13.07 r
+  ieu/dp/xqnn.xqnnunit/U2898/Y (INVX1_RVT)               0.02      0.04      13.11 f
+  ieu/dp/xqnn.xqnnunit/n3206 (net)             5                   0.00      13.11 f
+  ieu/dp/xqnn.xqnnunit/U2899/Y (NAND3X0_RVT)             0.04      0.05      13.16 r
+  ieu/dp/xqnn.xqnnunit/n3211 (net)             4                   0.00      13.16 r
+  ieu/dp/xqnn.xqnnunit/U2900/Y (OR2X1_RVT)               0.02      0.06      13.22 r
+  ieu/dp/xqnn.xqnnunit/n3215 (net)             3                   0.00      13.22 r
+  ieu/dp/xqnn.xqnnunit/U2901/Y (OR2X1_RVT)               0.02      0.05      13.27 r
+  ieu/dp/xqnn.xqnnunit/n3213 (net)             3                   0.00      13.27 r
+  ieu/dp/xqnn.xqnnunit/U2902/Y (OR2X1_RVT)               0.02      0.05      13.32 r
+  ieu/dp/xqnn.xqnnunit/n3174 (net)             3                   0.00      13.32 r
+  ieu/dp/xqnn.xqnnunit/U2903/Y (OR2X1_RVT)               0.02      0.05      13.37 r
+  ieu/dp/xqnn.xqnnunit/n3178 (net)             3                   0.00      13.37 r
+  ieu/dp/xqnn.xqnnunit/U2904/Y (OR2X1_RVT)               0.02      0.05      13.43 r
+  ieu/dp/xqnn.xqnnunit/n3181 (net)             3                   0.00      13.43 r
+  ieu/dp/xqnn.xqnnunit/U2905/Y (NOR2X0_RVT)              0.02      0.06      13.49 f
+  ieu/dp/xqnn.xqnnunit/n3185 (net)             4                   0.00      13.49 f
+  ieu/dp/xqnn.xqnnunit/U2906/Y (NAND2X0_RVT)             0.05      0.05      13.54 r
+  ieu/dp/xqnn.xqnnunit/n3187 (net)             4                   0.00      13.54 r
+  ieu/dp/xqnn.xqnnunit/U2907/Y (OR2X1_RVT)               0.02      0.06      13.60 r
+  ieu/dp/xqnn.xqnnunit/n3186 (net)             2                   0.00      13.60 r
+  ieu/dp/xqnn.xqnnunit/U2908/S (FADDX1_RVT)              0.02      0.11      13.72 f
+  ieu/dp/xqnn.xqnnunit/n3150 (net)             1                   0.00      13.72 f
+  ieu/dp/xqnn.xqnnunit/U2931/Y (NAND2X4_RVT)             0.03      0.08      13.79 r
+  ieu/dp/xqnn.xqnnunit/n3151 (net)            27                   0.00      13.79 r
+  ieu/dp/xqnn.xqnnunit/U1294/Y (INVX2_RVT)               0.03      0.15      13.95 f
+  ieu/dp/xqnn.xqnnunit/n6447 (net)             8                   0.00      13.95 f
+  ieu/dp/xqnn.xqnnunit/U3254/SO (HADDX1_RVT)             0.02      0.10      14.04 r
+  ieu/dp/xqnn.xqnnunit/n3380 (net)             2                   0.00      14.04 r
+  ieu/dp/xqnn.xqnnunit/U3259/Y (AO222X1_RVT)             0.03      0.09      14.13 r
+  ieu/dp/xqnn.xqnnunit/n3384 (net)             2                   0.00      14.13 r
+  ieu/dp/xqnn.xqnnunit/U3261/Y (AO222X1_RVT)             0.03      0.09      14.23 r
+  ieu/dp/xqnn.xqnnunit/n3386 (net)             2                   0.00      14.23 r
+  ieu/dp/xqnn.xqnnunit/U3262/Y (AO222X1_RVT)             0.03      0.08      14.31 r
+  ieu/dp/xqnn.xqnnunit/n3392 (net)             2                   0.00      14.31 r
+  ieu/dp/xqnn.xqnnunit/U3265/Y (AO222X1_RVT)             0.03      0.09      14.40 r
+  ieu/dp/xqnn.xqnnunit/n3397 (net)             2                   0.00      14.40 r
+  ieu/dp/xqnn.xqnnunit/U3267/Y (AO222X1_RVT)             0.03      0.09      14.50 r
+  ieu/dp/xqnn.xqnnunit/n3399 (net)             2                   0.00      14.50 r
+  ieu/dp/xqnn.xqnnunit/U3268/Y (AO222X1_RVT)             0.03      0.08      14.58 r
+  ieu/dp/xqnn.xqnnunit/n3404 (net)             2                   0.00      14.58 r
+  ieu/dp/xqnn.xqnnunit/U3270/Y (AO222X1_RVT)             0.03      0.09      14.67 r
+  ieu/dp/xqnn.xqnnunit/n3409 (net)             2                   0.00      14.67 r
+  ieu/dp/xqnn.xqnnunit/U3273/Y (AO222X1_RVT)             0.03      0.09      14.76 r
+  ieu/dp/xqnn.xqnnunit/n3411 (net)             2                   0.00      14.76 r
+  ieu/dp/xqnn.xqnnunit/U3274/Y (AO222X1_RVT)             0.03      0.08      14.85 r
+  ieu/dp/xqnn.xqnnunit/n3417 (net)             2                   0.00      14.85 r
+  ieu/dp/xqnn.xqnnunit/U3276/Y (AO222X1_RVT)             0.03      0.09      14.94 r
+  ieu/dp/xqnn.xqnnunit/n3419 (net)             2                   0.00      14.94 r
+  ieu/dp/xqnn.xqnnunit/U3277/Y (AO222X1_RVT)             0.03      0.08      15.02 r
+  ieu/dp/xqnn.xqnnunit/n3425 (net)             2                   0.00      15.02 r
+  ieu/dp/xqnn.xqnnunit/U3279/Y (AO222X1_RVT)             0.03      0.09      15.11 r
+  ieu/dp/xqnn.xqnnunit/n3434 (net)             2                   0.00      15.11 r
+  ieu/dp/xqnn.xqnnunit/U3282/Y (OR2X1_RVT)               0.02      0.05      15.16 r
+  ieu/dp/xqnn.xqnnunit/n3435 (net)             1                   0.00      15.16 r
+  ieu/dp/xqnn.xqnnunit/U3284/Y (AO221X1_RVT)             0.02      0.07      15.23 r
+  ieu/dp/xqnn.xqnnunit/n3437 (net)             1                   0.00      15.23 r
+  ieu/dp/xqnn.xqnnunit/U3285/Y (OA21X1_RVT)              0.02      0.05      15.28 r
+  ieu/dp/xqnn.xqnnunit/n3443 (net)             2                   0.00      15.28 r
+  ieu/dp/xqnn.xqnnunit/U3288/Y (AO222X1_RVT)             0.03      0.09      15.36 r
+  ieu/dp/xqnn.xqnnunit/n3445 (net)             1                   0.00      15.36 r
+  ieu/dp/xqnn.xqnnunit/U3289/Y (AO21X1_RVT)              0.02      0.04      15.40 r
+  ieu/dp/xqnn.xqnnunit/n3450 (net)             1                   0.00      15.40 r
+  ieu/dp/xqnn.xqnnunit/U3292/Y (AO22X1_RVT)              0.02      0.05      15.45 r
+  ieu/dp/xqnn.xqnnunit/n3456 (net)             2                   0.00      15.45 r
+  ieu/dp/xqnn.xqnnunit/U3294/Y (AO222X1_RVT)             0.03      0.09      15.55 r
+  ieu/dp/xqnn.xqnnunit/n3461 (net)             2                   0.00      15.55 r
+  ieu/dp/xqnn.xqnnunit/U3296/Y (AO222X1_RVT)             0.03      0.09      15.63 r
+  ieu/dp/xqnn.xqnnunit/n3463 (net)             1                   0.00      15.63 r
+  ieu/dp/xqnn.xqnnunit/U3297/Y (AO21X1_RVT)              0.02      0.04      15.67 r
+  ieu/dp/xqnn.xqnnunit/n3468 (net)             1                   0.00      15.67 r
+  ieu/dp/xqnn.xqnnunit/U3300/Y (AO22X1_RVT)              0.02      0.05      15.72 r
+  ieu/dp/xqnn.xqnnunit/n3474 (net)             2                   0.00      15.72 r
+  ieu/dp/xqnn.xqnnunit/U3302/Y (AO222X1_RVT)             0.03      0.09      15.81 r
+  ieu/dp/xqnn.xqnnunit/n3476 (net)             2                   0.00      15.81 r
+  ieu/dp/xqnn.xqnnunit/U3303/Y (AO222X1_RVT)             0.03      0.08      15.89 r
+  ieu/dp/xqnn.xqnnunit/n3488 (net)             1                   0.00      15.89 r
+  ieu/dp/xqnn.xqnnunit/U3309/Y (AO221X1_RVT)             0.02      0.07      15.96 r
+  ieu/dp/xqnn.xqnnunit/n3489 (net)             1                   0.00      15.96 r
+  ieu/dp/xqnn.xqnnunit/U3310/Y (OA21X1_RVT)              0.02      0.05      16.01 r
+  ieu/dp/xqnn.xqnnunit/n3495 (net)             2                   0.00      16.01 r
+  ieu/dp/xqnn.xqnnunit/U3312/Y (AO222X1_RVT)             0.03      0.09      16.09 r
+  ieu/dp/xqnn.xqnnunit/n3506 (net)             1                   0.00      16.09 r
+  ieu/dp/xqnn.xqnnunit/U3318/Y (AO221X1_RVT)             0.02      0.07      16.16 r
+  ieu/dp/xqnn.xqnnunit/n3507 (net)             1                   0.00      16.16 r
+  ieu/dp/xqnn.xqnnunit/U3319/Y (OA21X1_RVT)              0.02      0.05      16.21 r
+  ieu/dp/xqnn.xqnnunit/n3515 (net)             2                   0.00      16.21 r
+  ieu/dp/xqnn.xqnnunit/U3322/Y (AO222X1_RVT)             0.03      0.08      16.29 r
+  ieu/dp/xqnn.xqnnunit/n3518 (net)             1                   0.00      16.29 r
+  ieu/dp/xqnn.xqnnunit/U3324/Y (AO22X1_RVT)              0.03      0.07      16.36 r
+  ieu/dp/xqnn.xqnnunit/n3762 (net)             2                   0.00      16.36 r
+  ieu/dp/xqnn.xqnnunit/U3518/SO (HADDX1_RVT)             0.03      0.09      16.45 f
+  ieu/dp/xqnn.xqnnunit/n3775 (net)             2                   0.00      16.45 f
+  ieu/dp/xqnn.xqnnunit/U3519/Y (INVX1_RVT)               0.02      0.03      16.48 r
+  ieu/dp/xqnn.xqnnunit/n3763 (net)             1                   0.00      16.48 r
+  ieu/dp/xqnn.xqnnunit/U3520/Y (NAND2X0_RVT)             0.03      0.04      16.51 f
+  ieu/dp/xqnn.xqnnunit/n3767 (net)             2                   0.00      16.51 f
+  ieu/dp/xqnn.xqnnunit/U3524/Y (NAND2X0_RVT)             0.03      0.04      16.56 r
+  ieu/dp/xqnn.xqnnunit/n3778 (net)             2                   0.00      16.56 r
+  ieu/dp/xqnn.xqnnunit/U3525/Y (AO22X1_RVT)              0.03      0.06      16.62 r
+  ieu/dp/xqnn.xqnnunit/n3783 (net)             1                   0.00      16.62 r
+  ieu/dp/xqnn.xqnnunit/U3538/CO (FADDX1_RVT)             0.03      0.10      16.72 r
+  ieu/dp/xqnn.xqnnunit/n3786 (net)             1                   0.00      16.72 r
+  ieu/dp/xqnn.xqnnunit/U3541/CO (FADDX1_RVT)             0.03      0.08      16.80 r
+  ieu/dp/xqnn.xqnnunit/n3773 (net)             1                   0.00      16.80 r
+  ieu/dp/xqnn.xqnnunit/U3530/CO (FADDX1_RVT)             0.03      0.08      16.89 r
+  ieu/dp/xqnn.xqnnunit/n3792 (net)             1                   0.00      16.89 r
+  ieu/dp/xqnn.xqnnunit/U3545/CO (FADDX1_RVT)             0.03      0.08      16.97 r
+  ieu/dp/xqnn.xqnnunit/n3796 (net)             1                   0.00      16.97 r
+  ieu/dp/xqnn.xqnnunit/U3548/CO (FADDX1_RVT)             0.03      0.08      17.05 r
+  ieu/dp/xqnn.xqnnunit/n3800 (net)             1                   0.00      17.05 r
+  ieu/dp/xqnn.xqnnunit/U3551/CO (FADDX1_RVT)             0.03      0.08      17.14 r
+  ieu/dp/xqnn.xqnnunit/n3802 (net)             1                   0.00      17.14 r
+  ieu/dp/xqnn.xqnnunit/U3552/CO (FADDX1_RVT)             0.03      0.08      17.22 r
+  ieu/dp/xqnn.xqnnunit/n3808 (net)             1                   0.00      17.22 r
+  ieu/dp/xqnn.xqnnunit/U3555/CO (FADDX1_RVT)             0.03      0.08      17.31 r
+  ieu/dp/xqnn.xqnnunit/n3806 (net)             1                   0.00      17.31 r
+  ieu/dp/xqnn.xqnnunit/U3554/CO (FADDX1_RVT)             0.03      0.08      17.39 r
+  ieu/dp/xqnn.xqnnunit/n3812 (net)             1                   0.00      17.39 r
+  ieu/dp/xqnn.xqnnunit/U3557/CO (FADDX1_RVT)             0.03      0.08      17.47 r
+  ieu/dp/xqnn.xqnnunit/n3810 (net)             1                   0.00      17.47 r
+  ieu/dp/xqnn.xqnnunit/U3556/CO (FADDX1_RVT)             0.03      0.08      17.56 r
+  ieu/dp/xqnn.xqnnunit/n3804 (net)             1                   0.00      17.56 r
+  ieu/dp/xqnn.xqnnunit/U3553/CO (FADDX1_RVT)             0.03      0.08      17.64 r
+  ieu/dp/xqnn.xqnnunit/n3819 (net)             1                   0.00      17.64 r
+  ieu/dp/xqnn.xqnnunit/U3562/CO (FADDX1_RVT)             0.03      0.08      17.73 r
+  ieu/dp/xqnn.xqnnunit/n3817 (net)             1                   0.00      17.73 r
+  ieu/dp/xqnn.xqnnunit/U3561/CO (FADDX1_RVT)             0.03      0.08      17.81 r
+  ieu/dp/xqnn.xqnnunit/n3815 (net)             1                   0.00      17.81 r
+  ieu/dp/xqnn.xqnnunit/U3560/CO (FADDX1_RVT)             0.03      0.08      17.89 r
+  ieu/dp/xqnn.xqnnunit/n3823 (net)             1                   0.00      17.89 r
+  ieu/dp/xqnn.xqnnunit/U3565/CO (FADDX1_RVT)             0.03      0.08      17.98 r
+  ieu/dp/xqnn.xqnnunit/n3868 (net)             1                   0.00      17.98 r
+  ieu/dp/xqnn.xqnnunit/U3589/CO (FADDX1_RVT)             0.03      0.08      18.06 r
+  ieu/dp/xqnn.xqnnunit/n3866 (net)             1                   0.00      18.06 r
+  ieu/dp/xqnn.xqnnunit/U3588/CO (FADDX1_RVT)             0.03      0.08      18.15 r
+  ieu/dp/xqnn.xqnnunit/n3858 (net)             1                   0.00      18.15 r
+  ieu/dp/xqnn.xqnnunit/U3583/CO (FADDX1_RVT)             0.03      0.08      18.23 r
+  ieu/dp/xqnn.xqnnunit/n3862 (net)             1                   0.00      18.23 r
+  ieu/dp/xqnn.xqnnunit/U3586/CO (FADDX1_RVT)             0.03      0.08      18.31 r
+  ieu/dp/xqnn.xqnnunit/n3860 (net)             1                   0.00      18.31 r
+  ieu/dp/xqnn.xqnnunit/U3584/CO (FADDX1_RVT)             0.03      0.08      18.40 r
+  ieu/dp/xqnn.xqnnunit/n3864 (net)             1                   0.00      18.40 r
+  ieu/dp/xqnn.xqnnunit/U3587/CO (FADDX1_RVT)             0.03      0.08      18.48 r
+  ieu/dp/xqnn.xqnnunit/n3846 (net)             1                   0.00      18.48 r
+  ieu/dp/xqnn.xqnnunit/U3576/CO (FADDX1_RVT)             0.03      0.08      18.57 r
+  ieu/dp/xqnn.xqnnunit/n3850 (net)             1                   0.00      18.57 r
+  ieu/dp/xqnn.xqnnunit/U3578/CO (FADDX1_RVT)             0.03      0.08      18.65 r
+  ieu/dp/xqnn.xqnnunit/n3848 (net)             1                   0.00      18.65 r
+  ieu/dp/xqnn.xqnnunit/U3577/CO (FADDX1_RVT)             0.03      0.08      18.73 r
+  ieu/dp/xqnn.xqnnunit/n3854 (net)             1                   0.00      18.73 r
+  ieu/dp/xqnn.xqnnunit/U3581/CO (FADDX1_RVT)             0.03      0.08      18.82 r
+  ieu/dp/xqnn.xqnnunit/n3852 (net)             1                   0.00      18.82 r
+  ieu/dp/xqnn.xqnnunit/U3579/CO (FADDX1_RVT)             0.03      0.08      18.90 r
+  ieu/dp/xqnn.xqnnunit/n3856 (net)             1                   0.00      18.90 r
+  ieu/dp/xqnn.xqnnunit/U3582/CO (FADDX1_RVT)             0.03      0.08      18.99 r
+  ieu/dp/xqnn.xqnnunit/n3844 (net)             1                   0.00      18.99 r
+  ieu/dp/xqnn.xqnnunit/U3575/CO (FADDX1_RVT)             0.03      0.08      19.07 r
+  ieu/dp/xqnn.xqnnunit/n3841 (net)             1                   0.00      19.07 r
+  ieu/dp/xqnn.xqnnunit/U3574/S (FADDX1_RVT)              0.03      0.12      19.18 f
+  ieu/dp/xqnn.xqnnunit/n3919 (net)             3                   0.00      19.18 f
+  ieu/dp/xqnn.xqnnunit/U3593/Y (NAND4X0_RVT)             0.03      0.04      19.23 r
+  ieu/dp/xqnn.xqnnunit/n3886 (net)             1                   0.00      19.23 r
+  ieu/dp/xqnn.xqnnunit/U3596/Y (OR3X1_RVT)               0.02      0.06      19.28 r
+  ieu/dp/xqnn.xqnnunit/n3891 (net)             1                   0.00      19.28 r
+  ieu/dp/xqnn.xqnnunit/U3598/Y (OR2X1_RVT)               0.01      0.04      19.33 r
+  ieu/dp/xqnn.xqnnunit/n3892 (net)             1                   0.00      19.33 r
+  ieu/dp/xqnn.xqnnunit/U3599/Y (AO222X1_RVT)             0.03      0.06      19.39 r
+  ieu/dp/xqnn.xqnnunit/n3895 (net)             1                   0.00      19.39 r
+  ieu/dp/xqnn.xqnnunit/U3600/Y (OA21X1_RVT)              0.02      0.05      19.44 r
+  ieu/dp/xqnn.xqnnunit/n4548 (net)             2                   0.00      19.44 r
+  ieu/dp/xqnn.xqnnunit/U3601/Y (AO21X1_RVT)              0.04      0.06      19.49 r
+  ieu/dp/xqnn.xqnnunit/n4361 (net)             9                   0.00      19.49 r
+  ieu/dp/xqnn.xqnnunit/U3624/Y (NOR2X0_RVT)              0.04      0.09      19.58 f
+  ieu/dp/xqnn.xqnnunit/n4546 (net)             8                   0.00      19.58 f
+  ieu/dp/xqnn.xqnnunit/U4220/Y (AO222X1_RVT)             0.02      0.07      19.65 f
+  ieu/dp/xqnn.xqnnunit/n4549 (net)             1                   0.00      19.65 f
+  ieu/dp/xqnn.xqnnunit/U4221/Y (AND2X4_RVT)              0.04      0.07      19.73 f
+  ieu/dp/xqnn.xqnnunit/n5972 (net)            26                   0.00      19.73 f
+  ieu/dp/xqnn.xqnnunit/U5052/Y (AO21X1_RVT)              0.02      0.08      19.81 f
+  ieu/dp/xqnn.xqnnunit/n6136 (net)             2                   0.00      19.81 f
+  ieu/dp/xqnn.xqnnunit/U1561/Y (NBUFFX4_RVT)             0.03      0.06      19.87 f
+  ieu/dp/xqnn.xqnnunit/n6503 (net)            31                   0.00      19.87 f
+  ieu/dp/xqnn.xqnnunit/U5101/Y (AO21X1_RVT)              0.01      0.09      19.96 f
+  ieu/dp/xqnn.xqnnunit/ResultE[47] (net)       1                   0.00      19.96 f
+  ieu/dp/xqnn.xqnnunit/ResultE[47] (xqnn_XLEN64) <-                0.00      19.96 f
+  ieu/dp/XqnnResultE[47] (net)                                     0.00      19.96 f
+  ieu/dp/U161/Y (AO22X1_RVT)                             0.01      0.14      20.09 f
+  ieu/dp/IEUResultE[47] (net)                  1                   0.00      20.09 f
+  ieu/dp/IEUResultMReg/d[47] (flopenrc_WIDTH64_3)                  0.00      20.09 f
+  ieu/dp/IEUResultMReg/d[47] (net)                                 0.00      20.09 f
+  ieu/dp/IEUResultMReg/U28/Y (AO22X1_RVT)                0.01      0.13      20.23 f
+  ieu/dp/IEUResultMReg/n98 (net)               1                   0.00      20.23 f
+  ieu/dp/IEUResultMReg/q_reg[47]/D (DFFX2_RVT)           0.01      0.01      20.24 f
+  data arrival time                                                          20.24
+
+  clock clk (rise edge)                                           20.00      20.00
+  clock network delay (ideal)                                      0.00      20.00
+  ieu/dp/IEUResultMReg/q_reg[47]/CLK (DFFX2_RVT)                   0.00      20.00 r
+  library setup time                                              -0.03      19.97
+  data required time                                                         19.97
+  -----------------------------------------------------------------------------------
+  data required time                                                         19.97
+  data arrival time                                                         -20.24
+  -----------------------------------------------------------------------------------
+  slack (VIOLATED)                                                           -0.27
+
+
+
+################################################################
+## B. worst path TO IEUResultMReg (Execute result: ALU / Xqnn / forwarding)
+################################################################
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+Design : wallypipelinedcore__938949
+Version: X-2025.06
+Date   : Mon Dec 21 14:50:38 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: ieu/c/controlregW/q_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: ieu/dp/IEUResultMReg/q_reg[47]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  wallypipelinedcore__938949 140000        saed32rvt_tt1p05v25c
+  ieu__938949        70000                 saed32rvt_tt1p05v25c
+  mux5_WIDTH64       8000                  saed32rvt_tt1p05v25c
+  datapath__938949   70000                 saed32rvt_tt1p05v25c
+  xqnn_XLEN64        16000                 saed32rvt_tt1p05v25c
+  flopenrc_WIDTH64_3 8000                  saed32rvt_tt1p05v25c
+
+  Point                                    Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------------------
+  clock clk (rise edge)                                          0.00       0.00
+  clock network delay (ideal)                                    0.00       0.00
+  ieu/c/controlregW/q_reg[2]/CLK (DFFX1_RVT)           0.00      0.00 #     0.00 r
+  ieu/c/controlregW/q_reg[2]/Q (DFFX1_RVT)             0.02      0.09       0.09 f
+  ieu/c/controlregW/q[2] (net)               2                   0.00       0.09 f
+  ieu/c/controlregW/q[2] (flopenrc_WIDTH5_3)                     0.00       0.09 f
+  ieu/c/ResultSrcW[1] (net)                                      0.00       0.09 f
+  ieu/c/ResultSrcW[1] (controller__938949)                       0.00       0.09 f
+  ieu/ResultSrcW[1] (net)                                        0.00       0.09 f
+  ieu/U18/Y (NBUFFX2_RVT)                              0.02      0.16       0.24 f
+  ieu/n24 (net)                              4                   0.00       0.24 f
+  ieu/dp/ResultSrcW[1] (datapath__938949)                        0.00       0.24 f
+  ieu/dp/ResultSrcW[1] (net)                                     0.00       0.24 f
+  ieu/dp/resultmuxW/s[1] (mux5_WIDTH64)                          0.00       0.24 f
+  ieu/dp/resultmuxW/s[1] (net)                                   0.00       0.24 f
+  ieu/dp/resultmuxW/U11/Y (NBUFFX8_RVT)                0.04      0.42       0.67 f
+  ieu/dp/resultmuxW/n77 (net)               16                   0.00       0.67 f
+  ieu/dp/resultmuxW/U5/Y (MUX41X2_RVT)                 0.03      0.26       0.92 r
+  ieu/dp/resultmuxW/y[2] (net)               2                   0.00       0.92 r
+  ieu/dp/resultmuxW/y[2] (mux5_WIDTH64)                          0.00       0.92 r
+  ieu/dp/ResultW[2] (net)                                        0.00       0.92 r
+  ieu/dp/U588/Y (NBUFFX8_RVT)                          0.02      0.35       1.27 r
+  ieu/dp/n522 (net)                         33                   0.00       1.27 r
+  ieu/dp/fbemux/d1[2] (mux3_WIDTH64_5)                           0.00       1.27 r
+  ieu/dp/fbemux/d1[2] (net)                                      0.00       1.27 r
+  ieu/dp/fbemux/U13/Y (AO222X1_RVT)                    0.03      0.81       2.08 r
+  ieu/dp/fbemux/y[2] (net)                   1                   0.00       2.08 r
+  ieu/dp/fbemux/y[2] (mux3_WIDTH64_5)                            0.00       2.08 r
+  ieu/dp/n735 (net)                                              0.00       2.08 r
+  ieu/dp/U495/Y (NBUFFX4_RVT)                          0.03      0.18       2.26 r
+  ieu/dp/ForwardedSrcBE[2] (net)            12                   0.00       2.26 r
+  ieu/dp/xqnn.xqnnunit/SrcB[2] (xqnn_XLEN64)                     0.00       2.26 r
+  ieu/dp/xqnn.xqnnunit/SrcB[2] (net)                             0.00       2.26 r
+  ieu/dp/xqnn.xqnnunit/U165/Y (INVX4_RVT)              0.03      1.60       3.86 f
+  ieu/dp/xqnn.xqnnunit/n6207 (net)          30                   0.00       3.86 f
+  ieu/dp/xqnn.xqnnunit/U2674/Y (OA22X1_RVT)            0.02      0.10       3.96 f
+  ieu/dp/xqnn.xqnnunit/n2662 (net)           1                   0.00       3.96 f
+  ieu/dp/xqnn.xqnnunit/U2675/Y (AND2X1_RVT)            0.01      0.04       4.00 f
+  ieu/dp/xqnn.xqnnunit/n2666 (net)           1                   0.00       4.00 f
+  ieu/dp/xqnn.xqnnunit/U2677/Y (AND2X1_RVT)            0.03      0.05       4.05 f
+  ieu/dp/xqnn.xqnnunit/n2883 (net)           3                   0.00       4.05 f
+  ieu/dp/xqnn.xqnnunit/U2691/SO (HADDX1_RVT)           0.02      0.07       4.12 f
+  ieu/dp/xqnn.xqnnunit/n2686 (net)           1                   0.00       4.12 f
+  ieu/dp/xqnn.xqnnunit/U2692/Y (INVX1_RVT)             0.01      0.03       4.15 r
+  ieu/dp/xqnn.xqnnunit/n2687 (net)           1                   0.00       4.15 r
+  ieu/dp/xqnn.xqnnunit/U2693/Y (AO22X1_RVT)            0.03      0.05       4.21 r
+  ieu/dp/xqnn.xqnnunit/n2898 (net)           1                   0.00       4.21 r
+  ieu/dp/xqnn.xqnnunit/U2795/CO (FADDX1_RVT)           0.03      0.10       4.31 r
+  ieu/dp/xqnn.xqnnunit/n2878 (net)           1                   0.00       4.31 r
+  ieu/dp/xqnn.xqnnunit/U2784/CO (FADDX1_RVT)           0.03      0.08       4.39 r
+  ieu/dp/xqnn.xqnnunit/n2908 (net)           1                   0.00       4.39 r
+  ieu/dp/xqnn.xqnnunit/U2800/CO (FADDX1_RVT)           0.03      0.08       4.47 r
+  ieu/dp/xqnn.xqnnunit/n2911 (net)           1                   0.00       4.47 r
+  ieu/dp/xqnn.xqnnunit/U2801/CO (FADDX1_RVT)           0.03      0.08       4.56 r
+  ieu/dp/xqnn.xqnnunit/n2905 (net)           1                   0.00       4.56 r
+  ieu/dp/xqnn.xqnnunit/U2799/CO (FADDX1_RVT)           0.03      0.08       4.64 r
+  ieu/dp/xqnn.xqnnunit/n2875 (net)           1                   0.00       4.64 r
+  ieu/dp/xqnn.xqnnunit/U2783/CO (FADDX1_RVT)           0.03      0.08       4.73 r
+  ieu/dp/xqnn.xqnnunit/n2924 (net)           1                   0.00       4.73 r
+  ieu/dp/xqnn.xqnnunit/U2806/CO (FADDX1_RVT)           0.03      0.08       4.81 r
+  ieu/dp/xqnn.xqnnunit/n2927 (net)           1                   0.00       4.81 r
+  ieu/dp/xqnn.xqnnunit/U2807/CO (FADDX1_RVT)           0.03      0.08       4.89 r
+  ieu/dp/xqnn.xqnnunit/n2921 (net)           1                   0.00       4.89 r
+  ieu/dp/xqnn.xqnnunit/U2805/CO (FADDX1_RVT)           0.03      0.08       4.98 r
+  ieu/dp/xqnn.xqnnunit/n2872 (net)           1                   0.00       4.98 r
+  ieu/dp/xqnn.xqnnunit/U2782/CO (FADDX1_RVT)           0.03      0.08       5.06 r
+  ieu/dp/xqnn.xqnnunit/n2943 (net)           1                   0.00       5.06 r
+  ieu/dp/xqnn.xqnnunit/U2813/CO (FADDX1_RVT)           0.03      0.08       5.15 r
+  ieu/dp/xqnn.xqnnunit/n2940 (net)           1                   0.00       5.15 r
+  ieu/dp/xqnn.xqnnunit/U2812/CO (FADDX1_RVT)           0.03      0.08       5.23 r
+  ieu/dp/xqnn.xqnnunit/n2937 (net)           1                   0.00       5.23 r
+  ieu/dp/xqnn.xqnnunit/U2811/CO (FADDX1_RVT)           0.03      0.08       5.31 r
+  ieu/dp/xqnn.xqnnunit/n2869 (net)           1                   0.00       5.31 r
+  ieu/dp/xqnn.xqnnunit/U2781/CO (FADDX1_RVT)           0.03      0.08       5.40 r
+  ieu/dp/xqnn.xqnnunit/n2866 (net)           1                   0.00       5.40 r
+  ieu/dp/xqnn.xqnnunit/U2780/CO (FADDX1_RVT)           0.03      0.08       5.48 r
+  ieu/dp/xqnn.xqnnunit/n2863 (net)           1                   0.00       5.48 r
+  ieu/dp/xqnn.xqnnunit/U2779/CO (FADDX1_RVT)           0.03      0.08       5.57 r
+  ieu/dp/xqnn.xqnnunit/n2860 (net)           1                   0.00       5.57 r
+  ieu/dp/xqnn.xqnnunit/U2778/CO (FADDX1_RVT)           0.03      0.08       5.65 r
+  ieu/dp/xqnn.xqnnunit/n2857 (net)           1                   0.00       5.65 r
+  ieu/dp/xqnn.xqnnunit/U2777/CO (FADDX1_RVT)           0.03      0.08       5.73 r
+  ieu/dp/xqnn.xqnnunit/n2848 (net)           1                   0.00       5.73 r
+  ieu/dp/xqnn.xqnnunit/U2774/CO (FADDX1_RVT)           0.03      0.08       5.82 r
+  ieu/dp/xqnn.xqnnunit/n2854 (net)           1                   0.00       5.82 r
+  ieu/dp/xqnn.xqnnunit/U2776/CO (FADDX1_RVT)           0.03      0.08       5.90 r
+  ieu/dp/xqnn.xqnnunit/n2851 (net)           1                   0.00       5.90 r
+  ieu/dp/xqnn.xqnnunit/U2775/CO (FADDX1_RVT)           0.03      0.08       5.99 r
+  ieu/dp/xqnn.xqnnunit/n2845 (net)           1                   0.00       5.99 r
+  ieu/dp/xqnn.xqnnunit/U2773/CO (FADDX1_RVT)           0.03      0.08       6.07 r
+  ieu/dp/xqnn.xqnnunit/n2833 (net)           1                   0.00       6.07 r
+  ieu/dp/xqnn.xqnnunit/U2769/CO (FADDX1_RVT)           0.03      0.08       6.15 r
+  ieu/dp/xqnn.xqnnunit/n2839 (net)           1                   0.00       6.15 r
+  ieu/dp/xqnn.xqnnunit/U2771/CO (FADDX1_RVT)           0.03      0.08       6.24 r
+  ieu/dp/xqnn.xqnnunit/n2836 (net)           1                   0.00       6.24 r
+  ieu/dp/xqnn.xqnnunit/U2770/CO (FADDX1_RVT)           0.03      0.08       6.32 r
+  ieu/dp/xqnn.xqnnunit/n2967 (net)           1                   0.00       6.32 r
+  ieu/dp/xqnn.xqnnunit/U2824/CO (FADDX1_RVT)           0.03      0.08       6.41 r
+  ieu/dp/xqnn.xqnnunit/n2970 (net)           1                   0.00       6.41 r
+  ieu/dp/xqnn.xqnnunit/U2825/CO (FADDX1_RVT)           0.03      0.08       6.49 r
+  ieu/dp/xqnn.xqnnunit/n2974 (net)           1                   0.00       6.49 r
+  ieu/dp/xqnn.xqnnunit/U2827/CO (FADDX1_RVT)           0.03      0.08       6.57 r
+  ieu/dp/xqnn.xqnnunit/n2829 (net)           1                   0.00       6.57 r
+  ieu/dp/xqnn.xqnnunit/U2767/CO (FADDX1_RVT)           0.03      0.08       6.66 r
+  ieu/dp/xqnn.xqnnunit/n2825 (net)           1                   0.00       6.66 r
+  ieu/dp/xqnn.xqnnunit/U2765/CO (FADDX1_RVT)           0.03      0.08       6.74 r
+  ieu/dp/xqnn.xqnnunit/n2821 (net)           1                   0.00       6.74 r
+  ieu/dp/xqnn.xqnnunit/U2763/CO (FADDX1_RVT)           0.03      0.08       6.83 r
+  ieu/dp/xqnn.xqnnunit/n2817 (net)           1                   0.00       6.83 r
+  ieu/dp/xqnn.xqnnunit/U2761/CO (FADDX1_RVT)           0.03      0.08       6.91 r
+  ieu/dp/xqnn.xqnnunit/n2813 (net)           1                   0.00       6.91 r
+  ieu/dp/xqnn.xqnnunit/U2759/CO (FADDX1_RVT)           0.02      0.08       6.99 r
+  ieu/dp/xqnn.xqnnunit/n2703 (net)           1                   0.00       6.99 r
+  ieu/dp/xqnn.xqnnunit/U2700/Y (INVX1_RVT)             0.02      0.03       7.02 f
+  ieu/dp/xqnn.xqnnunit/n2811 (net)           1                   0.00       7.02 f
+  ieu/dp/xqnn.xqnnunit/U2758/CO (FADDX1_RVT)           0.02      0.08       7.11 f
+  ieu/dp/xqnn.xqnnunit/n2807 (net)           1                   0.00       7.11 f
+  ieu/dp/xqnn.xqnnunit/U2757/CO (FADDX1_RVT)           0.02      0.08       7.18 f
+  ieu/dp/xqnn.xqnnunit/n2804 (net)           1                   0.00       7.18 f
+  ieu/dp/xqnn.xqnnunit/U2756/CO (FADDX1_RVT)           0.02      0.08       7.26 f
+  ieu/dp/xqnn.xqnnunit/n2801 (net)           1                   0.00       7.26 f
+  ieu/dp/xqnn.xqnnunit/U2755/CO (FADDX1_RVT)           0.02      0.08       7.33 f
+  ieu/dp/xqnn.xqnnunit/n2798 (net)           1                   0.00       7.33 f
+  ieu/dp/xqnn.xqnnunit/U2754/CO (FADDX1_RVT)           0.02      0.08       7.41 f
+  ieu/dp/xqnn.xqnnunit/n2795 (net)           1                   0.00       7.41 f
+  ieu/dp/xqnn.xqnnunit/U2753/CO (FADDX1_RVT)           0.02      0.08       7.48 f
+  ieu/dp/xqnn.xqnnunit/n2792 (net)           1                   0.00       7.48 f
+  ieu/dp/xqnn.xqnnunit/U2752/CO (FADDX1_RVT)           0.02      0.08       7.56 f
+  ieu/dp/xqnn.xqnnunit/n2789 (net)           1                   0.00       7.56 f
+  ieu/dp/xqnn.xqnnunit/U2750/CO (FADDX1_RVT)           0.02      0.08       7.63 f
+  ieu/dp/xqnn.xqnnunit/n2786 (net)           1                   0.00       7.63 f
+  ieu/dp/xqnn.xqnnunit/U2749/CO (FADDX1_RVT)           0.02      0.08       7.71 f
+  ieu/dp/xqnn.xqnnunit/n2783 (net)           1                   0.00       7.71 f
+  ieu/dp/xqnn.xqnnunit/U2748/CO (FADDX1_RVT)           0.02      0.08       7.79 f
+  ieu/dp/xqnn.xqnnunit/n2780 (net)           1                   0.00       7.79 f
+  ieu/dp/xqnn.xqnnunit/U2747/CO (FADDX1_RVT)           0.02      0.08       7.86 f
+  ieu/dp/xqnn.xqnnunit/n2777 (net)           1                   0.00       7.86 f
+  ieu/dp/xqnn.xqnnunit/U2746/CO (FADDX1_RVT)           0.02      0.07       7.93 f
+  ieu/dp/xqnn.xqnnunit/n2708 (net)           1                   0.00       7.93 f
+  ieu/dp/xqnn.xqnnunit/U2703/Y (INVX1_RVT)             0.02      0.03       7.97 r
+  ieu/dp/xqnn.xqnnunit/n2774 (net)           1                   0.00       7.97 r
+  ieu/dp/xqnn.xqnnunit/U2744/CO (FADDX1_RVT)           0.03      0.09       8.06 r
+  ieu/dp/xqnn.xqnnunit/n2769 (net)           1                   0.00       8.06 r
+  ieu/dp/xqnn.xqnnunit/U2742/CO (FADDX1_RVT)           0.03      0.08       8.14 r
+  ieu/dp/xqnn.xqnnunit/n2765 (net)           1                   0.00       8.14 r
+  ieu/dp/xqnn.xqnnunit/U2740/CO (FADDX1_RVT)           0.03      0.08       8.23 r
+  ieu/dp/xqnn.xqnnunit/n2761 (net)           1                   0.00       8.23 r
+  ieu/dp/xqnn.xqnnunit/U2738/CO (FADDX1_RVT)           0.03      0.08       8.31 r
+  ieu/dp/xqnn.xqnnunit/n2757 (net)           1                   0.00       8.31 r
+  ieu/dp/xqnn.xqnnunit/U2736/CO (FADDX1_RVT)           0.03      0.08       8.39 r
+  ieu/dp/xqnn.xqnnunit/n2753 (net)           1                   0.00       8.39 r
+  ieu/dp/xqnn.xqnnunit/U2734/CO (FADDX1_RVT)           0.03      0.08       8.48 r
+  ieu/dp/xqnn.xqnnunit/n2749 (net)           1                   0.00       8.48 r
+  ieu/dp/xqnn.xqnnunit/U2732/CO (FADDX1_RVT)           0.03      0.08       8.56 r
+  ieu/dp/xqnn.xqnnunit/n2745 (net)           1                   0.00       8.56 r
+  ieu/dp/xqnn.xqnnunit/U2730/CO (FADDX1_RVT)           0.03      0.08       8.65 r
+  ieu/dp/xqnn.xqnnunit/n2741 (net)           1                   0.00       8.65 r
+  ieu/dp/xqnn.xqnnunit/U2727/CO (FADDX1_RVT)           0.03      0.08       8.73 r
+  ieu/dp/xqnn.xqnnunit/n2737 (net)           1                   0.00       8.73 r
+  ieu/dp/xqnn.xqnnunit/U2725/CO (FADDX1_RVT)           0.03      0.08       8.81 r
+  ieu/dp/xqnn.xqnnunit/n2733 (net)           1                   0.00       8.81 r
+  ieu/dp/xqnn.xqnnunit/U2723/CO (FADDX1_RVT)           0.03      0.08       8.90 r
+  ieu/dp/xqnn.xqnnunit/n2729 (net)           1                   0.00       8.90 r
+  ieu/dp/xqnn.xqnnunit/U2721/CO (FADDX1_RVT)           0.04      0.09       8.99 r
+  ieu/dp/xqnn.xqnnunit/n2713 (net)           2                   0.00       8.99 r
+  ieu/dp/xqnn.xqnnunit/U2706/Y (INVX1_RVT)             0.02      0.03       9.02 f
+  ieu/dp/xqnn.xqnnunit/n2718 (net)           2                   0.00       9.02 f
+  ieu/dp/xqnn.xqnnunit/U2710/Y (NAND2X0_RVT)           0.02      0.04       9.06 r
+  ieu/dp/xqnn.xqnnunit/n2720 (net)           1                   0.00       9.06 r
+  ieu/dp/xqnn.xqnnunit/U2712/Y (NAND2X0_RVT)           0.03      0.04       9.09 f
+  ieu/dp/xqnn.xqnnunit/n2981 (net)           2                   0.00       9.09 f
+  ieu/dp/xqnn.xqnnunit/U2713/Y (INVX1_RVT)             0.02      0.03       9.13 r
+  ieu/dp/xqnn.xqnnunit/n2721 (net)           1                   0.00       9.13 r
+  ieu/dp/xqnn.xqnnunit/U2714/Y (AO21X1_RVT)            0.02      0.04       9.17 r
+  ieu/dp/xqnn.xqnnunit/n2722 (net)           1                   0.00       9.17 r
+  ieu/dp/xqnn.xqnnunit/U2715/Y (XOR2X2_RVT)            0.04      0.10       9.26 r
+  ieu/dp/xqnn.xqnnunit/n2724 (net)           7                   0.00       9.26 r
+  ieu/dp/xqnn.xqnnunit/U1291/Y (INVX1_RVT)             0.02      0.04       9.30 f
+  ieu/dp/xqnn.xqnnunit/n6446 (net)           2                   0.00       9.30 f
+  ieu/dp/xqnn.xqnnunit/U2788/Y (AND3X1_RVT)            0.02      0.05       9.35 f
+  ieu/dp/xqnn.xqnnunit/n2901 (net)           1                   0.00       9.35 f
+  ieu/dp/xqnn.xqnnunit/U2796/Y (AND3X1_RVT)            0.02      0.04       9.40 f
+  ieu/dp/xqnn.xqnnunit/n2902 (net)           1                   0.00       9.40 f
+  ieu/dp/xqnn.xqnnunit/U2797/Y (NAND2X0_RVT)           0.02      0.03       9.43 r
+  ieu/dp/xqnn.xqnnunit/n2904 (net)           1                   0.00       9.43 r
+  ieu/dp/xqnn.xqnnunit/U2798/Y (INVX1_RVT)             0.01      0.03       9.46 f
+  ieu/dp/xqnn.xqnnunit/n2917 (net)           1                   0.00       9.46 f
+  ieu/dp/xqnn.xqnnunit/U2802/Y (AND4X1_RVT)            0.02      0.05       9.51 f
+  ieu/dp/xqnn.xqnnunit/n2918 (net)           1                   0.00       9.51 f
+  ieu/dp/xqnn.xqnnunit/U2803/Y (NAND2X0_RVT)           0.03      0.04       9.54 r
+  ieu/dp/xqnn.xqnnunit/n2920 (net)           1                   0.00       9.54 r
+  ieu/dp/xqnn.xqnnunit/U2804/Y (INVX1_RVT)             0.02      0.03       9.57 f
+  ieu/dp/xqnn.xqnnunit/n2933 (net)           1                   0.00       9.57 f
+  ieu/dp/xqnn.xqnnunit/U2808/Y (AND4X1_RVT)            0.02      0.05       9.62 f
+  ieu/dp/xqnn.xqnnunit/n2934 (net)           1                   0.00       9.62 f
+  ieu/dp/xqnn.xqnnunit/U2809/Y (NAND2X0_RVT)           0.03      0.04       9.66 r
+  ieu/dp/xqnn.xqnnunit/n2936 (net)           1                   0.00       9.66 r
+  ieu/dp/xqnn.xqnnunit/U2810/Y (INVX1_RVT)             0.02      0.03       9.68 f
+  ieu/dp/xqnn.xqnnunit/n2949 (net)           1                   0.00       9.68 f
+  ieu/dp/xqnn.xqnnunit/U2814/Y (AND4X1_RVT)            0.02      0.05       9.73 f
+  ieu/dp/xqnn.xqnnunit/n2950 (net)           1                   0.00       9.73 f
+  ieu/dp/xqnn.xqnnunit/U2815/Y (NAND2X0_RVT)           0.03      0.04       9.77 r
+  ieu/dp/xqnn.xqnnunit/n2952 (net)           1                   0.00       9.77 r
+  ieu/dp/xqnn.xqnnunit/U2816/Y (INVX1_RVT)             0.01      0.03       9.80 f
+  ieu/dp/xqnn.xqnnunit/n2953 (net)           1                   0.00       9.80 f
+  ieu/dp/xqnn.xqnnunit/U2817/Y (AND4X1_RVT)            0.02      0.06       9.86 f
+  ieu/dp/xqnn.xqnnunit/n2957 (net)           1                   0.00       9.86 f
+  ieu/dp/xqnn.xqnnunit/U2818/Y (NAND2X0_RVT)           0.03      0.04       9.89 r
+  ieu/dp/xqnn.xqnnunit/n2959 (net)           1                   0.00       9.89 r
+  ieu/dp/xqnn.xqnnunit/U2819/Y (INVX1_RVT)             0.01      0.03       9.92 f
+  ieu/dp/xqnn.xqnnunit/n2960 (net)           1                   0.00       9.92 f
+  ieu/dp/xqnn.xqnnunit/U2820/Y (AND4X1_RVT)            0.02      0.06       9.98 f
+  ieu/dp/xqnn.xqnnunit/n2964 (net)           1                   0.00       9.98 f
+  ieu/dp/xqnn.xqnnunit/U2821/Y (NAND2X0_RVT)           0.03      0.04      10.02 r
+  ieu/dp/xqnn.xqnnunit/n3061 (net)           2                   0.00      10.02 r
+  ieu/dp/xqnn.xqnnunit/U2822/Y (INVX1_RVT)             0.02      0.03      10.05 f
+  ieu/dp/xqnn.xqnnunit/n2966 (net)           1                   0.00      10.05 f
+  ieu/dp/xqnn.xqnnunit/U2823/Y (AND2X1_RVT)            0.01      0.04      10.09 f
+  ieu/dp/xqnn.xqnnunit/n2973 (net)           1                   0.00      10.09 f
+  ieu/dp/xqnn.xqnnunit/U2826/Y (AOI21X1_RVT)           0.02      0.07      10.16 r
+  ieu/dp/xqnn.xqnnunit/n3042 (net)           1                   0.00      10.16 r
+  ieu/dp/xqnn.xqnnunit/U2867/CO (FADDX1_RVT)           0.03      0.10      10.25 r
+  ieu/dp/xqnn.xqnnunit/n3038 (net)           1                   0.00      10.25 r
+  ieu/dp/xqnn.xqnnunit/U2866/CO (FADDX1_RVT)           0.03      0.08      10.34 r
+  ieu/dp/xqnn.xqnnunit/n3036 (net)           1                   0.00      10.34 r
+  ieu/dp/xqnn.xqnnunit/U2865/CO (FADDX1_RVT)           0.03      0.08      10.42 r
+  ieu/dp/xqnn.xqnnunit/n3034 (net)           1                   0.00      10.42 r
+  ieu/dp/xqnn.xqnnunit/U2864/CO (FADDX1_RVT)           0.03      0.08      10.51 r
+  ieu/dp/xqnn.xqnnunit/n3049 (net)           1                   0.00      10.51 r
+  ieu/dp/xqnn.xqnnunit/U2872/CO (FADDX1_RVT)           0.03      0.08      10.59 r
+  ieu/dp/xqnn.xqnnunit/n3051 (net)           1                   0.00      10.59 r
+  ieu/dp/xqnn.xqnnunit/U2874/CO (FADDX1_RVT)           0.03      0.08      10.67 r
+  ieu/dp/xqnn.xqnnunit/n3043 (net)           1                   0.00      10.67 r
+  ieu/dp/xqnn.xqnnunit/U2869/CO (FADDX1_RVT)           0.03      0.08      10.76 r
+  ieu/dp/xqnn.xqnnunit/n3045 (net)           1                   0.00      10.76 r
+  ieu/dp/xqnn.xqnnunit/U2870/CO (FADDX1_RVT)           0.03      0.08      10.84 r
+  ieu/dp/xqnn.xqnnunit/n3047 (net)           1                   0.00      10.84 r
+  ieu/dp/xqnn.xqnnunit/U2871/CO (FADDX1_RVT)           0.03      0.08      10.93 r
+  ieu/dp/xqnn.xqnnunit/n3030 (net)           1                   0.00      10.93 r
+  ieu/dp/xqnn.xqnnunit/U2862/CO (FADDX1_RVT)           0.03      0.08      11.01 r
+  ieu/dp/xqnn.xqnnunit/n3032 (net)           1                   0.00      11.01 r
+  ieu/dp/xqnn.xqnnunit/U2863/CO (FADDX1_RVT)           0.03      0.08      11.09 r
+  ieu/dp/xqnn.xqnnunit/n3028 (net)           1                   0.00      11.09 r
+  ieu/dp/xqnn.xqnnunit/U2860/CO (FADDX1_RVT)           0.03      0.08      11.18 r
+  ieu/dp/xqnn.xqnnunit/n3025 (net)           1                   0.00      11.18 r
+  ieu/dp/xqnn.xqnnunit/U2858/CO (FADDX1_RVT)           0.03      0.08      11.26 r
+  ieu/dp/xqnn.xqnnunit/n3023 (net)           1                   0.00      11.26 r
+  ieu/dp/xqnn.xqnnunit/U2856/CO (FADDX1_RVT)           0.03      0.08      11.35 r
+  ieu/dp/xqnn.xqnnunit/n3019 (net)           1                   0.00      11.35 r
+  ieu/dp/xqnn.xqnnunit/U2854/CO (FADDX1_RVT)           0.03      0.08      11.43 r
+  ieu/dp/xqnn.xqnnunit/n3017 (net)           1                   0.00      11.43 r
+  ieu/dp/xqnn.xqnnunit/U2852/CO (FADDX1_RVT)           0.03      0.08      11.51 r
+  ieu/dp/xqnn.xqnnunit/n3013 (net)           1                   0.00      11.51 r
+  ieu/dp/xqnn.xqnnunit/U2850/CO (FADDX1_RVT)           0.03      0.08      11.60 r
+  ieu/dp/xqnn.xqnnunit/n3015 (net)           1                   0.00      11.60 r
+  ieu/dp/xqnn.xqnnunit/U2851/CO (FADDX1_RVT)           0.03      0.08      11.68 r
+  ieu/dp/xqnn.xqnnunit/n3011 (net)           1                   0.00      11.68 r
+  ieu/dp/xqnn.xqnnunit/U2849/CO (FADDX1_RVT)           0.03      0.08      11.77 r
+  ieu/dp/xqnn.xqnnunit/n3009 (net)           1                   0.00      11.77 r
+  ieu/dp/xqnn.xqnnunit/U2848/CO (FADDX1_RVT)           0.03      0.08      11.85 r
+  ieu/dp/xqnn.xqnnunit/n3007 (net)           1                   0.00      11.85 r
+  ieu/dp/xqnn.xqnnunit/U2847/CO (FADDX1_RVT)           0.03      0.08      11.94 r
+  ieu/dp/xqnn.xqnnunit/n3002 (net)           1                   0.00      11.94 r
+  ieu/dp/xqnn.xqnnunit/U2843/CO (FADDX1_RVT)           0.03      0.08      12.02 r
+  ieu/dp/xqnn.xqnnunit/n3004 (net)           1                   0.00      12.02 r
+  ieu/dp/xqnn.xqnnunit/U2845/CO (FADDX1_RVT)           0.03      0.08      12.10 r
+  ieu/dp/xqnn.xqnnunit/n3000 (net)           1                   0.00      12.10 r
+  ieu/dp/xqnn.xqnnunit/U2842/CO (FADDX1_RVT)           0.03      0.08      12.19 r
+  ieu/dp/xqnn.xqnnunit/n2998 (net)           1                   0.00      12.19 r
+  ieu/dp/xqnn.xqnnunit/U2841/CO (FADDX1_RVT)           0.03      0.08      12.27 r
+  ieu/dp/xqnn.xqnnunit/n2996 (net)           1                   0.00      12.27 r
+  ieu/dp/xqnn.xqnnunit/U2840/CO (FADDX1_RVT)           0.03      0.08      12.36 r
+  ieu/dp/xqnn.xqnnunit/n2994 (net)           1                   0.00      12.36 r
+  ieu/dp/xqnn.xqnnunit/U2839/CO (FADDX1_RVT)           0.03      0.08      12.44 r
+  ieu/dp/xqnn.xqnnunit/n2992 (net)           1                   0.00      12.44 r
+  ieu/dp/xqnn.xqnnunit/U2838/CO (FADDX1_RVT)           0.03      0.08      12.52 r
+  ieu/dp/xqnn.xqnnunit/n2990 (net)           1                   0.00      12.52 r
+  ieu/dp/xqnn.xqnnunit/U2837/CO (FADDX1_RVT)           0.03      0.08      12.61 r
+  ieu/dp/xqnn.xqnnunit/n2987 (net)           1                   0.00      12.61 r
+  ieu/dp/xqnn.xqnnunit/U2835/CO (FADDX1_RVT)           0.03      0.08      12.69 r
+  ieu/dp/xqnn.xqnnunit/n2985 (net)           1                   0.00      12.69 r
+  ieu/dp/xqnn.xqnnunit/U2834/CO (FADDX1_RVT)           0.03      0.09      12.78 r
+  ieu/dp/xqnn.xqnnunit/n2978 (net)           3                   0.00      12.78 r
+  ieu/dp/xqnn.xqnnunit/U2893/Y (OAI22X1_RVT)           0.03      0.08      12.86 f
+  ieu/dp/xqnn.xqnnunit/n3257 (net)           9                   0.00      12.86 f
+  ieu/dp/xqnn.xqnnunit/U2894/Y (NAND2X0_RVT)           0.04      0.06      12.92 r
+  ieu/dp/xqnn.xqnnunit/n3190 (net)           2                   0.00      12.92 r
+  ieu/dp/xqnn.xqnnunit/U2895/Y (OR2X1_RVT)             0.02      0.05      12.97 r
+  ieu/dp/xqnn.xqnnunit/n3199 (net)           2                   0.00      12.97 r
+  ieu/dp/xqnn.xqnnunit/U2896/Y (OR2X1_RVT)             0.02      0.05      13.02 r
+  ieu/dp/xqnn.xqnnunit/n3203 (net)           3                   0.00      13.02 r
+  ieu/dp/xqnn.xqnnunit/U2897/Y (OR2X1_RVT)             0.02      0.05      13.07 r
+  ieu/dp/xqnn.xqnnunit/n3205 (net)           2                   0.00      13.07 r
+  ieu/dp/xqnn.xqnnunit/U2898/Y (INVX1_RVT)             0.02      0.04      13.11 f
+  ieu/dp/xqnn.xqnnunit/n3206 (net)           5                   0.00      13.11 f
+  ieu/dp/xqnn.xqnnunit/U2899/Y (NAND3X0_RVT)           0.04      0.05      13.16 r
+  ieu/dp/xqnn.xqnnunit/n3211 (net)           4                   0.00      13.16 r
+  ieu/dp/xqnn.xqnnunit/U2900/Y (OR2X1_RVT)             0.02      0.06      13.22 r
+  ieu/dp/xqnn.xqnnunit/n3215 (net)           3                   0.00      13.22 r
+  ieu/dp/xqnn.xqnnunit/U2901/Y (OR2X1_RVT)             0.02      0.05      13.27 r
+  ieu/dp/xqnn.xqnnunit/n3213 (net)           3                   0.00      13.27 r
+  ieu/dp/xqnn.xqnnunit/U2902/Y (OR2X1_RVT)             0.02      0.05      13.32 r
+  ieu/dp/xqnn.xqnnunit/n3174 (net)           3                   0.00      13.32 r
+  ieu/dp/xqnn.xqnnunit/U2903/Y (OR2X1_RVT)             0.02      0.05      13.37 r
+  ieu/dp/xqnn.xqnnunit/n3178 (net)           3                   0.00      13.37 r
+  ieu/dp/xqnn.xqnnunit/U2904/Y (OR2X1_RVT)             0.02      0.05      13.43 r
+  ieu/dp/xqnn.xqnnunit/n3181 (net)           3                   0.00      13.43 r
+  ieu/dp/xqnn.xqnnunit/U2905/Y (NOR2X0_RVT)            0.02      0.06      13.49 f
+  ieu/dp/xqnn.xqnnunit/n3185 (net)           4                   0.00      13.49 f
+  ieu/dp/xqnn.xqnnunit/U2906/Y (NAND2X0_RVT)           0.05      0.05      13.54 r
+  ieu/dp/xqnn.xqnnunit/n3187 (net)           4                   0.00      13.54 r
+  ieu/dp/xqnn.xqnnunit/U2907/Y (OR2X1_RVT)             0.02      0.06      13.60 r
+  ieu/dp/xqnn.xqnnunit/n3186 (net)           2                   0.00      13.60 r
+  ieu/dp/xqnn.xqnnunit/U2908/S (FADDX1_RVT)            0.02      0.11      13.72 f
+  ieu/dp/xqnn.xqnnunit/n3150 (net)           1                   0.00      13.72 f
+  ieu/dp/xqnn.xqnnunit/U2931/Y (NAND2X4_RVT)           0.03      0.08      13.79 r
+  ieu/dp/xqnn.xqnnunit/n3151 (net)          27                   0.00      13.79 r
+  ieu/dp/xqnn.xqnnunit/U1294/Y (INVX2_RVT)             0.03      0.15      13.95 f
+  ieu/dp/xqnn.xqnnunit/n6447 (net)           8                   0.00      13.95 f
+  ieu/dp/xqnn.xqnnunit/U3254/SO (HADDX1_RVT)           0.02      0.10      14.04 r
+  ieu/dp/xqnn.xqnnunit/n3380 (net)           2                   0.00      14.04 r
+  ieu/dp/xqnn.xqnnunit/U3259/Y (AO222X1_RVT)           0.03      0.09      14.13 r
+  ieu/dp/xqnn.xqnnunit/n3384 (net)           2                   0.00      14.13 r
+  ieu/dp/xqnn.xqnnunit/U3261/Y (AO222X1_RVT)           0.03      0.09      14.23 r
+  ieu/dp/xqnn.xqnnunit/n3386 (net)           2                   0.00      14.23 r
+  ieu/dp/xqnn.xqnnunit/U3262/Y (AO222X1_RVT)           0.03      0.08      14.31 r
+  ieu/dp/xqnn.xqnnunit/n3392 (net)           2                   0.00      14.31 r
+  ieu/dp/xqnn.xqnnunit/U3265/Y (AO222X1_RVT)           0.03      0.09      14.40 r
+  ieu/dp/xqnn.xqnnunit/n3397 (net)           2                   0.00      14.40 r
+  ieu/dp/xqnn.xqnnunit/U3267/Y (AO222X1_RVT)           0.03      0.09      14.50 r
+  ieu/dp/xqnn.xqnnunit/n3399 (net)           2                   0.00      14.50 r
+  ieu/dp/xqnn.xqnnunit/U3268/Y (AO222X1_RVT)           0.03      0.08      14.58 r
+  ieu/dp/xqnn.xqnnunit/n3404 (net)           2                   0.00      14.58 r
+  ieu/dp/xqnn.xqnnunit/U3270/Y (AO222X1_RVT)           0.03      0.09      14.67 r
+  ieu/dp/xqnn.xqnnunit/n3409 (net)           2                   0.00      14.67 r
+  ieu/dp/xqnn.xqnnunit/U3273/Y (AO222X1_RVT)           0.03      0.09      14.76 r
+  ieu/dp/xqnn.xqnnunit/n3411 (net)           2                   0.00      14.76 r
+  ieu/dp/xqnn.xqnnunit/U3274/Y (AO222X1_RVT)           0.03      0.08      14.85 r
+  ieu/dp/xqnn.xqnnunit/n3417 (net)           2                   0.00      14.85 r
+  ieu/dp/xqnn.xqnnunit/U3276/Y (AO222X1_RVT)           0.03      0.09      14.94 r
+  ieu/dp/xqnn.xqnnunit/n3419 (net)           2                   0.00      14.94 r
+  ieu/dp/xqnn.xqnnunit/U3277/Y (AO222X1_RVT)           0.03      0.08      15.02 r
+  ieu/dp/xqnn.xqnnunit/n3425 (net)           2                   0.00      15.02 r
+  ieu/dp/xqnn.xqnnunit/U3279/Y (AO222X1_RVT)           0.03      0.09      15.11 r
+  ieu/dp/xqnn.xqnnunit/n3434 (net)           2                   0.00      15.11 r
+  ieu/dp/xqnn.xqnnunit/U3282/Y (OR2X1_RVT)             0.02      0.05      15.16 r
+  ieu/dp/xqnn.xqnnunit/n3435 (net)           1                   0.00      15.16 r
+  ieu/dp/xqnn.xqnnunit/U3284/Y (AO221X1_RVT)           0.02      0.07      15.23 r
+  ieu/dp/xqnn.xqnnunit/n3437 (net)           1                   0.00      15.23 r
+  ieu/dp/xqnn.xqnnunit/U3285/Y (OA21X1_RVT)            0.02      0.05      15.28 r
+  ieu/dp/xqnn.xqnnunit/n3443 (net)           2                   0.00      15.28 r
+  ieu/dp/xqnn.xqnnunit/U3288/Y (AO222X1_RVT)           0.03      0.09      15.36 r
+  ieu/dp/xqnn.xqnnunit/n3445 (net)           1                   0.00      15.36 r
+  ieu/dp/xqnn.xqnnunit/U3289/Y (AO21X1_RVT)            0.02      0.04      15.40 r
+  ieu/dp/xqnn.xqnnunit/n3450 (net)           1                   0.00      15.40 r
+  ieu/dp/xqnn.xqnnunit/U3292/Y (AO22X1_RVT)            0.02      0.05      15.45 r
+  ieu/dp/xqnn.xqnnunit/n3456 (net)           2                   0.00      15.45 r
+  ieu/dp/xqnn.xqnnunit/U3294/Y (AO222X1_RVT)           0.03      0.09      15.55 r
+  ieu/dp/xqnn.xqnnunit/n3461 (net)           2                   0.00      15.55 r
+  ieu/dp/xqnn.xqnnunit/U3296/Y (AO222X1_RVT)           0.03      0.09      15.63 r
+  ieu/dp/xqnn.xqnnunit/n3463 (net)           1                   0.00      15.63 r
+  ieu/dp/xqnn.xqnnunit/U3297/Y (AO21X1_RVT)            0.02      0.04      15.67 r
+  ieu/dp/xqnn.xqnnunit/n3468 (net)           1                   0.00      15.67 r
+  ieu/dp/xqnn.xqnnunit/U3300/Y (AO22X1_RVT)            0.02      0.05      15.72 r
+  ieu/dp/xqnn.xqnnunit/n3474 (net)           2                   0.00      15.72 r
+  ieu/dp/xqnn.xqnnunit/U3302/Y (AO222X1_RVT)           0.03      0.09      15.81 r
+  ieu/dp/xqnn.xqnnunit/n3476 (net)           2                   0.00      15.81 r
+  ieu/dp/xqnn.xqnnunit/U3303/Y (AO222X1_RVT)           0.03      0.08      15.89 r
+  ieu/dp/xqnn.xqnnunit/n3488 (net)           1                   0.00      15.89 r
+  ieu/dp/xqnn.xqnnunit/U3309/Y (AO221X1_RVT)           0.02      0.07      15.96 r
+  ieu/dp/xqnn.xqnnunit/n3489 (net)           1                   0.00      15.96 r
+  ieu/dp/xqnn.xqnnunit/U3310/Y (OA21X1_RVT)            0.02      0.05      16.01 r
+  ieu/dp/xqnn.xqnnunit/n3495 (net)           2                   0.00      16.01 r
+  ieu/dp/xqnn.xqnnunit/U3312/Y (AO222X1_RVT)           0.03      0.09      16.09 r
+  ieu/dp/xqnn.xqnnunit/n3506 (net)           1                   0.00      16.09 r
+  ieu/dp/xqnn.xqnnunit/U3318/Y (AO221X1_RVT)           0.02      0.07      16.16 r
+  ieu/dp/xqnn.xqnnunit/n3507 (net)           1                   0.00      16.16 r
+  ieu/dp/xqnn.xqnnunit/U3319/Y (OA21X1_RVT)            0.02      0.05      16.21 r
+  ieu/dp/xqnn.xqnnunit/n3515 (net)           2                   0.00      16.21 r
+  ieu/dp/xqnn.xqnnunit/U3322/Y (AO222X1_RVT)           0.03      0.08      16.29 r
+  ieu/dp/xqnn.xqnnunit/n3518 (net)           1                   0.00      16.29 r
+  ieu/dp/xqnn.xqnnunit/U3324/Y (AO22X1_RVT)            0.03      0.07      16.36 r
+  ieu/dp/xqnn.xqnnunit/n3762 (net)           2                   0.00      16.36 r
+  ieu/dp/xqnn.xqnnunit/U3518/SO (HADDX1_RVT)           0.03      0.09      16.45 f
+  ieu/dp/xqnn.xqnnunit/n3775 (net)           2                   0.00      16.45 f
+  ieu/dp/xqnn.xqnnunit/U3519/Y (INVX1_RVT)             0.02      0.03      16.48 r
+  ieu/dp/xqnn.xqnnunit/n3763 (net)           1                   0.00      16.48 r
+  ieu/dp/xqnn.xqnnunit/U3520/Y (NAND2X0_RVT)           0.03      0.04      16.51 f
+  ieu/dp/xqnn.xqnnunit/n3767 (net)           2                   0.00      16.51 f
+  ieu/dp/xqnn.xqnnunit/U3524/Y (NAND2X0_RVT)           0.03      0.04      16.56 r
+  ieu/dp/xqnn.xqnnunit/n3778 (net)           2                   0.00      16.56 r
+  ieu/dp/xqnn.xqnnunit/U3525/Y (AO22X1_RVT)            0.03      0.06      16.62 r
+  ieu/dp/xqnn.xqnnunit/n3783 (net)           1                   0.00      16.62 r
+  ieu/dp/xqnn.xqnnunit/U3538/CO (FADDX1_RVT)           0.03      0.10      16.72 r
+  ieu/dp/xqnn.xqnnunit/n3786 (net)           1                   0.00      16.72 r
+  ieu/dp/xqnn.xqnnunit/U3541/CO (FADDX1_RVT)           0.03      0.08      16.80 r
+  ieu/dp/xqnn.xqnnunit/n3773 (net)           1                   0.00      16.80 r
+  ieu/dp/xqnn.xqnnunit/U3530/CO (FADDX1_RVT)           0.03      0.08      16.89 r
+  ieu/dp/xqnn.xqnnunit/n3792 (net)           1                   0.00      16.89 r
+  ieu/dp/xqnn.xqnnunit/U3545/CO (FADDX1_RVT)           0.03      0.08      16.97 r
+  ieu/dp/xqnn.xqnnunit/n3796 (net)           1                   0.00      16.97 r
+  ieu/dp/xqnn.xqnnunit/U3548/CO (FADDX1_RVT)           0.03      0.08      17.05 r
+  ieu/dp/xqnn.xqnnunit/n3800 (net)           1                   0.00      17.05 r
+  ieu/dp/xqnn.xqnnunit/U3551/CO (FADDX1_RVT)           0.03      0.08      17.14 r
+  ieu/dp/xqnn.xqnnunit/n3802 (net)           1                   0.00      17.14 r
+  ieu/dp/xqnn.xqnnunit/U3552/CO (FADDX1_RVT)           0.03      0.08      17.22 r
+  ieu/dp/xqnn.xqnnunit/n3808 (net)           1                   0.00      17.22 r
+  ieu/dp/xqnn.xqnnunit/U3555/CO (FADDX1_RVT)           0.03      0.08      17.31 r
+  ieu/dp/xqnn.xqnnunit/n3806 (net)           1                   0.00      17.31 r
+  ieu/dp/xqnn.xqnnunit/U3554/CO (FADDX1_RVT)           0.03      0.08      17.39 r
+  ieu/dp/xqnn.xqnnunit/n3812 (net)           1                   0.00      17.39 r
+  ieu/dp/xqnn.xqnnunit/U3557/CO (FADDX1_RVT)           0.03      0.08      17.47 r
+  ieu/dp/xqnn.xqnnunit/n3810 (net)           1                   0.00      17.47 r
+  ieu/dp/xqnn.xqnnunit/U3556/CO (FADDX1_RVT)           0.03      0.08      17.56 r
+  ieu/dp/xqnn.xqnnunit/n3804 (net)           1                   0.00      17.56 r
+  ieu/dp/xqnn.xqnnunit/U3553/CO (FADDX1_RVT)           0.03      0.08      17.64 r
+  ieu/dp/xqnn.xqnnunit/n3819 (net)           1                   0.00      17.64 r
+  ieu/dp/xqnn.xqnnunit/U3562/CO (FADDX1_RVT)           0.03      0.08      17.73 r
+  ieu/dp/xqnn.xqnnunit/n3817 (net)           1                   0.00      17.73 r
+  ieu/dp/xqnn.xqnnunit/U3561/CO (FADDX1_RVT)           0.03      0.08      17.81 r
+  ieu/dp/xqnn.xqnnunit/n3815 (net)           1                   0.00      17.81 r
+  ieu/dp/xqnn.xqnnunit/U3560/CO (FADDX1_RVT)           0.03      0.08      17.89 r
+  ieu/dp/xqnn.xqnnunit/n3823 (net)           1                   0.00      17.89 r
+  ieu/dp/xqnn.xqnnunit/U3565/CO (FADDX1_RVT)           0.03      0.08      17.98 r
+  ieu/dp/xqnn.xqnnunit/n3868 (net)           1                   0.00      17.98 r
+  ieu/dp/xqnn.xqnnunit/U3589/CO (FADDX1_RVT)           0.03      0.08      18.06 r
+  ieu/dp/xqnn.xqnnunit/n3866 (net)           1                   0.00      18.06 r
+  ieu/dp/xqnn.xqnnunit/U3588/CO (FADDX1_RVT)           0.03      0.08      18.15 r
+  ieu/dp/xqnn.xqnnunit/n3858 (net)           1                   0.00      18.15 r
+  ieu/dp/xqnn.xqnnunit/U3583/CO (FADDX1_RVT)           0.03      0.08      18.23 r
+  ieu/dp/xqnn.xqnnunit/n3862 (net)           1                   0.00      18.23 r
+  ieu/dp/xqnn.xqnnunit/U3586/CO (FADDX1_RVT)           0.03      0.08      18.31 r
+  ieu/dp/xqnn.xqnnunit/n3860 (net)           1                   0.00      18.31 r
+  ieu/dp/xqnn.xqnnunit/U3584/CO (FADDX1_RVT)           0.03      0.08      18.40 r
+  ieu/dp/xqnn.xqnnunit/n3864 (net)           1                   0.00      18.40 r
+  ieu/dp/xqnn.xqnnunit/U3587/CO (FADDX1_RVT)           0.03      0.08      18.48 r
+  ieu/dp/xqnn.xqnnunit/n3846 (net)           1                   0.00      18.48 r
+  ieu/dp/xqnn.xqnnunit/U3576/CO (FADDX1_RVT)           0.03      0.08      18.57 r
+  ieu/dp/xqnn.xqnnunit/n3850 (net)           1                   0.00      18.57 r
+  ieu/dp/xqnn.xqnnunit/U3578/CO (FADDX1_RVT)           0.03      0.08      18.65 r
+  ieu/dp/xqnn.xqnnunit/n3848 (net)           1                   0.00      18.65 r
+  ieu/dp/xqnn.xqnnunit/U3577/CO (FADDX1_RVT)           0.03      0.08      18.73 r
+  ieu/dp/xqnn.xqnnunit/n3854 (net)           1                   0.00      18.73 r
+  ieu/dp/xqnn.xqnnunit/U3581/CO (FADDX1_RVT)           0.03      0.08      18.82 r
+  ieu/dp/xqnn.xqnnunit/n3852 (net)           1                   0.00      18.82 r
+  ieu/dp/xqnn.xqnnunit/U3579/CO (FADDX1_RVT)           0.03      0.08      18.90 r
+  ieu/dp/xqnn.xqnnunit/n3856 (net)           1                   0.00      18.90 r
+  ieu/dp/xqnn.xqnnunit/U3582/CO (FADDX1_RVT)           0.03      0.08      18.99 r
+  ieu/dp/xqnn.xqnnunit/n3844 (net)           1                   0.00      18.99 r
+  ieu/dp/xqnn.xqnnunit/U3575/CO (FADDX1_RVT)           0.03      0.08      19.07 r
+  ieu/dp/xqnn.xqnnunit/n3841 (net)           1                   0.00      19.07 r
+  ieu/dp/xqnn.xqnnunit/U3574/S (FADDX1_RVT)            0.03      0.12      19.18 f
+  ieu/dp/xqnn.xqnnunit/n3919 (net)           3                   0.00      19.18 f
+  ieu/dp/xqnn.xqnnunit/U3593/Y (NAND4X0_RVT)           0.03      0.04      19.23 r
+  ieu/dp/xqnn.xqnnunit/n3886 (net)           1                   0.00      19.23 r
+  ieu/dp/xqnn.xqnnunit/U3596/Y (OR3X1_RVT)             0.02      0.06      19.28 r
+  ieu/dp/xqnn.xqnnunit/n3891 (net)           1                   0.00      19.28 r
+  ieu/dp/xqnn.xqnnunit/U3598/Y (OR2X1_RVT)             0.01      0.04      19.33 r
+  ieu/dp/xqnn.xqnnunit/n3892 (net)           1                   0.00      19.33 r
+  ieu/dp/xqnn.xqnnunit/U3599/Y (AO222X1_RVT)           0.03      0.06      19.39 r
+  ieu/dp/xqnn.xqnnunit/n3895 (net)           1                   0.00      19.39 r
+  ieu/dp/xqnn.xqnnunit/U3600/Y (OA21X1_RVT)            0.02      0.05      19.44 r
+  ieu/dp/xqnn.xqnnunit/n4548 (net)           2                   0.00      19.44 r
+  ieu/dp/xqnn.xqnnunit/U3601/Y (AO21X1_RVT)            0.04      0.06      19.49 r
+  ieu/dp/xqnn.xqnnunit/n4361 (net)           9                   0.00      19.49 r
+  ieu/dp/xqnn.xqnnunit/U3624/Y (NOR2X0_RVT)            0.04      0.09      19.58 f
+  ieu/dp/xqnn.xqnnunit/n4546 (net)           8                   0.00      19.58 f
+  ieu/dp/xqnn.xqnnunit/U4220/Y (AO222X1_RVT)           0.02      0.07      19.65 f
+  ieu/dp/xqnn.xqnnunit/n4549 (net)           1                   0.00      19.65 f
+  ieu/dp/xqnn.xqnnunit/U4221/Y (AND2X4_RVT)            0.04      0.07      19.73 f
+  ieu/dp/xqnn.xqnnunit/n5972 (net)          26                   0.00      19.73 f
+  ieu/dp/xqnn.xqnnunit/U5052/Y (AO21X1_RVT)            0.02      0.08      19.81 f
+  ieu/dp/xqnn.xqnnunit/n6136 (net)           2                   0.00      19.81 f
+  ieu/dp/xqnn.xqnnunit/U1561/Y (NBUFFX4_RVT)           0.03      0.06      19.87 f
+  ieu/dp/xqnn.xqnnunit/n6503 (net)          31                   0.00      19.87 f
+  ieu/dp/xqnn.xqnnunit/U5101/Y (AO21X1_RVT)            0.01      0.09      19.96 f
+  ieu/dp/xqnn.xqnnunit/ResultE[47] (net)     1                   0.00      19.96 f
+  ieu/dp/xqnn.xqnnunit/ResultE[47] (xqnn_XLEN64)                 0.00      19.96 f
+  ieu/dp/XqnnResultE[47] (net)                                   0.00      19.96 f
+  ieu/dp/U161/Y (AO22X1_RVT)                           0.01      0.14      20.09 f
+  ieu/dp/IEUResultE[47] (net)                1                   0.00      20.09 f
+  ieu/dp/IEUResultMReg/d[47] (flopenrc_WIDTH64_3)                0.00      20.09 f
+  ieu/dp/IEUResultMReg/d[47] (net)                               0.00      20.09 f
+  ieu/dp/IEUResultMReg/U28/Y (AO22X1_RVT)              0.01      0.13      20.23 f
+  ieu/dp/IEUResultMReg/n98 (net)             1                   0.00      20.23 f
+  ieu/dp/IEUResultMReg/q_reg[47]/D (DFFX2_RVT)         0.01      0.01      20.24 f
+  data arrival time                                                        20.24
+
+  clock clk (rise edge)                                         20.00      20.00
+  clock network delay (ideal)                                    0.00      20.00
+  ieu/dp/IEUResultMReg/q_reg[47]/CLK (DFFX2_RVT)                 0.00      20.00 r
+  library setup time                                            -0.03      19.97
+  data required time                                                       19.97
+  ---------------------------------------------------------------------------------
+  data required time                                                       19.97
+  data arrival time                                                       -20.24
+  ---------------------------------------------------------------------------------
+  slack (VIOLATED)                                                         -0.27
+
+
+
+################################################################
+## C. worst path TO PtrMReg (ldpi base + imm)
+################################################################
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+Design : wallypipelinedcore__938949
+Version: X-2025.06
+Date   : Mon Dec 21 14:50:38 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: ieu/c/RdMReg/q_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: ieu/dp/PtrMReg/q_reg[63]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  wallypipelinedcore__938949 140000        saed32rvt_tt1p05v25c
+  ieu__938949        70000                 saed32rvt_tt1p05v25c
+  controller__938949 8000                  saed32rvt_tt1p05v25c
+  mux3_WIDTH64_6     8000                  saed32rvt_tt1p05v25c
+  datapath__938949   70000                 saed32rvt_tt1p05v25c
+  flopenrc_WIDTH64_7 8000                  saed32rvt_tt1p05v25c
+
+  Point                              Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00       0.00
+  clock network delay (ideal)                              0.00       0.00
+  ieu/c/RdMReg/q_reg[1]/CLK (DFFX1_RVT)          0.00      0.00 #     0.00 r
+  ieu/c/RdMReg/q_reg[1]/Q (DFFX1_RVT)            0.03      0.09       0.09 r
+  ieu/c/RdMReg/q[1] (net)              6                   0.00       0.09 r
+  ieu/c/RdMReg/q[1] (flopenrc_WIDTH5_4)                    0.00       0.09 r
+  ieu/c/RdM[1] (net)                                       0.00       0.09 r
+  ieu/c/U154/Y (INVX1_RVT)                       0.02      0.26       0.35 f
+  ieu/c/n73 (net)                      3                   0.00       0.35 f
+  ieu/c/U173/Y (AO22X1_RVT)                      0.01      0.05       0.39 f
+  ieu/c/n61 (net)                      1                   0.00       0.39 f
+  ieu/c/U174/Y (NAND4X0_RVT)                     0.03      0.04       0.43 r
+  ieu/c/n64 (net)                      1                   0.00       0.43 r
+  ieu/c/U175/Y (AO221X1_RVT)                     0.02      0.06       0.49 r
+  ieu/c/n65 (net)                      1                   0.00       0.49 r
+  ieu/c/U176/Y (AO221X1_RVT)                     0.03      0.06       0.55 r
+  ieu/c/n194 (net)                     2                   0.00       0.55 r
+  ieu/c/U177/Y (INVX1_RVT)                       0.02      0.03       0.58 f
+  ieu/c/n67 (net)                      1                   0.00       0.58 f
+  ieu/c/U180/Y (AND2X1_RVT)                      0.02      0.04       0.62 f
+  ieu/c/n68 (net)                      1                   0.00       0.62 f
+  ieu/c/ForwardAE[1] (controller__938949)                  0.00       0.62 f
+  ieu/ForwardAE[1] (net)                                   0.00       0.62 f
+  ieu/U25/Y (NBUFFX2_RVT)                        0.02      0.13       0.76 f
+  ieu/n31 (net)                        2                   0.00       0.76 f
+  ieu/dp/ForwardAE[1] (datapath__938949)                   0.00       0.76 f
+  ieu/dp/ForwardAE[1] (net)                                0.00       0.76 f
+  ieu/dp/faemux/s[1] (mux3_WIDTH64_6)                      0.00       0.76 f
+  ieu/dp/faemux/s[1] (net)                                 0.00       0.76 f
+  ieu/dp/faemux/U2/Y (NBUFFX4_RVT)               0.04      0.20       0.96 f
+  ieu/dp/faemux/n24 (net)             32                   0.00       0.96 f
+  ieu/dp/faemux/U3/Y (INVX1_RVT)                 0.02      0.10       1.06 r
+  ieu/dp/faemux/n25 (net)              1                   0.00       1.06 r
+  ieu/dp/faemux/U9/Y (AND2X1_RVT)                0.02      0.05       1.10 r
+  ieu/dp/faemux/n9 (net)               2                   0.00       1.10 r
+  ieu/dp/faemux/U4/Y (NBUFFX8_RVT)               0.02      0.07       1.18 r
+  ieu/dp/faemux/n26 (net)             34                   0.00       1.18 r
+  ieu/dp/faemux/U14/Y (AO222X1_RVT)              0.03      0.12       1.29 r
+  ieu/dp/faemux/y[1] (net)             1                   0.00       1.29 r
+  ieu/dp/faemux/y[1] (mux3_WIDTH64_6)                      0.00       1.29 r
+  ieu/dp/n691 (net)                                        0.00       1.29 r
+  ieu/dp/U527/Y (NBUFFX8_RVT)                    0.02      0.30       1.60 r
+  ieu/dp/ForwardedSrcAE[1] (net)       9                   0.00       1.60 r
+  ieu/dp/U93/CO (FADDX1_RVT)                     0.03      0.92       2.51 r
+  ieu/dp/n63 (net)                     1                   0.00       2.51 r
+  ieu/dp/U92/CO (FADDX1_RVT)                     0.03      0.33       2.84 r
+  ieu/dp/n62 (net)                     1                   0.00       2.84 r
+  ieu/dp/U91/CO (FADDX1_RVT)                     0.03      0.33       3.17 r
+  ieu/dp/n61 (net)                     1                   0.00       3.17 r
+  ieu/dp/U90/CO (FADDX1_RVT)                     0.03      0.33       3.50 r
+  ieu/dp/n60 (net)                     1                   0.00       3.50 r
+  ieu/dp/U89/CO (FADDX1_RVT)                     0.03      0.33       3.82 r
+  ieu/dp/n59 (net)                     1                   0.00       3.82 r
+  ieu/dp/U88/CO (FADDX1_RVT)                     0.03      0.33       4.15 r
+  ieu/dp/n58 (net)                     1                   0.00       4.15 r
+  ieu/dp/U87/CO (FADDX1_RVT)                     0.03      0.33       4.48 r
+  ieu/dp/n57 (net)                     1                   0.00       4.48 r
+  ieu/dp/U86/CO (FADDX1_RVT)                     0.03      0.33       4.81 r
+  ieu/dp/n56 (net)                     1                   0.00       4.81 r
+  ieu/dp/U85/CO (FADDX1_RVT)                     0.03      0.33       5.14 r
+  ieu/dp/n55 (net)                     1                   0.00       5.14 r
+  ieu/dp/U84/CO (FADDX1_RVT)                     0.03      0.33       5.46 r
+  ieu/dp/n54 (net)                     1                   0.00       5.46 r
+  ieu/dp/U83/CO (FADDX1_RVT)                     0.03      0.33       5.79 r
+  ieu/dp/n53 (net)                     1                   0.00       5.79 r
+  ieu/dp/U82/CO (FADDX1_RVT)                     0.03      0.33       6.12 r
+  ieu/dp/n52 (net)                     1                   0.00       6.12 r
+  ieu/dp/U81/CO (FADDX1_RVT)                     0.03      0.33       6.45 r
+  ieu/dp/n51 (net)                     1                   0.00       6.45 r
+  ieu/dp/U80/CO (FADDX1_RVT)                     0.03      0.33       6.77 r
+  ieu/dp/n50 (net)                     1                   0.00       6.77 r
+  ieu/dp/U79/CO (FADDX1_RVT)                     0.03      0.33       7.10 r
+  ieu/dp/n49 (net)                     1                   0.00       7.10 r
+  ieu/dp/U78/CO (FADDX1_RVT)                     0.03      0.33       7.43 r
+  ieu/dp/n48 (net)                     1                   0.00       7.43 r
+  ieu/dp/U77/CO (FADDX1_RVT)                     0.03      0.33       7.76 r
+  ieu/dp/n47 (net)                     1                   0.00       7.76 r
+  ieu/dp/U76/CO (FADDX1_RVT)                     0.03      0.33       8.09 r
+  ieu/dp/n46 (net)                     1                   0.00       8.09 r
+  ieu/dp/U75/CO (FADDX1_RVT)                     0.03      0.33       8.41 r
+  ieu/dp/n45 (net)                     1                   0.00       8.41 r
+  ieu/dp/U74/CO (FADDX1_RVT)                     0.03      0.33       8.74 r
+  ieu/dp/n44 (net)                     1                   0.00       8.74 r
+  ieu/dp/U73/CO (FADDX1_RVT)                     0.03      0.33       9.07 r
+  ieu/dp/n43 (net)                     1                   0.00       9.07 r
+  ieu/dp/U72/CO (FADDX1_RVT)                     0.03      0.33       9.40 r
+  ieu/dp/n42 (net)                     1                   0.00       9.40 r
+  ieu/dp/U71/CO (FADDX1_RVT)                     0.03      0.33       9.73 r
+  ieu/dp/n41 (net)                     1                   0.00       9.73 r
+  ieu/dp/U70/CO (FADDX1_RVT)                     0.03      0.33      10.05 r
+  ieu/dp/n40 (net)                     1                   0.00      10.05 r
+  ieu/dp/U69/CO (FADDX1_RVT)                     0.03      0.33      10.38 r
+  ieu/dp/n39 (net)                     1                   0.00      10.38 r
+  ieu/dp/U68/CO (FADDX1_RVT)                     0.03      0.33      10.71 r
+  ieu/dp/n38 (net)                     1                   0.00      10.71 r
+  ieu/dp/U67/CO (FADDX1_RVT)                     0.03      0.33      11.04 r
+  ieu/dp/n37 (net)                     1                   0.00      11.04 r
+  ieu/dp/U66/CO (FADDX1_RVT)                     0.03      0.33      11.37 r
+  ieu/dp/n36 (net)                     1                   0.00      11.37 r
+  ieu/dp/U65/CO (FADDX1_RVT)                     0.03      0.33      11.69 r
+  ieu/dp/n35 (net)                     1                   0.00      11.69 r
+  ieu/dp/U64/CO (FADDX1_RVT)                     0.03      0.33      12.02 r
+  ieu/dp/n34 (net)                     1                   0.00      12.02 r
+  ieu/dp/U63/CO (FADDX1_RVT)                     0.03      0.33      12.35 r
+  ieu/dp/n33 (net)                     1                   0.00      12.35 r
+  ieu/dp/U62/CO (FADDX1_RVT)                     0.03      0.33      12.68 r
+  ieu/dp/n32 (net)                     1                   0.00      12.68 r
+  ieu/dp/U61/CO (FADDX1_RVT)                     0.03      0.33      13.01 r
+  ieu/dp/n31 (net)                     1                   0.00      13.01 r
+  ieu/dp/U60/CO (FADDX1_RVT)                     0.03      0.33      13.33 r
+  ieu/dp/n30 (net)                     1                   0.00      13.33 r
+  ieu/dp/U59/CO (FADDX1_RVT)                     0.03      0.33      13.66 r
+  ieu/dp/n29 (net)                     1                   0.00      13.66 r
+  ieu/dp/U58/CO (FADDX1_RVT)                     0.03      0.33      13.99 r
+  ieu/dp/n28 (net)                     1                   0.00      13.99 r
+  ieu/dp/U57/CO (FADDX1_RVT)                     0.03      0.33      14.32 r
+  ieu/dp/n27 (net)                     1                   0.00      14.32 r
+  ieu/dp/U56/CO (FADDX1_RVT)                     0.03      0.33      14.65 r
+  ieu/dp/n26 (net)                     1                   0.00      14.65 r
+  ieu/dp/U55/CO (FADDX1_RVT)                     0.03      0.33      14.97 r
+  ieu/dp/n25 (net)                     1                   0.00      14.97 r
+  ieu/dp/U54/CO (FADDX1_RVT)                     0.03      0.33      15.30 r
+  ieu/dp/n24 (net)                     1                   0.00      15.30 r
+  ieu/dp/U53/CO (FADDX1_RVT)                     0.03      0.33      15.63 r
+  ieu/dp/n23 (net)                     1                   0.00      15.63 r
+  ieu/dp/U52/CO (FADDX1_RVT)                     0.03      0.33      15.96 r
+  ieu/dp/n22 (net)                     1                   0.00      15.96 r
+  ieu/dp/U51/CO (FADDX1_RVT)                     0.03      0.33      16.29 r
+  ieu/dp/n21 (net)                     1                   0.00      16.29 r
+  ieu/dp/U50/CO (FADDX1_RVT)                     0.03      0.33      16.61 r
+  ieu/dp/n20 (net)                     1                   0.00      16.61 r
+  ieu/dp/U49/CO (FADDX1_RVT)                     0.03      0.33      16.94 r
+  ieu/dp/n19 (net)                     1                   0.00      16.94 r
+  ieu/dp/U48/CO (FADDX1_RVT)                     0.03      0.33      17.27 r
+  ieu/dp/n18 (net)                     1                   0.00      17.27 r
+  ieu/dp/U47/CO (FADDX1_RVT)                     0.03      0.33      17.60 r
+  ieu/dp/n17 (net)                     1                   0.00      17.60 r
+  ieu/dp/U46/CO (FADDX1_RVT)                     0.03      0.33      17.93 r
+  ieu/dp/n16 (net)                     1                   0.00      17.93 r
+  ieu/dp/U45/CO (FADDX1_RVT)                     0.03      0.33      18.25 r
+  ieu/dp/n15 (net)                     1                   0.00      18.25 r
+  ieu/dp/U44/CO (FADDX1_RVT)                     0.03      0.33      18.58 r
+  ieu/dp/n14 (net)                     1                   0.00      18.58 r
+  ieu/dp/U43/CO (FADDX1_RVT)                     0.03      0.33      18.91 r
+  ieu/dp/n13 (net)                     1                   0.00      18.91 r
+  ieu/dp/U42/CO (FADDX1_RVT)                     0.03      0.33      19.24 r
+  ieu/dp/n12 (net)                     1                   0.00      19.24 r
+  ieu/dp/U41/CO (FADDX1_RVT)                     0.03      0.33      19.57 r
+  ieu/dp/n11 (net)                     1                   0.00      19.57 r
+  ieu/dp/U40/CO (FADDX1_RVT)                     0.03      0.33      19.89 r
+  ieu/dp/n10 (net)                     1                   0.00      19.89 r
+  ieu/dp/U39/CO (FADDX1_RVT)                     0.03      0.33      20.22 r
+  ieu/dp/n9 (net)                      1                   0.00      20.22 r
+  ieu/dp/U38/CO (FADDX1_RVT)                     0.03      0.33      20.55 r
+  ieu/dp/n8 (net)                      1                   0.00      20.55 r
+  ieu/dp/U37/CO (FADDX1_RVT)                     0.03      0.33      20.88 r
+  ieu/dp/n7 (net)                      1                   0.00      20.88 r
+  ieu/dp/U36/CO (FADDX1_RVT)                     0.03      0.33      21.21 r
+  ieu/dp/n6 (net)                      1                   0.00      21.21 r
+  ieu/dp/U35/CO (FADDX1_RVT)                     0.03      0.33      21.53 r
+  ieu/dp/n5 (net)                      1                   0.00      21.53 r
+  ieu/dp/U34/CO (FADDX1_RVT)                     0.03      0.33      21.86 r
+  ieu/dp/n4 (net)                      1                   0.00      21.86 r
+  ieu/dp/U33/CO (FADDX1_RVT)                     0.03      0.33      22.19 r
+  ieu/dp/n3 (net)                      1                   0.00      22.19 r
+  ieu/dp/U32/CO (FADDX1_RVT)                     0.03      0.33      22.51 r
+  ieu/dp/n2 (net)                      1                   0.00      22.51 r
+  ieu/dp/U13/Y (XOR2X1_RVT)                      0.02      0.25      22.76 f
+  ieu/dp/PtrE[63] (net)                1                   0.00      22.76 f
+  ieu/dp/PtrMReg/d[63] (flopenrc_WIDTH64_7)                0.00      22.76 f
+  ieu/dp/PtrMReg/d[63] (net)                               0.00      22.76 f
+  ieu/dp/PtrMReg/U10/Y (AO22X1_RVT)              0.01      0.14      22.90 f
+  ieu/dp/PtrMReg/n82 (net)             1                   0.00      22.90 f
+  ieu/dp/PtrMReg/q_reg[63]/D (DFFX1_RVT)         0.01      0.01      22.91 f
+  data arrival time                                                  22.91
+
+  clock clk (rise edge)                                   20.00      20.00
+  clock network delay (ideal)                              0.00      20.00
+  ieu/dp/PtrMReg/q_reg[63]/CLK (DFFX1_RVT)                 0.00      20.00 r
+  library setup time                                      -0.02      19.98
+  data required time                                                 19.98
+  ---------------------------------------------------------------------------
+  data required time                                                 19.98
+  data arrival time                                                 -22.91
+  ---------------------------------------------------------------------------
+  slack (VIOLATED)                                                   -2.93
+
+
+
+################################################################
+## D. worst path of the whole core (reference)
+################################################################
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+Design : wallypipelinedcore__938949
+Version: X-2025.06
+Date   : Mon Dec 21 14:50:38 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: mdu.mdu/div.div/dabsreg/q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mdu.mdu/div.div/wreg/q_reg[29]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  wallypipelinedcore__938949 140000        saed32rvt_tt1p05v25c
+  div__938949        8000                  saed32rvt_tt1p05v25c
+  adder_WIDTH65_3    8000                  saed32rvt_tt1p05v25c
+  divstep_XLEN64_3   8000                  saed32rvt_tt1p05v25c
+  mux2_WIDTH64_3     ForQA                 saed32rvt_tt1p05v25c
+  adder_WIDTH65_2    8000                  saed32rvt_tt1p05v25c
+  divstep_XLEN64_2   8000                  saed32rvt_tt1p05v25c
+  mux2_WIDTH64_2     ForQA                 saed32rvt_tt1p05v25c
+  adder_WIDTH65_1    8000                  saed32rvt_tt1p05v25c
+  divstep_XLEN64_1   8000                  saed32rvt_tt1p05v25c
+  mux2_WIDTH64_1     ForQA                 saed32rvt_tt1p05v25c
+  adder_WIDTH65_0    8000                  saed32rvt_tt1p05v25c
+  divstep_XLEN64_0   8000                  saed32rvt_tt1p05v25c
+  mux2_WIDTH64_0     ForQA                 saed32rvt_tt1p05v25c
+  flopen_WIDTH64_2   8000                  saed32rvt_tt1p05v25c
+
+  Point                                                          Fanout     Trans      Incr       Path
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.00       0.00
+  clock network delay (ideal)                                                          0.00       0.00
+  mdu.mdu/div.div/dabsreg/q_reg[0]/CLK (DFFX1_RVT)                           0.00      0.00 #     0.00 r
+  mdu.mdu/div.div/dabsreg/q_reg[0]/Q (DFFX1_RVT)                             0.04      0.09       0.09 r
+  mdu.mdu/div.div/dabsreg/q[0] (net)                               9                   0.00       0.09 r
+  mdu.mdu/div.div/dabsreg/q[0] (flopen_WIDTH64_0)                                      0.00       0.09 r
+  mdu.mdu/div.div/DAbsB[0] (net)                                                       0.00       0.09 r
+  mdu.mdu/div.div/genblk2[0].divstep/DAbsB[0] (divstep_XLEN64_3)                       0.00       0.09 r
+  mdu.mdu/div.div/genblk2[0].divstep/DAbsB[0] (net)                                    0.00       0.09 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/b[0] (adder_WIDTH65_3)                      0.00       0.09 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/b[0] (net)                                  0.00       0.09 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U1/Y (NAND2X0_RVT)                0.04      0.05       0.15 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n67 (net)               2                   0.00       0.15 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U2/Y (INVX1_RVT)                  0.02      0.04       0.19 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n66 (net)               1                   0.00       0.19 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U66/CO (FADDX1_RVT)               0.03      0.09       0.27 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n65 (net)               1                   0.00       0.27 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U65/CO (FADDX1_RVT)               0.03      0.09       0.36 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n64 (net)               1                   0.00       0.36 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U64/CO (FADDX1_RVT)               0.03      0.09       0.45 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n63 (net)               1                   0.00       0.45 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U63/CO (FADDX1_RVT)               0.03      0.09       0.54 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n62 (net)               1                   0.00       0.54 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U62/CO (FADDX1_RVT)               0.03      0.09       0.62 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n61 (net)               1                   0.00       0.62 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U61/CO (FADDX1_RVT)               0.03      0.09       0.71 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n60 (net)               1                   0.00       0.71 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U60/CO (FADDX1_RVT)               0.03      0.09       0.80 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n59 (net)               1                   0.00       0.80 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U59/CO (FADDX1_RVT)               0.03      0.09       0.89 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n58 (net)               1                   0.00       0.89 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U58/CO (FADDX1_RVT)               0.03      0.09       0.97 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n57 (net)               1                   0.00       0.97 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U57/CO (FADDX1_RVT)               0.03      0.09       1.06 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n56 (net)               1                   0.00       1.06 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U56/CO (FADDX1_RVT)               0.03      0.09       1.15 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n55 (net)               1                   0.00       1.15 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U55/CO (FADDX1_RVT)               0.03      0.09       1.24 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n54 (net)               1                   0.00       1.24 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U54/CO (FADDX1_RVT)               0.03      0.09       1.32 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n53 (net)               1                   0.00       1.32 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U53/CO (FADDX1_RVT)               0.03      0.09       1.41 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n52 (net)               1                   0.00       1.41 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U52/CO (FADDX1_RVT)               0.03      0.09       1.50 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n51 (net)               1                   0.00       1.50 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U51/CO (FADDX1_RVT)               0.03      0.09       1.59 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n50 (net)               1                   0.00       1.59 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U50/CO (FADDX1_RVT)               0.03      0.09       1.68 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n49 (net)               1                   0.00       1.68 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U49/CO (FADDX1_RVT)               0.03      0.09       1.76 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n48 (net)               1                   0.00       1.76 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U48/CO (FADDX1_RVT)               0.03      0.09       1.85 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n47 (net)               1                   0.00       1.85 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U47/CO (FADDX1_RVT)               0.03      0.09       1.94 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n46 (net)               1                   0.00       1.94 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U46/CO (FADDX1_RVT)               0.03      0.09       2.03 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n45 (net)               1                   0.00       2.03 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U45/CO (FADDX1_RVT)               0.03      0.09       2.11 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n44 (net)               1                   0.00       2.11 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U44/CO (FADDX1_RVT)               0.03      0.09       2.20 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n43 (net)               1                   0.00       2.20 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U43/CO (FADDX1_RVT)               0.03      0.09       2.29 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n42 (net)               1                   0.00       2.29 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U42/CO (FADDX1_RVT)               0.03      0.09       2.38 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n41 (net)               1                   0.00       2.38 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U41/CO (FADDX1_RVT)               0.03      0.09       2.46 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n40 (net)               1                   0.00       2.46 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U40/CO (FADDX1_RVT)               0.03      0.09       2.55 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n39 (net)               1                   0.00       2.55 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U39/CO (FADDX1_RVT)               0.03      0.09       2.64 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n38 (net)               1                   0.00       2.64 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U38/CO (FADDX1_RVT)               0.03      0.09       2.73 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n37 (net)               1                   0.00       2.73 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U37/CO (FADDX1_RVT)               0.03      0.09       2.82 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n36 (net)               1                   0.00       2.82 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U36/CO (FADDX1_RVT)               0.03      0.09       2.90 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n35 (net)               1                   0.00       2.90 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U35/CO (FADDX1_RVT)               0.03      0.09       2.99 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n34 (net)               1                   0.00       2.99 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U34/CO (FADDX1_RVT)               0.03      0.09       3.08 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n33 (net)               1                   0.00       3.08 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U33/CO (FADDX1_RVT)               0.03      0.09       3.17 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n32 (net)               1                   0.00       3.17 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U32/CO (FADDX1_RVT)               0.03      0.09       3.25 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n31 (net)               1                   0.00       3.25 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U31/CO (FADDX1_RVT)               0.03      0.09       3.34 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n30 (net)               1                   0.00       3.34 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U30/CO (FADDX1_RVT)               0.03      0.09       3.43 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n29 (net)               1                   0.00       3.43 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U29/CO (FADDX1_RVT)               0.03      0.09       3.52 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n28 (net)               1                   0.00       3.52 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U28/CO (FADDX1_RVT)               0.03      0.09       3.60 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n27 (net)               1                   0.00       3.60 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U27/CO (FADDX1_RVT)               0.03      0.09       3.69 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n26 (net)               1                   0.00       3.69 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U26/CO (FADDX1_RVT)               0.03      0.09       3.78 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n25 (net)               1                   0.00       3.78 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U25/CO (FADDX1_RVT)               0.03      0.09       3.87 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n24 (net)               1                   0.00       3.87 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U24/CO (FADDX1_RVT)               0.03      0.09       3.96 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n23 (net)               1                   0.00       3.96 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U23/CO (FADDX1_RVT)               0.03      0.09       4.04 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n22 (net)               1                   0.00       4.04 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U22/CO (FADDX1_RVT)               0.03      0.09       4.13 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n21 (net)               1                   0.00       4.13 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U21/CO (FADDX1_RVT)               0.03      0.09       4.22 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n20 (net)               1                   0.00       4.22 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U20/CO (FADDX1_RVT)               0.03      0.09       4.31 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n19 (net)               1                   0.00       4.31 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U19/CO (FADDX1_RVT)               0.03      0.09       4.39 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n18 (net)               1                   0.00       4.39 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U18/CO (FADDX1_RVT)               0.03      0.09       4.48 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n17 (net)               1                   0.00       4.48 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U17/CO (FADDX1_RVT)               0.03      0.09       4.57 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n16 (net)               1                   0.00       4.57 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U16/CO (FADDX1_RVT)               0.03      0.09       4.66 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n15 (net)               1                   0.00       4.66 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U15/CO (FADDX1_RVT)               0.03      0.09       4.74 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n14 (net)               1                   0.00       4.74 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U14/CO (FADDX1_RVT)               0.03      0.09       4.83 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n13 (net)               1                   0.00       4.83 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U13/CO (FADDX1_RVT)               0.03      0.09       4.92 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n12 (net)               1                   0.00       4.92 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U12/CO (FADDX1_RVT)               0.03      0.09       5.01 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n11 (net)               1                   0.00       5.01 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U11/CO (FADDX1_RVT)               0.03      0.09       5.10 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n10 (net)               1                   0.00       5.10 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U10/CO (FADDX1_RVT)               0.03      0.09       5.18 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n9 (net)                1                   0.00       5.18 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U9/CO (FADDX1_RVT)                0.03      0.09       5.27 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n8 (net)                1                   0.00       5.27 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U8/CO (FADDX1_RVT)                0.03      0.09       5.36 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n7 (net)                1                   0.00       5.36 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U7/CO (FADDX1_RVT)                0.03      0.09       5.45 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n6 (net)                1                   0.00       5.45 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U6/CO (FADDX1_RVT)                0.03      0.09       5.53 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n5 (net)                1                   0.00       5.53 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U5/CO (FADDX1_RVT)                0.03      0.09       5.62 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n68 (net)               1                   0.00       5.62 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U68/CO (FADDX1_RVT)               0.03      0.08       5.71 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n3 (net)                1                   0.00       5.71 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U3/Y (INVX1_RVT)                  0.02      0.03       5.74 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/y[64] (net)             1                   0.00       5.74 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/y[64] (adder_WIDTH65_3)                     0.00       5.74 f
+  mdu.mdu/div.div/genblk2[0].divstep/qib (net)                                         0.00       5.74 f
+  mdu.mdu/div.div/genblk2[0].divstep/U3/Y (INVX2_RVT)                        0.02      0.05       5.79 r
+  mdu.mdu/div.div/genblk2[0].divstep/XQOut[0] (net)                5                   0.00       5.79 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/s (mux2_WIDTH64_3)                    0.00       5.79 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/s (net)                               0.00       5.79 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/U3/Y (NBUFFX2_RVT)          0.04      0.07       5.85 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/n14 (net)        14                   0.00       5.85 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/U4/Y (AO22X1_RVT)           0.03      0.09       5.94 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/y[0] (net)        2                   0.00       5.94 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/y[0] (mux2_WIDTH64_3)                 0.00       5.94 r
+  mdu.mdu/div.div/genblk2[0].divstep/WOut[0] (net)                                     0.00       5.94 r
+  mdu.mdu/div.div/genblk2[0].divstep/WOut[0] (divstep_XLEN64_3)                        0.00       5.94 r
+  mdu.mdu/div.div/W[1][0] (net)                                                        0.00       5.94 r
+  mdu.mdu/div.div/genblk2[1].divstep/W[0] (divstep_XLEN64_2)                           0.00       5.94 r
+  mdu.mdu/div.div/genblk2[1].divstep/W[0] (net)                                        0.00       5.94 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/a[1] (adder_WIDTH65_2)                      0.00       5.94 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/a[1] (net)                                  0.00       5.94 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U66/CO (FADDX1_RVT)               0.03      0.11       6.05 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n65 (net)               1                   0.00       6.05 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U65/CO (FADDX1_RVT)               0.03      0.09       6.14 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n64 (net)               1                   0.00       6.14 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U64/CO (FADDX1_RVT)               0.03      0.09       6.22 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n63 (net)               1                   0.00       6.22 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U63/CO (FADDX1_RVT)               0.03      0.09       6.31 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n62 (net)               1                   0.00       6.31 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U62/CO (FADDX1_RVT)               0.03      0.09       6.40 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n61 (net)               1                   0.00       6.40 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U61/CO (FADDX1_RVT)               0.03      0.09       6.49 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n60 (net)               1                   0.00       6.49 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U60/CO (FADDX1_RVT)               0.03      0.09       6.57 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n59 (net)               1                   0.00       6.57 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U59/CO (FADDX1_RVT)               0.03      0.09       6.66 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n58 (net)               1                   0.00       6.66 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U58/CO (FADDX1_RVT)               0.03      0.09       6.75 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n57 (net)               1                   0.00       6.75 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U57/CO (FADDX1_RVT)               0.03      0.09       6.84 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n56 (net)               1                   0.00       6.84 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U56/CO (FADDX1_RVT)               0.03      0.09       6.92 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n55 (net)               1                   0.00       6.92 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U55/CO (FADDX1_RVT)               0.03      0.09       7.01 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n54 (net)               1                   0.00       7.01 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U54/CO (FADDX1_RVT)               0.03      0.09       7.10 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n53 (net)               1                   0.00       7.10 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U53/CO (FADDX1_RVT)               0.03      0.09       7.19 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n52 (net)               1                   0.00       7.19 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U52/CO (FADDX1_RVT)               0.03      0.09       7.28 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n51 (net)               1                   0.00       7.28 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U51/CO (FADDX1_RVT)               0.03      0.09       7.36 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n50 (net)               1                   0.00       7.36 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U50/CO (FADDX1_RVT)               0.03      0.09       7.45 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n49 (net)               1                   0.00       7.45 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U49/CO (FADDX1_RVT)               0.03      0.09       7.54 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n48 (net)               1                   0.00       7.54 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U48/CO (FADDX1_RVT)               0.03      0.09       7.63 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n47 (net)               1                   0.00       7.63 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U47/CO (FADDX1_RVT)               0.03      0.09       7.71 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n46 (net)               1                   0.00       7.71 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U46/CO (FADDX1_RVT)               0.03      0.09       7.80 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n45 (net)               1                   0.00       7.80 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U45/CO (FADDX1_RVT)               0.03      0.09       7.89 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n44 (net)               1                   0.00       7.89 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U44/CO (FADDX1_RVT)               0.03      0.09       7.98 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n43 (net)               1                   0.00       7.98 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U43/CO (FADDX1_RVT)               0.03      0.09       8.07 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n42 (net)               1                   0.00       8.07 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U42/CO (FADDX1_RVT)               0.03      0.09       8.15 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n41 (net)               1                   0.00       8.15 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U41/CO (FADDX1_RVT)               0.03      0.09       8.24 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n40 (net)               1                   0.00       8.24 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U40/CO (FADDX1_RVT)               0.03      0.09       8.33 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n39 (net)               1                   0.00       8.33 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U39/CO (FADDX1_RVT)               0.03      0.09       8.42 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n38 (net)               1                   0.00       8.42 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U38/CO (FADDX1_RVT)               0.03      0.09       8.50 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n37 (net)               1                   0.00       8.50 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U37/CO (FADDX1_RVT)               0.03      0.09       8.59 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n36 (net)               1                   0.00       8.59 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U36/CO (FADDX1_RVT)               0.03      0.09       8.68 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n35 (net)               1                   0.00       8.68 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U35/CO (FADDX1_RVT)               0.03      0.09       8.77 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n34 (net)               1                   0.00       8.77 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U34/CO (FADDX1_RVT)               0.03      0.09       8.85 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n33 (net)               1                   0.00       8.85 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U33/CO (FADDX1_RVT)               0.03      0.09       8.94 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n32 (net)               1                   0.00       8.94 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U32/CO (FADDX1_RVT)               0.03      0.09       9.03 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n31 (net)               1                   0.00       9.03 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U31/CO (FADDX1_RVT)               0.03      0.09       9.12 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n30 (net)               1                   0.00       9.12 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U30/CO (FADDX1_RVT)               0.03      0.09       9.21 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n29 (net)               1                   0.00       9.21 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U29/CO (FADDX1_RVT)               0.03      0.09       9.29 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n28 (net)               1                   0.00       9.29 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U28/CO (FADDX1_RVT)               0.03      0.09       9.38 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n27 (net)               1                   0.00       9.38 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U27/CO (FADDX1_RVT)               0.03      0.09       9.47 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n26 (net)               1                   0.00       9.47 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U26/CO (FADDX1_RVT)               0.03      0.09       9.56 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n25 (net)               1                   0.00       9.56 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U25/CO (FADDX1_RVT)               0.03      0.09       9.64 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n24 (net)               1                   0.00       9.64 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U24/CO (FADDX1_RVT)               0.03      0.09       9.73 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n23 (net)               1                   0.00       9.73 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U23/CO (FADDX1_RVT)               0.03      0.09       9.82 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n22 (net)               1                   0.00       9.82 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U22/CO (FADDX1_RVT)               0.03      0.09       9.91 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n21 (net)               1                   0.00       9.91 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U21/CO (FADDX1_RVT)               0.03      0.09       9.99 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n20 (net)               1                   0.00       9.99 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U20/CO (FADDX1_RVT)               0.03      0.09      10.08 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n19 (net)               1                   0.00      10.08 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U19/CO (FADDX1_RVT)               0.03      0.09      10.17 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n18 (net)               1                   0.00      10.17 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U18/CO (FADDX1_RVT)               0.03      0.09      10.26 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n17 (net)               1                   0.00      10.26 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U17/CO (FADDX1_RVT)               0.03      0.09      10.35 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n16 (net)               1                   0.00      10.35 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U16/CO (FADDX1_RVT)               0.03      0.09      10.43 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n15 (net)               1                   0.00      10.43 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U15/CO (FADDX1_RVT)               0.03      0.09      10.52 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n14 (net)               1                   0.00      10.52 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U14/CO (FADDX1_RVT)               0.03      0.09      10.61 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n13 (net)               1                   0.00      10.61 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U13/CO (FADDX1_RVT)               0.03      0.09      10.70 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n12 (net)               1                   0.00      10.70 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U12/CO (FADDX1_RVT)               0.03      0.09      10.78 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n11 (net)               1                   0.00      10.78 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U11/CO (FADDX1_RVT)               0.03      0.09      10.87 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n10 (net)               1                   0.00      10.87 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U10/CO (FADDX1_RVT)               0.03      0.09      10.96 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n9 (net)                1                   0.00      10.96 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U9/CO (FADDX1_RVT)                0.03      0.09      11.05 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n8 (net)                1                   0.00      11.05 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U8/CO (FADDX1_RVT)                0.03      0.09      11.13 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n7 (net)                1                   0.00      11.13 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U7/CO (FADDX1_RVT)                0.03      0.09      11.22 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n6 (net)                1                   0.00      11.22 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U6/CO (FADDX1_RVT)                0.03      0.09      11.31 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n5 (net)                1                   0.00      11.31 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U5/CO (FADDX1_RVT)                0.03      0.09      11.40 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n68 (net)               1                   0.00      11.40 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U68/CO (FADDX1_RVT)               0.03      0.08      11.48 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n3 (net)                1                   0.00      11.48 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U3/Y (INVX1_RVT)                  0.02      0.03      11.51 f
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/y[64] (net)             1                   0.00      11.51 f
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/y[64] (adder_WIDTH65_2)                     0.00      11.51 f
+  mdu.mdu/div.div/genblk2[1].divstep/qib (net)                                         0.00      11.51 f
+  mdu.mdu/div.div/genblk2[1].divstep/U3/Y (INVX1_RVT)                        0.02      0.04      11.55 r
+  mdu.mdu/div.div/genblk2[1].divstep/XQOut[0] (net)                5                   0.00      11.55 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/s (mux2_WIDTH64_2)                    0.00      11.55 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/s (net)                               0.00      11.55 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/U37/Y (NBUFFX2_RVT)         0.05      0.07      11.62 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/n18 (net)        15                   0.00      11.62 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/U4/Y (AO22X1_RVT)           0.03      0.09      11.71 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/y[0] (net)        2                   0.00      11.71 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/y[0] (mux2_WIDTH64_2)                 0.00      11.71 r
+  mdu.mdu/div.div/genblk2[1].divstep/WOut[0] (net)                                     0.00      11.71 r
+  mdu.mdu/div.div/genblk2[1].divstep/WOut[0] (divstep_XLEN64_2)                        0.00      11.71 r
+  mdu.mdu/div.div/W[2][0] (net)                                                        0.00      11.71 r
+  mdu.mdu/div.div/genblk2[2].divstep/W[0] (divstep_XLEN64_1)                           0.00      11.71 r
+  mdu.mdu/div.div/genblk2[2].divstep/W[0] (net)                                        0.00      11.71 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/a[1] (adder_WIDTH65_1)                      0.00      11.71 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/a[1] (net)                                  0.00      11.71 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U66/CO (FADDX1_RVT)               0.03      0.11      11.81 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n65 (net)               1                   0.00      11.81 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U65/CO (FADDX1_RVT)               0.03      0.09      11.90 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n64 (net)               1                   0.00      11.90 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U64/CO (FADDX1_RVT)               0.03      0.09      11.99 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n63 (net)               1                   0.00      11.99 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U63/CO (FADDX1_RVT)               0.03      0.09      12.08 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n62 (net)               1                   0.00      12.08 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U62/CO (FADDX1_RVT)               0.03      0.09      12.16 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n61 (net)               1                   0.00      12.16 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U61/CO (FADDX1_RVT)               0.03      0.09      12.25 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n60 (net)               1                   0.00      12.25 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U60/CO (FADDX1_RVT)               0.03      0.09      12.34 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n59 (net)               1                   0.00      12.34 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U59/CO (FADDX1_RVT)               0.03      0.09      12.43 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n58 (net)               1                   0.00      12.43 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U58/CO (FADDX1_RVT)               0.03      0.09      12.52 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n57 (net)               1                   0.00      12.52 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U57/CO (FADDX1_RVT)               0.03      0.09      12.60 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n56 (net)               1                   0.00      12.60 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U56/CO (FADDX1_RVT)               0.03      0.09      12.69 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n55 (net)               1                   0.00      12.69 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U55/CO (FADDX1_RVT)               0.03      0.09      12.78 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n54 (net)               1                   0.00      12.78 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U54/CO (FADDX1_RVT)               0.03      0.09      12.87 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n53 (net)               1                   0.00      12.87 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U53/CO (FADDX1_RVT)               0.03      0.09      12.95 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n52 (net)               1                   0.00      12.95 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U52/CO (FADDX1_RVT)               0.03      0.09      13.04 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n51 (net)               1                   0.00      13.04 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U51/CO (FADDX1_RVT)               0.03      0.09      13.13 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n50 (net)               1                   0.00      13.13 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U50/CO (FADDX1_RVT)               0.03      0.09      13.22 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n49 (net)               1                   0.00      13.22 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U49/CO (FADDX1_RVT)               0.03      0.09      13.30 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n48 (net)               1                   0.00      13.30 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U48/CO (FADDX1_RVT)               0.03      0.09      13.39 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n47 (net)               1                   0.00      13.39 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U47/CO (FADDX1_RVT)               0.03      0.09      13.48 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n46 (net)               1                   0.00      13.48 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U46/CO (FADDX1_RVT)               0.03      0.09      13.57 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n45 (net)               1                   0.00      13.57 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U45/CO (FADDX1_RVT)               0.03      0.09      13.66 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n44 (net)               1                   0.00      13.66 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U44/CO (FADDX1_RVT)               0.03      0.09      13.74 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n43 (net)               1                   0.00      13.74 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U43/CO (FADDX1_RVT)               0.03      0.09      13.83 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n42 (net)               1                   0.00      13.83 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U42/CO (FADDX1_RVT)               0.03      0.09      13.92 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n41 (net)               1                   0.00      13.92 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U41/CO (FADDX1_RVT)               0.03      0.09      14.01 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n40 (net)               1                   0.00      14.01 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U40/CO (FADDX1_RVT)               0.03      0.09      14.09 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n39 (net)               1                   0.00      14.09 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U39/CO (FADDX1_RVT)               0.03      0.09      14.18 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n38 (net)               1                   0.00      14.18 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U38/CO (FADDX1_RVT)               0.03      0.09      14.27 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n37 (net)               1                   0.00      14.27 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U37/CO (FADDX1_RVT)               0.03      0.09      14.36 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n36 (net)               1                   0.00      14.36 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U36/CO (FADDX1_RVT)               0.03      0.09      14.45 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n35 (net)               1                   0.00      14.45 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U35/CO (FADDX1_RVT)               0.03      0.09      14.53 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n34 (net)               1                   0.00      14.53 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U34/CO (FADDX1_RVT)               0.03      0.09      14.62 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n33 (net)               1                   0.00      14.62 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U33/CO (FADDX1_RVT)               0.03      0.09      14.71 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n32 (net)               1                   0.00      14.71 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U32/CO (FADDX1_RVT)               0.03      0.09      14.80 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n31 (net)               1                   0.00      14.80 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U31/CO (FADDX1_RVT)               0.03      0.09      14.88 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n30 (net)               1                   0.00      14.88 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U30/CO (FADDX1_RVT)               0.03      0.09      14.97 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n29 (net)               1                   0.00      14.97 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U29/CO (FADDX1_RVT)               0.03      0.09      15.06 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n28 (net)               1                   0.00      15.06 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U28/CO (FADDX1_RVT)               0.03      0.09      15.15 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n27 (net)               1                   0.00      15.15 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U27/CO (FADDX1_RVT)               0.03      0.09      15.23 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n26 (net)               1                   0.00      15.23 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U26/CO (FADDX1_RVT)               0.03      0.09      15.32 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n25 (net)               1                   0.00      15.32 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U25/CO (FADDX1_RVT)               0.03      0.09      15.41 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n24 (net)               1                   0.00      15.41 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U24/CO (FADDX1_RVT)               0.03      0.09      15.50 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n23 (net)               1                   0.00      15.50 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U23/CO (FADDX1_RVT)               0.03      0.09      15.59 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n22 (net)               1                   0.00      15.59 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U22/CO (FADDX1_RVT)               0.03      0.09      15.67 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n21 (net)               1                   0.00      15.67 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U21/CO (FADDX1_RVT)               0.03      0.09      15.76 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n20 (net)               1                   0.00      15.76 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U20/CO (FADDX1_RVT)               0.03      0.09      15.85 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n19 (net)               1                   0.00      15.85 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U19/CO (FADDX1_RVT)               0.03      0.09      15.94 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n18 (net)               1                   0.00      15.94 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U18/CO (FADDX1_RVT)               0.03      0.09      16.02 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n17 (net)               1                   0.00      16.02 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U17/CO (FADDX1_RVT)               0.03      0.09      16.11 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n16 (net)               1                   0.00      16.11 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U16/CO (FADDX1_RVT)               0.03      0.09      16.20 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n15 (net)               1                   0.00      16.20 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U15/CO (FADDX1_RVT)               0.03      0.09      16.29 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n14 (net)               1                   0.00      16.29 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U14/CO (FADDX1_RVT)               0.03      0.09      16.37 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n13 (net)               1                   0.00      16.37 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U13/CO (FADDX1_RVT)               0.03      0.09      16.46 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n12 (net)               1                   0.00      16.46 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U12/CO (FADDX1_RVT)               0.03      0.09      16.55 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n11 (net)               1                   0.00      16.55 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U11/CO (FADDX1_RVT)               0.03      0.09      16.64 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n10 (net)               1                   0.00      16.64 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U10/CO (FADDX1_RVT)               0.03      0.09      16.73 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n9 (net)                1                   0.00      16.73 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U9/CO (FADDX1_RVT)                0.03      0.09      16.81 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n8 (net)                1                   0.00      16.81 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U8/CO (FADDX1_RVT)                0.03      0.09      16.90 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n7 (net)                1                   0.00      16.90 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U7/CO (FADDX1_RVT)                0.03      0.09      16.99 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n6 (net)                1                   0.00      16.99 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U6/CO (FADDX1_RVT)                0.03      0.09      17.08 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n5 (net)                1                   0.00      17.08 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U5/CO (FADDX1_RVT)                0.03      0.09      17.16 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n68 (net)               1                   0.00      17.16 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U68/CO (FADDX1_RVT)               0.03      0.08      17.25 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n3 (net)                1                   0.00      17.25 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U3/Y (INVX1_RVT)                  0.02      0.03      17.28 f
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/y[64] (net)             1                   0.00      17.28 f
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/y[64] (adder_WIDTH65_1)                     0.00      17.28 f
+  mdu.mdu/div.div/genblk2[2].divstep/qib (net)                                         0.00      17.28 f
+  mdu.mdu/div.div/genblk2[2].divstep/U3/Y (INVX1_RVT)                        0.02      0.04      17.31 r
+  mdu.mdu/div.div/genblk2[2].divstep/XQOut[0] (net)                5                   0.00      17.31 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/s (mux2_WIDTH64_1)                    0.00      17.31 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/s (net)                               0.00      17.31 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/U37/Y (NBUFFX2_RVT)         0.05      0.07      17.38 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/n18 (net)        15                   0.00      17.38 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/U4/Y (AO22X1_RVT)           0.03      0.09      17.47 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/y[0] (net)        2                   0.00      17.47 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/y[0] (mux2_WIDTH64_1)                 0.00      17.47 r
+  mdu.mdu/div.div/genblk2[2].divstep/WOut[0] (net)                                     0.00      17.47 r
+  mdu.mdu/div.div/genblk2[2].divstep/WOut[0] (divstep_XLEN64_1)                        0.00      17.47 r
+  mdu.mdu/div.div/W[3][0] (net)                                                        0.00      17.47 r
+  mdu.mdu/div.div/genblk2[3].divstep/W[0] (divstep_XLEN64_0)                           0.00      17.47 r
+  mdu.mdu/div.div/genblk2[3].divstep/W[0] (net)                                        0.00      17.47 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/a[1] (adder_WIDTH65_0)                      0.00      17.47 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/a[1] (net)                                  0.00      17.47 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U66/CO (FADDX1_RVT)               0.03      0.11      17.58 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n65 (net)               1                   0.00      17.58 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U65/CO (FADDX1_RVT)               0.03      0.09      17.67 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n64 (net)               1                   0.00      17.67 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U64/CO (FADDX1_RVT)               0.03      0.09      17.76 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n63 (net)               1                   0.00      17.76 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U63/CO (FADDX1_RVT)               0.03      0.09      17.84 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n62 (net)               1                   0.00      17.84 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U62/CO (FADDX1_RVT)               0.03      0.09      17.93 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n61 (net)               1                   0.00      17.93 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U61/CO (FADDX1_RVT)               0.03      0.09      18.02 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n60 (net)               1                   0.00      18.02 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U60/CO (FADDX1_RVT)               0.03      0.09      18.11 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n59 (net)               1                   0.00      18.11 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U59/CO (FADDX1_RVT)               0.03      0.09      18.19 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n58 (net)               1                   0.00      18.19 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U58/CO (FADDX1_RVT)               0.03      0.09      18.28 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n57 (net)               1                   0.00      18.28 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U57/CO (FADDX1_RVT)               0.03      0.09      18.37 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n56 (net)               1                   0.00      18.37 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U56/CO (FADDX1_RVT)               0.03      0.09      18.46 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n55 (net)               1                   0.00      18.46 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U55/CO (FADDX1_RVT)               0.03      0.09      18.54 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n54 (net)               1                   0.00      18.54 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U54/CO (FADDX1_RVT)               0.03      0.09      18.63 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n53 (net)               1                   0.00      18.63 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U53/CO (FADDX1_RVT)               0.03      0.09      18.72 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n52 (net)               1                   0.00      18.72 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U52/CO (FADDX1_RVT)               0.03      0.09      18.81 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n51 (net)               1                   0.00      18.81 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U51/CO (FADDX1_RVT)               0.03      0.09      18.90 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n50 (net)               1                   0.00      18.90 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U50/CO (FADDX1_RVT)               0.03      0.09      18.98 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n49 (net)               1                   0.00      18.98 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U49/CO (FADDX1_RVT)               0.03      0.09      19.07 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n48 (net)               1                   0.00      19.07 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U48/CO (FADDX1_RVT)               0.03      0.09      19.16 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n47 (net)               1                   0.00      19.16 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U47/CO (FADDX1_RVT)               0.03      0.09      19.25 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n46 (net)               1                   0.00      19.25 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U46/CO (FADDX1_RVT)               0.03      0.09      19.33 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n45 (net)               1                   0.00      19.33 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U45/CO (FADDX1_RVT)               0.03      0.09      19.42 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n44 (net)               1                   0.00      19.42 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U44/CO (FADDX1_RVT)               0.03      0.09      19.51 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n43 (net)               1                   0.00      19.51 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U43/CO (FADDX1_RVT)               0.03      0.09      19.60 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n42 (net)               1                   0.00      19.60 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U42/CO (FADDX1_RVT)               0.03      0.09      19.68 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n41 (net)               1                   0.00      19.68 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U41/CO (FADDX1_RVT)               0.03      0.09      19.77 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n40 (net)               1                   0.00      19.77 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U40/CO (FADDX1_RVT)               0.03      0.09      19.86 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n39 (net)               1                   0.00      19.86 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U39/CO (FADDX1_RVT)               0.03      0.09      19.95 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n38 (net)               1                   0.00      19.95 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U38/CO (FADDX1_RVT)               0.03      0.09      20.04 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n37 (net)               1                   0.00      20.04 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U37/CO (FADDX1_RVT)               0.03      0.09      20.12 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n36 (net)               1                   0.00      20.12 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U36/CO (FADDX1_RVT)               0.03      0.09      20.21 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n35 (net)               1                   0.00      20.21 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U35/CO (FADDX1_RVT)               0.03      0.09      20.30 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n34 (net)               1                   0.00      20.30 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U34/CO (FADDX1_RVT)               0.03      0.09      20.39 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n33 (net)               1                   0.00      20.39 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U33/CO (FADDX1_RVT)               0.03      0.09      20.47 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n32 (net)               1                   0.00      20.47 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U32/CO (FADDX1_RVT)               0.03      0.09      20.56 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n31 (net)               1                   0.00      20.56 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U31/CO (FADDX1_RVT)               0.03      0.09      20.65 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n30 (net)               1                   0.00      20.65 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U30/CO (FADDX1_RVT)               0.03      0.09      20.74 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n29 (net)               1                   0.00      20.74 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U29/CO (FADDX1_RVT)               0.03      0.09      20.83 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n28 (net)               1                   0.00      20.83 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U28/CO (FADDX1_RVT)               0.03      0.09      20.91 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n27 (net)               1                   0.00      20.91 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U27/CO (FADDX1_RVT)               0.03      0.09      21.00 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n26 (net)               1                   0.00      21.00 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U26/CO (FADDX1_RVT)               0.03      0.09      21.09 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n25 (net)               1                   0.00      21.09 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U25/CO (FADDX1_RVT)               0.03      0.09      21.18 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n24 (net)               1                   0.00      21.18 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U24/CO (FADDX1_RVT)               0.03      0.09      21.26 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n23 (net)               1                   0.00      21.26 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U23/CO (FADDX1_RVT)               0.03      0.09      21.35 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n22 (net)               1                   0.00      21.35 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U22/CO (FADDX1_RVT)               0.03      0.09      21.44 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n21 (net)               1                   0.00      21.44 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U21/CO (FADDX1_RVT)               0.03      0.09      21.53 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n20 (net)               1                   0.00      21.53 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U20/CO (FADDX1_RVT)               0.03      0.09      21.61 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n19 (net)               1                   0.00      21.61 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U19/CO (FADDX1_RVT)               0.03      0.09      21.70 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n18 (net)               1                   0.00      21.70 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U18/CO (FADDX1_RVT)               0.03      0.09      21.79 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n17 (net)               1                   0.00      21.79 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U17/CO (FADDX1_RVT)               0.03      0.09      21.88 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n16 (net)               1                   0.00      21.88 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U16/CO (FADDX1_RVT)               0.03      0.09      21.97 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n15 (net)               1                   0.00      21.97 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U15/CO (FADDX1_RVT)               0.03      0.09      22.05 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n14 (net)               1                   0.00      22.05 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U14/CO (FADDX1_RVT)               0.03      0.09      22.14 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n13 (net)               1                   0.00      22.14 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U13/CO (FADDX1_RVT)               0.03      0.09      22.23 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n12 (net)               1                   0.00      22.23 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U12/CO (FADDX1_RVT)               0.03      0.09      22.32 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n11 (net)               1                   0.00      22.32 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U11/CO (FADDX1_RVT)               0.03      0.09      22.40 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n10 (net)               1                   0.00      22.40 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U10/CO (FADDX1_RVT)               0.03      0.09      22.49 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n9 (net)                1                   0.00      22.49 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U9/CO (FADDX1_RVT)                0.03      0.09      22.58 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n8 (net)                1                   0.00      22.58 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U8/CO (FADDX1_RVT)                0.03      0.09      22.67 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n7 (net)                1                   0.00      22.67 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U7/CO (FADDX1_RVT)                0.03      0.09      22.75 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n6 (net)                1                   0.00      22.75 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U6/CO (FADDX1_RVT)                0.03      0.09      22.84 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n5 (net)                1                   0.00      22.84 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U5/CO (FADDX1_RVT)                0.03      0.09      22.93 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n68 (net)               1                   0.00      22.93 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U68/CO (FADDX1_RVT)               0.03      0.08      23.01 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n3 (net)                1                   0.00      23.01 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U3/Y (INVX1_RVT)                  0.02      0.03      23.05 f
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/y[64] (net)             1                   0.00      23.05 f
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/y[64] (adder_WIDTH65_0)                     0.00      23.05 f
+  mdu.mdu/div.div/genblk2[3].divstep/qib (net)                                         0.00      23.05 f
+  mdu.mdu/div.div/genblk2[3].divstep/U3/Y (INVX2_RVT)                        0.02      0.05      23.09 r
+  mdu.mdu/div.div/genblk2[3].divstep/XQOut[0] (net)                5                   0.00      23.09 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/s (mux2_WIDTH64_0)                    0.00      23.09 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/s (net)                               0.00      23.09 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/U20/Y (NBUFFX4_RVT)         0.04      0.07      23.17 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/n16 (net)        21                   0.00      23.17 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/U24/Y (INVX4_RVT)           0.04      0.16      23.33 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/n17 (net)        20                   0.00      23.33 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/U36/Y (AO22X1_RVT)          0.02      0.08      23.41 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/y[29] (net)       1                   0.00      23.41 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/y[29] (mux2_WIDTH64_0)                0.00      23.41 f
+  mdu.mdu/div.div/genblk2[3].divstep/WOut[29] (net)                                    0.00      23.41 f
+  mdu.mdu/div.div/genblk2[3].divstep/WOut[29] (divstep_XLEN64_0)                       0.00      23.41 f
+  mdu.mdu/div.div/W[4][29] (net)                                                       0.00      23.41 f
+  mdu.mdu/div.div/wmux/d0[29] (mux2_WIDTH64_5)                                         0.00      23.41 f
+  mdu.mdu/div.div/wmux/d0[29] (net)                                                    0.00      23.41 f
+  mdu.mdu/div.div/wmux/U35/Y (AND2X1_RVT)                                    0.02      0.04      23.45 f
+  mdu.mdu/div.div/wmux/y[29] (net)                                 1                   0.00      23.45 f
+  mdu.mdu/div.div/wmux/y[29] (mux2_WIDTH64_5)                                          0.00      23.45 f
+  mdu.mdu/div.div/WNext[29] (net)                                                      0.00      23.45 f
+  mdu.mdu/div.div/wreg/d[29] (flopen_WIDTH64_2)                                        0.00      23.45 f
+  mdu.mdu/div.div/wreg/d[29] (net)                                                     0.00      23.45 f
+  mdu.mdu/div.div/wreg/U43/Y (AO22X1_RVT)                                    0.01      0.05      23.50 f
+  mdu.mdu/div.div/wreg/n110 (net)                                  1                   0.00      23.50 f
+  mdu.mdu/div.div/wreg/q_reg[29]/D (DFFX2_RVT)                               0.01      0.01      23.51 f
+  data arrival time                                                                              23.51
+
+  clock clk (rise edge)                                                               20.00      20.00
+  clock network delay (ideal)                                                          0.00      20.00
+  mdu.mdu/div.div/wreg/q_reg[29]/CLK (DFFX2_RVT)                                       0.00      20.00 r
+  library setup time                                                                  -0.03      19.97
+  data required time                                                                             19.97
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                             19.97
+  data arrival time                                                                             -23.51
+  -------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                               -3.53
+
+

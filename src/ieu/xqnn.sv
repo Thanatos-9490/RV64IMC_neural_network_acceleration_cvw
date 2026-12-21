@@ -43,8 +43,15 @@ module xqnn #(parameter XLEN = 64) (
   logic        [31:0] MacResult;
   logic signed [63:0] Mac16Sum;
   logic        [63:0] Mac16Result;
+`ifdef XQNN_NO_W16
+  // Synthesis-only cost experiment (synthDC/xqnn_scripts/README.md): qmac16 removed, qmac8 and qreq unchanged.
+  // The macro is never defined in simulation or in the reported configurations, so the default is qmac16 present.
+  assign Mode16 = 1'b0;
+  assign HiW    = 1'b0;
+`else
   assign Mode16 = (Funct3[1:0] != 2'b00);
   assign HiW    = Funct3[1];
+`endif
   always_comb begin
     MacSum   = $signed(SrcC[31:0]);
     Mac16Sum = $signed(SrcC);

@@ -241,7 +241,11 @@ module controller import cvw::*; #(parameter cvw_t P) (
   // Xqnn custom-0 decode: qmac8 = funct7 0000001, qreq = funct7 0000010, funct3 = 000
   logic XqmacD, XqreqD, XqnnFunctD;
   // funct3 = 000 qmac8, 001 qmac16 (low weight half), 010 qmac16 (high weight half)
+`ifdef XQNN_NO_W16
+  assign XqmacD     = (OpD == 7'b0001011) & (Funct3D == 3'b000) & (Funct7D == 7'b0000001); // synthesis-only: no qmac16
+`else
   assign XqmacD     = (OpD == 7'b0001011) & ((Funct3D == 3'b000) | (Funct3D == 3'b001) | (Funct3D == 3'b010)) & (Funct7D == 7'b0000001);
+`endif
   assign XqreqD     = (OpD == 7'b0001011) & (Funct3D == 3'b000) & (Funct7D == 7'b0000010);
   assign XqnnFunctD = XqmacD | XqreqD;
 

@@ -1,0 +1,101 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : wallypipelinedcorewrapper
+Version: X-2025.06
+Date   : Sun Dec 20 19:33:41 2026
+****************************************
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   MTIME_CLINT[32]          0.056590       0.059375       -0.002785 (VIOLATED)
+       PORT :  MTIME_CLINT[32]
+                            0.056590       0.059375       -0.002785 (VIOLATED)
+   MTIME_CLINT[34]          0.056590       0.057228       -0.000638 (VIOLATED)
+       PORT :  MTIME_CLINT[34]
+                            0.056590       0.057228       -0.000638 (VIOLATED)
+   HRDATA[40]               0.056590       0.056945       -0.000355 (VIOLATED)
+       PORT :  HRDATA[40]   0.056590       0.056945       -0.000355 (VIOLATED)
+   HRDATA[26]               0.056590       0.056807       -0.000217 (VIOLATED)
+       PORT :  HRDATA[26]   0.056590       0.056807       -0.000217 (VIOLATED)
+   HRDATA[39]               0.056590       0.056794       -0.000204 (VIOLATED)
+       PORT :  HRDATA[39]   0.056590       0.056794       -0.000204 (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      5               -0.004199 
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   intadd_0/SUM[19]         8.000000       9.135494       -1.135494 (VIOLATED)
+   C1245/DATA6_36           8.000000       9.117227       -1.117227 (VIOLATED)
+   intadd_11/SUM[38]        8.000000       9.088951       -1.088951 (VIOLATED)
+   DP_OP_1468J1_130_7788/n243
+                            8.000000       8.965096       -0.965096 (VIOLATED)
+   intadd_2/A[23]           8.000000       8.964182       -0.964182 (VIOLATED)
+   intadd_0/SUM[74]         8.000000       8.913872       -0.913872 (VIOLATED)
+   n22132                   8.000000       8.739906       -0.739906 (VIOLATED)
+   n22252                   8.000000       8.720524       -0.720524 (VIOLATED)
+   intadd_0/SUM[72]         8.000000       8.714608       -0.714608 (VIOLATED)
+   intadd_11/SUM[40]        8.000000       8.709749       -0.709749 (VIOLATED)
+   intadd_11/SUM[32]        8.000000       8.708735       -0.708735 (VIOLATED)
+   intadd_0/SUM[73]         8.000000       8.700277       -0.700277 (VIOLATED)
+   intadd_137/SUM[0]        8.000000       8.667381       -0.667381 (VIOLATED)
+   intadd_11/SUM[39]        8.000000       8.664832       -0.664832 (VIOLATED)
+   MTIME_CLINT[32]          8.000000       8.638112       -0.638112 (VIOLATED)
+   intadd_137/SUM[2]        8.000000       8.630253       -0.630253 (VIOLATED)
+   intadd_57/SUM[1]         8.000000       8.567559       -0.567559 (VIOLATED)
+   n25423                   8.000000       8.553097       -0.553097 (VIOLATED)
+   n24777                   8.000000       8.543688       -0.543688 (VIOLATED)
+   intadd_3/SUM[54]         8.000000       8.494769       -0.494769 (VIOLATED)
+   intadd_137/SUM[1]        8.000000       8.468175       -0.468175 (VIOLATED)
+   n22853                   8.000000       8.420722       -0.420722 (VIOLATED)
+   n22457                   8.000000       8.404959       -0.404959 (VIOLATED)
+   intadd_11/SUM[41]        8.000000       8.312555       -0.312555 (VIOLATED)
+   n43307                   16.000000      16.274403      -0.274403 (VIOLATED)
+   n42702                   32.000000      32.250237      -0.250237 (VIOLATED)
+   MTIME_CLINT[34]          8.000000       8.248544       -0.248544 (VIOLATED)
+   intadd_0/SUM[108]        8.000000       8.239563       -0.239563 (VIOLATED)
+   n31048                   8.000000       8.231139       -0.231139 (VIOLATED)
+   C1245/DATA6_34           8.000000       8.229690       -0.229690 (VIOLATED)
+   n24856                   8.000000       8.216006       -0.216006 (VIOLATED)
+   C1245/DATA6_35           8.000000       8.157763       -0.157763 (VIOLATED)
+   intadd_2/n43             8.000000       8.156222       -0.156222 (VIOLATED)
+   n15866                   8.000000       8.138803       -0.138803 (VIOLATED)
+   n16778                   16.000000      16.138750      -0.138750 (VIOLATED)
+   HRDATA[39]               8.000000       8.131502       -0.131502 (VIOLATED)
+   n36285                   8.000000       8.114399       -0.114399 (VIOLATED)
+   HRDATA[40]               8.000000       8.108915       -0.108915 (VIOLATED)
+   n39929                   8.000000       8.107244       -0.107244 (VIOLATED)
+   n24858                   8.000000       8.105301       -0.105301 (VIOLATED)
+   HRDATA[26]               8.000000       8.083944       -0.083944 (VIOLATED)
+   intadd_0/SUM[70]         8.000000       8.066718       -0.066718 (VIOLATED)
+   n26539                   8.000000       8.052115       -0.052115 (VIOLATED)
+   intadd_0/SUM[71]         8.000000       8.041248       -0.041248 (VIOLATED)
+   n16753                   8.000000       8.040785       -0.040785 (VIOLATED)
+   n44131                   16.000000      16.013845      -0.013845 (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      46              -19.991861
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   wallypipelinedcorewrapper
+                            0.000000       13518638080.000000
+                                                          -13518638080.000000
+                                                                    (VIOLATED)
+
+
+1

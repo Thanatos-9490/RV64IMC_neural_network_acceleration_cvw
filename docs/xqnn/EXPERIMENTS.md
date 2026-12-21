@@ -357,7 +357,7 @@ faster than B0.
 
 **Cost**: qmac16 is part of the Xqnn unit in every rv64imcx / rv64imcx2 synthesis run (`SYNTHESIS.md`
 section 2: unit = 14.07 k um^2, 11% of the core; imcx = +14% area at 40-50 MHz maxopt 0, +20% with maxopt 1).
-Its isolated cost is measured on branch `xqnn-w16-cost` (`SYNTHESIS.md` sections 6-7).  The gain of W8A16 is
+Its isolated cost is measured by synthesizing rv64imcx without qmac16 (`SYNTHESIS.md` sections 6-7): +1,031 um^2 = 0.81 % of the core (run 1; 2.65 % in the noisier run 3).  The gain of W8A16 is
 numerical headroom, not speed; use it only if W8A8 loses accuracy (not the case for ResNet-18 here).
 
 ## 10. Regression of the stock CV-Wally configurations (after the Xqnn RTL changes)

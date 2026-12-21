@@ -1,25 +1,25 @@
 # Xqnn: Quantized-NN ISA Extension in CV-Wally
 
-**Updated: December 17, 2024** - All verification tests re-run and PASS ✅
+Verification tests were last re-run on December 17 (see `tests/xqnn/TEST_REPORT.md`); synthesis runs are from 2026-12-20.
 
-All project software now lives in the cvw tree (`tests/xqnn/`); `ACA_project` is left as it was.
+All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is left as it was.
 
-## 📄 Quick Links
+## Quick Links
 
-- **[PROJECT_STATUS.md](PROJECT_STATUS.md)** - Executive summary, what's done, what's missing
-- **[VERIFICATION_STATUS.md](VERIFICATION_STATUS.md)** - All test results (Dec 17, 2024)
-- **[FINAL_REPORT_SUMMARY.md](FINAL_REPORT_SUMMARY.md)** - Comprehensive report
 - **[DESIGN.md](DESIGN.md)** - ISA design rationale
 - **[EXPERIMENTS.md](EXPERIMENTS.md)** - Performance measurements
+- **[SYNTHESIS.md](SYNTHESIS.md)** - Area, Fmax, power, speedup/area (Synopsys DC, SAED32)
 - **[AI_USAGE.md](AI_USAGE.md)** - AI tool usage transparency
+- **[../../tests/xqnn/TEST_REPORT.md](../../tests/xqnn/TEST_REPORT.md)** - test results
+- **[../../experiments/README.md](../../experiments/README.md)**, **[../../results/README.md](../../results/README.md)**, **[../../scripts/README.md](../../scripts/README.md)** - map of the repository layout requested by the term-project brief
 
 ## 🎯 Bottom Line
 
 ✅ **All technical requirements MET**  
 ✅ **Performance exceeds targets:** 7.02× (instruction), 14.31× (RTL cycles)  
 ✅ **Bit-exact verification:** 21 layers, 0 mismatches  
-✅ **Synthesis done (Synopsys DC, SAED32):** area +14% (imcx) / +16.4% (imcx2) hierarchical, +20% / +24% flattened+retimed; Fmax unchanged by the extensions; see [SYNTHESIS.md](SYNTHESIS.md)  
-⚠️ **Missing:** isolated W16 cost (branch `xqnn-w16-cost`), IEEE report, slides
+✅ **Synthesis done (Synopsys DC, SAED32):** area +14% (imcx) / +16.4% (imcx2) hierarchical, +20% / +24% flattened+retimed; whole-core Fmax unchanged by the extensions (divider-limited, 42.5 MHz hierarchical / 55-59 MHz retimed), but the Execute path through the Xqnn unit alone is about 18.5-20.7 ns (48-54 MHz, section 7b); W8A16 (qmac16) costs 0.81 % of the core; see [SYNTHESIS.md](SYNTHESIS.md)  
+⚠️ **Missing:** IEEE report, slides.  Not evaluated: pipelining `qreq` (the Xqnn unit is the worst Execute path, `SYNTHESIS.md` section 7b); the 'no qmac16' design was synthesized but not simulated.
 
 | item | location |
 |---|---|
@@ -57,24 +57,16 @@ See `tests/xqnn/results/rtl_layer.md`: cycles B0 185584, B1 79693, X0 15051, X1 
 
 ---
 
-## Synthesis (For Area/Fmax Measurements)
+## Synthesis (area / Fmax / power)
 
-**Config:** `config/syn_xqnn/` (SRAM-based caches for synthesis)
+**Measured:** cell area 112-131 k um² (hierarchical) or 101-126 k um² (flattened, retimed), Fmax 42.5 MHz (hierarchical) or 55-59 MHz (retimed) in all three configs, Xqnn overhead +14% to +24% area.  Details and run list: `SYNTHESIS.md`.
 
-**On workstation with Synopsys DC:**
+The runs used `make deriv` first, then:
 
 ```bash
 cd $WALLY/synthDC
-
-# Run synthesis (1 GHz target)
-make synth DESIGN=wallypipelinedcore CONFIG=syn_xqnn \
-           TECH=saed32psyn FREQ=1000 USESRAM=1 MAXOPT=1
-
-# Extract results
-./xqnn_scripts/extract_results.sh
-cat xqnn_scripts/SYNTHESIS_RESULTS.md
+make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imc|syn_rv64imcx|syn_rv64imcx2 \
+           TECH=saed32psyn FREQ=40|50 USESRAM=0 MAXOPT=0|1 MAXCORES=4 SAIFPOWER=0
 ```
-
-**Measured (replaces the earlier estimate of Fmax 600-1200 MHz / +1.5-3%):** cell area 112-131 k um² (hierarchical) or 101-126 k um² (flattened, retimed), Fmax 42.5 MHz (hierarchical) or 55-59 MHz (retimed) in all three configs, Xqnn overhead +14% to +24% area.  Details and run list: `SYNTHESIS.md`.  Note: the commands above are the generic template.  The runs used `make deriv` first, then `make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imc|syn_rv64imcx|syn_rv64imcx2 TECH=saed32psyn FREQ=40|50 USESRAM=0 MAXOPT=0|1 MAXCORES=4 SAIFPOWER=0`; the `config/rv64imc*` configs are for Verilator only (see `SYNTHESIS.md`).
-
-See `config/syn_xqnn/README.md` and `synthDC/xqnn_scripts/README.md` for details.
+The `config/rv64imc*` configs are for Verilator only; `config/syn_xqnn` (caches) was not used for any reported number.
+See `synthDC/README.md` (full recipe) and `synthDC/xqnn_scripts/README.md` (Xqnn-only timing, isolated W8A16 cost).

@@ -90,9 +90,17 @@ if { [shell_is_in_topographical_mode] } {
 #
 #set alib_library_analysis_path ./$outputDir
 define_design_lib WORK -path ./$outputDir/WORK
-set analyze_defs {}
+set define_list {}
 if {$::env(TECH) == "saed32" || $::env(TECH) == "saed32psyn"} {
-    lappend analyze_defs -define SAED32_SRAM
+    lappend define_list SAED32_SRAM
+}
+# Xqnn W8A16 cost experiment: XQNN_NO_W16=1 removes qmac16 (default: unset/0 = unchanged flow)
+if {[info exists ::env(XQNN_NO_W16)] && $::env(XQNN_NO_W16) == 1} {
+    lappend define_list XQNN_NO_W16
+}
+set analyze_defs {}
+if {[llength $define_list] > 0} {
+    lappend analyze_defs -define $define_list
 }
 analyze -f sverilog -lib WORK {*}$analyze_defs $my_verilog_files
 

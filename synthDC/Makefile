@@ -24,6 +24,8 @@ export DRIVE ?= FLOP
 export USESRAM ?= 0
 export WIDTH ?= 32
 export RTLARCH_MODE ?= full
+# Xqnn: 1 = synthesize without qmac16 (W8A16) to measure its isolated cost; use together with TITLE (see xqnn_scripts/README.md)
+export XQNN_NO_W16 ?= 0
 
 LYNN = 0
 
