@@ -1,6 +1,6 @@
-// Config way_4_4096_256_rv32gc automatically derived from way_4_4096_512_rv32gc on Mon Dec 21 20:59:48 2026 using derivgen.pl
-// Config way_4_4096_512_rv32gc automatically derived from way_1_4096_512_rv32gc on Mon Dec 21 20:59:48 2026 using derivgen.pl
-// Config way_1_4096_512_rv32gc automatically derived from rv32gc on Mon Dec 21 20:59:48 2026 using derivgen.pl
+// Config way_4_4096_256_rv32gc automatically derived from way_4_4096_512_rv32gc on Tue Dec 22 11:55:58 2026 using derivgen.pl
+// Config way_4_4096_512_rv32gc automatically derived from way_1_4096_512_rv32gc on Tue Dec 22 11:55:58 2026 using derivgen.pl
+// Config way_1_4096_512_rv32gc automatically derived from rv32gc on Tue Dec 22 11:55:57 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //
