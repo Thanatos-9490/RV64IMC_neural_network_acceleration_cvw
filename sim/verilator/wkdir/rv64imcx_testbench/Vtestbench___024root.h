@@ -49,6 +49,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__InstrMisalignedFaultM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__IllegalIEUFPUInstrD;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__PCSrcE;
+        CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__XlpE;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__DivBusyE;
         CData/*4:0*/ testbench__DOT__dut__DOT__core__DOT__RdE;
         CData/*4:0*/ testbench__DOT__dut__DOT__core__DOT__RdM;
@@ -87,9 +88,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__mretM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__STATUS_SPP;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__STATUS_MIE;
-        CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__STATUS_SIE;
     };
     struct {
+        CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__STATUS_SIE;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__InterruptM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__EcallFaultM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__WaitedM;
@@ -153,9 +154,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         IData/*31:0*/ testbench__DOT__dut__DOT__core__DOT__lsu__DOT__subwordread__DOT__WordM;
         IData/*19:0*/ testbench__DOT__dut__DOT__core__DOT__lsu__DOT__dtim__DOT__dtim__DOT__ram__DOT__ram__DOT__addrd;
         IData/*31:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__csr__DOT__MCOUNTINHIBIT_REGW;
-        VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP1M;
     };
     struct {
+        VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP1M;
         VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP2M;
         VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP3M;
         VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP4M;
@@ -185,13 +186,13 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__Spill__DOT__spill__DOT__PCPlus2NextF;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__Spill__DOT__spill__DOT__PCPlus2F;
         QData/*32:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__decomp__DOT__decomp__DOT__LInstrD;
+        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__ImmExtE;
         QData/*44:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellout__controlregE____pinNumber6;
         QData/*44:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellinp__controlregE____pinNumber5;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ImmExtD;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__R1E;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__R2E;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__R3E;
-        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ImmExtE;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__SrcAE;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__IEUResultM;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ResultW;
@@ -219,9 +220,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__div__DOT__div__DOT____Vcellout__wreg____pinNumber4;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__div__DOT__div__DOT____Vcellout__xreg____pinNumber4;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__div__DOT__div__DOT____Vcellout__genblk2__BRA__3__KET____DOT__divstep____pinNumber5;
-        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__div__DOT__div__DOT____Vcellout__genblk2__BRA__3__KET____DOT__divstep____pinNumber4;
     };
     struct {
+        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__div__DOT__div__DOT____Vcellout__genblk2__BRA__3__KET____DOT__divstep____pinNumber4;
         QData/*63:0*/ testbench__DOT__watchdog__DOT__PCM;
         QData/*63:0*/ testbench__DOT__watchdog__DOT__PCW;
         QData/*63:0*/ testbench__DOT__watchdog__DOT__OldPCW;

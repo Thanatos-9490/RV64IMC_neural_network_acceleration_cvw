@@ -564,6 +564,20 @@ module testbench;
   end // otherwise ExternalStall comes from stallinjector below
 
 
+  /* Xqnn hardware-loop RTL debug display (narrow range, for hwloop_test only).
+     Uncomment and adjust address range to re-enable:
+  always @(posedge clk) begin
+    if (dut.core.ifu.PCF >= 64'h80000056 && dut.core.ifu.PCF <= 64'h80000130)
+      $display("DBGw PCF=%h RdW=%02h WE=%b Res=%h a0=%h PCE=%h InstrE=%h Cnt=%h Act=%b Taken=%b Flush=%b",
+               dut.core.ifu.PCF,
+               dut.core.ieu.dp.RdW, dut.core.ieu.dp.RegWriteW, dut.core.ieu.dp.ResultW,
+               dut.core.ieu.dp.regf.rf[10],
+               dut.core.PCE, dut.core.ifu.InstrE,
+               dut.core.ifu.LpCount, dut.core.ifu.LpActive,
+               dut.core.ifu.LpTaken, dut.core.ifu.LpFlushed);
+  end
+  */
+
   /*
   // Print key info  each cycle for debugging
   always @(posedge clk) begin

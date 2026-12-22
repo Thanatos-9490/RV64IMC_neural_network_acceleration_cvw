@@ -6,9 +6,11 @@ All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is lef
 
 ## Quick Links
 
-- **[DESIGN.md](DESIGN.md)** - ISA design rationale
+- **[DESIGN.md](DESIGN.md)** - ISA design rationale (qmac8, qreq, ldpi)
+- **[HWLOOP.md](HWLOOP.md)** - Hardware loop (qlp.setup) ISA extension & RTL implementation ← NEW
 - **[EXPERIMENTS.md](EXPERIMENTS.md)** - Performance measurements
 - **[SYNTHESIS.md](SYNTHESIS.md)** - Area, Fmax, power, speedup/area (Synopsys DC, SAED32)
+- **[RUN.md](RUN.md)** - Command reference for simulation, Spike, RTL, synthesis
 - **[AI_USAGE.md](AI_USAGE.md)** - AI tool usage transparency
 - **[../../tests/xqnn/results/TEST_STATUS.md](../../tests/xqnn/results/TEST_STATUS.md)** - test status
 - **[../../experiments/README.md](../../experiments/README.md)**, **[../../results/README.md](../../results/README.md)**, **[../../scripts/README.md](../../scripts/README.md)** - map of the repository layout requested by the term-project brief
@@ -25,27 +27,34 @@ All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is lef
 |---|---|
 | `qmac8`, `qreq` execute unit | `src/ieu/xqnn.sv` (decode in `controller.sv`, wiring in `ieu.sv`, `datapath.sv`, 3rd regfile read port in `regfile.sv`) |
 | `ldpi` (post-increment 64-bit load, X2) | `controller.sv` / `datapath.sv` / `regfile.sv` (2nd write port); custom-1 opcode 0x2b |
-| parameters | `XQNN_SUPPORTED`, `XQNN_LDPI_SUPPORTED` in `src/cvw.sv`, `config/shared/parameter-defs.vh`, every `config/*/config.vh` (all 0 in the stock configs) |
-| configs | `rv64imc` (baseline), `rv64imcx` (+qmac8/qreq), `rv64imcx2` (+ldpi), **`syn_xqnn` (synthesis)** |
+| `qlp.setup` (hardware loop, X2) ← NEW | `src/ifu/ifu.sv` (loop predictor `LpTakenF`), `src/hazard/hazard.sv` (flush logic), `controller.sv` (decode funct7=3), `csr.sv` (LPSTART/LPEND/LPCNT); custom-0 funct7=3 |
+| parameters | `XQNN_SUPPORTED`, `XQNN_LDPI_SUPPORTED`, `HWLOOP_SUPPORTED` in `src/cvw.sv`, `config/shared/parameter-defs.vh`, every `config/*/config.vh` (all 0 in stock configs, 1 in rv64imcx2 and syn_rv64imcx2) |
+| configs | `rv64imc` (baseline), `rv64imcx` (+qmac8/qreq), `rv64imcx2` (+ldpi+hwloop), **`syn_rv64imc/x/x2` (synthesis)** |
 | project software (kernels, TFLite requant ref, Spike extension, scripts, ResNet-18 data) | `tests/xqnn/{src,ext,scripts,gen,models}` |
-| RTL tests / flow | `tests/xqnn/rtl/`, `make -C tests/xqnn rtl_all`, `rtl_bench` |
-| **synthesis config & scripts** | **`config/syn_xqnn/`, `synthDC/xqnn_scripts/`** |
-| docs from the original project | `docs/xqnn/{DESIGN,EXPERIMENTS,AI_USAGE}.md` |
+| RTL tests / flow | `tests/xqnn/rtl/`, `make -C tests/xqnn rtl_all` (includes rtl_hwloop), `rtl_bench` |
+| docs & ISA specifications | `docs/xqnn/{DESIGN,HWLOOP,EXPERIMENTS,SYNTHESIS,RUN,AI_USAGE}.md` |
+| **synthesis config & scripts** | **`config/syn_rv64imc*, synthDC/{wallySynth.py, xqnn_scripts/}`** |
 
 ## Encodings
-- `qmac8 rd, rs1, rs2`: custom-0 (0x0b), funct3=0, funct7=1.  `rd += sum_i int8(rs1[i]) * int8(rs2[i])` (int32 accumulate; rd is read as the accumulator).
-- `qreq rd, rs1, rs2`: custom-0, funct7=2.  TFLite-exact requantization; rs2 packs `{amax,amin,zp,shift,mult}`.
-- `ldpi rd, imm(rs1)`: custom-1 (0x2b), I-type, funct3=0.  `rd = mem64[rs1]; rs1 += imm`; `rd == rs1` is illegal.
+
+| Instruction | Opcode | Type | funct7 | funct3 | Semantics |
+|---|---|---|---|---|---|
+| `qmac8 rd, rs1, rs2` | custom-0 (0x0b) | R | 0x01 | 0 | `rd += sum_i int8(rs1[i]) * int8(rs2[i])` (int32 accumulate) |
+| `qreq rd, rs1, rs2` | custom-0 (0x0b) | R | 0x02 | 0 | TFLite-exact requantization; rs2 packs `{amax, amin, zp, shift, mult}` |
+| `qlp.setup rs1, rs2` | custom-0 (0x0b) | R | 0x03 | 0 | Loop setup: `LPSTART=rs1`, `LPEND=rs1+rs2[63:32]`, `LPCNT=rs2[31:0]` ← NEW |
+| `ldpi rd, imm(rs1)` | custom-1 (0x2b) | I | - | 0 | `rd = mem64[rs1]; rs1 += imm` (post-increment 64-bit load); `rd ≠ rs1` required |
 
 ## Verified
-- `rtl_sanity`, `rtl_xqnn` (directed + random vs `tfl_requant.h`), `rtl_ldpi`, `rtl_spike` (same tests on the Spike extension), all pass; a mutated test fails as it should.
+- `rtl_sanity`, `rtl_xqnn` (directed + random vs `tfl_requant.h`), `rtl_ldpi`, `rtl_hwloop`, `rtl_spike` (same tests on the Spike extension), all pass; a mutated test fails as it should.
+- `rtl_hwloop`: directed 10-iteration hardware loop test with 32-byte body passes on rv64imcx2; loop predictor correctly predicts wrap-around with no stall (fetch continues from LPSTART when LPEND is reached). ← NEW
 - `rtl_layer`: the unmodified project kernels B0, B1, X0, X1, X2 produce bit-exact TFLite output on a real ResNet-18 layer (op13) on the matching RTL config.
 
 ## Measured (Verilator, op13 slice M=1, N=16, K=1152)
 See `tests/xqnn/results/rtl_layer.md`: cycles B0 185584, B1 79693, X0 15051, X1 12989, X2 9503 (X1 is 6.1x over B1 and 14.3x over B0; X2 adds 1.37x over X1).
 
 ## Limitations
-- Fmax / area / power were measured with Synopsys DC + SAED32 (core only, `USESRAM=0`); see `SYNTHESIS.md`.  Power uses no annotated switching activity.
+- **Hardware loop (qlp.setup):** Simulation verified only (RTL tests pass on Verilator with rv64imcx2); **not yet synthesized**. Expected area ~0.5–1 k um² (simple wrap-around counter + predictor mux). See HWLOOP.md for status.
+- Fmax / area / power for qmac8/qreq/ldpi were measured with Synopsys DC + SAED32 (core only, `USESRAM=0`); see `SYNTHESIS.md`.  Power uses no annotated switching activity.
 - ldpi's updated base is not forwarded (decode stalls on a dependent read), and it needs the flop-based register file (not `LATCH_BASED_REGISTERFILE`).
 - W8A16: real-data bit-exact vs TFLite 16x8 on Spike (`make w8a16_real`); on RTL it is likewise only the same layer slice (config W16 in `results/rtl_layer.md`); see EXPERIMENTS.md section 9.
 - One layer slice is simulated (the 8 MB memory cannot hold the full model in RTL).

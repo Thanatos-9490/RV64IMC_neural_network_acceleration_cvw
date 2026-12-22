@@ -25,7 +25,7 @@ Vtestbench__Syms::Vtestbench__Syms(VerilatedContext* contextp, const char* namep
     , TOP__testbench__DOT__it__DOT__wdec{this, Verilated::catName(namep, "testbench.it.wdec")}
 {
         // Check resources
-        Verilated::stackCheck(3633);
+        Verilated::stackCheck(3645);
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-12);
     _vm_contextp__->timeprecision(-12);

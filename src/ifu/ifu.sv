@@ -38,6 +38,10 @@ module ifu import cvw::*; #(parameter cvw_t P) (
   // Execute
   output logic [P.XLEN-1:0]        PCLinkE,                                  // The address following the branch instruction. (AKA Fall through address)
   input  logic                     PCSrcE,                                   // Execution stage branch is taken
+  input  logic                     LpRedirectE,                              // Xqnn hardware loop: redirect fetch to PCE + 4 (qlp.setup in Execute)
+  input  logic [P.XLEN-1:0]        LpEndE,                                   // Xqnn hardware loop: address of the last instruction of the loop body
+  input  logic [31:0]              LpCountE,                                 // Xqnn hardware loop: iteration count (rs1 of qlp.setup)
+  output logic                     LpTakenF,                                 // Xqnn hardware loop: wrap back to LpStart this cycle (needs FlushD+FlushE)
   input  logic [P.XLEN-1:0]        IEUAdrE,                                  // The branch/jump target address
   input  logic [P.XLEN-1:0]        IEUAdrM,                                  // The branch/jump target address
   output logic [P.XLEN-1:0]        PCE,                                      // Execution stage instruction address
@@ -140,6 +144,62 @@ module ifu import cvw::*; #(parameter cvw_t P) (
   logic                        InstrPageFaultRawF, InstrAccessFaultRawF; // Faults on the half of the fetch currently being translated
 
   assign PCFExt = {2'b00, PCSpillF};
+
+  /////////////////////////////////////////////////////////////////////////////////////////////
+  // Xqnn hardware loop (qlp.setup, custom-2)
+  /////////////////////////////////////////////////////////////////////////////////////////////
+  // qlp.setup rs1, end_off reaches Execute with the iteration count in rs1 and the byte offset to the
+  // last instruction of the body in its I-immediate.  It sets LpStart = PCE + 4 and LpEnd = PCE + imm,
+  // then redirects fetch to LpStart (PCE + 4), flushing the two instructions that were fetched past the
+  // setup.  Fetching the last body instruction with count > 1 wraps to LpStart with no branch and no
+  // bubble; the body therefore executes `count` times.  A new setup (any later qlp.setup) replaces the
+  // loop registers, and any trap, return from trap, CSR/fence flush or taken branch/jump clears them,
+  // because those transfers of control leave the loop.  A count <= 0 behaves as a single pass.
+  logic [P.XLEN-1:0]               LpPCF;        // next PC when the loop redirects fetch
+  logic [P.XLEN-1:0]               LpPCNextF;    // PCNextF after the loop redirect mux
+  logic                            LpActive;     // loop registers are live
+  logic [P.XLEN-1:0]               LpStart;      // first instruction of the body (PC_setup + 4)
+  logic [P.XLEN-1:0]               LpEnd;        // last instruction of the body (PC_setup + imm)
+  logic [31:0]                     LpCount;      // remaining times the body is still to be executed
+  logic                            LpTaken;      // this fetch is the last body instruction and the loop repeats
+  logic                            LpFlushed;    // fetch must take the override to PC+2/4
+  logic                            LpClear;      // a control transfer leaves the loop
+  logic                            LpSetupD;     // setup in Execute sets up the loop registers this cycle
+  logic                            LpCountD;     // last body instruction fetched with count > 1
+
+  assign LpClear   = ~P.XQNN_HWLOOP_SUPPORTED | reset | TrapM | RetM | CSRWriteFenceM | PCSrcE;
+  assign LpSetupD  = P.XQNN_HWLOOP_SUPPORTED & LpRedirectE;
+  // The loop wraps when the LAST BODY INSTRUCTION reaches the Execute stage (PCE == LpEnd) with
+  // count > 1.  Detecting the wrap at E-stage (not F-stage) keeps body instructions in D and E
+  // flowing normally: D holds post-LpEnd instruction #1, E holds body2 (last body instr, correct).
+  // FlushD and FlushE then remove the two post-loop instructions that have already entered the
+  // pipeline (D and F stages), and the redirect to LpStart provides a clean body-start.  This is
+  // exactly analogous to BPWrongE for branches.  2-cycle flush penalty per wrap iteration.
+  // Guard LpTaken with (InstrE != nop): when FlushE fires, PCEReg still advances normally
+  // (flopenr has no flush input) and PCE can equal LpEnd even though InstrE is a pipeline NOP.
+  // Without this guard, LpTaken would fire spuriously in the bubble cycles after each flush,
+  // double-decrementing LpCount and skipping iterations.
+  assign LpTaken   = P.XQNN_HWLOOP_SUPPORTED & LpActive & ~LpRedirectE & (LpCount > 32'd1) & (PCE == LpEnd) & (InstrE != nop);
+  assign LpTakenF  = LpTaken;   // exported to hazard unit for FlushD + FlushE
+  assign LpCountD  = LpTaken;
+  assign LpFlushed = P.XQNN_HWLOOP_SUPPORTED & (LpRedirectE | LpTaken);
+  // LpRedirectE redirects to PCE + 4, not to IEUAdrE, so the misaligned-target check on PCSrcE is not involved.
+
+  always_ff @(posedge clk) begin
+    if (LpClear) begin
+      LpActive <= 1'b0;
+      LpStart  <= '0;
+      LpEnd    <= '0;
+      LpCount  <= '0;
+    end else if (LpSetupD) begin
+      LpActive <= (LpCountE > 32'd1);
+      LpStart  <= PCE + 'd4;
+      LpEnd    <= LpEndE;
+      LpCount  <= LpCountE;
+    end else if (LpCountD) begin
+      LpCount  <= LpCount - 32'd1;
+    end
+  end
 
   /////////////////////////////////////////////////////////////////////////////////////////////
   // Spill Support
@@ -360,7 +420,12 @@ module ifu import cvw::*; #(parameter cvw_t P) (
   else assign PC2NextF = PC1NextF;
 
   mux3 #(P.XLEN) pcmux3(PC2NextF, EPCM, TrapVectorM, {TrapM, RetM}, UnalignedPCNextF);
-  mux2 #(P.XLEN) pcresetmux({UnalignedPCNextF[P.XLEN-1:1], 1'b0}, P.RESET_VECTOR[P.XLEN-1:0], reset, PCNextF);
+  // qlp.setup redirects fetch to PCE + 4 (start of the loop body) and flushes the two instructions that
+  // were fetched past the setup; the loop wrap at the last body instruction also lands here.  Trap and
+  // return take priority over the loop, so this mux sits below pcmux3.
+  assign LpPCF = P.XQNN_HWLOOP_SUPPORTED ? (LpRedirectE ? PCLinkE : LpStart) : '0;
+  mux2 #(P.XLEN) pclpmux(UnalignedPCNextF, LpPCF, LpFlushed, LpPCNextF);
+  mux2 #(P.XLEN) pcresetmux({LpPCNextF[P.XLEN-1:1], 1'b0}, P.RESET_VECTOR[P.XLEN-1:0], reset, PCNextF);
   flopen #(P.XLEN) pcreg(clk, ~StallF | reset, PCNextF, PCF); // exclusion-tag: ifu-pc-enable
 
   // pcadder

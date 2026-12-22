@@ -60,6 +60,10 @@ module ieu import cvw::*; #(parameter cvw_t P) (
   input  logic              FCvtIntW,                         // FPU converts float to int
   output logic [4:0]        RdW,                              // Destination register
   input  logic [P.XLEN-1:0] ReadDataW,                        // LSU's read data
+  output logic              XlpE,                             // Xqnn hardware-loop setup in Execute stage
+  output logic              LpRedirectE,                      // Xqnn hardware loop: redirect fetch to PCE+4 and flush the two instructions after the setup
+  output logic [P.XLEN-1:0] LpEndE,                           // Xqnn hardware loop: address of the last instruction of the loop body
+  output logic [31:0]       LpCountE,                         // Xqnn hardware loop: iteration count (rs1 of qlp.setup)
   // Hazard unit signals
   input  logic              StallD, StallE, StallM, StallW,   // Stall signals from hazard unit
   input  logic              FlushD, FlushE, FlushM, FlushW,   // Flush signals
@@ -91,6 +95,7 @@ module ieu import cvw::*; #(parameter cvw_t P) (
   logic [4:0] Rs2E;                                           // Source registers
   logic [1:0] ForwardAE, ForwardBE, ForwardCE;                // Select signals for forwarding multiplexers
   logic       XldpiE, PtrWriteW;                              // Xqnn ldpi
+  logic [P.XLEN-1:0] ImmExtE;                                 // qlp.setup uses the Execute-stage immediate
   logic [P.XLEN-1:0] PtrW;                                    // Xqnn ldpi updated base pointer (Writeback)
   logic [4:0] PtrRdW;
   logic       XqmacE, XqreqE;                                 // Xqnn instructions in Execute stage
@@ -103,8 +108,8 @@ module ieu import cvw::*; #(parameter cvw_t P) (
     .clk, .reset, .StallD, .FlushD, .InstrD, .STATUS_FS, .ENVCFG_CBE, .ImmSrcD,
     .IllegalIEUFPUInstrD, .IllegalBaseInstrD,
     .StructuralStallD, .LoadStallD, .StoreStallD, .Rs1D, .Rs2D, .Rs2E,
-    .StallE, .FlushE, .FlagsE, .FWriteIntE,
-    .PCSrcE, .ALUSrcAE, .ALUSrcBE, .ALUResultSrcE, .ALUSelectE,
+    .StallE, .FlushE, .FlagsE, .FWriteIntE, .ImmExtE, .PCE,
+    .PCSrcE, .XlpE, .LpRedirectE, .LpEndE, .ALUSrcAE, .ALUSrcBE, .ALUResultSrcE, .ALUSelectE,
     .Funct3E, .Funct7E, .IntDivE, .W64E, .UW64E, .SubArithE, .BranchD, .BranchE, .JumpD, .JumpE,
     .BranchSignedE, .BSelectE, .ZBBSelectE, .BALUControlE, .BMUActiveE, .CZeroE, .MDUActiveE,
     .FCvtIntE, .ForwardAE, .ForwardBE, .ForwardCE, .XqmacE, .XqreqE, .XldpiE, .PtrWriteW, .PtrRdW, .CMOpM, .IFUPrefetchE, .LSUPrefetchM,
@@ -115,9 +120,9 @@ module ieu import cvw::*; #(parameter cvw_t P) (
 
   datapath #(P) dp(
     .clk, .reset, .ImmSrcD, .InstrD, .Rs1D, .Rs2D, .Rs2E, .ForwardCE, .XqmacE, .XqreqE, .XldpiE, .PtrWriteW, .PtrRdW, .PtrW, .StallE, .FlushE, .ForwardAE, .ForwardBE, .W64E, .UW64E, .SubArithE,
-    .Funct3E, .Funct7E, .ALUSrcAE, .ALUSrcBE, .ALUResultSrcE, .ALUSelectE, .JumpE, .BranchSignedE,
+    .Funct3E, .Funct7E, .ALUSrcAE, .ALUSrcBE, .ALUResultSrcE, .ALUSelectE, .JumpE, .BranchSignedE, .ImmExtE,
     .PCE, .PCLinkE, .FlagsE, .IEUAdrE, .ForwardedSrcAE, .ForwardedSrcBE, .BSelectE, .ZBBSelectE, .BALUControlE, .BMUActiveE, .CZeroE,
     .StallM, .FlushM, .FWriteIntM, .FIntResM, .SrcAM, .WriteDataM, .FCvtIntW,
     .StallW, .FlushW, .RegWriteW, .IntDivW, .SquashSCW, .ResultSrcW, .ReadDataW, .FCvtIntResW,
-    .CSRReadValW, .MDUResultW, .FIntDivResultW, .RdW);
+    .CSRReadValW, .MDUResultW, .FIntDivResultW, .RdW, .LpCountE);
 endmodule

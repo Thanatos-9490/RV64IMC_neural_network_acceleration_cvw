@@ -19,6 +19,8 @@
 module hazard (
   input  logic BPWrongE, CSRWriteFenceM, RetM, TrapM,
   input  logic BPRedirectD,            // Decode-stage branch prediction redirects fetch
+  input  logic LpTakenF,               // Xqnn hardware loop wrap: flush D and E like a branch misprediction
+  input  logic LpRedirectE,            // Xqnn hardware loop setup: flush D and E (clear instructions past setup)
   input  logic StructuralStallD,
   input  logic LSUStallM, IFUStallF,
   input  logic FPUStallD, ExternalStall,
@@ -52,8 +54,14 @@ module hazard (
   // Similarly, CSR writes and fences flush all subsequent instructions and refetch them in light of the new operating modes and cache/TLB contents
   // Branch misprediction is found in the Execute stage and must flush the next two instructions.
   //   However, an active division operation resides in the Execute stage, and when the BP incorrectly mispredicts the divide as a taken branch, the divide must still complete
-  assign FlushDCause = TrapM | RetM | CSRWriteFenceM | BPWrongE;
-  assign FlushECause = TrapM | RetM | CSRWriteFenceM | (BPWrongE & ~(DivBusyE | FDivBusyE)); // exclusion-tag: hzu-flushe-cause
+  // LpTakenF: hardware loop wrap detected at E-stage (PCE == LpEnd, count > 1).  Flushes D and E
+  //   to remove post-loop instructions that entered the pipeline before the redirect to LpStart.
+  //   Analogous to BPWrongE for branch mispredictions.
+  // LpRedirectE: qlp.setup instruction at E-stage.  Redirects fetch to LpStart = PCE+4.
+  //   Flushes D and E to remove the two instructions that were fetched past the setup instruction
+  //   before the redirect took effect.
+  assign FlushDCause = TrapM | RetM | CSRWriteFenceM | BPWrongE | LpTakenF | LpRedirectE;
+  assign FlushECause = TrapM | RetM | CSRWriteFenceM | (BPWrongE & ~(DivBusyE | FDivBusyE)) | LpTakenF | LpRedirectE; // exclusion-tag: hzu-flushe-cause
   assign FlushMCause = TrapM | RetM | CSRWriteFenceM;
   assign FlushWCause = TrapM;
 

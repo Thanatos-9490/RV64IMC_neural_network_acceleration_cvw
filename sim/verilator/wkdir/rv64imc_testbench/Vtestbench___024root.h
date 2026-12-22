@@ -49,6 +49,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__InstrMisalignedFaultM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__IllegalIEUFPUInstrD;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__PCSrcE;
+        CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__XlpE;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__DivBusyE;
         CData/*4:0*/ testbench__DOT__dut__DOT__core__DOT__RdE;
         CData/*4:0*/ testbench__DOT__dut__DOT__core__DOT__RdM;
@@ -87,9 +88,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__STATUS_SIE;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__InterruptM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__EcallFaultM;
-        CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__WaitedM;
     };
     struct {
+        CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__WaitedM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__pmd__DOT__WaitedNextM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__csr__DOT__WriteMSTATUSM;
         CData/*0:0*/ testbench__DOT__dut__DOT__core__DOT__priv__DOT__priv__DOT__csr__DOT__CSRMWriteM;
@@ -153,9 +154,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP2M;
         VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP3M;
         VlWide<4>/*127:0*/ testbench__DOT__dut__DOT__core__DOT__mdu__DOT__mdu__DOT__mul__DOT__PP4M;
-        IData/*31:0*/ testbench__DOT__watchdog__DOT__WatchDogTimerCount;
     };
     struct {
+        IData/*31:0*/ testbench__DOT__watchdog__DOT__WatchDogTimerCount;
         IData/*31:0*/ testbench__DOT__watchdog__DOT__SameTrapPCCount;
         IData/*31:0*/ __VactIterCount;
         QData/*63:0*/ testbench__DOT__tohost_addr;
@@ -181,12 +182,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__Spill__DOT__spill__DOT__PCPlus2NextF;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__Spill__DOT__spill__DOT__PCPlus2F;
         QData/*32:0*/ testbench__DOT__dut__DOT__core__DOT__ifu__DOT__decomp__DOT__decomp__DOT__LInstrD;
+        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__ImmExtE;
         QData/*44:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellout__controlregE____pinNumber6;
         QData/*44:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellinp__controlregE____pinNumber5;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ImmExtD;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__R1E;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__R2E;
-        QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ImmExtE;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__SrcAE;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__IEUResultM;
         QData/*63:0*/ testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ResultW;
@@ -219,9 +220,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtestbench___024root final : public Verilated
         QData/*63:0*/ testbench__DOT__watchdog__DOT__LastTrapPC;
         VlUnpacked<QData/*63:0*/, 5> testbench__DOT__Signature;
         VlUnpacked<CData/*7:0*/, 5> testbench__DOT__header;
-        VlUnpacked<QData/*63:0*/, 1048576> testbench__DOT__genblk2__DOT__IROMImage;
     };
     struct {
+        VlUnpacked<QData/*63:0*/, 1048576> testbench__DOT__genblk2__DOT__IROMImage;
         VlUnpacked<QData/*53:0*/, 2> testbench__DOT__dut__DOT__core__DOT__PMPADDR_ARRAY_REGW;
         VlUnpacked<CData/*7:0*/, 2> testbench__DOT__dut__DOT__core__DOT__PMPCFG_ARRAY_REGW;
         VlUnpacked<IData/*31:0*/, 1048576> testbench__DOT__dut__DOT__core__DOT__ifu__DOT__irom__DOT__irom__DOT__banks__DOT__bank0__DOT__ROM;

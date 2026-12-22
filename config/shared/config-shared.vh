@@ -1,6 +1,13 @@
 //max function
 `define max(a,b) (((a) > (b)) ? (a) : (b))
 
+// Xqnn hardware loop (qlp.setup) is an optional project extension of the Xqnn configuration.
+// Default it off so that configurations that predate the extension keep working; a configuration
+// that wants it defines XQNN_HWLOOP_SUPPORTED to 1 before including this file.
+`ifndef XQNN_HWLOOP_SUPPORTED
+  `define XQNN_HWLOOP_SUPPORTED 0
+`endif
+
 // constants defining different privilege modes
 // defined in Table 1.1 of the privileged spec
 localparam M_MODE  = (2'b11);

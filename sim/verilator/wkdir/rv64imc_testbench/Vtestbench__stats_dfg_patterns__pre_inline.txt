@@ -3,15 +3,15 @@ DFG 'pre inline' patterns with depth 1
            82 (AND _A:1 _B:1):1
            68 (CONCAT _A:a _B:b):c
            63 (SEL@A vA:a):b
-           55 (OR _A:1 _B:1):1
+           56 (OR _A:1 _B:1):1
            53 (CONCAT _A:1 _B:a):b
            52 (EQ cA:a _A:a):1
            51 (AND _A:1 _B:1)*:1
            45 (CONCAT vA:1 _A:a):b
            37 (EQ cA:a vA:a):1
-           33 (SEL@0 vA:a):b
+           34 (SEL@0 vA:a):b
+           33 (OR _A:1 _B:1)*:1
            33 (SEL@A vA:a)*:b
-           32 (OR _A:1 _B:1)*:1
            31 (SEL@A vA:a)*:1
            28 (NOT _A:1):1
            28 (NOT vA:1):1
@@ -41,15 +41,15 @@ DFG 'pre inline' patterns with depth 1
             9 (COND vA:1 vB:a vC:a):a
             9 (EQ '0:a vA:a):1
             9 (NEQ '0:a _A:a):1
+            9 (OR _A:1 vA:1):1
             8 (CONCAT '0:a _A:1):b
             8 (CONCAT _A:a '0:b):c
             8 (CONCAT _A:a cA:b)*:c
             8 (CONCAT vA:a _A:b):c
             8 (COND vA:1 cA:a _A:a):a
-            8 (OR _A:1 vA:1):1
+            8 (OR vA:1 vB:1)*:1
             7 (CONCAT _A:a _B:1):b
             7 (NOT _A:1)*:1
-            7 (OR vA:1 vB:1)*:1
             7 (REPLICATE _A:1 cA:a):b
             6 (ADD _A:a _B:a)*:a
             6 (ARRAYSEL vA:(w64)u[6:0] cA:a):b
@@ -58,13 +58,13 @@ DFG 'pre inline' patterns with depth 1
             6 (COND _A:1 _B:a cA:a):a
             6 (COND vA:1 '0:a _A:a):a
             6 (EQ cA:a vA:a)*:1
-            6 (OR _A:1 vA:1)*:1
             6 (REDOR _A:a):1
             6 (SEL@0 vA:a)*:1
             6 (SEL@A _A:a):1
             5 (AND cA:a _A:a):a
             5 (CONCAT '0:a _A:b)*:c
             5 (COND _A:1 vA:a vB:a):a
+            5 (OR _A:1 vA:1)*:1
             4 (CONCAT _A:1 _B:a)*:b
             4 (COND _A:1 '0:a _B:a):a
             4 (EQ '1:a _A:a):1
@@ -87,6 +87,7 @@ DFG 'pre inline' patterns with depth 1
             3 (SUB vA:a cA:a)*:a
             2 (ADD cA:a _A:a):a
             2 (ADD cA:a vA:a):a
+            2 (ADD vA:a vB:a):a
             2 (AND _A:a _B:a)*:a
             2 (CONCAT '0:1 _A:a):A
             2 (CONCAT '0:A _A:a):B
@@ -118,7 +119,6 @@ DFG 'pre inline' patterns with depth 1
             1 (ADD cA:a _A:a)*:a
             1 (ADD vA:a _A:a)*:a
             1 (ADD vA:a _A:a):a
-            1 (ADD vA:a vB:a):a
             1 (AND _A:a _B:a):a
             1 (AND _A:a vA:a):a
             1 (AND vA:1 vB:1)*:1
@@ -342,7 +342,6 @@ DFG 'pre inline' patterns with depth 2
             2 (NEQ cA:a (SEL@A vA:b)*:a):1
             2 (NOT (AND _A:a _B:a)*:a):a
             2 (NOT (OR _A:1 _B:1):1):1
-            2 (NOT (OR _A:1 vA:1)*:1)*:1
             2 (NOT (SEL@A vA:a)*:1)*:1
             2 (OR (AND _A:1 _B:1):1 (AND _C:1 _D:1)*:1):1
             2 (OR (EQ cA:a vA:a)*:1 (EQ cB:a vA:a)*:1):1
@@ -666,6 +665,8 @@ DFG 'pre inline' patterns with depth 2
             1 (NOT (AND _A:1 vA:1)*:1):1
             1 (NOT (AND vA:1 _A:1)*:1):1
             1 (NOT (COND vA:1 _A:a vB:a)*:a):a
+            1 (NOT (OR _A:1 _B:1)*:1)*:1
+            1 (NOT (OR _A:1 vA:1)*:1)*:1
             1 (NOT (OR vA:1 vB:1)*:1):1
             1 (NOT (OR vA:1 vB:1):1):1
             1 (NOT (REDAND _A:a)*:1):1
@@ -725,12 +726,14 @@ DFG 'pre inline' patterns with depth 2
             1 (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a):1):1
             1 (OR (OR _A:1 _B:1)*:1 (OR _C:1 _D:1)*:1)*:1
             1 (OR (OR _A:1 _B:1)*:1 (OR vA:1 vB:1):1)*:1
+            1 (OR (OR _A:1 _B:1)*:1 vA:1):1
             1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1)*:1)*:1
             1 (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1)*:1):1
+            1 (OR (OR _A:1 _B:1):1 (OR vA:1 vB:1)*:1)*:1
             1 (OR (OR _A:1 vA:1)*:1 (OR _B:1 vB:1)*:1)*:1
-            1 (OR (OR _A:1 vA:1)*:1 vB:1):1
-            1 (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1)*:1
-            1 (OR (OR vA:1 _A:1)*:1 vB:1)*:1
+            1 (OR (OR _A:1 vA:1):1 (OR vB:1 vC:1)*:1)*:1
+            1 (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1):1
+            1 (OR (OR vA:1 _A:1)*:1 vB:1):1
             1 (OR (OR vA:1 _A:1):1 (OR _B:1 _C:1):1)*:1
             1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 _A:1):1)*:1
             1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 _A:1):1):1
@@ -903,14 +906,14 @@ DFG 'pre inline' patterns with depth 3
             1 (AND (NEQ cA:a (SEL@A vA:b)*:a):1 (NEQ cB:a (SEL@A vA:b)*:a):1)*:1
             1 (AND (NOT (AND _A:1 _B:1):1):1 (AND (NOT vA:1)*:1 (SEL@A vB:a):1)*:1)*:1
             1 (AND (NOT (AND vA:1 _A:1)*:1):1 vA:1):1
+            1 (AND (NOT (OR _A:1 _B:1)*:1)*:1 (OR vA:1 vB:1):1)*:1
+            1 (AND (NOT (OR _A:1 _B:1)*:1)*:1 vA:1):1
             1 (AND (NOT (OR _A:1 _B:1)*:1):1 (OR vA:1 vB:1)*:1)*:1
             1 (AND (NOT (OR _A:1 _B:1)*:1):1 vA:1)*:1
             1 (AND (NOT (OR _A:1 _B:1)*:1):1 vA:1):1
             1 (AND (NOT (OR _A:1 _B:1):1):1 (EQ cA:a (SEL@A vA:b)*:a)*:1):1
             1 (AND (NOT (OR _A:1 _B:1):1):1 vA:1)*:1
             1 (AND (NOT (OR _A:1 vA:1)*:1)*:1 (AND (REDOR _B:a):1 vB:1):1)*:1
-            1 (AND (NOT (OR _A:1 vA:1)*:1)*:1 (OR vB:1 vC:1):1)*:1
-            1 (AND (NOT (OR _A:1 vA:1)*:1)*:1 vB:1):1
             1 (AND (NOT (OR vA:1 vB:1)*:1):1 vC:1):1
             1 (AND (NOT (OR vA:1 vB:1):1):1 (AND (NOT vC:1):1 (NOT vD:1):1):1):1
             1 (AND (NOT (SEL@A vA:a)*:1)*:1 (SEL@A (ADD vB:a _A:a)*:a)*:1):1
@@ -1221,9 +1224,9 @@ DFG 'pre inline' patterns with depth 3
             1 (NOT (OR (AND _A:1 vA:1):1 (OR _B:1 vB:1):1)*:1):1
             1 (NOT (OR (EQ cA:a _A:a)*:1 (OR _B:1 _C:1)*:1):1):1
             1 (NOT (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1
+            1 (NOT (OR (OR _A:1 _B:1):1 (OR vA:1 vB:1)*:1)*:1):1
             1 (NOT (OR (OR _A:1 vA:1)*:1 (OR _B:1 vB:1)*:1)*:1):1
-            1 (NOT (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1)*:1):1
-            1 (NOT (OR (OR vA:1 _A:1)*:1 vB:1)*:1)*:1
+            1 (NOT (OR (OR _A:1 vA:1):1 (OR vB:1 vC:1)*:1)*:1)*:1
             1 (NOT (OR (OR vA:1 vB:1)*:1 vC:1)*:1)*:1
             1 (NOT (OR (SEL@A vA:a)*:1 (OR _A:1 _B:1):1)*:1):1
             1 (NOT (REDAND (SEL@0 vA:a):b)*:1):1
@@ -1241,7 +1244,7 @@ DFG 'pre inline' patterns with depth 3
             1 (OR (AND (NOT _A:1)*:1 (OR vA:1 vB:1):1)*:1 (OR (AND _B:1 _C:1)*:1 (OR _D:1 _E:1)*:1)*:1)*:1
             1 (OR (AND (NOT _A:1)*:1 vA:1):1 (OR (AND _B:1 _C:1):1 vB:1):1)*:1
             1 (OR (AND (NOT _A:1):1 (AND _B:1 _C:1):1)*:1 (AND (AND _B:1 _A:1):1 (AND _D:1 _E:1)*:1)*:1):1
-            1 (OR (AND (NOT _A:1):1 (OR _B:1 _A:1)*:1)*:1 (OR (OR vA:1 _C:1)*:1 (AND _D:1 vB:1):1)*:1):1
+            1 (OR (AND (NOT _A:1):1 (OR _B:1 _A:1)*:1)*:1 (OR (OR _C:1 _D:1):1 (OR vA:1 vB:1)*:1)*:1):1
             1 (OR (AND (NOT _A:1):1 (OR _B:1 _A:1)*:1)*:1 (OR vA:1 (OR vB:1 vC:1):1)*:1):1
             1 (OR (AND (NOT _A:1):1 (OR vA:1 vB:1)*:1)*:1 (OR (AND _B:1 vC:1):1 (OR _C:1 vD:1):1)*:1)*:1
             1 (OR (AND (NOT _A:1):1 vA:1)*:1 vB:1):1
@@ -1296,13 +1299,15 @@ DFG 'pre inline' patterns with depth 3
             1 (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1):1
             1 (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a):1):1
             1 (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a):1):1 (OR (EQ cB:a _C:a)*:1 (OR _D:1 _E:1):1):1):1
-            1 (OR (OR (OR vA:1 _A:1)*:1 vB:1)*:1 vC:1):1
+            1 (OR (OR (OR _A:1 vA:1):1 (OR vB:1 vC:1)*:1)*:1 vD:1):1
+            1 (OR (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1):1 (OR vC:1 vD:1)*:1)*:1
+            1 (OR (OR (OR vA:1 _A:1)*:1 vB:1):1 (OR vC:1 vD:1)*:1)*:1
             1 (OR (OR (OR vA:1 vB:1):1 (OR vC:1 vD:1):1)*:1 (OR vE:1 vF:1):1)*:1
             1 (OR (OR (SEL@A vA:a)*:1 (SEL@B vA:a):1)*:1 (AND (NOT vB:1):1 (SEL@C vA:a):1)*:1):1
             1 (OR (OR (SEL@A vA:a):1 vB:1)*:1 (OR (SEL@0 vA:a):1 vC:1)*:1)*:1
             1 (OR (OR vA:1 (OR vB:1 vC:1)*:1):1 (OR (OR vD:1 vE:1):1 (OR vF:1 _A:1):1):1)*:1
-            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _A:1):1 vD:1):1)*:1
-            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1)*:1
+            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _A:1):1 vD:1):1):1
+            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1):1
             1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 (OR vD:1 _A:1):1):1):1
             1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 (REDOR vD:a)*:1):1)*:1
             1 (OR (OR vA:1 vB:1):1 (OR vC:1 (OR _A:1 _B:1):1):1):1
@@ -1399,10 +1404,10 @@ DFG 'pre inline' patterns with depth 4
             1 (AND (NOT (OR (AND _A:1 vA:1):1 (OR _B:1 vB:1):1)*:1):1 (OR (AND (NOT _C:1):1 (OR vC:1 vD:1)*:1)*:1 (OR (AND _A:1 vA:1):1 (OR _B:1 vB:1):1)*:1)*:1)*:1
             1 (AND (NOT (OR (EQ cA:a _A:a)*:1 (OR _B:1 _C:1)*:1):1):1 (EQ cA:b (SEL@A vA:c)*:b)*:1):1
             1 (AND (NOT (OR (OR _A:1 _B:1):1 (OR _C:1 _D:1):1):1):1 vA:1)*:1
+            1 (AND (NOT (OR (OR _A:1 _B:1):1 (OR vA:1 vB:1)*:1)*:1):1 (OR vC:1 vD:1)*:1)*:1
             1 (AND (NOT (OR (OR _A:1 vA:1)*:1 (OR _B:1 vB:1)*:1)*:1):1 vC:1)*:1
-            1 (AND (NOT (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1)*:1):1 (OR vC:1 vD:1)*:1)*:1
-            1 (AND (NOT (OR (OR vA:1 _A:1)*:1 vB:1)*:1)*:1 (OR vC:1 vD:1):1)*:1
-            1 (AND (NOT (OR (OR vA:1 _A:1)*:1 vB:1)*:1)*:1 vC:1):1
+            1 (AND (NOT (OR (OR _A:1 vA:1):1 (OR vB:1 vC:1)*:1)*:1)*:1 (OR vD:1 vE:1):1)*:1
+            1 (AND (NOT (OR (OR _A:1 vA:1):1 (OR vB:1 vC:1)*:1)*:1)*:1 vD:1):1
             1 (AND (NOT (OR (OR vA:1 vB:1)*:1 vC:1)*:1)*:1 (AND (REDOR (OR _A:a _B:a)*:a):1 vD:1):1)*:1
             1 (AND (NOT (OR (SEL@A vA:a)*:1 (OR _A:1 _B:1):1)*:1):1 vB:1):1
             1 (AND (NOT (SEL@A vA:a)*:1)*:1 (SEL@A (ADD vB:a (ADD _A:a _B:a):a)*:a)*:1):1
@@ -1690,9 +1695,9 @@ DFG 'pre inline' patterns with depth 4
             1 (NOT (OR (AND (NOT _A:1):1 (OR vA:1 vB:1)*:1)*:1 (OR (AND _B:1 vC:1):1 (OR _C:1 vD:1):1)*:1)*:1):1
             1 (NOT (OR (EQ cA:a (SEL@A vA:b)*:a)*:1 (OR (EQ cB:a _A:a)*:1 (EQ cC:a _A:a)*:1)*:1):1):1
             1 (NOT (OR (OR (AND _A:1 _B:1)*:1 (AND vA:1 _C:1)*:1):1 (OR (AND vA:1 _D:1)*:1 (AND vA:1 _E:1)*:1):1):1):1
+            1 (NOT (OR (OR (OR vA:1 _A:1)*:1 (AND _B:1 vB:1):1):1 (OR vC:1 vD:1)*:1)*:1):1
+            1 (NOT (OR (OR (OR vA:1 _A:1)*:1 vB:1):1 (OR vC:1 vD:1)*:1)*:1)*:1
             1 (NOT (OR (OR (SEL@A vA:a):1 vB:1)*:1 (OR (SEL@0 vA:a):1 vC:1)*:1)*:1):1
-            1 (NOT (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _A:1):1 vD:1):1)*:1):1
-            1 (NOT (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1)*:1)*:1
             1 (NOT (OR (SEL@A vA:a)*:1 (OR (AND _A:1 _B:1)*:1 (SEL@B vA:a)*:1):1)*:1):1
             1 (NOT (REDOR (CONCAT vA:1 (CONCAT vB:1 _A:a):b)*:c):1):1
             1 (NOT (SEL@A (ADD (CONCAT '0:1 vA:a):A (ADD _A:A _B:A):A):A)*:1)*:1
@@ -1705,13 +1710,13 @@ DFG 'pre inline' patterns with depth 4
             1 (OR (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ cB:c _A:c):1 (EQ '0:c _B:c):1):1):1 (AND (AND (NOT _C:1):1 (AND _D:1 _E:1):1)*:1 (EQ cB:c (AND cC:c _B:c):c)*:1):1)*:1
             1 (OR (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (OR _A:1 _B:1)*:1 (EQ cB:a _C:a)*:1):1)*:1 (AND (EQ cA:a (SEL@0 vA:b)*:a)*:1 (AND (EQ '0:c _D:c)*:1 (EQ cC:a _C:a):1):1)*:1):1
             1 (OR (AND (EQ cA:a (SEL@A vA:b)*:a)*:1 (COND (SEL@B vA:b)*:1 (EQ '0:c _A:c)*:1 (EQ '0:d _B:d):1)*:1):1 (AND (EQ cB:a (SEL@A vA:b)*:a)*:1 (OR (COND _C:1 _D:1 _E:1)*:1 (COND _C:1 _F:1 _G:1)*:1):1):1)*:1
-            1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 (OR (AND _C:1 _D:1)*:1 (OR _A:1 _B:1)*:1)*:1)*:1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _E:1):1 vD:1):1)*:1):1
+            1 (OR (AND (NOT (OR _A:1 _B:1)*:1)*:1 (OR vA:1 vB:1):1)*:1 (OR (AND (NOT _C:1):1 (OR vC:1 vD:1)*:1)*:1 (OR (AND _D:1 vE:1):1 (OR _E:1 vF:1):1)*:1)*:1)*:1
+            1 (OR (AND (NOT (OR _A:1 _B:1)*:1)*:1 vA:1):1 (OR (AND (NOT vB:1):1 (OR vC:1 vD:1):1):1 vE:1):1)*:1
+            1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 (OR (AND _C:1 _D:1)*:1 (OR _A:1 _B:1)*:1)*:1)*:1 (OR (OR (OR vA:1 _E:1)*:1 (AND _F:1 vB:1):1):1 (OR vC:1 vD:1)*:1)*:1):1
             1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 (OR (AND _C:1 _D:1)*:1 (OR _A:1 _B:1)*:1)*:1)*:1 (OR vA:1 (OR vB:1 vC:1):1)*:1):1
             1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 (OR vA:1 vB:1)*:1)*:1 (OR (AND (NOT _C:1)*:1 vC:1):1 (OR (AND _D:1 _E:1):1 vD:1):1)*:1)*:1
             1 (OR (AND (NOT (OR _A:1 _B:1)*:1):1 vA:1):1 (AND vB:1 vC:1):1):1
             1 (OR (AND (NOT (OR _A:1 _B:1):1):1 vA:1)*:1 vB:1):1
-            1 (OR (AND (NOT (OR _A:1 vA:1)*:1)*:1 (OR vB:1 vC:1):1)*:1 (OR (AND (NOT _B:1):1 (OR vD:1 vE:1)*:1)*:1 (OR (AND _C:1 vF:1):1 (OR _D:1 vG:1):1)*:1)*:1)*:1
-            1 (OR (AND (NOT (OR _A:1 vA:1)*:1)*:1 vB:1):1 (OR (AND (NOT vC:1):1 (OR vD:1 vE:1):1):1 vF:1):1)*:1
             1 (OR (AND (NOT (SEL@A vA:a)*:1):1 (AND (EQ cA:b _A:b)*:1 (AND _B:1 _C:1)*:1):1)*:1 (AND (AND (EQ cA:b _A:b)*:1 (SEL@A vA:a)*:1):1 (AND (EQ '0:b _D:b):1 (NEQ '0:b _E:b):1)*:1)*:1):1
             1 (OR (AND (NOT vA:1)*:1 (AND (SEL@A vB:a):1 (SEL@B vC:b):1):1)*:1 (AND (SEL@C vC:b)*:1 (AND (OR _A:1 _B:1):1 (NEQ '0:c vD:c):1)*:1)*:1):1
             1 (OR (AND (NOT vA:1):1 (OR (OR vB:1 _A:1):1 (OR _B:1 _C:1):1)*:1):1 (AND (NOT (OR _D:1 vC:1)*:1)*:1 (AND (REDOR _E:a):1 vD:1):1)*:1):1
@@ -1748,10 +1753,12 @@ DFG 'pre inline' patterns with depth 4
             1 (OR (OR (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1 (EQ cC:a (SEL@A vA:b)*:a)*:1):1
             1 (OR (OR (OR (EQ '0:a _A:a)*:1 (EQ cA:a _A:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a)*:1)*:1 (EQ cC:a (SEL@A vA:b)*:a):1):1
             1 (OR (OR (OR (OR _A:1 _B:1)*:1 (EQ cA:a _C:a)*:1)*:1 (EQ cB:a (SEL@A vA:b)*:a):1):1 (OR (EQ cC:a (SEL@A vA:b)*:a)*:1 (OR (EQ cD:a _C:a)*:1 (EQ cE:a _C:a):1):1):1):1
+            1 (OR (OR (OR (OR vA:1 _A:1)*:1 vB:1):1 (OR vC:1 vD:1)*:1)*:1 vE:1):1
             1 (OR (OR (OR (SEL@A vA:a)*:1 (SEL@B vA:a):1)*:1 (AND (NOT vB:1):1 (SEL@C vA:a):1)*:1):1 (OR (SEL@D vA:a):1 (SEL@E vA:a)*:1)*:1)*:1
-            1 (OR (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1)*:1 vE:1):1
+            1 (OR (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT _A:1):1 vD:1):1):1 (OR vE:1 vF:1)*:1)*:1
+            1 (OR (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 vD:1):1 (OR vE:1 vF:1)*:1)*:1
             1 (OR (OR vA:1 (OR vB:1 vC:1)*:1):1 (OR (OR vD:1 vE:1):1 (OR vF:1 (OR _A:1 _B:1):1):1):1)*:1
-            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT (OR vD:1 vE:1)*:1):1 vF:1):1)*:1
+            1 (OR (OR vA:1 (OR vB:1 vC:1):1)*:1 (AND (NOT (OR vD:1 vE:1)*:1):1 vF:1):1):1
             1 (OR (OR vA:1 vB:1)*:1 (OR vC:1 (OR vD:1 (OR vE:1 _A:1):1):1):1):1
             1 (OR (OR vA:1 vB:1):1 (OR vC:1 (OR (OR vD:1 vE:1)*:1 (OR vF:1 _A:1):1):1):1):1
             1 (OR (SEL@A vA:a)*:1 (AND (SEL@B vA:a)*:1 (XOR vB:1 (SEL@C vA:a):1)*:1):1):1
@@ -1777,4 +1784,3 @@ DFG 'pre inline' patterns with depth 4
             1 (SHIFTR (COND vA:1 (CONCAT (REPLICATE _A:1 cA:a):b vB:c):A (CONCAT vB:c '0:b):A)*:A (COND vA:1 (COND vC:1 (CONCAT '0:1 _B:d):e vD:e)*:e (NOT (COND vC:1 _C:e vD:e)*:e):e)*:e)*:A
             1 (XOR (SEL@A vA:a)*:1 (AND vB:1 (AND (NOT _A:1):1 (EQ cA:b _B:b):1):1)*:1):1
             1 (XOR vA:a (CONCAT (AND vB:1 (EQ cA:b _A:b):1)*:1 (CONCAT (AND vB:1 _B:1)*:1 (CONCAT vB:1 vC:1):c):d):a):a
-

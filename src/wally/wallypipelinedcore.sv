@@ -64,6 +64,10 @@ module wallypipelinedcore import cvw::*; #(parameter cvw_t P) (
   logic                          StoreAmoMisalignedFaultM, StoreAmoAccessFaultM;
   logic                          InvalidateICacheM, FlushDCacheM;
   logic                          PCSrcE;
+  logic                          XlpE, LpRedirectE;               // Xqnn hardware loop: setup in Execute
+  logic [P.XLEN-1:0]             LpEndE;                          // Xqnn hardware loop: last body instruction address
+  logic [31:0]                   LpCountE;                        // Xqnn hardware loop: iteration count
+  logic                          LpTakenF;                        // Xqnn hardware loop: wrap this cycle (FlushD+FlushE needed)
   logic                          CSRWriteFenceM;
   logic                          DivBusyE;
   logic                          StructuralStallD;
@@ -172,6 +176,7 @@ module wallypipelinedcore import cvw::*; #(parameter cvw_t P) (
     .ICacheAccess, .ICacheMiss,
     // Execute
     .PCLinkE, .PCSrcE, .IEUAdrE, .IEUAdrM, .PCE, .BPWrongE, .BPRedirectD, .BPWrongM,
+    .LpRedirectE, .LpEndE, .LpCountE, .LpTakenF,
     // Mem
     .CommittedF, .EPCM, .TrapVectorM, .RetM, .TrapM, .InvalidateICacheM, .CSRWriteFenceM,
     .InstrD, .InstrM, .InstrOrigM, .PCM, .PCSpillM, .IClassM, .BPDirWrongM,
@@ -191,6 +196,7 @@ module wallypipelinedcore import cvw::*; #(parameter cvw_t P) (
     .InstrD, .STATUS_FS, .ENVCFG_CBE, .IllegalIEUFPUInstrD, .IllegalBaseInstrD,
     // Execute Stage interface
     .PCE, .PCLinkE, .FWriteIntE, .FCvtIntE, .IEUAdrE, .IntDivE, .W64E,
+    .XlpE, .LpRedirectE, .LpEndE, .LpCountE,
     .Funct3E, .ForwardedSrcAE, .ForwardedSrcBE, .MDUActiveE, .CMOpM, .IFUPrefetchE, .LSUPrefetchM,
     // Memory stage interface
     .SquashSCW,  // from LSU
@@ -266,6 +272,7 @@ module wallypipelinedcore import cvw::*; #(parameter cvw_t P) (
   // global stall and flush control
   hazard hzu(
     .BPWrongE, .BPRedirectD, .CSRWriteFenceM, .RetM, .TrapM,
+    .LpTakenF, .LpRedirectE,
     .StructuralStallD,
     .LSUStallM, .IFUStallF,
     .FPUStallD, .ExternalStall,

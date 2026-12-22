@@ -49,7 +49,9 @@ module datapath import cvw::*; #(parameter cvw_t P) (
   input  logic [1:0]        CZeroE,                  // {czero.nez, czero.eqz} instructions active
   output logic [1:0]        FlagsE,                  // Comparison flags ({eq, lt})
   output logic [P.XLEN-1:0] IEUAdrE,                 // Address computed by ALU
+  output logic [P.XLEN-1:0] ImmExtE,                 // Sign-extended immediate in Execute stage (used by qlp.setup)
   output logic [P.XLEN-1:0] ForwardedSrcAE, ForwardedSrcBE, // ALU sources before the mux chooses between them and PCE to put in srcA/B
+  output logic [31:0]       LpCountE,                // Xqnn hardware loop: iteration count of qlp.setup (low 32 bits of the forwarded rs1)
   // Memory stage signals
   input  logic              StallM, FlushM,          // Stall, flush Memory stage
   input  logic              FWriteIntM, FCvtIntW,    // FPU writes integer register file, FPU converts float to int
@@ -74,7 +76,6 @@ module datapath import cvw::*; #(parameter cvw_t P) (
   logic [P.XLEN-1:0] ImmExtD;                        // Extended immediate in Decode stage
   // Execute stage signals
   logic [P.XLEN-1:0] R1E, R2E, R3E, ForwardedSrcCE, XqnnResultE;                     // Source operands read from register file
-  logic [P.XLEN-1:0] ImmExtE;                        // Extended immediate in Execute stage
   logic [P.XLEN-1:0] SrcAE, SrcBE, SrcBEPre;                   // ALU operands
   logic [P.XLEN-1:0] ALUResultE, AltResultE, IEUResultE; // ALU result, Alternative result (ImmExtE or PC+4), result of execution stage
   logic [P.XLEN-1:0] IEUAdrRawE;                     // ALU sum before clearing bit 0 of a jump target
@@ -128,6 +129,8 @@ module datapath import cvw::*; #(parameter cvw_t P) (
   logic [P.XLEN-1:0] BaseResultE;                    // result of ALU or lui/jal link before the Xqnn override
   mux2  #(P.XLEN)  ieuresultmux(ALUResultE, AltResultE, ALUResultSrcE, BaseResultE);
   assign IEUResultE = (P.XQNN_SUPPORTED & (XqmacE | XqreqE)) ? XqnnResultE : BaseResultE;
+  // qlp.setup reads its iteration count from rs1 (forwarded like any other Execute source).
+  assign LpCountE = ForwardedSrcAE[31:0];
 
   // Memory stage pipeline register
   flopenrc #(P.XLEN) SrcAMReg(clk, reset, FlushM, ~StallM, SrcAE, SrcAM);

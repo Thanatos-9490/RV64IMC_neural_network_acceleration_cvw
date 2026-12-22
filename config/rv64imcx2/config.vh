@@ -31,6 +31,7 @@ localparam logic ZICCLSM_SUPPORTED  = 0; // Misaligned loads/stores
 localparam logic ZICOND_SUPPORTED   = 0; // Integer conditional operations
 localparam logic XQNN_SUPPORTED     = 1; // Xqnn: custom quantized-NN instructions qmac8, qreq (project extension)
 localparam logic XQNN_LDPI_SUPPORTED = 1; // Xqnn ldpi (post-increment 64-bit load), RV64 only
+`define XQNN_HWLOOP_SUPPORTED 1          // Xqnn hardware loop (qlp.setup, custom-2): zero-overhead GEMM loops
 
 // Multiplication & division extensions
 // M implies (and in the configuration file requires) Zmmul

@@ -35,9 +35,12 @@ module controller import cvw::*; #(parameter cvw_t P) (
   // Execute stage control signals
   input  logic        StallE, FlushE,          // Stall, flush Execute stage
   input  logic [1:0]  FlagsE,                  // Comparison flags ({eq, lt})
+  input  logic [P.XLEN-1:0] ImmExtE,           // Sign-extended immediate in Execute stage (used by qlp.setup)
+  input  logic [P.XLEN-1:0] PCE,               // PC in Execute stage (qlp.setup computes the loop end from it)
   input  logic        FWriteIntE,              // Write integer register, coming from FPU controller
   input  logic        FCvtIntE,                // FPU convert float to int
   output logic        PCSrcE,                  // Select signal to choose next PC (for datapath and Hazard unit)
+  output logic        LpRedirectE,             // Xqnn hardware loop: fetch PC_setup+4 and flush the two instructions fetched after the setup
   output logic        ALUSrcAE, ALUSrcBE,      // ALU operands
   output logic        ALUResultSrcE,           // Selects result to pass on to Memory stage
   output logic [2:0]  ALUSelectE,              // ALU mux select signal
@@ -62,6 +65,8 @@ module controller import cvw::*; #(parameter cvw_t P) (
   output logic [1:0]  ForwardCE,               // Xqnn: forwarding select for the qmac8 accumulator (rd) operand
   output logic        XqmacE, XqreqE,          // Xqnn: qmac8 / qreq instruction in Execute stage
   output logic        XldpiE,                  // Xqnn: ldpi (post-increment load) in Execute stage
+  output logic        XlpE,                    // Xqnn: hardware-loop setup (qlp.setup) in Execute stage
+  output logic [P.XLEN-1:0] LpEndE,            // Xqnn: address of the last instruction of the hardware-loop body
   output logic        PtrWriteW,               // Xqnn: ldpi writes its updated base register (second write port)
   output logic [4:0]  PtrRdW,                  // Xqnn: base register written by ldpi in Writeback
   // Memory stage control signals
@@ -165,6 +170,18 @@ module controller import cvw::*; #(parameter cvw_t P) (
   assign Rs2D    = InstrD[24:20];
   assign RdD     = InstrD[11:7];
 
+  // Xqnn hardware loop setup: custom-2 (0x5b), I-type, funct3 = 000.  rs1 = iteration count, imm[11:0] = byte
+  // offset from the setup instruction to the last instruction of the loop body (PC_setup + imm, imm >= 4).
+  // rd is unused.  The setup writes the IFU loop registers when it reaches Execute and redirects fetch to
+  // PC_setup + 4, flushing the two instructions fetched past the setup.  The redirect is kept out of PCSrcE
+  // so that the misaligned-target check (which reads IEUAdrE) is unaffected; the IFU receives it separately.
+  logic XlpD;
+  assign XlpD        = P.XQNN_HWLOOP_SUPPORTED & (OpD == 7'b1011011) & (Funct3D == 3'b000);
+  flopenrc #(1)  XlpEReg(clk, reset, FlushE, ~StallE, XlpD, XlpE);
+  assign LpRedirectE = XlpE;
+  // qlp.setup is I-type, so ImmExtE is the sign-extended 12-bit offset to the last instruction of the body.
+  assign LpEndE      = PCE + ImmExtE;
+
   // Funct 7 checking
   // Be rigorous about detecting illegal instructions if CSRs or bit manipulation or conditional ops are supported
   // otherwise be cheap
@@ -263,6 +280,8 @@ module controller import cvw::*; #(parameter cvw_t P) (
                       ControlsD = `CTRLW'b1_000_00_00_000_0_0_0_0_0_0_0_0_0_00_0_0; // Xqnn custom-0: qmac8, qreq (R-type, result replaced in datapath)
       7'b0101011: if (P.XQNN_LDPI_SUPPORTED & P.XLEN == 64 & Funct3D == 3'b000 & RdD != Rs1D)
                       ControlsD = `CTRLW'b1_000_01_10_001_0_0_0_0_0_0_0_0_0_00_0_0; // Xqnn ldpi custom-1: ld rd,(rs1); rs1 += imm (rd == rs1 is illegal)
+      7'b1011011: if (XlpD)
+                      ControlsD = `CTRLW'b0_000_00_00_000_0_0_0_0_0_0_0_0_0_00_0_0; // Xqnn qlp.setup custom-2: no register result, no memory access
       7'b0001111: if (FenceFunctD) begin
                     if (P.ZIFENCEI_SUPPORTED)
                       ControlsD = `CTRLW'b0_000_00_00_000_0_0_0_0_0_0_0_1_0_00_0_0; // fence

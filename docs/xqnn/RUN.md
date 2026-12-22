@@ -10,6 +10,9 @@ conda activate aca_term_prj                  # TensorFlow 2.15 is needed only fo
 cd ~/RV64IMC_neural_network_acceleration_cvw
 source ./setup.sh                            # sets WALLY to THIS repo, adds bin/ to PATH
 echo $WALLY                                  # must print /home/user/RV64IMC_neural_network_acceleration_cvw
+cd /home/user/RV64IMC_neural_network_acceleration_cvw
+make -C tests/xqnn rtl_all
+
 ```
 
 If `WALLY` shows `/home/user/cvw`, the shell is using another checkout: run `source ./setup.sh` again.
@@ -48,17 +51,24 @@ python scripts/export_layers_w8a16.py                                 # W8A16 la
 
 ## 2. RTL (Verilator, CV-Wally)
 
+RTL tests for Xqnn extension, including the new hardware loop (qlp.setup) instruction on rv64imcx2:
+
 ```bash
 cd tests/xqnn
-make rtl_all             # sanity, xqnn, ldpi, spike, layer
-make rtl_sanity          # rv64imc sanity
-make rtl_xqnn            # rv64imcx qmac8/qreq test
-make rtl_ldpi            # rv64imcx2 ldpi test
-make rtl_layer           # B0/B1/X0/X1/X2/X3/W16 on the op13 slice (correctness)
-make rtl_bench           # cycles/instret/CPI -> results/rtl_layer.md
+make rtl_all             # all RTL tests: sanity, xqnn, ldpi, hwloop, spike, layer
+make rtl_sanity          # rv64imc baseline sanity check
+make rtl_xqnn            # rv64imcx: qmac8/qreq test with directed + random vectors
+make rtl_ldpi            # rv64imcx2: post-increment 64-bit load test
+make rtl_hwloop          # rv64imcx2: hardware loop (qlp.setup) test ← NEW
+make rtl_spike           # Spike ISA extension cross-check for xqnn + ldpi
+make rtl_layer           # B0/B1/X0/X1/X2 kernels on op13 layer slice (correctness + performance)
+make rtl_bench           # cycles/instret/CPI table -> results/rtl_layer.md
 ```
 
-`rtl_bench` takes the layer and slice from the Makefile defaults (`LAYER=op13 SLICE_N=16`).
+**Note:** From the project root, run `make -C tests/xqnn rtl_all` with no extra arguments (WALLY is auto-detected).  
+If `setup.sh` has pointed `$WALLY` elsewhere, override: `make -C tests/xqnn rtl_all WALLY=$(pwd)`.
+
+`rtl_bench` uses defaults `LAYER=op13 SLICE_N=16`. Results in `tests/xqnn/results/rtl_layer.md`.
 
 ## 3. Synthesis (Synopsys DC, SAED32)
 

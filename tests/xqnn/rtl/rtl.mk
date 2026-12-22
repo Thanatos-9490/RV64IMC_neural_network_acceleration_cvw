@@ -1,6 +1,18 @@
 # CV-Wally RTL flow for the Xqnn extension; included by tests/xqnn/Makefile (targets rtl_*).
-#   conda activate aca_term_prj ; source $(WALLY)/setup.sh ; make -C tests/xqnn rtl_all
-WALLY   ?= $(abspath ../..)
+#
+# Run all RTL tests (including rtl_hwloop) with one command from the project root:
+#
+#   make -C tests/xqnn rtl_all
+#
+# WALLY is auto-detected as the project root (two levels above tests/xqnn/).
+# If setup.sh has already been sourced and $WALLY points elsewhere, override with:
+#
+#   make -C tests/xqnn rtl_all WALLY=$(pwd)   # from project root
+#
+override WALLY := $(abspath ../..)
+# Export WALLY so wsim uses this project sim/ dir, not setup.sh WALLY.
+export WALLY
+WSIM    := $(WALLY)/bin/wsim
 XQ      := $(abspath .)
 RB      := $(XQ)/build_rtl
 RCC     := riscv64-unknown-elf-gcc
@@ -36,22 +48,24 @@ $(RB)/layer_c%.elf: rtl/layer_slice.c rtl/crt.S $(RB)/layer_desc.h src/layer_ker
 	    -o $@ rtl/layer_slice.c src/layer_kernels.c rtl/crt.S $(RB)/layer_data.S -lgcc
 
 rtl_sanity: $(RB)/sanity_test.elf
-	wsim rv64imc $< --sim verilator
+	$(WSIM) rv64imc $< --sim verilator
 rtl_xqnn: $(RB)/xqnn_test.elf
-	wsim rv64imcx $< --sim verilator
+	$(WSIM) rv64imcx $< --sim verilator
 rtl_ldpi: $(RB)/ldpi_test.elf
-	wsim rv64imcx2 $< --sim verilator
+	$(WSIM) rv64imcx2 $< --sim verilator
+rtl_hwloop: $(RB)/hwloop_test.elf
+	$(WSIM) rv64imcx2 $< --sim verilator
 rtl_spike: $(RB)/xqnn_test.elf $(RB)/ldpi_test.elf
 	spike --extlib=ext/libqmac8.so --extension=qmac8 --isa=rv64imc_zicsr $(RB)/xqnn_test.elf
 	spike --extlib=ext/libqmac8.so --extension=qmac8 --isa=rv64imc_zicsr $(RB)/ldpi_test.elf
 # correctness of the real kernels B0 B1 X0 X1 X2 on real layer data, each on its own RTL config
 rtl_layer: $(RB)/layer_desc.h
 	@for c in 0 1 2 3 5 7 8; do $(MAKE) -s $(RB)/layer_c$${c}_r0.elf; done
-	wsim rv64imc $(RB)/layer_c0_r0.elf $(RB)/layer_c1_r0.elf --sim verilator
-	wsim rv64imcx $(RB)/layer_c2_r0.elf $(RB)/layer_c3_r0.elf $(RB)/layer_c7_r0.elf $(RB)/layer_c8_r0.elf --sim verilator
-	wsim rv64imcx2 $(RB)/layer_c5_r0.elf --sim verilator
+	$(WSIM) rv64imc $(RB)/layer_c0_r0.elf $(RB)/layer_c1_r0.elf --sim verilator
+	$(WSIM) rv64imcx $(RB)/layer_c2_r0.elf $(RB)/layer_c3_r0.elf $(RB)/layer_c7_r0.elf $(RB)/layer_c8_r0.elf --sim verilator
+	$(WSIM) rv64imcx2 $(RB)/layer_c5_r0.elf --sim verilator
 # hardware cycle / instret / CPI table -> results/rtl_layer.md
 rtl_bench: $(RB)/layer_desc.h
 	python3 scripts/rtl_bench.py $(WALLY) $(XQ) $(LAYER) $(SLICE_N)
-rtl_all: rtl_sanity rtl_xqnn rtl_ldpi rtl_spike rtl_layer
-.PHONY: rtl_sanity rtl_xqnn rtl_ldpi rtl_spike rtl_layer rtl_bench rtl_all
+rtl_all: rtl_sanity rtl_xqnn rtl_ldpi rtl_hwloop rtl_spike rtl_layer
+.PHONY: rtl_sanity rtl_xqnn rtl_ldpi rtl_hwloop rtl_spike rtl_layer rtl_bench rtl_all
