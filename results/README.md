@@ -4,7 +4,9 @@ Index of the result files (kept in place; this directory only points to them).
 
 | Result | File |
 |---|---|
-| RTL cycles, instret, CPI (B0, B1, X0, X1, X2, X3, W16) | `tests/xqnn/results/rtl_layer.md` |
+| RTL cycles, instret, CPI (B0, B1, X0, X1, X2, X3, W16, X4 = hwloop) | `tests/xqnn/results/rtl_layer.md` |
+| Hardware loop directed test log | `tests/xqnn/results/raw/rtl_hwloop.log` |
+| Hardware loop design, RTL, measurements | `docs/xqnn/HWLOOP.md` |
 | Instruction profile, 21 GEMM layers | `tests/xqnn/results/processed/summary.md` |
 | Instruction profile, whole model (37 ops) | `tests/xqnn/results/processed/model_summary.md` |
 | ISA vs microarchitecture model | `tests/xqnn/results/processed/perf_model.md` |

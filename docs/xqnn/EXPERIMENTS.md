@@ -372,3 +372,80 @@ rv32imcb, rv32gc, rv64i, rv64gc, fdqh_rv64gc) passes with no warnings; the cover
 `regression-wally`, because `addins/riscv-arch-test` is an empty (uninitialised) submodule here
 (`make act` fails: no Makefile); run `git submodule update --init addins/riscv-arch-test` and `regression-wally`
 to complete it.
+
+## 10. Hardware loop (qlp.setup) on RTL (2026-12-22)
+
+Question (brief section 7, "Hardware Loops"): how many dynamic instructions and branch-related cycles does a
+hardware loop remove in the GEMM inner loop?
+
+| Check | Command | Result |
+|---|---|---|
+| Directed hwloop test, 10 cases, rv64imcx2 RTL | `make rtl_hwloop` | PASS (log: `tests/xqnn/results/raw/rtl_hwloop.log`) |
+| X4 kernel, op13 slice, bit-exact vs TFLite on RTL | `make rtl_layer` | 0 mismatches (`layer_c9_r0`) |
+| X2 vs X4 cycles and instret | `make rtl_bench` (`scripts/rtl_bench.py`) | `tests/xqnn/results/rtl_layer.md` |
+
+| Config (op13 slice, M=2, N=16, rv64imcx2) | cycles | instret | CPI |
+|---|---:|---:|---:|
+| X2 (ldpi, bne loop) | 18,962 | 14,299 | 1.326 |
+| X4 (ldpi, qlp.setup loop) | 16,710 | 12,013 | 1.391 |
+
+- Dynamic instructions: -16.0% (2,286 fewer). This is the branch plus the counter-update instruction
+  saved per iteration, not a reduction of the MAC work.
+- Cycles: -11.9% (2,252 fewer). The CPI rises (1.326 -> 1.391) because each wrap still flushes 2 instructions.
+- Branch-related cycles are not separately measured (HWLOOP.md section 5c). The difference above is the
+  net of removed branch cycles and added flush cycles.
+- Single layer slice; other layers (different K) are not measured.
+- Limitation for the whole model: the loop is used only in the inner K loop of X4, so no whole-model number
+  exists for X4 and it is not added to the Spike tables in sections 3-4.
+
+### 10b. Loop-control microbenchmark (branch-related cycles, RTL, 2026-12-22)
+
+Question: how many cycles per iteration does each loop form spend on loop control, and how much of the
+X2 -> X4 difference is explained by that? Source: `tests/xqnn/rtl/loop_micro.c`, `scripts/loop_bench.py`,
+run by `make -C tests/xqnn rtl_loopmicro` (now part of `rtl_all`). The body is 1 or 5 independent `addi`;
+per-iteration numbers are slopes between 16 and 144 iterations, so fixed overhead cancels. Cycles come from
+the CSR `mcycle`, instructions from `minstret`.
+
+Config `rv64imcx2` (branch predictor off, `results/loop_micro.md`):
+
+| body | loop | cycles/iter | overhead cycles/iter |
+|---:|---|---:|---:|
+| 1 | counter loop (addi + bnez) | 4.99 | 3.99 |
+| 1 | pointer loop (bne) | 3.99 | 2.99 |
+| 1 | qlp.setup | 2.99 | 1.99 |
+| 5 | counter loop (addi + bnez) | 9.02 | 4.02 |
+| 5 | pointer loop (bne) | 8.02 | 3.02 |
+| 5 | qlp.setup | 7.02 | 2.02 |
+
+Config `rv64imcx2_bp` (`BPRED_SUPPORTED=1`, temporary config, `results/loop_micro_bpred.md`):
+
+| body | loop | cycles/iter | overhead cycles/iter |
+|---:|---|---:|---:|
+| 1 | counter loop (addi + bnez) | 2.80 | 1.80 |
+| 1 | pointer loop (bne) | 1.85 | 0.85 |
+| 1 | qlp.setup | 2.99 | 1.99 |
+| 5 | counter loop (addi + bnez) | 7.00 | 2.00 |
+| 5 | pointer loop (bne) | 5.98 | 0.98 |
+| 5 | qlp.setup | 7.02 | 2.02 |
+
+Kernel X2 vs X4 on the same op13 slice (M=2, N=16):
+
+| RTL config | X2 (bne loop) cycles | X4 (qlp.setup) cycles | X2 instret | X4 instret |
+|---|---:|---:|---:|---:|
+| rv64imcx2 (no predictor) | 18,962 | 16,710 | 14,299 | 12,013 |
+| rv64imcx2_bp (predictor) | 14,464 | 16,704 | 14,299 | 12,013 |
+
+What this shows:
+
+- Without a branch predictor, qlp.setup removes about 1 cycle per iteration of loop control compared with a
+  bne loop (overhead 2.99 vs 3.99 for body 1, 2.02 vs 3.02 for body 5), and the kernel gains 11.9% cycles.
+- With a branch predictor, the bne loop costs only about 1 cycle of overhead per iteration (0.98 for body 5).
+  The kernel X2 then becomes faster than X4 (14,464 vs 16,704 cycles). The hardware loop reduces instructions
+  (-16.0%) but **does not reduce cycles** when the predictor is present, because its wrap costs a 2-cycle
+  flush that the predictor avoids.
+- The conclusion "qlp.setup reduces cycles" therefore depends on the configuration. Any report must state
+  which predictor setting it refers to.
+- Synthesis cost of the loop logic is still not measured (`SYNTHESIS.md` section 9).
+- Limits: one body size pair (1, 5), one slice (K = 1152), and the predictor configuration is a temporary
+  copy made by the script; it is not one of the project's `config/` directories.
+

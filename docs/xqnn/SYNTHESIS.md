@@ -241,3 +241,37 @@ cd $WALLY/synthDC
 The run directory name encodes the config, FREQ and the time stamp; the table in section 1 maps them to runs 1-3.
 `make synth` copies the config from `config/deriv/<CONFIG>/config.vh` into the run directory (`runs/*/config/`),
 so every run keeps the exact parameters it used.  The Verilator flow uses `config/rv64imc*` (`make -C tests/xqnn rtl_bench`).
+
+## 9. Hardware loop (`XQNN_HWLOOP_SUPPORTED`): synthesis status and rerun (2026-12-22)
+
+**Status: not synthesized in this environment (no Synopsys DC here). No area or timing number for the loop
+logic exists yet.** The numbers in sections 1-7 were produced before the loop was added and do not include it.
+
+- Configuration: `XQNN_HWLOOP_SUPPORTED = 1` is set in `config/rv64imcx2/config.vh` and in
+  `config/deriv/syn_rv64imcx2/config.vh`, which `make deriv` regenerates from `config/derivlist.txt` (the
+  `syn_rv64imcx2` derivative has no HWLOOP line; it inherits the value). `syn_rv64imc` and `syn_rv64imcx`
+  have it at 0, so the loop logic is absent from their netlists.
+- Consequence for the comparison: `syn_rv64imcx2` (section 2) now includes the loop logic, which the runs
+  listed in section 1 do not. Its area and timing must be rerun before it is compared with `syn_rv64imcx`,
+  or the `imcx2 vs imcx` difference includes the loop cost as well as ldpi.
+- Rerun (same three runs as section 1, only `syn_rv64imcx2` is needed for the loop cost):
+
+```bash
+cd $WALLY && make deriv
+cd $WALLY/synthDC
+make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imcx2 TECH=saed32psyn FREQ=40 USESRAM=0 MAXOPT=0 MAXCORES=4 SAIFPOWER=0
+make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imcx2 TECH=saed32psyn FREQ=50 USESRAM=0 MAXOPT=0 MAXCORES=4 SAIFPOWER=0
+make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imcx2 TECH=saed32psyn FREQ=50 USESRAM=0 MAXOPT=1 MAXCORES=4 SAIFPOWER=0
+bash scripts/extract_synth_summary.sh > synth_summary.tsv
+```
+
+- Cost of the loop: compare the new `syn_rv64imcx2` runs with the old ones (section 2). The old runs were
+  made with the same RTL except the loop, so the difference is the loop cost. Use the same FREQ and MAXOPT
+  as the comparison, and do not mix runs (see section 2).
+- Also check `reports/xqnn_timing.rep` (section 7b) and whether the loop adds a path to `IFU` /
+  `PCNextF`, which is the expected new critical path (the LpPCF mux and the `LpCount` compare feed the
+  PC register). The loop path is not isolated by the existing `xqnn_timing.sh` script; add a path group or
+  report `PCF` endpoints.
+- Expected cost (estimate, not measured): 32-bit counter, 32-bit end register, 32-bit start register, two
+  comparators, and the mux into `PCNextF`: a few hundred flops and about 1 k um^2 of logic. This must be
+  replaced by the measured value.

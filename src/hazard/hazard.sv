@@ -61,7 +61,7 @@ module hazard (
   //   Flushes D and E to remove the two instructions that were fetched past the setup instruction
   //   before the redirect took effect.
   assign FlushDCause = TrapM | RetM | CSRWriteFenceM | BPWrongE | LpTakenF | LpRedirectE;
-  assign FlushECause = TrapM | RetM | CSRWriteFenceM | (BPWrongE & ~(DivBusyE | FDivBusyE)) | LpTakenF | LpRedirectE; // exclusion-tag: hzu-flushe-cause
+  assign FlushECause = TrapM | RetM | CSRWriteFenceM | ((BPWrongE | LpTakenF) & ~(DivBusyE | FDivBusyE)) | LpRedirectE; // exclusion-tag: hzu-flushe-cause
   assign FlushMCause = TrapM | RetM | CSRWriteFenceM;
   assign FlushWCause = TrapM;
 

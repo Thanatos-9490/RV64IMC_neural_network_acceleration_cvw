@@ -1,10 +1,13 @@
 /* hwloop_test.c - qlp.setup rs1, end_off (custom-2, I-type), CV-Wally RTL (rv64imcx2).
  *
- * qlp.setup sets up a zero-overhead loop: the body starts at the instruction after the setup and ends
- * at PC_setup + end_off.  Once the last body instruction is fetched with count > 1, the PC wraps back
- * to the start of the body with no branch and no bubble, so the body executes `count` times.  A count
- * of 0 or 1 executes the body once.  A trap, a return from trap, a CSR/fence flush, or a taken
- * branch/jump cancels the loop.
+ * qlp.setup sets up a hardware loop: the body starts at the instruction after the setup and ends
+ * at PC_setup + end_off.  When the last body instruction reaches the Execute stage with count >= 2
+ * (signed comparison), the PC wraps back to the start of the body with a 2-cycle flush penalty
+ * (FlushD + FlushE); the body therefore executes `count` times.  A count <= 0 (including negative
+ * counts) or 1 executes the body once.  A trap, a return from trap, a CSR/fence flush, or a taken
+ * branch/jump cancels the loop.  The 2-cycle flush penalty is paid once per wrap (N-1 wraps for
+ * count=N) plus once for the initial redirect (qlp.setup itself); the remaining iterations run at
+ * full throughput with no branch instruction required.
  *
  * Key design rule: the loop accumulator (acc) lives ONLY inside the body.  The macro zeroes acc
  * with "li acc, 0" before setup so the result can be checked directly after the loop exits.
@@ -121,6 +124,41 @@ int main(void)
                      "addi %[acc], %[acc], 100\n\t")
             ".Lout7:\n\t"
             CHECK("%[acc]", 1, "%[f]")
+            : [acc] "=&r"(acc), [f] "+r"(fails) : [n] "r"(n) : "t3", "t4", "memory");
+    }
+
+    /* 8. count=-1 (negative signed): treated as one pass (signed count < 2), acc=11.
+     * RTL must use signed comparison ($signed(LpCount) >= $signed(32'd2)) so that
+     * a negative count does not loop 2^32-1 times. */
+    {
+        long acc, n = -1;
+        __asm__ volatile(
+            QLP_CASE("%[acc]", "%[n]", ".Lset8", 0x8,
+                     "addi %[acc], %[acc], 1\n\t"
+                     "addi %[acc], %[acc], 10\n\t")
+            CHECK("%[acc]", 11, "%[f]")
+            : [acc] "=&r"(acc), [f] "+r"(fails) : [n] "r"(n) : "t3", "t4", "memory");
+    }
+
+    /* 9. count=2: exactly two passes, acc=2*11=22 (boundary case). */
+    {
+        long acc, n = 2;
+        __asm__ volatile(
+            QLP_CASE("%[acc]", "%[n]", ".Lset9", 0x8,
+                     "addi %[acc], %[acc], 1\n\t"
+                     "addi %[acc], %[acc], 10\n\t")
+            CHECK("%[acc]", 22, "%[f]")
+            : [acc] "=&r"(acc), [f] "+r"(fails) : [n] "r"(n) : "t3", "t4", "memory");
+    }
+
+    /* 10. large count=10: acc=10*11=110. Tests multi-wrap counter decrement. */
+    {
+        long acc, n = 10;
+        __asm__ volatile(
+            QLP_CASE("%[acc]", "%[n]", ".LsetA", 0x8,
+                     "addi %[acc], %[acc], 1\n\t"
+                     "addi %[acc], %[acc], 10\n\t")
+            CHECK("%[acc]", 110, "%[f]")
             : [acc] "=&r"(acc), [f] "+r"(fails) : [n] "r"(n) : "t3", "t4", "memory");
     }
 

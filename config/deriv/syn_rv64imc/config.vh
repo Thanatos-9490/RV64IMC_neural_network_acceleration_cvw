@@ -1,4 +1,4 @@
-// Config syn_rv64imc automatically derived from rv64imc on Tue Dec 22 11:56:14 2026 using derivgen.pl
+// Config syn_rv64imc automatically derived from rv64imc on Tue Dec 22 17:11:51 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

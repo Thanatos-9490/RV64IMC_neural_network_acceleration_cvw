@@ -2,12 +2,13 @@
 """Measure cycles / instructions / CPI of the project GEMM kernels on CV-Wally RTL (Verilator).
 usage: rtl_bench.py <WALLY> <xqnn dir> <layer op> <slice N>   -> results/rtl_layer.md
 Each kernel config runs on the RTL configuration that implements its instructions."""
+import os
 import re
 import subprocess
 import sys
 
-wally, xq, layer, sn = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-cfgs = [(0, "B0", "rv64imc"), (1, "B1", "rv64imc"), (2, "X0", "rv64imcx"), (3, "X1", "rv64imcx"), (5, "X2", "rv64imcx2"), (7, "X3", "rv64imcx"), (8, "W16", "rv64imcx")]
+wally, xq, layer, sn = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3], sys.argv[4]
+cfgs = [(0, "B0", "rv64imc"), (1, "B1", "rv64imc"), (2, "X0", "rv64imcx"), (3, "X1", "rv64imcx"), (5, "X2", "rv64imcx2"), (7, "X3", "rv64imcx"), (8, "W16", "rv64imcx"), (9, "X4", "rv64imcx2")]
 
 
 def run(cfg, rtl, rep):

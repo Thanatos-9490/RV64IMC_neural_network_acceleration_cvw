@@ -22,6 +22,7 @@ CFGNUM_x2 := 5
 CFGNUM_x2t := 6
 CFGNUM_x3 := 7
 CFGNUM_w16 := 8
+CFGNUM_x4 := 9
 
 .DEFAULT_GOAL := all
 .PHONY: w8a8 w8a16 w8a16_sext w8a16_real spike_verify_gemm spike_verify_ldpi all extlib cachelib host_test spike_verify layers model_infer profile micro model quantize export clean test_cache cache model_profile
@@ -129,10 +130,11 @@ MODEL_NIMG_x1t := 10
 MODEL_NIMG_x2 := 10
 MODEL_NIMG_x2t := 10
 MODEL_NIMG_x3 := 10
+MODEL_NIMG_x4 := 10
 build/model_%.elf: $(MODEL_SRC) src/layer_kernels.h src/model_ops.h src/htif.h src/nnaccel.h src/tfl_requant.h gen/model.h $(wildcard gen/*.bin)
 	@mkdir -p build
 	@$(RISCV_GCC) $(MODEL_FLAGS) $(INC) -DCFG=$(CFGNUM_$*) -DNIMG=$(MODEL_NIMG_$*) $(RISCV_LDFLAGS) $(MODEL_SRC) -o $@
-MODEL_CFGS := $(CFGNAME) x1t x2 x2t x3
+MODEL_CFGS := $(CFGNAME) x1t x2 x2t x3 x4
 model_infer: ext/libqmac8.so $(addprefix build/model_,$(addsuffix .elf,$(MODEL_CFGS)))
 	@echo "=== ResNet-18 W8A8: FULL network, chained, vs TFLite (per-op + logits) ==="
 	@for c in $(MODEL_CFGS); do echo "--- config $$c"; $(SPIKE) $(SPIKE_MODEL) build/model_$$c.elf | grep -v '^IMAGE'; r=$${PIPESTATUS[0]}; echo "  config $$c : exit=$$r"; [ $$r -eq 0 ] || exit 1; done

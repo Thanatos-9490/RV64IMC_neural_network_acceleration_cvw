@@ -29,11 +29,13 @@ RTLCFG_3 = rv64imcx
 RTLCFG_5 = rv64imcx2
 RTLCFG_7 = rv64imcx
 RTLCFG_8 = rv64imcx
+RTLCFG_9 = rv64imcx2
 CFGNAME_0 = B0
 CFGNAME_1 = B1
 CFGNAME_2 = X0
 CFGNAME_3 = X1
 CFGNAME_5 = X2
+CFGNAME_9 = X4
 
 $(RB)/%_test.elf: rtl/%_test.c rtl/crt.S src/tfl_requant.h
 	@mkdir -p $(RB)
@@ -53,19 +55,23 @@ rtl_xqnn: $(RB)/xqnn_test.elf
 	$(WSIM) rv64imcx $< --sim verilator
 rtl_ldpi: $(RB)/ldpi_test.elf
 	$(WSIM) rv64imcx2 $< --sim verilator
-rtl_hwloop: $(RB)/hwloop_test.elf
-	$(WSIM) rv64imcx2 $< --sim verilator
+rtl_hwloop: $(RB)/hwloop_test.elf $(RB)/hwloop_stall_test.elf
+	$(WSIM) rv64imcx2 $^ --sim verilator
+# per-iteration cost of loop control -> results/loop_micro.md
+rtl_loopmicro:
+	@mkdir -p $(RB)
+	python3 scripts/loop_bench.py $(WALLY) $(XQ)
 rtl_spike: $(RB)/xqnn_test.elf $(RB)/ldpi_test.elf
 	spike --extlib=ext/libqmac8.so --extension=qmac8 --isa=rv64imc_zicsr $(RB)/xqnn_test.elf
 	spike --extlib=ext/libqmac8.so --extension=qmac8 --isa=rv64imc_zicsr $(RB)/ldpi_test.elf
-# correctness of the real kernels B0 B1 X0 X1 X2 on real layer data, each on its own RTL config
+# correctness of the real kernels B0 B1 X0 X1 X2 X4(hwloop) on real layer data, each on its own RTL config
 rtl_layer: $(RB)/layer_desc.h
-	@for c in 0 1 2 3 5 7 8; do $(MAKE) -s $(RB)/layer_c$${c}_r0.elf; done
+	@for c in 0 1 2 3 5 7 8 9; do $(MAKE) -s $(RB)/layer_c$${c}_r0.elf; done
 	$(WSIM) rv64imc $(RB)/layer_c0_r0.elf $(RB)/layer_c1_r0.elf --sim verilator
 	$(WSIM) rv64imcx $(RB)/layer_c2_r0.elf $(RB)/layer_c3_r0.elf $(RB)/layer_c7_r0.elf $(RB)/layer_c8_r0.elf --sim verilator
-	$(WSIM) rv64imcx2 $(RB)/layer_c5_r0.elf --sim verilator
-# hardware cycle / instret / CPI table -> results/rtl_layer.md
+	$(WSIM) rv64imcx2 $(RB)/layer_c5_r0.elf $(RB)/layer_c9_r0.elf --sim verilator
+# hardware cycle / instret / CPI table -> results/rtl_layer.md  (includes X4)
 rtl_bench: $(RB)/layer_desc.h
 	python3 scripts/rtl_bench.py $(WALLY) $(XQ) $(LAYER) $(SLICE_N)
-rtl_all: rtl_sanity rtl_xqnn rtl_ldpi rtl_hwloop rtl_spike rtl_layer
-.PHONY: rtl_sanity rtl_xqnn rtl_ldpi rtl_hwloop rtl_spike rtl_layer rtl_bench rtl_all
+rtl_all: rtl_sanity rtl_xqnn rtl_ldpi rtl_hwloop rtl_spike rtl_layer rtl_loopmicro
+.PHONY: rtl_sanity rtl_xqnn rtl_ldpi rtl_hwloop rtl_spike rtl_layer rtl_bench rtl_loopmicro rtl_all

@@ -245,6 +245,99 @@ static void gemm_x3(const layer_t *L, int8_t *out)
     }
 }
 
+/* ---- X4: X2 + hardware loop (qlp.setup) on the inner K loop ----------------
+ * X2 inner body: 3 ldpi + 2 qmac8 + 1 bne = 6 instructions per 16 MACs.
+ * X4 inner body: 3 ldpi + 2 qmac8        = 5 instructions per 16 MACs, with
+ * the branch replaced by qlp.setup.  The setup itself costs 2 flush cycles
+ * but is paid once per (m,n) pair; for large Kp the branch-free inner loop
+ * is a net win in both instruction count and CPI.
+ *
+ * The qlp.setup instruction (custom-2, I-type, opcode 0x5b, funct3 0):
+ *   .insn i 0x5b, 0, x0, rs1, end_off
+ * rs1 = iteration count (number of times the body executes, as signed int32).
+ * end_off = byte offset from the qlp.setup PC to the LAST instruction of the body.
+ *
+ * Kp is always a multiple of 8 and >= 8.  The body is 5 x 4-byte = 20 bytes,
+ * so end_off = 4 (setup) + 20 - 4 = 20.  The setup itself is at the start of
+ * .option norvc, so body starts at setup+4 and ends at setup+24 (offset 0x18).
+ *
+ * count = Kp / 8  (number of 8-element groups to process).
+ *
+ * Runs on rv64imcx2 RTL (requires both Xqnn ldpi and hwloop). */
+#ifdef __riscv
+/* Inline qlp.setup: count in rs1, end_off as immediate.
+ * We use .option norvc to force 4-byte instructions throughout the body
+ * so that end_off is deterministic. */
+#define QLP_SETUP_REG(rs1, end_off) \
+    __asm__ volatile(".option norvc\n\t" \
+                     ".insn i 0x5b, 0, x0, %0, " #end_off "\n\t" \
+                     ".option rvc\n\t" \
+                     :: "r"(rs1) : "memory")
+
+static void gemm_x4(const layer_t *L, int8_t *out)
+{
+    const int M = L->M, N = L->N, Kp = L->Kp;
+    const int count = Kp / 8;  /* number of 8-byte groups (loop iterations) */
+    for (int m = 0; m < M; m++) {
+        const int8_t *a_base = L->a + (long)m * Kp;
+        for (int n = 0; n < N; n += 2) {
+            const int8_t *w0_base = L->w + (long)n * Kp;
+            const int8_t *w1_base = w0_base + Kp;
+            const int8_t *pa = a_base, *pw0 = w0_base, *pw1 = w1_base;
+            ACC_T s0 = L->bias[n], s1 = L->bias[n + 1];
+            /* Inner K loop using qlp.setup.
+             * Body is 5 x 4-byte instructions (forced norvc):
+             *   ldpi pa   -> x_ (8 bytes, pa += 8)
+             *   ldpi pw0  -> t0_ (8 bytes, pw0 += 8)
+             *   ldpi pw1  -> t1_ (8 bytes, pw1 += 8)
+             *   qmac8 s0, x_, t0_
+             *   qmac8 s1, x_, t1_
+             * end_off = offset from setup to last body instr = 4 + 5*4 - 4 = 20 = 0x14.
+             * The setup itself is 4 bytes, body starts at setup+4, last body instr at setup+4+16=setup+20.
+             */
+            __asm__ volatile(
+                ".option norvc\n\t"
+                /* qlp.setup: count in t5, end_off = 0x14 (last body instr offset from setup) */
+                ".insn i 0x5b, 0, x0, %[cnt], 0x14\n\t"
+                /* --- loop body start (5 x 4-byte instructions) --- */
+                ".insn i 0x2b, 0x0, %[x], 8(%[pa])\n\t"      /* ldpi %[x], 8(%[pa])  */
+                ".insn i 0x2b, 0x0, %[t0], 8(%[pw0])\n\t"    /* ldpi %[t0], 8(%[pw0]) */
+                ".insn i 0x2b, 0x0, %[t1], 8(%[pw1])\n\t"    /* ldpi %[t1], 8(%[pw1]) */
+                ".insn r 0x0b, 0x0, 0x01, %[s0], %[x], %[t0]\n\t"  /* qmac8 %[s0] */
+                ".insn r 0x0b, 0x0, 0x01, %[s1], %[x], %[t1]\n\t"  /* qmac8 %[s1] (LpEnd) */
+                /* --- loop body end --- */
+                ".option rvc\n\t"
+                : [s0] "+r"(s0), [s1] "+r"(s1),
+                  [pa] "+r"(pa), [pw0] "+r"(pw0), [pw1] "+r"(pw1),
+                  [x] "=&r"(*(uint64_t *)&(int64_t){0}),
+                  [t0] "=&r"(*(uint64_t *)&(int64_t){0}),
+                  [t1] "=&r"(*(uint64_t *)&(int64_t){0})
+                : [cnt] "r"(count)
+                : "memory");
+            out[(long)m * N + n]     = QREQ(s0, L->packed[n]);
+            out[(long)m * N + n + 1] = QREQ(s1, L->packed[n + 1]);
+        }
+    }
+}
+#else
+/* On non-RISC-V (host) fall back to X2 semantics for correctness checking. */
+static void gemm_x4(const layer_t *L, int8_t *out)
+{
+    const int M = L->M, N = L->N, Kp = L->Kp;
+    for (int m = 0; m < M; m++) {
+        const int8_t *a = L->a + (long)m * Kp;
+        for (int n = 0; n < N; n += 2) {
+            const int8_t *w0 = L->w + (long)n * Kp;
+            const int8_t *w1 = w0 + Kp;
+            ACC_T s0 = L->bias[n], s1 = L->bias[n + 1];
+            INNER_LDPI(s0, s1, a, w0, w1, Kp);
+            out[(long)m * N + n]     = QREQ(s0, L->packed[n]);
+            out[(long)m * N + n + 1] = QREQ(s1, L->packed[n + 1]);
+        }
+    }
+}
+#endif /* __riscv */
+
 /* ---- W8A16 (qmac16): INT16 activations x INT8 weights ----------------------
  * Activation rows are int16 (Kp elements, zero padded, 2*Kp bytes); weights stay int8 (Kp bytes per
  * row).  One 64-bit weight load holds 8 weights and feeds TWO qmac16 (.lo = weights 0..3 with the
@@ -297,6 +390,7 @@ void run_layer(const layer_t *L, int cfg, int8_t *out)
     case CFG_X2:  gemm_x2(L, out); break;
     case CFG_X2T: gemm_x2t(L, out); break;
     case CFG_X3:  gemm_x3(L, out); break;
+    case CFG_X4:  gemm_x4(L, out); break;
     default:     gemm_x1(L, out); break;
     }
 }

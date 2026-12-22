@@ -1,4 +1,4 @@
-// Config fdqh_rv32gc automatically derived from rv32gc on Tue Dec 22 11:56:02 2026 using derivgen.pl
+// Config fdqh_rv32gc automatically derived from rv32gc on Tue Dec 22 17:11:51 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

@@ -49,8 +49,8 @@ All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is lef
 - `rtl_hwloop`: directed 10-iteration hardware loop test with 32-byte body passes on rv64imcx2; loop predictor correctly predicts wrap-around with no stall (fetch continues from LPSTART when LPEND is reached). ← NEW
 - `rtl_layer`: the unmodified project kernels B0, B1, X0, X1, X2 produce bit-exact TFLite output on a real ResNet-18 layer (op13) on the matching RTL config.
 
-## Measured (Verilator, op13 slice M=1, N=16, K=1152)
-See `tests/xqnn/results/rtl_layer.md`: cycles B0 185584, B1 79693, X0 15051, X1 12989, X2 9503 (X1 is 6.1x over B1 and 14.3x over B0; X2 adds 1.37x over X1).
+## Measured (Verilator, op13 slice M=2, N=16, K=1152)
+See `tests/xqnn/results/rtl_layer.md`: cycles B0 371118, B1 159324, X0 30045, X1 25926, X2 18962, X3 13795, W16 36941, X4 16710 (X1 is 6.15x over B1 and 14.31x over B0; X2 adds 1.37x over X1; X4 with hwloop is 11.9% fewer cycles than X2).
 
 ## Limitations
 - **Hardware loop (qlp.setup):** Simulation verified only (RTL tests pass on Verilator with rv64imcx2); **not yet synthesized**. Expected area ~0.5–1 k um² (simple wrap-around counter + predictor mux). See HWLOOP.md for status.

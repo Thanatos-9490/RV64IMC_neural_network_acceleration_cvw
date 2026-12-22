@@ -29,7 +29,7 @@ GCC = ["riscv64-unknown-elf-gcc", "-march=rv64imc_zicsr", "-mabi=lp64",
        "-I", "src", "-I", "gen", "-T", "src/link.ld", "-Wl,--no-warn-rwx-segments"]
 SRC = ["src/startup.S", "src/layer_kernels.c", "src/model_ops.c",
        "src/benchmarks/run_model.c", "gen/model.S"]
-GEMM = {"run_layer", "gemm_b0", "gemm_b1", "gemm_x0", "gemm_x1", "gemm_x1t", "gemm_x2", "gemm_x2t"}
+GEMM = {"run_layer", "gemm_b0", "gemm_b1", "gemm_x0", "gemm_x1", "gemm_x1t", "gemm_x2", "gemm_x2t", "gemm_x4"}
 GROUPS = {"gemm": GEMM, "im2col": {"op_im2col"}, "pad": {"op_pad"},
           "transpose": {"op_transpose"}, "maxpool": {"op_maxpool"},
           "add": {"op_add"}, "avgpool": {"op_avgpool"}, "dispatch": {"exec_op"}}
@@ -80,6 +80,7 @@ def main():
     res = {}
     P.CFG["x1t"] = 4
     P.CFG["x2t"] = 6
+    P.CFG["x4"] = 9
     for cfg in P.CFG:
         byfn, rc = profile(cfg)
         grp = {}

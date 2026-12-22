@@ -21,8 +21,14 @@ HWLOOP_SUPPORTED    0
 deriv syn_rv64imcx2 syn_rv32e
 XQNN_SUPPORTED      1
 XQNN_LDPI_SUPPORTED 1
-HWLOOP_SUPPORTED    1  # ← hardware loop, not yet synthesized; set to 0 for now
+HWLOOP_SUPPORTED    1
 ```
+
+> Status (2026-12-22): the current tree does not use the `HWLOOP_SUPPORTED` name. The hardware-loop
+> parameter is `XQNN_HWLOOP_SUPPORTED`, set to 1 in `config/rv64imcx2/config.vh` and in
+> `config/deriv/syn_rv64imcx2/config.vh`. `config/derivlist.txt` contains no HWLOOP line, so
+> `syn_rv64imcx2` inherits it. The `derivlist.txt` block above is a historical draft and is not needed.
+> See `docs/xqnn/SYNTHESIS.md` section 8 for the synthesis rerun.
 
 Then run:
 ```bash

@@ -148,13 +148,16 @@ module ifu import cvw::*; #(parameter cvw_t P) (
   /////////////////////////////////////////////////////////////////////////////////////////////
   // Xqnn hardware loop (qlp.setup, custom-2)
   /////////////////////////////////////////////////////////////////////////////////////////////
-  // qlp.setup rs1, end_off reaches Execute with the iteration count in rs1 and the byte offset to the
-  // last instruction of the body in its I-immediate.  It sets LpStart = PCE + 4 and LpEnd = PCE + imm,
-  // then redirects fetch to LpStart (PCE + 4), flushing the two instructions that were fetched past the
-  // setup.  Fetching the last body instruction with count > 1 wraps to LpStart with no branch and no
-  // bubble; the body therefore executes `count` times.  A new setup (any later qlp.setup) replaces the
+  // qlp.setup rs1, end_off reaches Execute with the iteration count in rs1 (interpreted as signed 32-bit)
+  // and the byte offset to the last instruction of the body in its I-immediate.  It sets LpStart = PCE + 4
+  // and LpEnd = PCE + imm, then redirects fetch to LpStart (PCE + 4), flushing the two instructions that
+  // were fetched past the setup (causing a 2-cycle penalty).  When the last body instruction reaches
+  // Execute (PCE == LpEnd) with count > 1, the hardware wraps fetch back to LpStart with a 2-cycle
+  // flush penalty (FlushD and FlushE remove the two post-loop instructions already in the pipeline).
+  // The body therefore executes `count` times.  A new setup (any later qlp.setup) replaces the
   // loop registers, and any trap, return from trap, CSR/fence flush or taken branch/jump clears them,
-  // because those transfers of control leave the loop.  A count <= 0 behaves as a single pass.
+  // because those transfers of control leave the loop.  A count <= 0 (including negative counts)
+  // behaves as a single pass: the body executes once and then the loop is cancelled.
   logic [P.XLEN-1:0]               LpPCF;        // next PC when the loop redirects fetch
   logic [P.XLEN-1:0]               LpPCNextF;    // PCNextF after the loop redirect mux
   logic                            LpActive;     // loop registers are live
@@ -165,24 +168,25 @@ module ifu import cvw::*; #(parameter cvw_t P) (
   logic                            LpFlushed;    // fetch must take the override to PC+2/4
   logic                            LpClear;      // a control transfer leaves the loop
   logic                            LpSetupD;     // setup in Execute sets up the loop registers this cycle
-  logic                            LpCountD;     // last body instruction fetched with count > 1
+  logic                            LpCountD;     // last body instruction fetched with signed count >= 2
 
   assign LpClear   = ~P.XQNN_HWLOOP_SUPPORTED | reset | TrapM | RetM | CSRWriteFenceM | PCSrcE;
   assign LpSetupD  = P.XQNN_HWLOOP_SUPPORTED & LpRedirectE;
   // The loop wraps when the LAST BODY INSTRUCTION reaches the Execute stage (PCE == LpEnd) with
-  // count > 1.  Detecting the wrap at E-stage (not F-stage) keeps body instructions in D and E
+  // signed count >= 2.  Detecting the wrap at E-stage (not F-stage) keeps body instructions in D and E
   // flowing normally: D holds post-LpEnd instruction #1, E holds body2 (last body instr, correct).
   // FlushD and FlushE then remove the two post-loop instructions that have already entered the
   // pipeline (D and F stages), and the redirect to LpStart provides a clean body-start.  This is
   // exactly analogous to BPWrongE for branches.  2-cycle flush penalty per wrap iteration.
-  // Guard LpTaken with (InstrE != nop): when FlushE fires, PCEReg still advances normally
-  // (flopenr has no flush input) and PCE can equal LpEnd even though InstrE is a pipeline NOP.
-  // Without this guard, LpTaken would fire spuriously in the bubble cycles after each flush,
-  // double-decrementing LpCount and skipping iterations.
-  assign LpTaken   = P.XQNN_HWLOOP_SUPPORTED & LpActive & ~LpRedirectE & (LpCount > 32'd1) & (PCE == LpEnd) & (InstrE != nop);
+  // InstrValidE excludes the bubbles left by a flush (PCE can still equal LpEnd then).
+  // LpTaken is a level: it stays high while the last body instruction is stalled in Execute.  The
+  // counter therefore decrements only when that instruction leaves Execute (~StallE), and hazard.sv
+  // does not flush Execute while a divide is still busy.
+  assign LpTaken   = P.XQNN_HWLOOP_SUPPORTED & LpActive & ~LpRedirectE & ($signed(LpCount) >= $signed(32'd2)) & (PCE == LpEnd) & InstrValidE; // signed: count<=0 treated as one pass
   assign LpTakenF  = LpTaken;   // exported to hazard unit for FlushD + FlushE
-  assign LpCountD  = LpTaken;
-  assign LpFlushed = P.XQNN_HWLOOP_SUPPORTED & (LpRedirectE | LpTaken);
+  assign LpCountD  = LpTaken & ~StallE;
+  // A trap, return or CSR/fence flush must win over the loop redirect.
+  assign LpFlushed = P.XQNN_HWLOOP_SUPPORTED & (LpRedirectE | LpTaken) & ~(TrapM | RetM | CSRWriteFenceM);
   // LpRedirectE redirects to PCE + 4, not to IEUAdrE, so the misaligned-target check on PCSrcE is not involved.
 
   always_ff @(posedge clk) begin
@@ -192,7 +196,7 @@ module ifu import cvw::*; #(parameter cvw_t P) (
       LpEnd    <= '0;
       LpCount  <= '0;
     end else if (LpSetupD) begin
-      LpActive <= (LpCountE > 32'd1);
+      LpActive <= ($signed(LpCountE) >= $signed(32'd2)); // signed: count<=0/1 means one pass, do not activate loop
       LpStart  <= PCE + 'd4;
       LpEnd    <= LpEndE;
       LpCount  <= LpCountE;

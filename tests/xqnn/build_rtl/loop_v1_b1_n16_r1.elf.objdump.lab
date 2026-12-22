@@ -1,0 +1,11 @@
+_start
+trap
+main
+tohost
+fromhost
+__global_pointer$
+_end
+_stack_top
+_tbss_end
+_tdata_begin
+_tdata_end

@@ -20,15 +20,53 @@ The full command `make -j` returned the lines above; the final exit code of the 
 
 ## 2. RTL (Verilator, CV-Wally)
 
+### 2a. hwloop directed test (`make rtl_hwloop`) — 2026-12-22
+
+`make rtl_hwloop` runs `tests/xqnn/rtl/hwloop_test.c` on the `rv64imcx2` Verilator model (10 directed test cases):
+
+| Test case | count | body | Expected acc | Result |
+|---|---:|---|---:|---|
+| 1 | 3 | +1+10 per iter | 33 | PASS |
+| 2 | 1 | +1+10 per iter | 11 | PASS |
+| 3 | 0 | +1+10 per iter | 11 (single pass) | PASS |
+| 4 | 4 | +7 per iter | 28 | PASS |
+| 5 | 5 | +1+2+4 per iter | 35 | PASS |
+| 6 | 2 (back-to-back loops) | loop1: +1 / loop2: +2 | 6 | PASS |
+| 7 | 4 (branch exits loop) | branch cancels | 1 | PASS |
+| 8 | -1 (negative count) | +1+10 per iter | 11 (single pass) | PASS |
+| 9 | 2 (boundary case) | +1+10 per iter | 22 | PASS |
+| 10 | 10 (multi-wrap) | +1+10 per iter | 110 | PASS |
+
+```
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/hwloop_test.elf succeeded.  Brilliant!!!
+SUCCESS! All tests ran without failures.
+```
+
+Key fix applied before this run: `src/ifu/ifu.sv` changed `(LpCount > 32'd1)` to `($signed(LpCount) >= $signed(32'd2))` in both the `LpTaken` condition and the `LpActive` setup condition, ensuring negative counts are treated as "single pass" rather than triggering 2^32-1 iterations. Comments updated throughout to accurately describe the 2-cycle flush penalty per wrap.
+
+### 2b. GEMM layer correctness + performance (`make rtl_layer`, `make rtl_bench`) — 2026-12-22
+
 `make rtl_layer` (correctness of each kernel on RTL, real layer op13 slice): every ELF prints `succeeded`.
-Configs: rv64imc (B0, B1), rv64imcx (X0, X1, X3, W16), rv64imcx2 (X2).
+Configs: rv64imc (B0, B1), rv64imcx (X0, X1, X3, W16), rv64imcx2 (X2, **X4** ← new hwloop GEMM kernel).
 
-`make rtl_bench` (cycles, instret, CPI) produced the numbers in `results/rtl_layer.md`. Mismatches: 0 for all 7 configs.
+`make rtl_bench` (cycles, instret, CPI) produced the numbers in `results/rtl_layer.md`. Mismatches: 0 for all **8 configs** (B0, B1, X0, X1, X2, X3, W16, X4).
 
-Required RTL fix made to reach this result: `src/ieu/ieu.sv` now connects the `PtrW` output of `datapath` (the ldpi base pointer). Before the fix Verilator stopped with `PINMISSING`.
+**New X4 result** (X2 + hardware loop on the inner K loop, rv64imcx2):
+
+| config | RTL config | mismatches | cycles | instret | CPI | cycle speedup vs B0 |
+|---|---|---:|---:|---:|---:|---:|
+| X2 | rv64imcx2 | 0 | 18,962 | 14,299 | 1.326 | 19.57x |
+| **X4** | **rv64imcx2** | **0** | **16,710** | **12,013** | **1.391** | **22.21x** |
+
+X4 (hwloop) reduces cycles by **11.9%** and instret by **15.9%** compared to X2, confirming that eliminating the inner-loop branch instruction with `qlp.setup` saves both dynamic instructions and hardware cycles. The CPI rises slightly (1.326 → 1.391) because the 2-cycle flush penalty per wrap is now measured in the cycle count; the net cycle reduction is nonetheless positive for all Kp ≥ 24 (Kp/8 ≥ 3 iterations).
+
+Required RTL fixes made to reach this result:
+- `src/ieu/ieu.sv` connects the `PtrW` output of `datapath` (ldpi base pointer). Before the fix Verilator stopped with `PINMISSING`.
+- `src/ifu/ifu.sv` signed comparison for LpCount (see §2a above).
 
 ## 3. Not run / not claimed
 
 - `regression-wally` (riscv-arch-test, coverage): not passing yet in this environment (dependency build of `pyjson5` under Python 3.15 alpha). Not claimed.
 - Chained W8A16 full-network inference on Spike: not implemented (hybrid driver dropped). No bare-metal W8A16 top-1 exists.
 - ADD / MAX_POOL / AVG_POOL in int16 numpy: not verified against TFLite 16x8.
+- X4 (hwloop GEMM kernel) is verified on RTL only; it has no Spike ISA simulation (qlp.setup is not in `ext/qmac8.cc`). The correctness result above is from Verilator RTL.

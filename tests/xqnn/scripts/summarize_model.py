@@ -13,8 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "results", "processed")
 M = json.load(open(os.path.join(P, "model_profile.json")))
 L = json.load(open(os.path.join(P, "layers_profile.json")))
-CFG = [c for c in ("b0", "b1", "x0", "x1", "x1t", "x2", "x2t") if c in M]
-NAME = {"b0": "B0", "b1": "B1", "x0": "X0", "x1": "X1", "x1t": "X1T", "x2": "X2", "x2t": "X2T"}
+CFG = [c for c in ("b0", "b1", "x0", "x1", "x1t", "x2", "x2t", "x4") if c in M]
+NAME = {"b0": "B0", "b1": "B1", "x0": "X0", "x1": "X1", "x1t": "X1T", "x2": "X2", "x2t": "X2T", "x4": "X4"}
 GR = ["gemm", "im2col", "pad", "transpose", "maxpool", "add", "avgpool", "dispatch"]
 MACS = 1814073344
 

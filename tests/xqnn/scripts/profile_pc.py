@@ -43,7 +43,7 @@ def classify(m):
         return "branch"
     if m in JUMP:
         return "jump"
-    if m in ("qmac8", "qreq", "ldpi"):
+    if m in ("qmac8", "qreq", "ldpi", "qlp.setup"):
         return m
     return "alu"
 
@@ -75,6 +75,8 @@ def decode(elf):
             mn = "qmac8" if ((word >> 25) & 0x7f) == 1 else "qreq"
         elif len(m.group(2)) == 8 and (word & 0x7f) == 0x2b:
             mn = "ldpi"
+        elif len(m.group(2)) == 8 and (word & 0x7f) == 0x5b:
+            mn = "qlp.setup"
         pcs[pc] = mn
     return pcs
 

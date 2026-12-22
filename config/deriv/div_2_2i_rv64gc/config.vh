@@ -1,5 +1,5 @@
-// Config div_2_2i_rv64gc automatically derived from div_2_2_rv64gc on Tue Dec 22 11:55:54 2026 using derivgen.pl
-// Config div_2_2_rv64gc automatically derived from rv64gc on Tue Dec 22 11:55:54 2026 using derivgen.pl
+// Config div_2_2i_rv64gc automatically derived from div_2_2_rv64gc on Tue Dec 22 17:11:50 2026 using derivgen.pl
+// Config div_2_2_rv64gc automatically derived from rv64gc on Tue Dec 22 17:11:50 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

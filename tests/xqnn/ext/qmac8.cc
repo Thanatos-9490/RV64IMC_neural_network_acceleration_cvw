@@ -54,6 +54,34 @@ static inline int8_t lane_i8(uint64_t packed, int lane)
   return (int8_t)((packed >> (8 * lane)) & 0xFF);
 }
 
+// qlp.setup (custom-2 = 0x5b, I-type, funct3 = 0): hardware loop -------------
+//   count = (int32)x[rs1]; body = pc+4 .. pc+imm (address of the LAST instruction)
+// Spike extensions have no per-instruction hook, so the wrap is done by the handler
+// of the LAST body instruction. That instruction must be custom-0 or custom-1;
+// qlp.setup raises illegal-instruction otherwise. Branches, traps and CSR writes
+// do not cancel the loop here (they do in RTL): the body must not contain them.
+// Single hart only.
+static reg_t lp_start, lp_end;
+static int32_t lp_count = 0;
+
+static inline reg_t next_pc(reg_t pc)
+{
+  if (lp_count >= 2 && pc == lp_end) { lp_count--; return lp_start; }
+  return pc + 4;
+}
+
+static reg_t qlp_setup_handler(processor_t* p, insn_t insn, reg_t pc)
+{
+  reg_t end = pc + (reg_t)(int64_t)insn.i_imm();
+  uint16_t lo = p->get_mmu()->load<uint16_t>(end);
+  if ((lo & 0x7f) != 0x0b && (lo & 0x7f) != 0x2b)
+    throw trap_illegal_instruction(insn.bits());
+  lp_count = (int32_t)p->get_state()->XPR[insn.rs1()];
+  lp_start = pc + 4;
+  lp_end = end;
+  return pc + 4;
+}
+
 // Instruction handlers ------------------------------------------------------
 
 // qmac8 rd, rs1, rs2
@@ -75,7 +103,7 @@ static reg_t qmac8_handler(processor_t* p, insn_t insn, reg_t pc)
   state->log_reg_write[insn.rd() << 4] = {result, 0};
   state->XPR.write(insn.rd(), result);
 
-  return pc + 4;
+  return next_pc(pc);
 }
 
 // qmac16.lo / qmac16.hi rd, rs1, rs2    (W8A16: 4 x INT16 activation * INT8 weight)
@@ -98,7 +126,7 @@ static reg_t qmac16_handler(processor_t* p, insn_t insn, reg_t pc)
 
   state->log_reg_write[insn.rd() << 4] = {(reg_t)acc, 0};
   state->XPR.write(insn.rd(), (reg_t)acc);
-  return pc + 4;
+  return next_pc(pc);
 }
 
 // qreq rd, rs1, rs2
@@ -121,7 +149,7 @@ static reg_t qreq_handler(processor_t* p, insn_t insn, reg_t pc)
   state->log_reg_write[insn.rd() << 4] = {result, 0};
   state->XPR.write(insn.rd(), result);
 
-  return pc + 4;
+  return next_pc(pc);
 }
 
 // ldpi rd, imm(rs1)   (X2: load 64 bit with post-increment of the base) ------
@@ -150,7 +178,7 @@ static reg_t ldpi_handler(processor_t* p, insn_t insn, reg_t pc)
   state->XPR.write(rd, val);
   state->log_reg_write[rs1 << 4] = {base, 0};
   state->XPR.write(rs1, base);
-  return pc + 4;
+  return next_pc(pc);
 }
 
 // Disassembly ---------------------------------------------------------------
@@ -201,6 +229,10 @@ class qmac8_ext_t : public extension_t
       { 0x0400000Bull, mask,
         qreq_handler, qreq_handler, qreq_handler, qreq_handler,
         qreq_handler, qreq_handler, qreq_handler, qreq_handler },
+      // qlp.setup : I-type, opcode custom-2 = 0x5b, funct3 = 0
+      { 0x0000005Bull, 0x0000707Full,
+        qlp_setup_handler, qlp_setup_handler, qlp_setup_handler, qlp_setup_handler,
+        qlp_setup_handler, qlp_setup_handler, qlp_setup_handler, qlp_setup_handler },
       // ldpi  : I-type, opcode custom-1 = 0x2b, funct3 = 0 (imm is free)
       { 0x0000002Bull, 0x0000707Full,
         ldpi_handler, ldpi_handler, ldpi_handler, ldpi_handler,
@@ -217,6 +249,7 @@ class qmac8_ext_t : public extension_t
     static imm_rs1_arg mem;
 
     std::vector<disasm_insn_t*> insns = {
+      new disasm_insn_t("qlp.setup", 0x0000005Bull, 0x0000707Full, {&rs1}),
       new disasm_insn_t("ldpi",  0x0000002Bull, 0x0000707Full, {&rd, &mem}),
       new disasm_insn_t("qmac8", 0x0200000Bull, 0xFE00707Full, {&rd, &rs1, &rs2}),
       new disasm_insn_t("qmac16.lo", 0x0200100Bull, 0xFE00707Full, {&rd, &rs1, &rs2}),

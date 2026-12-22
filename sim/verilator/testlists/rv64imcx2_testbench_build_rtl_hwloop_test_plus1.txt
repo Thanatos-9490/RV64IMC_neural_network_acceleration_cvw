@@ -1,0 +1,2 @@
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/hwloop_test.elf
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/hwloop_stall_test.elf

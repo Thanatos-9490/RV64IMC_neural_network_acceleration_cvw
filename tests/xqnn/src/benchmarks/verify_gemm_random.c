@@ -41,7 +41,7 @@ static int8_t rnd_i8(int extreme)
 int main(void)
 {
     int fails = 0;
-    static const int cfgs[] = {CFG_B0, CFG_B1, CFG_X0, CFG_X1, CFG_X1T, CFG_X2, CFG_X2T, CFG_X3};
+    static const int cfgs[] = {CFG_B0, CFG_B1, CFG_X0, CFG_X1, CFG_X1T, CFG_X2, CFG_X2T, CFG_X3, CFG_X4};
     for (int it = 0; it < 120; it++) {
         const int M = 1 + rnd() % MAXM;
         const int N = 2 * (1 + rnd() % (MAXN / 2));

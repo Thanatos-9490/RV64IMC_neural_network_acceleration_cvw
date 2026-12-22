@@ -1704,3 +1704,9 @@ UNCORE_RAM_SUPPORTED    1
 
 deriv syn_rv64imcx  rv64imcx  syn_rv64imc
 deriv syn_rv64imcx2 rv64imcx2 syn_rv64imc
+
+# Xqnn: syn_rv64imcx2 plus a branch predictor (for the area cost of the predictor, see EXPERIMENTS.md 10b).
+# BPRED_SIZE 10 matches the rv64imcx2_bp run in tests/xqnn/results/loop_micro_bpred.md (base rv64imcx2 value).
+deriv syn_rv64imcx2_bp rv64imcx2 syn_rv64imc
+BPRED_SUPPORTED         1
+BPRED_SIZE              32'd10

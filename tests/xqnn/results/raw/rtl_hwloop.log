@@ -1,0 +1,30 @@
+/home/user/RV64IMC_neural_network_acceleration_cvw/bin/wsim rv64imcx2 /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/hwloop_test.elf /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/hwloop_stall_test.elf --sim verilator
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+mkdir -p /home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench
+verilator \
+--Mdir /home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench -o Vtestbench \
+--binary -j 8 \
+--assert --no-trace-top --stats --MAKEFLAGS OPT_FAST=-O2 --MAKEFLAGS OPT_SLOW=-O1 --MAKEFLAGS OPT_GLOBAL=-O2 \
+--top-module testbench  --relative-includes \
+"-I/home/user/RV64IMC_neural_network_acceleration_cvw/config/shared" "-I/home/user/RV64IMC_neural_network_acceleration_cvw/config/rv64imcx2" "-I/home/user/RV64IMC_neural_network_acceleration_cvw/config/deriv/rv64imcx2" \
+/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wrapper.c \
+ \
+ \
+/home/user/RV64IMC_neural_network_acceleration_cvw/src/cvw.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/testbench.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/*.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/*/*.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/*/*/*.sv
+make[2]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench'
+make[2]: Nothing to be done for 'default'.
+make[2]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench'
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.012 s (elab=0.000, cvt=0.000, bld=0.008); cpu 0.004 s on 8 threads; alloced 18.125 MB
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+Config=rv64imcx2 test=build_rtl_hwloop_test_plus1 elfs=2 sim=verilator gui=False args='' params='' define=''
+Running Verilator on rv64imcx2 build_rtl_hwloop_test_plus1
+Running 2 tests
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/hwloop_test.elf succeeded.  Brilliant!!!
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/hwloop_stall_test.elf succeeded.  Brilliant!!!
+SUCCESS! All tests ran without failures.
+- /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/testbench.sv:380: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 8ns; walltime 0.006 s; speed 2.419 us/s
+- Verilator: cpu 0.003 s on 1 threads; alloced 81 MB

@@ -1,4 +1,4 @@
-// Config sv39 automatically derived from rv64gc on Tue Dec 22 11:56:13 2026 using derivgen.pl
+// Config sv39 automatically derived from rv64gc on Tue Dec 22 17:11:51 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

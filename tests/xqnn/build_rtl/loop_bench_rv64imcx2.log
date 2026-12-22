@@ -1,0 +1,123 @@
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+mkdir -p /home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench
+verilator \
+--Mdir /home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench -o Vtestbench \
+--binary -j 8 \
+--assert --no-trace-top --stats --MAKEFLAGS OPT_FAST=-O2 --MAKEFLAGS OPT_SLOW=-O1 --MAKEFLAGS OPT_GLOBAL=-O2 \
+--top-module testbench  --relative-includes \
+"-I/home/user/RV64IMC_neural_network_acceleration_cvw/config/shared" "-I/home/user/RV64IMC_neural_network_acceleration_cvw/config/rv64imcx2" "-I/home/user/RV64IMC_neural_network_acceleration_cvw/config/deriv/rv64imcx2" \
+/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wrapper.c \
+ \
+ \
+/home/user/RV64IMC_neural_network_acceleration_cvw/src/cvw.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/testbench.sv /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/common/*.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/*/*.sv /home/user/RV64IMC_neural_network_acceleration_cvw/src/*/*/*.sv
+make[2]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench'
+make[2]: Nothing to be done for 'default'.
+make[2]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator/wkdir/rv64imcx2_testbench'
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.036 s (elab=0.000, cvt=0.000, bld=0.028); cpu 0.011 s on 8 threads; alloced 18.129 MB
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+Config=rv64imcx2 test=build_rtl_loop_v0_b1_n16_r1_plus23 elfs=24 sim=verilator gui=False args='' params='' define=''
+Running Verilator on rv64imcx2 build_rtl_loop_v0_b1_n16_r1_plus23
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+Running 24 tests
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n16_r1.elf: tohost = 163 (test exit code 81)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n16_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n16_r2.elf: tohost = 103 (test exit code 51)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n16_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n144_r1.elf: tohost = 1441 (test exit code 720)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n144_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n144_r2.elf: tohost = 869 (test exit code 434)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b1_n144_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n16_r1.elf: tohost = 289 (test exit code 144)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n16_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n16_r2.elf: tohost = 229 (test exit code 114)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n16_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n144_r1.elf: tohost = 2597 (test exit code 1298)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n144_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n144_r2.elf: tohost = 2025 (test exit code 1012)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v0_b5_n144_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n16_r1.elf: tohost = 131 (test exit code 65)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n16_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n16_r2.elf: tohost = 71 (test exit code 35)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n16_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n144_r1.elf: tohost = 1153 (test exit code 576)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n144_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n144_r2.elf: tohost = 581 (test exit code 290)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b1_n144_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n16_r1.elf: tohost = 257 (test exit code 128)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n16_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n16_r2.elf: tohost = 197 (test exit code 98)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n16_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n144_r1.elf: tohost = 2309 (test exit code 1154)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n144_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n144_r2.elf: tohost = 1737 (test exit code 868)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v1_b5_n144_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleratimake[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Entering directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+make[1]: Leaving directory '/home/user/RV64IMC_neural_network_acceleration_cvw/sim/verilator'
+on_cvw/tests/xqnn/build_rtl/loop_v2_b1_n16_r1.elf: tohost = 105 (test exit code 52)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b1_n16_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b1_n16_r2.elf: tohost = 41 (test exit code 20)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b1_n16_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b1_n144_r1.elf: tohost = 871 (test exit code 435)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b1_n144_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b1_n144_r2.elf: tohost = 295 (test exit code 147)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b1_n144_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n16_r1.elf: tohost = 231 (test exit code 115)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n16_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n16_r2.elf: tohost = 167 (test exit code 83)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n16_r2.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n144_r1.elf: tohost = 2027 (test exit code 1013)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n144_r1.elf failed. :(
+  Error on test /home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n144_r2.elf: tohost = 1451 (test exit code 725)
+/home/user/RV64IMC_neural_network_acceleration_cvw/tests/xqnn/build_rtl/loop_v2_b5_n144_r2.elf failed. :(
+FAIL:          24 test programs had errors
+- /home/user/RV64IMC_neural_network_acceleration_cvw/testbench/testbench.sv:380: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 127ns; walltime 1.854 s; speed 2.434 us/s
+- Verilator: cpu 0.052 s on 1 threads; alloced 81 MB

@@ -9,3 +9,4 @@ RTL (Verilator) GEMM kernel, layer op13, M=2, N=16, real ResNet-18 W8A8 data; ou
 | X2 | rv64imcx2 | 0 | 18962 | 14299 | 1.326 | 19.57x |
 | X3 | rv64imcx | 0 | 13795 | 12542 | 1.100 | 26.90x |
 | W16 | rv64imcx | 0 | 36941 | 29666 | 1.245 | 10.05x |
+| X4 | rv64imcx2 | 0 | 16710 | 12013 | 1.391 | 22.21x |

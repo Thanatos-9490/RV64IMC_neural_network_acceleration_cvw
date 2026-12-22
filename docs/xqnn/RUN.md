@@ -59,18 +59,24 @@ make rtl_all             # all RTL tests: sanity, xqnn, ldpi, hwloop, spike, lay
 make rtl_sanity          # rv64imc baseline sanity check
 make rtl_xqnn            # rv64imcx: qmac8/qreq test with directed + random vectors
 make rtl_ldpi            # rv64imcx2: post-increment 64-bit load test
-make rtl_hwloop          # rv64imcx2: hardware loop (qlp.setup) test ← NEW
+make rtl_hwloop          # rv64imcx2: hardware loop (qlp.setup) directed test, 10 cases
 make rtl_spike           # Spike ISA extension cross-check for xqnn + ldpi
-make rtl_layer           # B0/B1/X0/X1/X2 kernels on op13 layer slice (correctness + performance)
-make rtl_bench           # cycles/instret/CPI table -> results/rtl_layer.md
+make rtl_layer           # B0/B1/X0/X1/X2/X3/W16/X4 kernels on op13 layer slice (correctness)
+make rtl_bench           # cycles/instret/CPI table incl. X4 (hwloop) -> results/rtl_layer.md
+make rtl_loopmicro       # branch predictor 
+# rtl_bench needs absolute paths when run by hand: python3 scripts/rtl_bench.py $WALLY $(pwd) op13 16
 ```
 
 **Note:** From the project root, run `make -C tests/xqnn rtl_all` with no extra arguments (WALLY is auto-detected).  
 If `setup.sh` has pointed `$WALLY` elsewhere, override: `make -C tests/xqnn rtl_all WALLY=$(pwd)`.
 
 `rtl_bench` uses defaults `LAYER=op13 SLICE_N=16`. Results in `tests/xqnn/results/rtl_layer.md`.
+Hardware-loop log: `make rtl_hwloop > results/raw/rtl_hwloop.log 2>&1` (tests/xqnn).
 
 ## 3. Synthesis (Synopsys DC, SAED32)
+
+`syn_rv64imcx2` includes the hardware loop (`XQNN_HWLOOP_SUPPORTED=1`, inherited via `config/deriv/syn_rv64imcx2`). The
+previous synthesis numbers do not include it; rerun as in `SYNTHESIS.md` section 9.
 
 Reported configs are the `syn_*` configs, generated from `config/derivlist.txt`. Run from the repo root:
 

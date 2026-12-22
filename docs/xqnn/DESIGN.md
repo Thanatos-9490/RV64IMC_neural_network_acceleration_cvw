@@ -192,3 +192,19 @@ Mutation tests (a deliberately broken copy must make the test fail) were run for
 (wrong increment, non-precise exception, rd==rs1 allowed), for the GEMM test (wrong tail,
 wrong block bound, wrong loop end) and for the non-GEMM kernels; all were detected except
 one documented AVG_POOL branch (EXPERIMENTS.md section 1).
+
+## 7. Hardware loop (qlp.setup, custom-2) and kernel X4
+
+Full RTL description: `docs/xqnn/HWLOOP.md`. Summary:
+
+- Encoding: `qlp.setup rs1, end_off` = `.insn i 0x5b, 0, x0, rs1, end_off` (custom-2, I-type, funct3 0).
+  rs1 = iteration count (signed), end_off = byte offset to the last body instruction.
+- Enabled only in `rv64imcx2` (`XQNN_HWLOOP_SUPPORTED = 1`); illegal in `rv64imc` and `rv64imcx`.
+- Wrap is detected in Execute, so each wrap costs a 2-cycle flush. It removes the loop branch and its
+  counter, not the flush penalty.
+- Kernel `gemm_x4` (`tests/xqnn/src/layer_kernels.c`, CFG_X4 = 9): X2 with the inner K loop under
+  `qlp.setup`. Body = 3 ldpi + 2 qmac8 (5 instructions per 16 MACs, X2 had 6). Verified bit-exact on RTL
+  (`layer_c9_r0`) and in the directed test `tests/xqnn/rtl/hwloop_test.c` (10 cases incl. count -1, 0, 2, 10).
+- Measured on RTL (op13 slice, rv64imcx2): X2 14,299 instret / 18,962 cycles; X4 12,013 / 16,710
+  (-16.0% instructions, -11.9% cycles). Details and limits: `results/rtl_layer.md`, HWLOOP.md section 5-6.
+- Not in Spike (`ext/qmac8.cc` has no qlp.setup). Not synthesized yet (SYNTHESIS.md section 9).
