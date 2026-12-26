@@ -1,0 +1,241 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : wallypipelinedcore__670949
+Version: X-2025.06
+Date   : Tue Dec 22 13:49:00 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+wallypipelinedcore__670949
+                       140000            saed32rvt_tt1p05v25c
+ifu__670949            16000             saed32rvt_tt1p05v25c
+ieu__670949            70000             saed32rvt_tt1p05v25c
+lsu__670949            8000              saed32rvt_tt1p05v25c
+ebu__670949            8000              saed32rvt_tt1p05v25c
+hazard                 ForQA             saed32rvt_tt1p05v25c
+privileged__670949     35000             saed32rvt_tt1p05v25c
+mdu__670949            70000             saed32rvt_tt1p05v25c
+spill__670949          8000              saed32rvt_tt1p05v25c
+flopenr_WIDTH1_2       ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH1_1       ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH1_0       ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_24        ForQA             saed32rvt_tt1p05v25c
+flopr_WIDTH1_2         ForQA             saed32rvt_tt1p05v25c
+mmu_0_1_670949         ForQA             saed32rvt_tt1p05v25c
+ahbinterface_64_0      8000              saed32rvt_tt1p05v25c
+mux4_WIDTH32           ForQA             saed32rvt_tt1p05v25c
+flopenl_WIDTH32        8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_23        ForQA             saed32rvt_tt1p05v25c
+mux3_WIDTH64_7         8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_22        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_21        ForQA             saed32rvt_tt1p05v25c
+flopen_WIDTH64_5       8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_20        ForQA             saed32rvt_tt1p05v25c
+icpred_0_670949        8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_16     ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_13    8000              saed32rvt_tt1p05v25c
+decompress__670949     8000              saed32rvt_tt1p05v25c
+mux2_WIDTH32_4         ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH32_2      8000              saed32rvt_tt1p05v25c
+flopenr_WIDTH64_7      8000              saed32rvt_tt1p05v25c
+mux2_WIDTH32_3         ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH32_1      8000              saed32rvt_tt1p05v25c
+flopenr_WIDTH64_6      8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_14     ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_13     ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH16_1     ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH16_0     ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_12     ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH32_2         ForQA             saed32rvt_tt1p05v25c
+controller__670949     8000              saed32rvt_tt1p05v25c
+datapath__670949       70000             saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_12    8000              saed32rvt_tt1p05v25c
+mmu_0_0_670949         8000              saed32rvt_tt1p05v25c
+ahbinterface_64_1      8000              saed32rvt_tt1p05v25c
+subwordread__670949    8000              saed32rvt_tt1p05v25c
+subwordwrite_LLEN64    8000              saed32rvt_tt1p05v25c
+swbytemask_64_0        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_19        ForQA             saed32rvt_tt1p05v25c
+flopen_WIDTH64_4       8000              saed32rvt_tt1p05v25c
+controllerinput_PA_BITS56
+                       8000              saed32rvt_tt1p05v25c
+controllerinput_PA_BITS56_SAVE_ENABLED0
+                       ForQA             saed32rvt_tt1p05v25c
+ebufsmarb              ForQA             saed32rvt_tt1p05v25c
+privdec__670949        ForQA             saed32rvt_tt1p05v25c
+csr__670949            16000             saed32rvt_tt1p05v25c
+privpiperegs           ForQA             saed32rvt_tt1p05v25c
+trap__670949           ForQA             saed32rvt_tt1p05v25c
+mul_XLEN64             35000             saed32rvt_tt1p05v25c
+div__670949            8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_11     ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_11    8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_18        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_17        ForQA             saed32rvt_tt1p05v25c
+flopr_WIDTH64          8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_16        ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH16        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH32_1         ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH44_1         ForQA             saed32rvt_tt1p05v25c
+pmachecker__670949_1   ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH64_5      8000              saed32rvt_tt1p05v25c
+busfsm_186242          ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH2_1      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH4_3      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH4_2      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_10     ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_9      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH4_1      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_8      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_7      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH45       8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH2_0      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_6      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_5      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_4      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_9      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_8      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_7      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_6      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_5      ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH1            ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH25       ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_4      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_3      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_2      ForQA             saed32rvt_tt1p05v25c
+regfile_64_0_0         35000             saed32rvt_tt1p05v25c
+extend__670949         ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_10    8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_9     8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_8     8000              saed32rvt_tt1p05v25c
+mux3_WIDTH64_6         8000              saed32rvt_tt1p05v25c
+mux3_WIDTH64_5         8000              saed32rvt_tt1p05v25c
+comparator_WIDTH64     8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_15        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_14        ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_7     8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_6     8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_5     8000              saed32rvt_tt1p05v25c
+mux3_WIDTH64_4         8000              saed32rvt_tt1p05v25c
+xqnn_XLEN64            16000             saed32rvt_tt1p05v25c
+alu__670949            8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_13        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_12        ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_4     8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_3     8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_2     8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_1     8000              saed32rvt_tt1p05v25c
+mux5_WIDTH64           8000              saed32rvt_tt1p05v25c
+mux2_WIDTH44_0         ForQA             saed32rvt_tt1p05v25c
+pmachecker__670949_0   ForQA             saed32rvt_tt1p05v25c
+flopen_WIDTH64_3       8000              saed32rvt_tt1p05v25c
+flop_WIDTH64           8000              saed32rvt_tt1p05v25c
+flop_WIDTH8            ForQA             saed32rvt_tt1p05v25c
+busfsm_537242          ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH32_0         ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH16           ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH8            ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH65        8000              saed32rvt_tt1p05v25c
+mux2_WIDTH65           ForQA             saed32rvt_tt1p05v25c
+flopenl_534242         ForQA             saed32rvt_tt1p05v25c
+flopr_WIDTH1_1         ForQA             saed32rvt_tt1p05v25c
+flopr_WIDTH1_0         ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_11        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_10        ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_9         ForQA             saed32rvt_tt1p05v25c
+csri__670949           ForQA             saed32rvt_tt1p05v25c
+csrsr__670949          ForQA             saed32rvt_tt1p05v25c
+csrm__670949           8000              saed32rvt_tt1p05v25c
+csrc__670949           16000             saed32rvt_tt1p05v25c
+flopenrc_WIDTH64_0     8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH4_0      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_1      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH5_0      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH128_3    8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH128_2    8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH128_1    8000              saed32rvt_tt1p05v25c
+flopenrc_WIDTH128_0    ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_8         ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_7         ForQA             saed32rvt_tt1p05v25c
+neg_WIDTH64_3          8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_6         ForQA             saed32rvt_tt1p05v25c
+neg_WIDTH64_2          8000              saed32rvt_tt1p05v25c
+mux3_WIDTH64_3         8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_5         ForQA             saed32rvt_tt1p05v25c
+mux2_WIDTH64_4         ForQA             saed32rvt_tt1p05v25c
+flopen_WIDTH64_2       8000              saed32rvt_tt1p05v25c
+flopen_WIDTH64_1       8000              saed32rvt_tt1p05v25c
+flopen_WIDTH64_0       8000              saed32rvt_tt1p05v25c
+divstep_XLEN64_3       8000              saed32rvt_tt1p05v25c
+divstep_XLEN64_2       8000              saed32rvt_tt1p05v25c
+divstep_XLEN64_1       8000              saed32rvt_tt1p05v25c
+divstep_XLEN64_0       8000              saed32rvt_tt1p05v25c
+flopen_WIDTH3          ForQA             saed32rvt_tt1p05v25c
+neg_WIDTH64_1          8000              saed32rvt_tt1p05v25c
+neg_WIDTH64_0          8000              saed32rvt_tt1p05v25c
+mux3_WIDTH64_2         8000              saed32rvt_tt1p05v25c
+mux3_WIDTH64_1         8000              saed32rvt_tt1p05v25c
+adrdecs__670949_1      ForQA             saed32rvt_tt1p05v25c
+shifter__670949        8000              saed32rvt_tt1p05v25c
+adrdecs__670949_0      ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH64_4      8000              saed32rvt_tt1p05v25c
+flopenr_WIDTH64_3      8000              saed32rvt_tt1p05v25c
+flopenr_WIDTH64_2      8000              saed32rvt_tt1p05v25c
+flopenr_WIDTH64_1      ForQA             saed32rvt_tt1p05v25c
+flopenr_WIDTH64_0      8000              saed32rvt_tt1p05v25c
+flopenr_WIDTH32_0      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_3      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_2      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_1      ForQA             saed32rvt_tt1p05v25c
+flopenrc_WIDTH1_0      ForQA             saed32rvt_tt1p05v25c
+adder_WIDTH65_3        8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_3         ForQA             saed32rvt_tt1p05v25c
+adder_WIDTH65_2        8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_2         ForQA             saed32rvt_tt1p05v25c
+adder_WIDTH65_1        8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_1         ForQA             saed32rvt_tt1p05v25c
+adder_WIDTH65_0        8000              saed32rvt_tt1p05v25c
+mux2_WIDTH64_0         ForQA             saed32rvt_tt1p05v25c
+adrdec_PA_BITS56_19    ForQA             saed32rvt_tt1p05v25c
+mux3_WIDTH64_0         8000              saed32rvt_tt1p05v25c
+adrdec_PA_BITS56_7     ForQA             saed32rvt_tt1p05v25c
+
+
+Global Operating Voltage = 1.05 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+wallypipelinedcore__670949               16.365 1.39e+03 1.56e+10 1.70e+04 100.0
+  mdu.mdu (mdu__670949)                   1.415  137.679 4.18e+09 4.31e+03  25.3
+  priv.priv (privileged__670949)          2.084  258.619 1.80e+09 2.06e+03  12.1
+  hzu (hazard)                            0.103 9.38e-02 9.71e+06    9.910   0.1
+  ebu.ebu (ebu__670949)                   0.300   15.579 1.60e+08  175.639   1.0
+  lsu (lsu__670949)                       0.521   70.088 6.67e+08  737.629   4.3
+  ieu (ieu__670949)                       7.553  721.783 7.28e+09 8.01e+03  47.0
+  ifu (ifu__670949)                       4.292  190.091 1.36e+09 1.55e+03   9.1
+1

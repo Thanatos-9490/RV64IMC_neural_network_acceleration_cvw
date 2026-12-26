@@ -1,0 +1,51 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -nets
+        -max_paths 1
+        -transition_time
+        -capacitance
+Design : wallypipelinedcorewrapper
+Version: X-2025.06
+Date   : Sun Dec 20 19:33:58 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: Inactive.
+
+  Startpoint: clk_r_REG1730_S1
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: clk_r_REG1731_S2
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.000000   0.000000
+  clock network delay (ideal)                              0.000000   0.000000
+  clk_r_REG1730_S1/CLK (DFFX1_RVT)               0.000000  0.000000 # 0.000000 r
+  clk_r_REG1730_S1/Q (DFFX1_RVT)                 0.035436  0.094445   0.094445 r
+  n46261 (net)                   7     5.067415            0.000000   0.094445 r
+  clk_r_REG1731_S2/D (DFFX1_RVT)                 0.035436  0.000048 * 0.094493 r
+  data arrival time                                                   0.094493
+
+  clock clk (rise edge)                                    0.000000   0.000000
+  clock network delay (ideal)                              0.000000   0.000000
+  clk_r_REG1731_S2/CLK (DFFX1_RVT)                         0.000000   0.000000 r
+  library hold time                                        -0.019284  -0.019284
+  data required time                                                  -0.019284
+  -------------------------------------------------------------------------------
+  data required time                                                  -0.019284
+  data arrival time                                                   -0.094493
+  -------------------------------------------------------------------------------
+  slack (MET)                                                         0.113777
+
+
+1
