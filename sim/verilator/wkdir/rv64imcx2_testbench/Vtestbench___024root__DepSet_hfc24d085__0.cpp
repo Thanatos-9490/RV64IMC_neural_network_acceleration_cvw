@@ -1733,7 +1733,7 @@ VL_INLINE_OPT void Vtestbench___024root___nba_sequent__TOP__1(Vtestbench___024ro
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT____Vcellout__controlregW____pinNumber6 = 0U;
             } else {
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrW 
-                    = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrM;
+                    = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ldpiptr__DOT__PtrM;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__PtrRdW 
                     = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__Rs1M;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__RdW 
@@ -1842,7 +1842,7 @@ VL_INLINE_OPT void Vtestbench___024root___nba_sequent__TOP__1(Vtestbench___024ro
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ifu__DOT__Spill__DOT__SelSpillM = 0U;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__PCM = 0ULL;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ifu__DOT__genblk12__DOT__InstrRawM = 0U;
-        vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrM = 0ULL;
+        vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ldpiptr__DOT__PtrM = 0ULL;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__XldpiM = 0U;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__Rs1M = 0U;
         vlSelfRef.testbench__DOT__dut__DOT__core__DOT__RdM = 0U;
@@ -1877,7 +1877,7 @@ VL_INLINE_OPT void Vtestbench___024root___nba_sequent__TOP__1(Vtestbench___024ro
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__IEUResultM = 0ULL;
                 vlSelfRef.testbench__DOT__InstrM = 0x13U;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ifu__DOT__genblk12__DOT__InstrRawM = 0U;
-                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrM = 0ULL;
+                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ldpiptr__DOT__PtrM = 0ULL;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__Rs1M = 0U;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__RdM = 0U;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__IEUAdrM = 0ULL;
@@ -1921,7 +1921,7 @@ VL_INLINE_OPT void Vtestbench___024root___nba_sequent__TOP__1(Vtestbench___024ro
                 vlSelfRef.testbench__DOT__InstrM = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ifu__DOT__InstrE;
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ifu__DOT__genblk12__DOT__InstrRawM 
                     = vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ifu__DOT__genblk12__DOT__InstrRawE;
-                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__PtrM 
+                vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__dp__DOT__ldpiptr__DOT__PtrM 
                     = (vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ForwardedSrcAE 
                        + vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__ImmExtE);
                 vlSelfRef.testbench__DOT__dut__DOT__core__DOT__ieu__DOT__c__DOT__Rs1M 

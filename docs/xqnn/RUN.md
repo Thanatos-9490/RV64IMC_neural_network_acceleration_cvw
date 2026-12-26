@@ -1,4 +1,4 @@
-# How to run everything (commands only; results are in tests/xqnn/results/TEST_STATUS.md)
+# How to run everything (commands only; results are in docs/xqnn/EXPERIMENTS.md, section 12)
 
 All commands are run from the repository root unless stated. Verified commands are copied from the
 Makefiles and scripts that exist in this tree.
@@ -26,7 +26,7 @@ make -j w8a8             # only the W8A8 checks (9 configs)
 make -j w8a16            # only the W8A16 checks (w8a16_sext + w8a16_real)
 ```
 
-`make -j` log is the source of the results in `TEST_STATUS.md`. It does not print a final exit code
+`make -j` log is the source of the results in `EXPERIMENTS.md`, section 12. It does not print a final exit code
 line; check the individual `exit=` lines.
 
 Profiling and figures (slower, optional):
@@ -75,8 +75,10 @@ Hardware-loop log: `make rtl_hwloop > results/raw/rtl_hwloop.log 2>&1` (tests/xq
 
 ## 3. Synthesis (Synopsys DC, SAED32)
 
-`syn_rv64imcx2` includes the hardware loop (`XQNN_HWLOOP_SUPPORTED=1`, inherited via `config/deriv/syn_rv64imcx2`). The
-previous synthesis numbers do not include it; rerun as in `SYNTHESIS.md` section 9.
+`syn_rv64imcx2` includes the hardware loop (`XQNN_HWLOOP_SUPPORTED=1`, inherited via `config/deriv/syn_rv64imcx2`).
+The numbers of sections 1-7 of `SYNTHESIS.md` do not include it. The hwloop and branch-predictor results
+(`syn_rv64imcx2`, `syn_rv64imcx2_bp`) are in `SYNTHESIS.md` section 9; the `rv64imcx2` run must be repeated on the
+current `ifu.sv` (section 9.7).
 
 Reported configs are the `syn_*` configs, generated from `config/derivlist.txt`. Run from the repo root:
 
@@ -109,10 +111,10 @@ cd $WALLY/synthDC/xqnn_scripts
 cd $WALLY
 git submodule update --init addins/riscv-arch-test   # needed once
 regression-wally --dryrun
-regression-wally                                      # needs the Python/uv environment; see TEST_STATUS.md
+regression-wally                                      # needs the Python/uv environment; see EXPERIMENTS.md, section 12
 ```
 
-Status: not passing in the current environment (see `TEST_STATUS.md`, section 3).
+Status: not passing in the current environment (see `EXPERIMENTS.md`, section 12).
 
 ## 5. Known failure and fix
 

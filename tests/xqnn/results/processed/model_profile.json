@@ -365,6 +365,156 @@
    "?": 4986
   }
  },
+ "x3": {
+  "exit": 0,
+  "groups": {
+   "gemm": {
+    "alu": 141818477,
+    "branch": 32611147,
+    "multiply": 12,
+    "load": 235800629,
+    "store": 2995225,
+    "jump": 419626,
+    "qreq": 2484712,
+    "qmac8": 227260928
+   },
+   "im2col": {
+    "load": 3646391,
+    "store": 3674244,
+    "alu": 11056335,
+    "jump": 53203,
+    "multiply": 337878,
+    "branch": 4351130
+   },
+   "pad": {
+    "store": 312212,
+    "multiply": 25,
+    "alu": 770770,
+    "jump": 657,
+    "load": 294834,
+    "branch": 315705
+   },
+   "transpose": {
+    "multiply": 7,
+    "alu": 305102,
+    "branch": 151208,
+    "jump": 1,
+    "store": 150528,
+    "load": 150528
+   },
+   "maxpool": {
+    "multiply": 226,
+    "alu": 12440442,
+    "load": 1806348,
+    "store": 200713,
+    "branch": 5020850,
+    "jump": 401409
+   },
+   "add": {
+    "load": 6773944,
+    "jump": 16,
+    "store": 752792,
+    "branch": 6773840,
+    "alu": 49249512,
+    "multiply": 2257920
+   },
+   "avgpool": {
+    "branch": 27649,
+    "multiply": 1,
+    "alu": 80388,
+    "jump": 1,
+    "store": 512,
+    "load": 25088
+   },
+   "dispatch": {
+    "load": 1000,
+    "alu": 1053,
+    "jump": 130,
+    "store": 542,
+    "branch": 82
+   }
+  },
+  "verify_insns": 39839043,
+  "other": {
+   "?": 4986
+  }
+ },
+ "x4": {
+  "exit": 0,
+  "groups": {
+   "gemm": {
+    "alu": 16332452,
+    "load": 9969313,
+    "jump": 42,
+    "branch": 1272653,
+    "store": 2484859,
+    "multiply": 60468,
+    "qreq": 2484712,
+    "qlp.setup": 1242356,
+    "qmac8": 227260928,
+    "ldpi": 340891392
+   },
+   "im2col": {
+    "store": 3674244,
+    "branch": 4351130,
+    "alu": 11056335,
+    "multiply": 337878,
+    "load": 3646391,
+    "jump": 53203
+   },
+   "pad": {
+    "load": 294834,
+    "alu": 770770,
+    "store": 312212,
+    "multiply": 25,
+    "jump": 657,
+    "branch": 315705
+   },
+   "transpose": {
+    "alu": 305102,
+    "multiply": 7,
+    "branch": 151208,
+    "jump": 1,
+    "store": 150528,
+    "load": 150528
+   },
+   "maxpool": {
+    "load": 1806348,
+    "jump": 401409,
+    "alu": 12440442,
+    "multiply": 226,
+    "store": 200713,
+    "branch": 5020850
+   },
+   "add": {
+    "load": 6773944,
+    "store": 752792,
+    "alu": 49249512,
+    "branch": 6773840,
+    "jump": 16,
+    "multiply": 2257920
+   },
+   "avgpool": {
+    "branch": 27649,
+    "multiply": 1,
+    "jump": 1,
+    "alu": 80388,
+    "store": 512,
+    "load": 25088
+   },
+   "dispatch": {
+    "load": 1000,
+    "alu": 1053,
+    "store": 542,
+    "jump": 130,
+    "branch": 82
+   }
+  },
+  "verify_insns": 39840623,
+  "other": {
+   "?": 4987
+  }
+ },
  "x1t": {
   "exit": 0,
   "groups": {
@@ -512,82 +662,6 @@
   "verify_insns": 39836439,
   "other": {
    "?": 4986
-  }
- },
- "x4": {
-  "exit": 0,
-  "groups": {
-   "gemm": {
-    "alu": 16332452,
-    "load": 9969313,
-    "jump": 42,
-    "branch": 1272653,
-    "store": 2484859,
-    "multiply": 60468,
-    "qreq": 2484712,
-    "qlp.setup": 1242356,
-    "qmac8": 227260928,
-    "ldpi": 340891392
-   },
-   "im2col": {
-    "store": 3674244,
-    "branch": 4351130,
-    "alu": 11056335,
-    "multiply": 337878,
-    "load": 3646391,
-    "jump": 53203
-   },
-   "pad": {
-    "load": 294834,
-    "alu": 770770,
-    "store": 312212,
-    "multiply": 25,
-    "jump": 657,
-    "branch": 315705
-   },
-   "transpose": {
-    "alu": 305102,
-    "multiply": 7,
-    "branch": 151208,
-    "jump": 1,
-    "store": 150528,
-    "load": 150528
-   },
-   "maxpool": {
-    "load": 1806348,
-    "jump": 401409,
-    "alu": 12440442,
-    "multiply": 226,
-    "store": 200713,
-    "branch": 5020850
-   },
-   "add": {
-    "load": 6773944,
-    "store": 752792,
-    "alu": 49249512,
-    "branch": 6773840,
-    "jump": 16,
-    "multiply": 2257920
-   },
-   "avgpool": {
-    "branch": 27649,
-    "multiply": 1,
-    "jump": 1,
-    "alu": 80388,
-    "store": 512,
-    "load": 25088
-   },
-   "dispatch": {
-    "load": 1000,
-    "alu": 1053,
-    "store": 542,
-    "jump": 130,
-    "branch": 82
-   }
-  },
-  "verify_insns": 39840623,
-  "other": {
-   "?": 4987
   }
  }
 }

@@ -14,7 +14,7 @@ Global Statistics:
   Assertions, full/parallel case                                                                      0
   ConstPool, Constants emitted                                                                        0
   ConstPool, Tables emitted                                                                           1
-  Input, Verilog bytes read                                                                   185008352
+  Input, Verilog bytes read                                                                   185029474
   Input, Verilog modules read                                                                       250
   Makefile targets, VM_CLASSES_FAST                                                                   5
   Makefile targets, VM_CLASSES_SLOW                                                                   8
@@ -36,7 +36,7 @@ Global Statistics:
   Optimizations, DFG post inline 1st CSE, expressions eliminated                                    120
   Optimizations, DFG post inline 2nd CSE, expressions eliminated                                      3
   Optimizations, DFG post inline Ast2Dfg, coalesced assignments                                     304
-  Optimizations, DFG post inline Ast2Dfg, input equations                                           963
+  Optimizations, DFG post inline Ast2Dfg, input equations                                           962
   Optimizations, DFG post inline Ast2Dfg, non-representable (dtype)                                  24
   Optimizations, DFG post inline Ast2Dfg, non-representable (impure)                                  0
   Optimizations, DFG post inline Ast2Dfg, non-representable (lhs)                                     0
@@ -45,8 +45,8 @@ Global Statistics:
   Optimizations, DFG post inline Ast2Dfg, non-representable (unknown)                                25
   Optimizations, DFG post inline Ast2Dfg, non-representable (var ref)                                 0
   Optimizations, DFG post inline Ast2Dfg, non-representable (width)                                   0
-  Optimizations, DFG post inline Ast2Dfg, representable                                             914
-  Optimizations, DFG post inline Dfg2Ast, result equations                                          698
+  Optimizations, DFG post inline Ast2Dfg, representable                                             913
+  Optimizations, DFG post inline Dfg2Ast, result equations                                          697
   Optimizations, DFG post inline EliminateVars, variables removed                                   189
   Optimizations, DFG post inline EliminateVars, variables replaced                                   56
   Optimizations, DFG post inline General, modules                                                     2
@@ -117,10 +117,10 @@ Global Statistics:
   Optimizations, DFG post inline Peephole, swap not in commutative binary                             8
   Optimizations, DFG post inline Peephole, swap var in commutative binary                             2
   Optimizations, DFG post inline Regularize, temporaries introduced                                  29
-  Optimizations, DFG pre inline 1st CSE, expressions eliminated                                     330
+  Optimizations, DFG pre inline 1st CSE, expressions eliminated                                     328
   Optimizations, DFG pre inline 2nd CSE, expressions eliminated                                       4
   Optimizations, DFG pre inline Ast2Dfg, coalesced assignments                                      266
-  Optimizations, DFG pre inline Ast2Dfg, input equations                                            857
+  Optimizations, DFG pre inline Ast2Dfg, input equations                                            854
   Optimizations, DFG pre inline Ast2Dfg, non-representable (dtype)                                   24
   Optimizations, DFG pre inline Ast2Dfg, non-representable (impure)                                   0
   Optimizations, DFG pre inline Ast2Dfg, non-representable (lhs)                                      0
@@ -129,10 +129,10 @@ Global Statistics:
   Optimizations, DFG pre inline Ast2Dfg, non-representable (unknown)                                 25
   Optimizations, DFG pre inline Ast2Dfg, non-representable (var ref)                                  0
   Optimizations, DFG pre inline Ast2Dfg, non-representable (width)                                    0
-  Optimizations, DFG pre inline Ast2Dfg, representable                                              808
-  Optimizations, DFG pre inline Dfg2Ast, result equations                                           657
+  Optimizations, DFG pre inline Ast2Dfg, representable                                              805
+  Optimizations, DFG pre inline Dfg2Ast, result equations                                           656
   Optimizations, DFG pre inline EliminateVars, variables removed                                    206
-  Optimizations, DFG pre inline EliminateVars, variables replaced                                    93
+  Optimizations, DFG pre inline EliminateVars, variables replaced                                    91
   Optimizations, DFG pre inline General, modules                                                     88
   Optimizations, DFG pre inline Peephole, fold assoc binary                                           4
   Optimizations, DFG pre inline Peephole, fold assoc binary lhs of rhs                                7
@@ -206,12 +206,12 @@ Global Statistics:
   Optimizations, Functions inlined                                                                    4
   Optimizations, Gate assign merged                                                                   0
   Optimizations, Gate excluded wide expressions                                                       0
-  Optimizations, Gate inputs replaced                                                              3101
+  Optimizations, Gate inputs replaced                                                              3090
   Optimizations, Gate sigs deduped                                                                    0
-  Optimizations, Gate sigs deleted                                                                 2955
+  Optimizations, Gate sigs deleted                                                                 2943
   Optimizations, Hierarchical DPI wrappers with costs                                                 0
   Optimizations, Inline unsupported                                                                   0
-  Optimizations, Inlined instances                                                                  206
+  Optimizations, Inlined instances                                                                  204
   Optimizations, Lifetime assign deletions                                                           92
   Optimizations, Lifetime constant prop                                                              42
   Optimizations, Lifetime creset deletions                                                            2
@@ -280,113 +280,113 @@ Global Statistics:
 Performance Statistics:
 
   Stage, Elapsed time (sec), 001_cells                                                         0.000000
-  Stage, Elapsed time (sec), 002_cellsort                                                      0.000938
-  Stage, Elapsed time (sec), 003_linkparse                                                     0.008587
-  Stage, Elapsed time (sec), 004_linkdot                                                       0.026172
-  Stage, Elapsed time (sec), 005_linkresolve                                                   0.002151
-  Stage, Elapsed time (sec), 006_linklvalue                                                    0.001161
-  Stage, Elapsed time (sec), 007_linkjump                                                      0.000955
-  Stage, Elapsed time (sec), 008_linkinc                                                       0.001649
-  Stage, Elapsed time (sec), 009_param                                                         0.010194
-  Stage, Elapsed time (sec), 010_linkdotparam                                                  0.002507
-  Stage, Elapsed time (sec), 011_linklvalue                                                    0.001963
-  Stage, Elapsed time (sec), 012_deadModules                                                   0.003114
-  Stage, Elapsed time (sec), 013_width                                                         0.006461
-  Stage, Elapsed time (sec), 014_widthcommit                                                   0.000855
-  Stage, Elapsed time (sec), 015_const                                                         0.000404
-  Stage, Elapsed time (sec), 016_undriven                                                      0.001984
-  Stage, Elapsed time (sec), 017_assertpre                                                     0.000520
-  Stage, Elapsed time (sec), 018_assert                                                        0.000299
-  Stage, Elapsed time (sec), 019_wraptop                                                       0.000011
-  Stage, Elapsed time (sec), 020_const                                                         0.001772
-  Stage, Elapsed time (sec), 021_split_var                                                     0.013037
-  Stage, Elapsed time (sec), 022_split_var                                                     0.001189
-  Stage, Elapsed time (sec), 023_dearray                                                       0.000295
-  Stage, Elapsed time (sec), 024_linkdot                                                       0.003131
-  Stage, Elapsed time (sec), 025_fork_dynscope                                                 0.000450
-  Stage, Elapsed time (sec), 026_fork                                                          0.000275
-  Stage, Elapsed time (sec), 027_begin                                                         0.000605
-  Stage, Elapsed time (sec), 028_tristate                                                      0.001515
-  Stage, Elapsed time (sec), 029_unknown                                                       0.000410
-  Stage, Elapsed time (sec), 030_dfg-extract                                                   0.000324
-  Stage, Elapsed time (sec), 031_dfg-optimize                                                  0.004909
-  Stage, Elapsed time (sec), 032_inline                                                        0.003044
-  Stage, Elapsed time (sec), 033_linkdot                                                       0.002522
-  Stage, Elapsed time (sec), 034_dfg-optimize                                                  0.005846
-  Stage, Elapsed time (sec), 035_const                                                         0.001006
-  Stage, Elapsed time (sec), 036_deadDtypes                                                    0.000873
-  Stage, Elapsed time (sec), 037_inst                                                          0.000250
-  Stage, Elapsed time (sec), 038_const                                                         0.000509
-  Stage, Elapsed time (sec), 039_scope                                                         0.006062
-  Stage, Elapsed time (sec), 040_linkdot                                                       0.002493
-  Stage, Elapsed time (sec), 041_class                                                         0.000207
-  Stage, Elapsed time (sec), 042_const                                                         0.000349
-  Stage, Elapsed time (sec), 043_deadDtypesScoped                                              0.000704
-  Stage, Elapsed time (sec), 044_case                                                          0.001574
-  Stage, Elapsed time (sec), 045_task                                                          0.000970
-  Stage, Elapsed time (sec), 046_name                                                          0.000543
-  Stage, Elapsed time (sec), 047_unroll                                                        0.000706
-  Stage, Elapsed time (sec), 048_slice                                                         0.000445
-  Stage, Elapsed time (sec), 049_const                                                         0.001664
-  Stage, Elapsed time (sec), 050_life                                                          0.000823
-  Stage, Elapsed time (sec), 051_table                                                         0.000676
-  Stage, Elapsed time (sec), 052_const                                                         0.000441
-  Stage, Elapsed time (sec), 053_deadDtypesScoped                                              0.000788
-  Stage, Elapsed time (sec), 054_active                                                        0.000518
-  Stage, Elapsed time (sec), 055_split                                                         0.003488
-  Stage, Elapsed time (sec), 056_splitas                                                       0.000349
-  Stage, Elapsed time (sec), 057_gate                                                          0.005037
-  Stage, Elapsed time (sec), 058_const                                                         0.000407
-  Stage, Elapsed time (sec), 059_deadAllScoped                                                 0.001482
-  Stage, Elapsed time (sec), 060_reorder                                                       0.000683
-  Stage, Elapsed time (sec), 061_timing                                                        0.000368
-  Stage, Elapsed time (sec), 062_delayed                                                       0.000334
-  Stage, Elapsed time (sec), 063_activetop                                                     0.000256
-  Stage, Elapsed time (sec), 064_sched-gather                                                  0.000578
-  Stage, Elapsed time (sec), 065_sched-static                                                  0.000012
-  Stage, Elapsed time (sec), 066_sched-initial                                                 0.000006
+  Stage, Elapsed time (sec), 002_cellsort                                                      0.001063
+  Stage, Elapsed time (sec), 003_linkparse                                                     0.007612
+  Stage, Elapsed time (sec), 004_linkdot                                                       0.024147
+  Stage, Elapsed time (sec), 005_linkresolve                                                   0.002540
+  Stage, Elapsed time (sec), 006_linklvalue                                                    0.001232
+  Stage, Elapsed time (sec), 007_linkjump                                                      0.000901
+  Stage, Elapsed time (sec), 008_linkinc                                                       0.001765
+  Stage, Elapsed time (sec), 009_param                                                         0.011176
+  Stage, Elapsed time (sec), 010_linkdotparam                                                  0.005056
+  Stage, Elapsed time (sec), 011_linklvalue                                                    0.003281
+  Stage, Elapsed time (sec), 012_deadModules                                                   0.005175
+  Stage, Elapsed time (sec), 013_width                                                         0.007077
+  Stage, Elapsed time (sec), 014_widthcommit                                                   0.000832
+  Stage, Elapsed time (sec), 015_const                                                         0.000555
+  Stage, Elapsed time (sec), 016_undriven                                                      0.003712
+  Stage, Elapsed time (sec), 017_assertpre                                                     0.000944
+  Stage, Elapsed time (sec), 018_assert                                                        0.000533
+  Stage, Elapsed time (sec), 019_wraptop                                                       0.000030
+  Stage, Elapsed time (sec), 020_const                                                         0.002600
+  Stage, Elapsed time (sec), 021_split_var                                                     0.012904
+  Stage, Elapsed time (sec), 022_split_var                                                     0.001291
+  Stage, Elapsed time (sec), 023_dearray                                                       0.000492
+  Stage, Elapsed time (sec), 024_linkdot                                                       0.003462
+  Stage, Elapsed time (sec), 025_fork_dynscope                                                 0.000489
+  Stage, Elapsed time (sec), 026_fork                                                          0.000247
+  Stage, Elapsed time (sec), 027_begin                                                         0.000591
+  Stage, Elapsed time (sec), 028_tristate                                                      0.001206
+  Stage, Elapsed time (sec), 029_unknown                                                       0.000467
+  Stage, Elapsed time (sec), 030_dfg-extract                                                   0.000411
+  Stage, Elapsed time (sec), 031_dfg-optimize                                                  0.005207
+  Stage, Elapsed time (sec), 032_inline                                                        0.003695
+  Stage, Elapsed time (sec), 033_linkdot                                                       0.002365
+  Stage, Elapsed time (sec), 034_dfg-optimize                                                  0.006217
+  Stage, Elapsed time (sec), 035_const                                                         0.002752
+  Stage, Elapsed time (sec), 036_deadDtypes                                                    0.000913
+  Stage, Elapsed time (sec), 037_inst                                                          0.000153
+  Stage, Elapsed time (sec), 038_const                                                         0.000448
+  Stage, Elapsed time (sec), 039_scope                                                         0.007603
+  Stage, Elapsed time (sec), 040_linkdot                                                       0.003140
+  Stage, Elapsed time (sec), 041_class                                                         0.000181
+  Stage, Elapsed time (sec), 042_const                                                         0.000459
+  Stage, Elapsed time (sec), 043_deadDtypesScoped                                              0.000777
+  Stage, Elapsed time (sec), 044_case                                                          0.001794
+  Stage, Elapsed time (sec), 045_task                                                          0.000952
+  Stage, Elapsed time (sec), 046_name                                                          0.000689
+  Stage, Elapsed time (sec), 047_unroll                                                        0.000885
+  Stage, Elapsed time (sec), 048_slice                                                         0.000423
+  Stage, Elapsed time (sec), 049_const                                                         0.001609
+  Stage, Elapsed time (sec), 050_life                                                          0.000878
+  Stage, Elapsed time (sec), 051_table                                                         0.000598
+  Stage, Elapsed time (sec), 052_const                                                         0.000473
+  Stage, Elapsed time (sec), 053_deadDtypesScoped                                              0.000737
+  Stage, Elapsed time (sec), 054_active                                                        0.000443
+  Stage, Elapsed time (sec), 055_split                                                         0.003800
+  Stage, Elapsed time (sec), 056_splitas                                                       0.000305
+  Stage, Elapsed time (sec), 057_gate                                                          0.005185
+  Stage, Elapsed time (sec), 058_const                                                         0.000462
+  Stage, Elapsed time (sec), 059_deadAllScoped                                                 0.001131
+  Stage, Elapsed time (sec), 060_reorder                                                       0.000559
+  Stage, Elapsed time (sec), 061_timing                                                        0.000256
+  Stage, Elapsed time (sec), 062_delayed                                                       0.000325
+  Stage, Elapsed time (sec), 063_activetop                                                     0.000242
+  Stage, Elapsed time (sec), 064_sched-gather                                                  0.000777
+  Stage, Elapsed time (sec), 065_sched-static                                                  0.000017
+  Stage, Elapsed time (sec), 066_sched-initial                                                 0.000007
   Stage, Elapsed time (sec), 067_sched-final                                                   0.000002
-  Stage, Elapsed time (sec), 068_sched-break-cycles                                            0.000193
-  Stage, Elapsed time (sec), 069_sched-settle                                                  0.000908
-  Stage, Elapsed time (sec), 070_sched-partition                                               0.000261
-  Stage, Elapsed time (sec), 071_sched-replicate                                               0.000183
-  Stage, Elapsed time (sec), 072_sched-create-ico                                              0.000006
-  Stage, Elapsed time (sec), 073_sched-create-triggers                                         0.000026
-  Stage, Elapsed time (sec), 074_sched-create-act                                              0.000008
-  Stage, Elapsed time (sec), 075_sched-create-nba                                              0.001096
-  Stage, Elapsed time (sec), 076_sched_forks                                                   0.000303
+  Stage, Elapsed time (sec), 068_sched-break-cycles                                            0.000257
+  Stage, Elapsed time (sec), 069_sched-settle                                                  0.000919
+  Stage, Elapsed time (sec), 070_sched-partition                                               0.000287
+  Stage, Elapsed time (sec), 071_sched-replicate                                               0.000150
+  Stage, Elapsed time (sec), 072_sched-create-ico                                              0.000004
+  Stage, Elapsed time (sec), 073_sched-create-triggers                                         0.000027
+  Stage, Elapsed time (sec), 074_sched-create-act                                              0.000010
+  Stage, Elapsed time (sec), 075_sched-create-nba                                              0.001008
+  Stage, Elapsed time (sec), 076_sched_forks                                                   0.000257
   Stage, Elapsed time (sec), 077_sched                                                         0.000006
-  Stage, Elapsed time (sec), 078_clock                                                         0.000235
-  Stage, Elapsed time (sec), 079_const                                                         0.000346
-  Stage, Elapsed time (sec), 080_life                                                          0.000531
-  Stage, Elapsed time (sec), 081_life_post                                                     0.000713
-  Stage, Elapsed time (sec), 082_const                                                         0.000343
-  Stage, Elapsed time (sec), 083_deadAllScoped                                                 0.000458
-  Stage, Elapsed time (sec), 084_localize                                                      0.000898
-  Stage, Elapsed time (sec), 085_descope                                                       0.000361
-  Stage, Elapsed time (sec), 086_combine                                                       0.000909
-  Stage, Elapsed time (sec), 087_funcopt                                                       0.000291
-  Stage, Elapsed time (sec), 088_const                                                         0.000325
-  Stage, Elapsed time (sec), 089_deadAll                                                       0.000399
-  Stage, Elapsed time (sec), 090_clean                                                         0.000818
-  Stage, Elapsed time (sec), 091_premit                                                        0.000354
-  Stage, Elapsed time (sec), 092_expand                                                        0.001246
-  Stage, Elapsed time (sec), 093_const_cpp                                                     0.002460
-  Stage, Elapsed time (sec), 094_subst                                                         0.000322
-  Stage, Elapsed time (sec), 095_const_cpp                                                     0.000638
-  Stage, Elapsed time (sec), 096_deadAll                                                       0.000403
-  Stage, Elapsed time (sec), 097_merge_cond                                                    0.001561
-  Stage, Elapsed time (sec), 098_reloop                                                        0.000068
-  Stage, Elapsed time (sec), 099_depth                                                         0.000321
-  Stage, Elapsed time (sec), 100_cast                                                          0.000546
-  Stage, Elapsed time (sec), 101_cctors                                                        0.000302
-  Stage, Elapsed time (sec), 102_common                                                        0.000009
-  Stage, Elapsed time (sec), 103_variableorder-gather                                          0.000003
-  Stage, Elapsed time (sec), 104_variableorder-sort                                            0.000110
+  Stage, Elapsed time (sec), 078_clock                                                         0.000257
+  Stage, Elapsed time (sec), 079_const                                                         0.000388
+  Stage, Elapsed time (sec), 080_life                                                          0.000451
+  Stage, Elapsed time (sec), 081_life_post                                                     0.000747
+  Stage, Elapsed time (sec), 082_const                                                         0.000344
+  Stage, Elapsed time (sec), 083_deadAllScoped                                                 0.000547
+  Stage, Elapsed time (sec), 084_localize                                                      0.000896
+  Stage, Elapsed time (sec), 085_descope                                                       0.000285
+  Stage, Elapsed time (sec), 086_combine                                                       0.000779
+  Stage, Elapsed time (sec), 087_funcopt                                                       0.000423
+  Stage, Elapsed time (sec), 088_const                                                         0.000614
+  Stage, Elapsed time (sec), 089_deadAll                                                       0.000451
+  Stage, Elapsed time (sec), 090_clean                                                         0.000993
+  Stage, Elapsed time (sec), 091_premit                                                        0.000440
+  Stage, Elapsed time (sec), 092_expand                                                        0.001497
+  Stage, Elapsed time (sec), 093_const_cpp                                                     0.003272
+  Stage, Elapsed time (sec), 094_subst                                                         0.000470
+  Stage, Elapsed time (sec), 095_const_cpp                                                     0.000856
+  Stage, Elapsed time (sec), 096_deadAll                                                       0.000455
+  Stage, Elapsed time (sec), 097_merge_cond                                                    0.002145
+  Stage, Elapsed time (sec), 098_reloop                                                        0.000101
+  Stage, Elapsed time (sec), 099_depth                                                         0.000346
+  Stage, Elapsed time (sec), 100_cast                                                          0.000761
+  Stage, Elapsed time (sec), 101_cctors                                                        0.000362
+  Stage, Elapsed time (sec), 102_common                                                        0.000010
+  Stage, Elapsed time (sec), 103_variableorder-gather                                          0.000004
+  Stage, Elapsed time (sec), 104_variableorder-sort                                            0.000104
   Stage, Elapsed time (sec), 105_variableorder                                                 0.000006
-  Stage, Elapsed time (sec), 106_cuse                                                          0.000358
-  Stage, Elapsed time (sec), 107_emit                                                          0.007372
-  Stage, Elapsed time (sec), TOTAL                                                             0.169548
+  Stage, Elapsed time (sec), 106_cuse                                                          0.000444
+  Stage, Elapsed time (sec), 107_emit                                                          0.010050
+  Stage, Elapsed time (sec), TOTAL                                                             0.189673
   Stage, Memory (MB), 001_cells                                                               78.335938
   Stage, Memory (MB), 002_cellsort                                                            78.335938
   Stage, Memory (MB), 003_linkparse                                                           81.656250
@@ -494,14 +494,14 @@ Performance Statistics:
   Stage, Memory (MB), 105_variableorder                                                       93.164062
   Stage, Memory (MB), 106_cuse                                                                93.164062
   Stage, Memory (MB), 107_emit                                                                93.164062
-  Wall time, Conversion (sec)                                                                  0.097743
-  Wall time, Elaboration (sec)                                                                 0.065814
+  Wall time, Conversion (sec)                                                                  0.110547
+  Wall time, Elaboration (sec)                                                                 0.070851
 
 Stage Statistics:
   Stat                                              Link       PreOrder   Scoped     Final all  Final fast
   --------                                          -------    -------    -------    -------    -------  
 
-  Branch prediction,                                   1569        526        772        584        385
+  Branch prediction,                                   1570        526        772        584        385
   Branch prediction, VL_LIKELY                                                             2          1
   Branch prediction, VL_UNLIKELY                                                3         29         21
 
@@ -899,7 +899,7 @@ Stage Statistics:
   Expr combination, LTS over EXTENDS                                 3          6          4          2
   Expr combination, LTS over LENN                                    1          1          1          1
   Expr combination, LTS over VARREF                                  3          4          4          2
-  Expr combination, MEMBERSEL over VARREF              4510
+  Expr combination, MEMBERSEL over VARREF              4511
   Expr combination, METHODCALL over ARG                   6
   Expr combination, METHODCALL over VARREF               12
   Expr combination, MODDIV over ARRAYSEL                             1          1          1          1
@@ -1237,10 +1237,10 @@ Stage Statistics:
   Node count, ASSIGNDLY                                 510        194        194        217        217
   Node count, ASSIGNPOST                                           101          9         11         11
   Node count, ASSIGNPRE                                            125         22         22         22
-  Node count, ASSIGNW                                  2408        169        338        340        171
+  Node count, ASSIGNW                                  2409        169        338        340        171
   Node count, ATTROF                                   1524
   Node count, BASICDTYPE                               7176        297        298        107
-  Node count, BEGIN                                    1241
+  Node count, BEGIN                                    1243
   Node count, BRACKETARRAYDTYPE                          17
   Node count, CASE                                      162
   Node count, CASEITEM                                 1572
@@ -1260,7 +1260,7 @@ Stage Statistics:
   Node count, CONCATN                                               19         19         19         17
   Node count, COND                                      412        666       1235        789        612
   Node count, CONDBOUND                                              7         11         11          7
-  Node count, CONST                                   19435       5205       9365       6297       4045
+  Node count, CONST                                   19436       5205       9365       6297       4045
   Node count, CONSTPOOL                                   1          1          1          1
   Node count, CRESET                                                 2          2        527        187
   Node count, CRETURN                                                           3          3          2
@@ -1294,7 +1294,7 @@ Stage Statistics:
   Node count, FUNC                                        6
   Node count, FUNCREF                                     9
   Node count, GENFOR                                     48
-  Node count, GENIF                                     372
+  Node count, GENIF                                     373
   Node count, GT                                         79         17         32         32         17
   Node count, GTE                                       114         12         18         18         12
   Node count, GTES                                                   1          2          2          1
@@ -1317,7 +1317,7 @@ Stage Statistics:
   Node count, LTES                                                   3          6          6          3
   Node count, LTS                                                    6          9          9          5
   Node count, MEMBERDTYPE                               211        211        211
-  Node count, MEMBERSEL                                4510
+  Node count, MEMBERSEL                                4511
   Node count, METHODCALL                                 12
   Node count, MODDIV                                     18          1          1          1          1
   Node count, MODDIVS                                                2          2          2          2
@@ -1386,7 +1386,7 @@ Stage Statistics:
   Node count, UNSIGNED                                   13
   Node count, VALUEPLUSARGS                               7          7          7          7
   Node count, VAR                                      6979        526        438        593        214
-  Node count, VARREF                                  28977       3870       5769       5793       3625
+  Node count, VARREF                                  28979       3870       5769       5793       3625
   Node count, VARSCOPE                                             533        445
   Node count, VARXREF                                   171
   Node count, VOIDDTYPE                                   1          1          1          1
@@ -1411,7 +1411,7 @@ Stage Statistics:
   Node memory share (%), ASSIGNW                       1.63       0.78       0.99       1.09       0.90
   Node memory share (%), ATTROF                        1.09
   Node memory share (%), BASICDTYPE                    5.89       1.65       1.06       0.42
-  Node memory share (%), BEGIN                         1.06
+  Node memory share (%), BEGIN                         1.07
   Node memory share (%), BRACKETARRAYDTYPE             0.01
   Node memory share (%), CASE                          0.12
   Node memory share (%), CASEITEM                      1.07

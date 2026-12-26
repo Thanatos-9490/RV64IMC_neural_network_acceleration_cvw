@@ -91,7 +91,7 @@ spike_verify_gemm: ext/libqmac8.so build/verify_gemm_random.elf
 build/layers_%.elf: src/benchmarks/run_layers.c src/layer_kernels.c src/layer_kernels.h src/nnaccel.h src/tfl_requant.h src/startup.S gen/layers.S gen/layers.h $(wildcard gen/*.bin)
 	@mkdir -p build
 	@$(RISCV_GCC) $(RISCV_FLAGS) $(INC) -DCFG=$(CFGNUM_$*) $(RISCV_LDFLAGS) src/startup.S src/layer_kernels.c src/benchmarks/run_layers.c gen/layers.S -o $@
-LAYER_CFGS := $(CFGNAME) x2 x3
+LAYER_CFGS := $(CFGNAME) x2 x3 x4
 layers: ext/libqmac8.so $(addprefix build/layers_,$(addsuffix .elf,$(LAYER_CFGS)))
 	@echo "=== ResNet-18 W8A8 layers vs TFLite ==="
 	@for c in $(LAYER_CFGS); do $(SPIKE) $(SPIKE_FLAGS) build/layers_$$c.elf; r=$$?; echo "  config $$c : exit=$$r"; [ $$r -eq 0 ] || exit 1; done

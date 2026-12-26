@@ -13,16 +13,16 @@ DFG 'pre inline' patterns with depth 1
            33 (OR _A:1 _B:1)*:1
            33 (SEL@A vA:a)*:b
            31 (SEL@A vA:a)*:1
+           29 (NOT vA:1):1
            28 (NOT _A:1):1
-           28 (NOT vA:1):1
            27 (CONCAT cA:a _A:b):c
            26 (AND vA:1 _A:1):1
            23 (AND vA:1 _A:1)*:1
            22 (CONCAT '0:a _A:b):c
            22 (SEL@0 vA:a):1
            20 (EQ cA:a _A:a)*:1
-           19 (NOT vA:1)*:1
            18 (CONCAT '1:1 _A:a):b
+           18 (NOT vA:1)*:1
            17 (OR vA:1 _A:1):1
            16 (OR vA:1 vB:1):1
            15 (EQ '0:a _A:a):1
@@ -87,7 +87,6 @@ DFG 'pre inline' patterns with depth 1
             3 (SUB vA:a cA:a)*:a
             2 (ADD cA:a _A:a):a
             2 (ADD cA:a vA:a):a
-            2 (ADD vA:a vB:a):a
             2 (AND _A:a _B:a)*:a
             2 (CONCAT '0:1 _A:a):A
             2 (CONCAT '0:A _A:a):B
@@ -119,6 +118,7 @@ DFG 'pre inline' patterns with depth 1
             1 (ADD cA:a _A:a)*:a
             1 (ADD vA:a _A:a)*:a
             1 (ADD vA:a _A:a):a
+            1 (ADD vA:a vB:a):a
             1 (AND _A:a _B:a):a
             1 (AND _A:a vA:a):a
             1 (AND vA:1 vB:1)*:1

@@ -105,10 +105,16 @@ module datapath import cvw::*; #(parameter cvw_t P) (
   mux2  #(P.XLEN)  srcbmux(ForwardedSrcBE, ImmExtE, ALUSrcBE, SrcBEPre);
   // ldpi: the load address is rs1 itself (offset 0); rs1 + imm is the updated base, carried to W
   assign SrcBE = (P.XQNN_LDPI_SUPPORTED & XldpiE) ? '0 : SrcBEPre;
-  logic [P.XLEN-1:0] PtrE, PtrM;
-  assign PtrE = ForwardedSrcAE + ImmExtE;
-  flopenrc #(P.XLEN) PtrMReg(clk, reset, FlushM, ~StallM, PtrE, PtrM);
-  flopenrc #(P.XLEN) PtrWReg(clk, reset, FlushW, ~StallW, PtrM, PtrW);
+  // The updated-base adder and its two pipeline registers exist only when ldpi is supported, so the
+  // baseline netlist does not carry a 64-bit adder and 128 flops that nothing reads.
+  if (P.XQNN_LDPI_SUPPORTED) begin : ldpiptr
+    logic [P.XLEN-1:0] PtrE, PtrM;
+    assign PtrE = ForwardedSrcAE + ImmExtE;
+    flopenrc #(P.XLEN) PtrMReg(clk, reset, FlushM, ~StallM, PtrE, PtrM);
+    flopenrc #(P.XLEN) PtrWReg(clk, reset, FlushW, ~StallW, PtrM, PtrW);
+  end else begin : noldpiptr
+    assign PtrW = '0;
+  end
   // Xqnn: qmac8 / qreq execute combinationally in the Execute stage (see xqnn.sv).  The accumulator
   // (rd of qmac8) is read through a third register file port and forwarded like rs1/rs2.
   if (P.XQNN_SUPPORTED) begin : xqnn

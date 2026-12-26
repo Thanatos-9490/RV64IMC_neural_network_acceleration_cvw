@@ -1,6 +1,6 @@
 # Xqnn: Quantized-NN ISA Extension in CV-Wally
 
-Test status (make -j, RTL) is in `tests/xqnn/results/TEST_STATUS.md`; synthesis runs are from 2026-12-20.
+Test status (make -j, RTL) is in `docs/xqnn/EXPERIMENTS.md`, section 12; synthesis runs are from 2026-12-20.
 
 All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is left as it was.
 
@@ -12,7 +12,7 @@ All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is lef
 - **[SYNTHESIS.md](SYNTHESIS.md)** - Area, Fmax, power, speedup/area (Synopsys DC, SAED32)
 - **[RUN.md](RUN.md)** - Command reference for simulation, Spike, RTL, synthesis
 - **[AI_USAGE.md](AI_USAGE.md)** - AI tool usage transparency
-- **[../../tests/xqnn/results/TEST_STATUS.md](../../tests/xqnn/results/TEST_STATUS.md)** - test status
+- **[EXPERIMENTS.md](EXPERIMENTS.md), section 12** - test status
 - **[../../experiments/README.md](../../experiments/README.md)**, **[../../results/README.md](../../results/README.md)**, **[../../scripts/README.md](../../scripts/README.md)** - map of the repository layout requested by the term-project brief
 
 ## 🎯 Bottom Line
@@ -53,7 +53,7 @@ All project software lives in the cvw tree (`tests/xqnn/`); `ACA_project` is lef
 See `tests/xqnn/results/rtl_layer.md`: cycles B0 371118, B1 159324, X0 30045, X1 25926, X2 18962, X3 13795, W16 36941, X4 16710 (X1 is 6.15x over B1 and 14.31x over B0; X2 adds 1.37x over X1; X4 with hwloop is 11.9% fewer cycles than X2).
 
 ## Limitations
-- **Hardware loop (qlp.setup):** Simulation verified only (RTL tests pass on Verilator with rv64imcx2); **not yet synthesized**. Expected area ~0.5–1 k um² (simple wrap-around counter + predictor mux). See HWLOOP.md for status.
+- **Hardware loop (qlp.setup):** RTL tests pass on Verilator (rv64imcx2). Synthesized on the DC server on 2026-12-22: about +6.1 % cell area over `rv64imcx` at 50 MHz (hierarchical, pre-fix RTL). Rerun on the current RTL (flatten): 129,366 um^2 at 50 MHz, slack +2.51 ns; one of two 50 MHz runs fails on the MDU divider (SYNTHESIS.md section 9.3). The earlier expectation of ~0.5–1 k um² is superseded by this measurement. See HWLOOP.md and SYNTHESIS.md section 9.
 - Fmax / area / power for qmac8/qreq/ldpi were measured with Synopsys DC + SAED32 (core only, `USESRAM=0`); see `SYNTHESIS.md`.  Power uses no annotated switching activity.
 - ldpi's updated base is not forwarded (decode stalls on a dependent read), and it needs the flop-based register file (not `LATCH_BASED_REGISTERFILE`).
 - W8A16: real-data bit-exact vs TFLite 16x8 on Spike (`make w8a16_real`); on RTL it is likewise only the same layer slice (config W16 in `results/rtl_layer.md`); see EXPERIMENTS.md section 9.

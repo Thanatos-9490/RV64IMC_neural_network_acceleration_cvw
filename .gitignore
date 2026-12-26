@@ -66,7 +66,7 @@ fpga/src/data.mem
 synthDC/WORK
 synthDC/alib-52
 synthDC/*.svf
-synthDC/runs/
+synthDC/runs_old/
 synthDC/newRuns
 synthDC/ppa/PPAruns
 synthDC/ppa/plots

@@ -23,7 +23,7 @@ FLAGS = ["--isa=rv64imc", "--extlib=ext/libqmac8.so", "--extension=qmac8"]
 GCC = ["riscv64-unknown-elf-gcc", "-march=rv64imc", "-mabi=lp64", "-mcmodel=medany",
        "-nostdlib", "-nostartfiles", "-ffreestanding", "-O2", "-I", "src", "-I", "gen",
        "-T", "src/link.ld", "-Wl,--no-warn-rwx-segments"]
-CFG = {"b0": 0, "b1": 1, "x0": 2, "x1": 3, "x2": 5}
+CFG = {"b0": 0, "b1": 1, "x0": 2, "x1": 3, "x2": 5, "x3": 7, "x4": 9}
 
 LOAD = {"lb", "lbu", "lh", "lhu", "lw", "lwu", "ld", "c.lw", "c.lwsp", "c.ld", "c.ldsp"}
 STORE = {"sb", "sh", "sw", "sd", "c.sw", "c.swsp", "c.sd", "c.sdsp"}
@@ -116,7 +116,7 @@ def build(cfg, layer):
 
 def main():
     meta = json.load(open(os.path.join(ROOT, "gen/layers.json")))
-    funcs = {"run_layer", "gemm_b0", "gemm_b1", "gemm_x0", "gemm_x1", "gemm_x2"}
+    funcs = {"run_layer", "gemm_b0", "gemm_b1", "gemm_x0", "gemm_x1", "gemm_x2", "gemm_x3", "gemm_x4"}
     res = {}
     for cfg in CFG:
         for i, e in enumerate(meta):

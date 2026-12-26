@@ -259,7 +259,7 @@ static void gemm_x3(const layer_t *L, int8_t *out)
  *
  * Kp is always a multiple of 8 and >= 8.  The body is 5 x 4-byte = 20 bytes,
  * so end_off = 4 (setup) + 20 - 4 = 20.  The setup itself is at the start of
- * .option norvc, so body starts at setup+4 and ends at setup+24 (offset 0x18).
+ * .option norvc, so body starts at setup+4 and ends at setup+20 (offset 0x14, checked in the disassembly: qlp.setup 0x0148805b).
  *
  * count = Kp / 8  (number of 8-element groups to process).
  *

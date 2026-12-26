@@ -242,36 +242,117 @@ The run directory name encodes the config, FREQ and the time stamp; the table in
 `make synth` copies the config from `config/deriv/<CONFIG>/config.vh` into the run directory (`runs/*/config/`),
 so every run keeps the exact parameters it used.  The Verilator flow uses `config/rv64imc*` (`make -C tests/xqnn rtl_bench`).
 
-## 9. Hardware loop (`XQNN_HWLOOP_SUPPORTED`): synthesis status and rerun (2026-12-22)
+## 9. Hardware loop (`XQNN_HWLOOP_SUPPORTED`) and branch predictor: synthesis results (2026-12-22)
 
-**Status: not synthesized in this environment (no Synopsys DC here). No area or timing number for the loop
-logic exists yet.** The numbers in sections 1-7 were produced before the loop was added and do not include it.
+**Status: the rerun has been done on the DC server (`synthDC/runs/*2026-12-22*`).** Two new configurations were
+synthesized at 40 and 50 MHz (hierarchical, MAXOPT=0). The numbers are read from `reports/{qor,power}.rep`
+of those runs. Sections 1-7 still use the 2026-12-20 runs, which do not include the loop.
 
-- Configuration: `XQNN_HWLOOP_SUPPORTED = 1` is set in `config/rv64imcx2/config.vh` and in
-  `config/deriv/syn_rv64imcx2/config.vh`, which `make deriv` regenerates from `config/derivlist.txt` (the
-  `syn_rv64imcx2` derivative has no HWLOOP line; it inherits the value). `syn_rv64imc` and `syn_rv64imcx`
-  have it at 0, so the loop logic is absent from their netlists.
-- Consequence for the comparison: `syn_rv64imcx2` (section 2) now includes the loop logic, which the runs
-  listed in section 1 do not. Its area and timing must be rerun before it is compared with `syn_rv64imcx`,
-  or the `imcx2 vs imcx` difference includes the loop cost as well as ldpi.
-- Rerun (same three runs as section 1, only `syn_rv64imcx2` is needed for the loop cost):
+### 9.1 Runs of 2026-12-22
+
+| Config | Run dirs (time) | XQNN | ldpi | hwloop | BPRED | Note |
+|---|---|:-:|:-:|:-:|:-:|---|
+| `syn_rv64imc` | 40 MHz 13:41, 50 MHz 11:57 | 0 | 0 | 0 | 0 | baseline |
+| `syn_rv64imcx` | 40 MHz 13:40, 50 MHz 11:58 | 1 | 0 | 0 | 0 | |
+| `syn_rv64imcx2` | 40 MHz 13:40, 50 MHz 11:58 | 1 | 1 | **1** | 0 | hwloop, no predictor |
+| `syn_rv64imcx2_bp` | 40 MHz 17:17, 50 MHz 17:18 | 1 | 1 | **1** | **1** | hwloop and branch predictor (gshare) |
+
+**Caveat on the timestamps.** `src/ifu/ifu.sv` (signed loop-count fix) was last modified at 15:29 on 2026-12-22, and
+`src/hazard/hazard.sv` at the same time. The runs at 11:57-13:41 were synthesized before that change, so they
+do not use the current loop logic. The `_bp` runs (17:17-17:18) are the only runs that use the current `ifu.sv`.
+The `rv64imcx2` (hwloop, no predictor) run must therefore be repeated before its loop cost is quoted as final.
+
+### 9.2 Area (cell area, um^2)
+
+| Run | rv64imc | rv64imcx | rv64imcx2 (hwloop) | rv64imcx2_bp (hwloop + BP) |
+|---|---:|---:|---:|---:|
+| 40 MHz, maxopt 0 | 112,757 | 128,532 | 133,926 | 206,328 |
+| 50 MHz, maxopt 0 | 101,474 | 121,258 | 128,666 | 198,620 |
+
+Changes at 50 MHz:
+- hwloop plus ldpi (`rv64imcx2` vs `rv64imcx`): +7,408 um^2 = +6.1 % (pre-fix RTL, see the caveat above).
+- branch predictor (`_bp` vs `rv64imcx2`, both with hwloop): +70,006 um^2 = **+54.4 %**. The predictor is the
+  dominant cost. Its sequential cells: 10,560 vs 5,134 (about 5.4 k flops more).
+
+Sequential cells at 50 MHz: 4,834 (imc), 5,134 (imcx2), 10,560 (imcx2_bp).
+
+### 9.3 Timing (`reports/qor.rep`, `reports/timing.rep`)
+
+| Run | Critical path (ns) | Slack (ns) | Period (ns) | Status | TNS (ns) | violating paths | Worst path |
+|---|---:|---:|---:|---|---:|---:|---|
+| rv64imc 40 MHz | 23.51 | +1.46 | 25 | MET | 0 | 0 | MDU divider |
+| rv64imc 50 MHz | 17.27 | +2.70 | 20 | MET | 0 | 0 | `clk_r_REG846_S32` -> `clk_r_REG447_S60` |
+| rv64imcx 40 MHz | 23.43 | +1.54 | 25 | MET | 0 | 0 | MDU divider |
+| rv64imcx 50 MHz | 17.79 | +2.18 | 20 | MET | 0 | 0 | `clk_r_REG2523_S25` -> `clk_r_REG223_S15` |
+| rv64imcx2 (hwloop) 40 MHz | 23.62 | +1.35 | 25 | MET | 0 | 0 | MDU divider |
+| rv64imcx2 (hwloop) 50 MHz | 17.37 | +2.59 | 20 | MET | 0 | 0 | `clk_r_REG344_S38` -> `clk_r_REG63_S12` |
+| **rv64imcx2_bp 40 MHz** | 32.34 | **-7.37** | 25 | **VIOLATED** | **-13,877.7** | **8,589** | `ifu/PCEReg/q_reg[1]` -> `ifu/genblk9.InstrMReg/q_reg[15]` |
+| rv64imcx2_bp 50 MHz | 17.54 | +2.43 | 20 | MET | 0 | 0 | `clk_r_REG5301_S14` -> `clk_r_REG277_S74` |
+
+- The predictor build does **not** close at 40 MHz. The IFU path `PCEReg -> InstrMReg` takes 32.3 ns, longer than the
+  25 ns period. At 50 MHz it closes with +2.43 ns. This is a real limit, not a tool artefact: no timing-closed
+  result exists for the predictor below 50 MHz.
+- **Post-fix runs of `rv64imcx2` (hwloop, no predictor), flatten + retime (MAXOPT=1), commit `3a34a4a`:**
+
+| Run | Cell area (um^2) | Critical path (ns) | Slack (ns) | Status | TNS (ns) | violating paths | Worst path |
+|---|---:|---:|---:|---|---:|---:|---|
+| 40 MHz (21:42) | 133,853 | 23.52 | +1.46 | MET | 0 | 0 | MDU divider |
+| 50 MHz (21:43) | 134,114 | 23.43 | **-3.45** | **VIOLATED** | -240.6 | 75 | MDU divider (`dabsreg -> wreg`) |
+| 50 MHz (21:44) | 129,366 | 17.46 | +2.51 | MET | 0 | 0 | `clk_r_REG2817_S38 -> clk_r_REG239_S48` |
+
+- Two 50 MHz runs of the same RTL and the same flow give different results: 21:43 fails on the MDU divider,
+  21:44 meets with a different worst path. The divider is therefore the limit that the tool must work on at 50 MHz;
+  the outcome depends on the optimisation run. Quote 50 MHz as met only with the 21:44 run, and say that 21:43 fails.
+- The post-fix runs are flatten + retime, the pre-fix runs of section 9.3 are hierarchical. Do not compare their
+  areas directly (the flow changes the area by about 6 % for rv64imcx, section 2).
+- Equivalent Fmax (1000 / (T - slack)): rv64imc 42.5 MHz (40 MHz run) and 55.5 MHz (50 MHz run); rv64imcx
+  42.5 / 54.6 MHz; rv64imcx2 42.6 / 58.8 MHz; rv64imcx2_bp 56.9 MHz (50 MHz run only). The 40 MHz bp run gives no
+  Fmax (negative slack).
+- The loop does not lower the hierarchical Fmax of the non-predictor runs (+2.59 ns at 50 MHz, against +2.18 ns for
+  imcx). The Fmax is set by the MDU divider at 40 MHz in every config.
+
+### 9.4 Power (`reports/power.rep`, Total Power column, activity propagation without annotation)
+
+The Total Power column is the last number of the hierarchy line (unit uW). Earlier values in this section
+(36.4 / 39.8 / 42.8 / 57.7) were read from the wrong column and are withdrawn.
+
+| Run | rv64imc | rv64imcx | rv64imcx2 (hwloop) | rv64imcx2_bp (hwloop + BP) |
+|---|---:|---:|---:|---:|
+| 40 MHz, hierarchical (13:40-13:41, pre-fix) | 14.9 mW | 16.5 mW | 17.0 mW | 27.4 mW |
+| 50 MHz, hierarchical (11:57-11:58, pre-fix) | 13.3 mW | 15.6 mW | 16.4 mW | 26.9 mW |
+| 40 MHz, flatten + retime (21:42, post-fix) | - | - | 17.0 mW | - |
+| 50 MHz, flatten + retime (21:44, post-fix) | - | - | 16.6 mW | - |
+
+Compare within a row only. Leakage dominates (see section 4).
+
+### 9.5 Consequence for section 5 (speedup / area)
+
+- The predictor costs +54 % area (50 MHz) and makes the 40 MHz build miss timing. On RTL it makes the ldpi kernel
+  faster (X2 with predictor 14,464 cycles, see `EXPERIMENTS.md` section 13), and the hwloop kernel slower (X4 with
+  predictor 16,704). The predictor is therefore not a configuration to quote for the hwloop result.
+- The cycle figures in section 5 are for the **non-predictor** RTL. Their area ratios must use the non-predictor
+  synthesis (`rv64imcx2` 128,666 um^2 at 50 MHz, or `rv64imcx` 121,258 um^2 at 50 MHz). Using the 2026-12-20 area in
+  section 5 for X4 is not correct, because X4 needs the hwloop logic that those runs do not have.
+- Not measured here: a speedup/area of X4 with the new area. It needs the repeated non-predictor run (section 9.7).
+
+### 9.6 Reproduction (the runs of 9.1)
 
 ```bash
 cd $WALLY && make deriv
 cd $WALLY/synthDC
-make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imcx2 TECH=saed32psyn FREQ=40 USESRAM=0 MAXOPT=0 MAXCORES=4 SAIFPOWER=0
-make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imcx2 TECH=saed32psyn FREQ=50 USESRAM=0 MAXOPT=0 MAXCORES=4 SAIFPOWER=0
-make synth DESIGN=wallypipelinedcore CONFIG=syn_rv64imcx2 TECH=saed32psyn FREQ=50 USESRAM=0 MAXOPT=1 MAXCORES=4 SAIFPOWER=0
-bash scripts/extract_synth_summary.sh > synth_summary.tsv
+for C in syn_rv64imcx2 syn_rv64imcx2_bp; do
+  make synth DESIGN=wallypipelinedcore CONFIG=$C TECH=saed32psyn FREQ=40 USESRAM=0 MAXOPT=0 MAXCORES=4 SAIFPOWER=0
+  make synth DESIGN=wallypipelinedcore CONFIG=$C TECH=saed32psyn FREQ=50 USESRAM=0 MAXOPT=0 MAXCORES=4 SAIFPOWER=0
+done
 ```
 
-- Cost of the loop: compare the new `syn_rv64imcx2` runs with the old ones (section 2). The old runs were
-  made with the same RTL except the loop, so the difference is the loop cost. Use the same FREQ and MAXOPT
-  as the comparison, and do not mix runs (see section 2).
-- Also check `reports/xqnn_timing.rep` (section 7b) and whether the loop adds a path to `IFU` /
-  `PCNextF`, which is the expected new critical path (the LpPCF mux and the `LpCount` compare feed the
-  PC register). The loop path is not isolated by the existing `xqnn_timing.sh` script; add a path group or
-  report `PCF` endpoints.
-- Expected cost (estimate, not measured): 32-bit counter, 32-bit end register, 32-bit start register, two
-  comparators, and the mux into `PCNextF`: a few hundred flops and about 1 k um^2 of logic. This must be
-  replaced by the measured value.
+### 9.7 Status of the open items
+
+- **Done:** `syn_rv64imcx2` (hwloop, no predictor) was rerun on the current `ifu.sv` (commit `3a34a4a`, runs 21:42-21:44).
+  The 50 MHz run that meets timing is 21:44 (+2.51 ns, 129,366 um^2).
+- **Open:** a hierarchical (MAXOPT=0) rerun of `rv64imcx2` at 50 MHz on the current RTL. The earlier hierarchical
+  50 MHz run (11:58) predates the fix; the new runs are flatten-only, so the hwloop area in section 9.2 cannot yet
+  be compared with the hierarchical `rv64imcx` run on the same flow.
+- **Open:** a predictor build at 45 MHz; the 40 MHz predictor build fails (section 9.3).
+- **Open:** a flatten run of `rv64imcx` (`syn_rv64imcx`) at 50 MHz, so that the hwloop cost (`rv64imcx2` - `rv64imcx`)
+  is measured in one flow. Without it, the +6.1 % figure in section 9.2 mixes flows.

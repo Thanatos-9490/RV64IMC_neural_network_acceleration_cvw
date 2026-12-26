@@ -2,7 +2,7 @@
 
 # RV64IMC Neural Network Acceleration - core-v-wally
 
-> **📋 Quick Start**: If you're here to run the neural network acceleration tests, see **[docs/xqnn/RUN.md](docs/xqnn/RUN.md)** for how to run them and **[tests/xqnn/results/TEST_STATUS.md](tests/xqnn/results/TEST_STATUS.md)** for the status!
+> **📋 Quick Start**: If you're here to run the neural network acceleration tests, see **[docs/xqnn/RUN.md](docs/xqnn/RUN.md)** for how to run them and **[docs/xqnn/EXPERIMENTS.md](docs/xqnn/EXPERIMENTS.md), section 12** for the status!
 
 # core-v-wally
 

@@ -74,6 +74,25 @@ so the earlier numbers (5.78x) remain reproducible; the new ones are below.
 | X1T | X1, cache-blocked loop order | 1 159 348 802 | 9.6% | 1.565 | 11.19x | 6.50x |
 | X2 | X1 + `ldpi` post-increment load | 825 802 649 | 13.5% | 2.197 | 15.71x | **9.13x** |
 | X2T | X1T + `ldpi` | 818 638 576 | 13.6% | 2.216 | 15.84x | 9.21x |
+| X3 | X1 loop with 2x2 register tile (software, no new instruction) | 754 775 972 | 14.8% | 2.403 | 17.19x | 9.99x |
+| X4 | X2 + `qlp.setup` hardware loop on the K loop | 713 384 391 | 15.6% | 2.543 | 18.18x | 10.57x |
+
+Load + store per MAC, whole model (load, store and `ldpi` all counted as memory instructions; MAC = 1 814 073 344):
+
+| Config | ld+st per MAC |
+|---|---:|
+| B0 | 2.03 |
+| B1 | 1.53 |
+| X0 | 0.21 |
+| X1 | 0.21 |
+| X2 | 0.21 |
+| X3 | 0.14 |
+| X4 | 0.21 |
+
+X2 and X4 are equal because they execute the same loads (`ldpi`); the hardware loop removes only the branch. X3 is lower
+because each loaded word feeds two `qmac8` (2x2 tile). The 21-layer table in `tests/xqnn/results/processed/summary.md`
+counts `ldpi` differently (it is not in the load column), so its values for X2 (0.195) are not comparable with this table;
+it has no X3 or X4 rows yet (requires `profile_pc.py` over the 21 layers).
 
 - Incremental: **qmac8** (B1->X0) = 5.85x, **qreq** (X0->X1) = 1.10x, **ldpi** (X1->X2) = 1.42x (whole model; 1.48x on the GEMM part alone).
 - The 111.4 M instructions of the 6 non-GEMM operator kinds are identical in every
@@ -107,9 +126,24 @@ the K=64 layer (op14), 32.7% for conv1, but only 1.8% for the K=4608 layers.
 
 ### Code size (kernel `.text`, one configuration compiled alone, bytes)
 
-B0 370, B1 814, X0 608, X1 234, X2 206 (X0 was 612 with the int32 carrier).  X1 is the
-smallest because the 8-wide MAC removes the unrolling and tail code.
-Code size was measured only for B0, B1, X0, X1, X2; no code-size entries exist for X1T, X2T, X3 or W16 in the benchmark data.
+Source: `tests/xqnn/results/code_size.md`, made by `tests/xqnn/scripts/code_size.py`. Each configuration is
+built alone (`-DCFG_ONLY=<cfg>`, `--gc-sections`); the number is the `.text` of `run_layer`, which holds the kernel
+of that configuration (the `gemm_*` functions are `static` and inlined). The ~29 MB of weights (`.rodata`) is not code.
+
+| config | ISA | `run_layer` code (B) |
+|---|---|---:|
+| B0 | rv64imc | 370 |
+| B1 | rv64imc | 814 |
+| X0 | rv64imcx (qmac8) | 608 |
+| X1 | rv64imcx (qmac8 + qreq) | 234 |
+| X2 | rv64imcx2 (+ ldpi) | 206 |
+| X3 | rv64imcx (2x2 blocking) | 654 |
+| X4 | rv64imcx2 (+ qlp.setup) | 212 |
+
+Smallest of these kernels: X2 (206 B), then X4 (212 B) and X1 (234 B). B0 is 370 B and B1 is 814 B. The reason B1 is
+the largest was not analysed. W8A16 (`run_layer_w8a16`) is a separate function of 632 B. X1T (`gemm_x1t`) and X2T
+(`gemm_x2t`) are not in this table: the measurement uses the `CFG_ONLY` values of the table, and these two were not
+built alone. Earlier numbers in this section (X0 612 B, X1 smallest) came from a different build and are superseded.
 
 ### Microbenchmark (brief: "one microbenchmark")
 
@@ -373,7 +407,7 @@ rv32imcb, rv32gc, rv64i, rv64gc, fdqh_rv64gc) passes with no warnings; the cover
 (`make act` fails: no Makefile); run `git submodule update --init addins/riscv-arch-test` and `regression-wally`
 to complete it.
 
-## 10. Hardware loop (qlp.setup) on RTL (2026-12-22)
+## 11. Hardware loop (qlp.setup) on RTL (2026-12-22)
 
 Question (brief section 7, "Hardware Loops"): how many dynamic instructions and branch-related cycles does a
 hardware loop remove in the GEMM inner loop?
@@ -398,7 +432,7 @@ hardware loop remove in the GEMM inner loop?
 - Limitation for the whole model: the loop is used only in the inner K loop of X4, so no whole-model number
   exists for X4 and it is not added to the Spike tables in sections 3-4.
 
-### 10b. Loop-control microbenchmark (branch-related cycles, RTL, 2026-12-22)
+### 11.1 Loop-control microbenchmark (branch-related cycles, RTL, 2026-12-22)
 
 Question: how many cycles per iteration does each loop form spend on loop control, and how much of the
 X2 -> X4 difference is explained by that? Source: `tests/xqnn/rtl/loop_micro.c`, `scripts/loop_bench.py`,
@@ -449,3 +483,70 @@ What this shows:
 - Limits: one body size pair (1, 5), one slice (K = 1152), and the predictor configuration is a temporary
   copy made by the script; it is not one of the project's `config/` directories.
 
+
+## 12. Test status and exit codes (replaces the former TEST_STATUS.md, 2026-12-22)
+
+Commands run from `tests/xqnn/`. Each log is in `tests/xqnn/results/raw/` and ends with the exit code of the command.
+
+| Check | Command | Log | Exit code |
+|---|---|---|---:|
+| Host kernels (requant 4824 golden vectors, FC, GEMM) | `make host_test` | `results/raw/host_test.log` | 0 |
+| Spike qmac8 / qreq | `make spike_verify` | `results/raw/spike_verify.log` | 0 |
+| Whole target, all Spike checks (host, W8A8 9 configs incl. X4, W8A16) | `make -j` | `results/raw/make_all.log` | 0 |
+| Code size per configuration | `python3 scripts/code_size.py` | `results/code_size.md` | 0 |
+| Per-layer profile, all 6 configs incl. X4 | `python3 scripts/profile_pc.py` | `results/raw/profile_pc.log` | 0 |
+| Whole-model summary regenerated | `python3 scripts/summarize_model.py` | `results/raw/summarize_model.log` | 0 |
+
+Note on `host_test`: one earlier run failed with exit 2 (`Error 126`, "Exec format error"). The cause was a stale host
+binary in `build/` (left by a concurrent `make -j`). After deleting `build/test_kernels_host` and `build/host_*.o`, the
+clean build returns exit 0 (`results/raw/host_test.log`). The table reports the clean run.
+
+### 12.2 Layers and whole model on Spike, with X4 (`make layers`, `make model_infer`)
+
+`make layers` now includes X4 (`LAYER_CFGS` in `Makefile`): 21 layers bit-exact, exit 0. `make model_infer` runs X4
+with 10 images, exit 0, 0 bad ops, 0 bad logits, top-1 9/9 equal to TFLite. The whole-model X4 row of
+`results/processed/model_summary.md` is regenerated from `results/processed/layers_profile.json` (now with X4) and
+the cross-check diff of X4 is +0.
+
+### 12.3 Synthesis (DC server, 2026-12-22)
+
+See SYNTHESIS.md section 9 for the full table. Summary: `rv64imcx2` (hwloop) +6.1 % cell area over `rv64imcx` at
+50 MHz (hierarchical, pre-fix RTL); the rerun on the current RTL (flatten) gives 129,366 um^2 and meets 50 MHz with +2.51 ns; `rv64imcx2_bp` (hwloop + predictor) +54.4 % over `rv64imcx2`, and it does not
+close timing at 40 MHz.
+
+Notes on what is and is not covered:
+
+- X4 runs on Spike (`make layers`, `make model_infer`), where `ext/qmac8.cc` implements `qlp.setup`. The earlier
+  statement "X4 has no Spike simulation" was out of date and has been removed.
+- Spike does not cancel the hardware loop on branch, trap or CSR write, as the RTL does (see `ext/qmac8.cc`,
+  comment above `qlp_setup_handler`). The X4 kernel has no branch in its body, so both give the same result.
+- Top-1 accuracy: 500 evaluation images (TFLite, `scripts/quantize_model.py`). Bare-metal whole-model
+  top-1 and logits: 10 images only (`make model_infer`).
+- **RTL W16 row (`results/rtl_layer.md`) is not valid.** `run_layer()` has no branch for `CFG_W16` (= 8) and falls
+  to `gemm_x1`, so the W16 numbers there are those of X1. The W8A16 kernel is run through `run_layer_w8a16`
+  (`make w8a16_real`, `make w8a16_sext`), which is bit-exact on all 21 layers. No RTL cycles are reported for W8A16.
+- No `dc_shell` in this environment: synthesis numbers come from earlier runs (`synthDC/synth_summary.tsv`), and the
+  `syn_rv64imcx2` run predates the hardware loop (`SYNTHESIS.md` section 9).
+
+## 13. Branch predictor (rv64imcx2_bp): RTL cycles and synthesis cost (2026-12-22)
+
+Configuration: `syn_rv64imcx2_bp` (`config/derivlist.txt`: base `rv64imcx2`, `BPRED_SUPPORTED = 1`, `BPRED_SIZE = 10`).
+The same predictor is used for the RTL run `rv64imcx2_bp` in `results/loop_micro_bpred.md`.
+
+| Measurement | rv64imcx2 (no predictor) | rv64imcx2_bp (predictor) | change |
+|---|---:|---:|---:|
+| X2 cycles (op13 slice, RTL) | 18,962 | 14,464 | -23.7 % |
+| X4 cycles (op13 slice, RTL) | 16,710 | 16,704 | -0.04 % |
+| Cell area, 50 MHz (DC) | 128,666 um^2 | 198,620 um^2 | +54.4 % |
+| Cell area, 40 MHz (DC) | 133,926 um^2 | 206,328 um^2 | +54.0 % |
+| Timing, 50 MHz | MET (+2.59 ns) | MET (+2.43 ns) | - |
+| Timing, 40 MHz | MET (+1.35 ns) | **VIOLATED (-7.37 ns, TNS -13,878 ns)** | - |
+
+- The predictor makes X2 faster (-23.7 % cycles) and removes the gain of the hardware loop (X4 no longer faster
+  than X2). The hardware loop is therefore only a gain without the predictor.
+- The predictor costs 54 % of the core area. Per unit of cycle reduction it is the most expensive element measured
+  in this project so far (the loop costs about 6 % area, ldpi about 2 %).
+- The 40 MHz predictor build does not close timing. Its worst path is in the IFU (`PCEReg -> InstrMReg`, 32.3 ns).
+  The 50 MHz build closes. See SYNTHESIS.md section 9.3.
+- Caveat: the non-predictor hwloop run (`rv64imcx2`) predates the signed-count fix in `ifu.sv`. Its area and timing
+  must be repeated before the area ratio of X4 is final (SYNTHESIS.md section 9.7).

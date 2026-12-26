@@ -107,6 +107,9 @@ that isolates the loop branch; this is not done yet.
 - Only `qlp.setup` with an immediate end offset; no nesting.
 - Only the inner K loop of `gemm_x4` uses it; M and N loops keep software branches.
 - The loop is cleared by any taken branch, so the body must not contain branches.
-- Synthesis of `syn_rv64imcx2` with hwloop enabled was not run in this environment (no DC tools here).
-  Area and timing of the loop logic are not yet measured (see SYNTHESIS.md, section 8).
+- Synthesis with hwloop: `syn_rv64imcx2` and `syn_rv64imcx2_bp` were synthesized on the DC server on 2026-12-22
+  (SYNTHESIS.md section 9). The `rv64imcx2` run predates the signed-count fix in `ifu.sv`, so its loop cost must be
+  repeated on the current RTL before it is final (SYNTHESIS.md section 9.7). Measured cost of the loop with ldpi:
+  +6.1 % area against `rv64imcx` at 50 MHz (hierarchical, pre-fix RTL). A rerun on the current RTL (flatten,
+  commit 3a34a4a) gives 129,366 um^2 at 50 MHz with +2.51 ns slack; the branch predictor adds +54 % on top.
 - No Spike model: `ext/qmac8.cc` does not implement `qlp.setup`, so X4 is verified on RTL only.

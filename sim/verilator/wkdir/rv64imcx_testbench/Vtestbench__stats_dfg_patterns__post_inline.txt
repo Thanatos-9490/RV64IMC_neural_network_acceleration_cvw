@@ -125,7 +125,6 @@ DFG 'post inline' patterns with depth 1
             2 (SHIFTRS _A:a cA:b):a
             2 (XOR cA:a _A:a):a
             1 (ADD '0:a _A:a)*:a
-            1 (ADD _A:a vA:a):a
             1 (ADD cA:a vA:a)*:a
             1 (ADD cA:a vA:a):a
             1 (ADD vA:A vB:A):A
@@ -401,7 +400,6 @@ DFG 'post inline' patterns with depth 2
             1 (ADD (CONCAT '0:1 _A:a):A (CONCAT '0:a _B:1):A):A
             1 (ADD (COND _A:1 _B:a _C:a)*:a (CONCAT '0:b _A:1):a):a
             1 (ADD (COND _A:1 vA:a _B:a)*:a (ADD _C:a _D:a):a)*:a
-            1 (ADD (COND _A:1 vA:a _B:a)*:a vB:a):a
             1 (ADD (EXTENDS _A:a):b (EXTENDS _B:c):b)*:b
             1 (ADD (MULS _A:a _B:a)*:a (COND _C:1 cA:a cB:a):a)*:a
             1 (ADD (SEL@A _A:a)*:b (CONCAT '0:c _B:1):b):b
@@ -1030,7 +1028,6 @@ DFG 'post inline' patterns with depth 3
             1 (ADD (CONCAT '0:1 (COND _A:1 vA:a _B:a)*:a):A (ADD (CONCAT '0:1 _C:a):A (CONCAT '0:a _D:1):A):A):A
             1 (ADD (COND (SEL@A vA:a)*:1 (NOT _A:b):b (COND _B:1 vB:b _C:b)*:b)*:b (CONCAT '0:c (SEL@A vA:a)*:1):b):b
             1 (ADD (COND (SEL@A vA:a)*:1 vB:b (COND _A:1 vC:b _B:b)*:b)*:b (ADD (COND _C:1 _D:b _E:b)*:b (CONCAT '0:c _C:1):b):b)*:b
-            1 (ADD (COND (SEL@A vA:a):1 vB:b (COND _A:1 _B:b vC:b):b)*:b vD:b):b
             1 (ADD (EXTENDS (ADD _A:a _B:a):a):b (EXTENDS (SEL@A _C:c):d):b)*:b
             1 (ADD (MULS (EXTENDS _A:a):b (EXTENDS _B:a):b)*:b (COND (LTES '0:b _C:b):1 cA:b cB:b):b)*:b
             1 (ADD (SEL@A (COND _A:1 _B:a _C:a)*:a)*:b (CONCAT '0:c (SEL@B _D:a)*:1):b):b
@@ -1795,7 +1792,6 @@ DFG 'post inline' patterns with depth 4
             1 (ADD (CONCAT '0:1 (COND (SEL@A vA:a)*:1 vB:b (COND _A:1 vC:b _B:b)*:b)*:b):A (ADD (CONCAT '0:1 (COND _C:1 _D:b _E:b)*:b):A (CONCAT '0:b (SEL@B vA:a)*:1):A):A):A
             1 (ADD (COND (SEL@A vA:a)*:1 (NOT (COND _A:1 vB:b _B:b)*:b):b (COND (SEL@B vA:a)*:1 vB:b (COND _C:1 vC:b _D:b)*:b)*:b)*:b (CONCAT '0:c (SEL@A vA:a)*:1):b):b
             1 (ADD (COND (SEL@A vA:a)*:1 vB:b (COND (SEL@B vC:c):1 vD:b (COND _A:1 _B:b vE:b):b)*:b)*:b (ADD (COND (SEL@C vA:a)*:1 (NOT _C:b):b (COND _D:1 vF:b _E:b)*:b)*:b (CONCAT '0:d (SEL@C vA:a)*:1):b):b)*:b
-            1 (ADD (COND (SEL@A vA:a):1 vB:b (COND (SEL@0 vA:a):1 (COND _A:1 vC:b _B:b)*:b vD:b):b)*:b vE:b):b
             1 (ADD (EXTENDS (ADD (SHIFTRS _A:a _B:b):a (COND _C:1 cA:a '0:a):a):a):c (EXTENDS (SEL@A (COND _D:1 vA:d _E:d)*:d):e):c)*:c
             1 (ADD (MULS (EXTENDS (SHIFTL _A:a _B:b)*:a):c (EXTENDS (SEL@0 _C:c)*:a):c)*:c (COND (LTES '0:c (MULS _D:c _E:c)*:c):1 cA:c cB:c):c)*:c
             1 (ADD (SEL@A (COND (AND _A:1 _B:1)*:1 (COND _C:1 _D:a _E:a)*:a (COND vA:1 cA:a _F:a)*:a)*:a)*:b (CONCAT '0:c (SEL@B (COND _G:1 _H:a _I:a)*:a)*:1):b):b
