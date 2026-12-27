@@ -1,0 +1,12 @@
+=== host: software model vs reference ===
+dot directed ref=230 got=230
+dot_product randomized done
+requant: 4824 golden vectors, 0 mismatches
+FC[0] ref=127 q=127
+FC[1] ref=127 q=127
+FC[2] ref=127 q=127
+FC[3] ref=-128 q=-128
+fc done
+gemm done
+ALL HOST KERNEL TESTS PASSED
+host_test exit=0

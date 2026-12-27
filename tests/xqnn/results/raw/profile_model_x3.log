@@ -1,0 +1,10 @@
+b0  exit=0  inference=12971051944  verify(excluded)=39838071  other={'?': 4986}
+b1  exit=0  inference=7540125048  verify(excluded)=39839967  other={'?': 4986}
+x0  exit=0  inference=1289121952  verify(excluded)=39838063  other={'?': 4986}
+x1  exit=0  inference=1169118516  verify(excluded)=39836499  other={'?': 4986}
+x2  exit=0  inference=825802670  verify(excluded)=39837345  other={'?': 4986}
+x3  exit=0  inference=754775972  verify(excluded)=39839043  other={'?': 4986}
+x4  exit=0  inference=713384391  verify(excluded)=39840623  other={'?': 4987}
+x1t exit=0  inference=1159348802  verify(excluded)=39836213  other={'?': 4986}
+x2t exit=0  inference=818638576  verify(excluded)=39836439  other={'?': 4986}
+profile_model exit=0

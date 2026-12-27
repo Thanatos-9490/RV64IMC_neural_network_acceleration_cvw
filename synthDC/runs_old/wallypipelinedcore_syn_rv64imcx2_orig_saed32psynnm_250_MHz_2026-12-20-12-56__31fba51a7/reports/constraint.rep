@@ -1,0 +1,50 @@
+ 
+****************************************
+Report : constraint
+Design : wallypipelinedcore__938949
+Version: X-2025.06
+Date   : Sun Dec 20 13:02:16 2026
+****************************************
+
+
+                                                   Weighted
+    Group (max_delay/setup)      Cost     Weight     Cost
+    -----------------------------------------------------
+    clk                      15.356386 1.000000  15.356386
+    default                  0.000000  1.000000  0.000000
+    -----------------------------------------------------
+    max_delay/setup                              15.356386
+
+                              Total Neg  Critical
+    Group (critical_range)      Slack    Endpoints   Cost
+    -----------------------------------------------------
+    clk                      22436.265625
+                                              1  15.356386
+    default                  0.000000         0  0.000000
+    -----------------------------------------------------
+    critical_range                               15.356386
+
+                                                   Weighted
+    Group (min_delay/hold)       Cost     Weight     Cost
+    -----------------------------------------------------
+    clk (no fix_hold)        0.000000  1.000000  0.000000
+    default                  0.000000  1.000000  0.000000
+    -----------------------------------------------------
+    min_delay/hold                               0.000000
+
+
+    Constraint                                       Cost
+    -----------------------------------------------------
+    min_capacitance                              0.000000 (MET)
+    max_transition                               0.000000 (MET)
+    max_fanout                                   0.000000 (MET)
+    max_capacitance                              39.046669
+                                                          (VIOLATED)
+    max_delay/setup                              15.356386
+                                                          (VIOLATED)
+    sequential_clock_pulse_width                 0.000000 (MET)
+    critical_range                               15.356386
+                                                          (VIOLATED)
+
+
+1

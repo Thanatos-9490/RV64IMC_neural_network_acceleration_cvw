@@ -1,0 +1,934 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+        -capacitance
+Design : wallypipelinedcore__875949
+Version: X-2025.06
+Date   : Sun Dec 20 13:19:41 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+
+  Startpoint: mdu.mdu/div.div/dabsreg/q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mdu.mdu/div.div/wreg/q_reg[45]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                   0.000000   0.000000
+  clock network delay (ideal)                                             0.000000   0.000000
+  mdu.mdu/div.div/dabsreg/q_reg[0]/CLK (DFFX1_RVT)              0.000000  0.000000 # 0.000000 r
+  mdu.mdu/div.div/dabsreg/q_reg[0]/Q (DFFX1_RVT)                0.035650  0.094595   0.094595 r
+  mdu.mdu/div.div/dabsreg/q[0] (net)            9     5.112579            0.000000   0.094595 r
+  mdu.mdu/div.div/dabsreg/q[0] (flopen_WIDTH64_0)                         0.000000   0.094595 r
+  mdu.mdu/div.div/DAbsB[0] (net)                      5.112579            0.000000   0.094595 r
+  mdu.mdu/div.div/genblk2[0].divstep/DAbsB[0] (divstep_XLEN64_3)          0.000000   0.094595 r
+  mdu.mdu/div.div/genblk2[0].divstep/DAbsB[0] (net)   5.112579            0.000000   0.094595 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/b[0] (adder_WIDTH65_3)         0.000000   0.094595 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/b[0] (net) 5.112579            0.000000   0.094595 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U1/Y (NAND2X0_RVT)   0.036485  0.050895   0.145490 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n67 (net)
+                                                2     1.269482            0.000000   0.145490 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U2/Y (INVX1_RVT)     0.023446  0.040604   0.186094 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n66 (net)
+                                                1     1.480686            0.000000   0.186094 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U66/CO (FADDX1_RVT)  0.028738  0.086340   0.272435 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n65 (net)
+                                                1     1.480686            0.000000   0.272435 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U65/CO (FADDX1_RVT)  0.028738  0.087696   0.360131 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n64 (net)
+                                                1     1.480686            0.000000   0.360131 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U64/CO (FADDX1_RVT)  0.028738  0.087696   0.447827 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n63 (net)
+                                                1     1.480686            0.000000   0.447827 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U63/CO (FADDX1_RVT)  0.028738  0.087696   0.535524 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n62 (net)
+                                                1     1.480686            0.000000   0.535524 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U62/CO (FADDX1_RVT)  0.028738  0.087696   0.623220 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n61 (net)
+                                                1     1.480686            0.000000   0.623220 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U61/CO (FADDX1_RVT)  0.028738  0.087696   0.710916 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n60 (net)
+                                                1     1.480686            0.000000   0.710916 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U60/CO (FADDX1_RVT)  0.028738  0.087696   0.798613 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n59 (net)
+                                                1     1.480686            0.000000   0.798613 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U59/CO (FADDX1_RVT)  0.028738  0.087696   0.886309 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n58 (net)
+                                                1     1.480686            0.000000   0.886309 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U58/CO (FADDX1_RVT)  0.028738  0.087696   0.974005 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n57 (net)
+                                                1     1.480686            0.000000   0.974005 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U57/CO (FADDX1_RVT)  0.028738  0.087696   1.061702 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n56 (net)
+                                                1     1.480686            0.000000   1.061702 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U56/CO (FADDX1_RVT)  0.028738  0.087696   1.149398 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n55 (net)
+                                                1     1.480686            0.000000   1.149398 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U55/CO (FADDX1_RVT)  0.028738  0.087696   1.237095 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n54 (net)
+                                                1     1.480686            0.000000   1.237095 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U54/CO (FADDX1_RVT)  0.028738  0.087696   1.324791 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n53 (net)
+                                                1     1.480686            0.000000   1.324791 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U53/CO (FADDX1_RVT)  0.028738  0.087696   1.412488 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n52 (net)
+                                                1     1.480686            0.000000   1.412488 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U52/CO (FADDX1_RVT)  0.028738  0.087696   1.500184 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n51 (net)
+                                                1     1.480686            0.000000   1.500184 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U51/CO (FADDX1_RVT)  0.028738  0.087696   1.587880 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n50 (net)
+                                                1     1.480686            0.000000   1.587880 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U50/CO (FADDX1_RVT)  0.028738  0.087696   1.675577 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n49 (net)
+                                                1     1.480686            0.000000   1.675577 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U49/CO (FADDX1_RVT)  0.028738  0.087696   1.763273 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n48 (net)
+                                                1     1.480686            0.000000   1.763273 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U48/CO (FADDX1_RVT)  0.028738  0.087696   1.850970 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n47 (net)
+                                                1     1.480686            0.000000   1.850970 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U47/CO (FADDX1_RVT)  0.028738  0.087696   1.938666 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n46 (net)
+                                                1     1.480686            0.000000   1.938666 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U46/CO (FADDX1_RVT)  0.028738  0.087696   2.026363 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n45 (net)
+                                                1     1.480686            0.000000   2.026363 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U45/CO (FADDX1_RVT)  0.028738  0.087696   2.114059 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n44 (net)
+                                                1     1.480686            0.000000   2.114059 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U44/CO (FADDX1_RVT)  0.028738  0.087696   2.201755 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n43 (net)
+                                                1     1.480686            0.000000   2.201755 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U43/CO (FADDX1_RVT)  0.028738  0.087696   2.289452 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n42 (net)
+                                                1     1.480686            0.000000   2.289452 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U42/CO (FADDX1_RVT)  0.028738  0.087696   2.377148 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n41 (net)
+                                                1     1.480686            0.000000   2.377148 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U41/CO (FADDX1_RVT)  0.028738  0.087696   2.464844 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n40 (net)
+                                                1     1.480686            0.000000   2.464844 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U40/CO (FADDX1_RVT)  0.028738  0.087696   2.552541 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n39 (net)
+                                                1     1.480686            0.000000   2.552541 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U39/CO (FADDX1_RVT)  0.028738  0.087696   2.640237 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n38 (net)
+                                                1     1.480686            0.000000   2.640237 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U38/CO (FADDX1_RVT)  0.028738  0.087696   2.727933 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n37 (net)
+                                                1     1.480686            0.000000   2.727933 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U37/CO (FADDX1_RVT)  0.028738  0.087696   2.815629 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n36 (net)
+                                                1     1.480686            0.000000   2.815629 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U36/CO (FADDX1_RVT)  0.028738  0.087696   2.903326 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n35 (net)
+                                                1     1.480686            0.000000   2.903326 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U35/CO (FADDX1_RVT)  0.028738  0.087696   2.991022 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n34 (net)
+                                                1     1.480686            0.000000   2.991022 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U34/CO (FADDX1_RVT)  0.028738  0.087696   3.078718 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n33 (net)
+                                                1     1.480686            0.000000   3.078718 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U33/CO (FADDX1_RVT)  0.028738  0.087696   3.166415 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n32 (net)
+                                                1     1.480686            0.000000   3.166415 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U32/CO (FADDX1_RVT)  0.028738  0.087696   3.254111 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n31 (net)
+                                                1     1.480686            0.000000   3.254111 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U31/CO (FADDX1_RVT)  0.028738  0.087696   3.341807 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n30 (net)
+                                                1     1.480686            0.000000   3.341807 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U30/CO (FADDX1_RVT)  0.028738  0.087696   3.429504 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n29 (net)
+                                                1     1.480686            0.000000   3.429504 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U29/CO (FADDX1_RVT)  0.028738  0.087696   3.517200 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n28 (net)
+                                                1     1.480686            0.000000   3.517200 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U28/CO (FADDX1_RVT)  0.028738  0.087696   3.604896 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n27 (net)
+                                                1     1.480686            0.000000   3.604896 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U27/CO (FADDX1_RVT)  0.028738  0.087696   3.692593 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n26 (net)
+                                                1     1.480686            0.000000   3.692593 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U26/CO (FADDX1_RVT)  0.028738  0.087696   3.780289 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n25 (net)
+                                                1     1.480686            0.000000   3.780289 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U25/CO (FADDX1_RVT)  0.028738  0.087696   3.867985 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n24 (net)
+                                                1     1.480686            0.000000   3.867985 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U24/CO (FADDX1_RVT)  0.028738  0.087696   3.955682 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n23 (net)
+                                                1     1.480686            0.000000   3.955682 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U23/CO (FADDX1_RVT)  0.028738  0.087696   4.043378 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n22 (net)
+                                                1     1.480686            0.000000   4.043378 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U22/CO (FADDX1_RVT)  0.028738  0.087697   4.131074 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n21 (net)
+                                                1     1.480686            0.000000   4.131074 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U21/CO (FADDX1_RVT)  0.028738  0.087697   4.218771 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n20 (net)
+                                                1     1.480686            0.000000   4.218771 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U20/CO (FADDX1_RVT)  0.028738  0.087697   4.306468 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n19 (net)
+                                                1     1.480686            0.000000   4.306468 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U19/CO (FADDX1_RVT)  0.028738  0.087697   4.394164 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n18 (net)
+                                                1     1.480686            0.000000   4.394164 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U18/CO (FADDX1_RVT)  0.028738  0.087697   4.481861 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n17 (net)
+                                                1     1.480686            0.000000   4.481861 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U17/CO (FADDX1_RVT)  0.028738  0.087697   4.569557 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n16 (net)
+                                                1     1.480686            0.000000   4.569557 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U16/CO (FADDX1_RVT)  0.028738  0.087697   4.657254 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n15 (net)
+                                                1     1.480686            0.000000   4.657254 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U15/CO (FADDX1_RVT)  0.028738  0.087697   4.744950 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n14 (net)
+                                                1     1.480686            0.000000   4.744950 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U14/CO (FADDX1_RVT)  0.028738  0.087697   4.832647 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n13 (net)
+                                                1     1.480686            0.000000   4.832647 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U13/CO (FADDX1_RVT)  0.028738  0.087697   4.920343 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n12 (net)
+                                                1     1.480686            0.000000   4.920343 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U12/CO (FADDX1_RVT)  0.028738  0.087697   5.008040 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n11 (net)
+                                                1     1.480686            0.000000   5.008040 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U11/CO (FADDX1_RVT)  0.028738  0.087697   5.095737 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n10 (net)
+                                                1     1.480686            0.000000   5.095737 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U10/CO (FADDX1_RVT)  0.028738  0.087697   5.183433 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n9 (net)
+                                                1     1.480686            0.000000   5.183433 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U9/CO (FADDX1_RVT)   0.028738  0.087697   5.271130 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n8 (net)
+                                                1     1.480686            0.000000   5.271130 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U8/CO (FADDX1_RVT)   0.028738  0.087697   5.358826 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n7 (net)
+                                                1     1.480686            0.000000   5.358826 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U7/CO (FADDX1_RVT)   0.028738  0.087697   5.446523 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n6 (net)
+                                                1     1.480686            0.000000   5.446523 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U6/CO (FADDX1_RVT)   0.028738  0.087697   5.534219 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n5 (net)
+                                                1     1.480686            0.000000   5.534219 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U5/CO (FADDX1_RVT)   0.028738  0.087697   5.621916 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n68 (net)
+                                                1     1.480686            0.000000   5.621916 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U68/CO (FADDX1_RVT)  0.025067  0.083518   5.705434 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/n3 (net)
+                                                1     0.800232            0.000000   5.705434 r
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/U3/Y (INVX1_RVT)     0.019678  0.032972   5.738406 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/y[64] (net)
+                                                1     1.463818            0.000000   5.738406 f
+  mdu.mdu/div.div/genblk2[0].divstep/wdsub/y[64] (adder_WIDTH65_3)        0.000000   5.738406 f
+  mdu.mdu/div.div/genblk2[0].divstep/qib (net)        1.463818            0.000000   5.738406 f
+  mdu.mdu/div.div/genblk2[0].divstep/U3/Y (INVX2_RVT)           0.016390  0.048324   5.786730 r
+  mdu.mdu/div.div/genblk2[0].divstep/XQOut[0] (net)
+                                                5     3.087814            0.000000   5.786730 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/s (mux2_WIDTH64_3)       0.000000   5.786730 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/s (net)
+                                                      3.087814            0.000000   5.786730 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/U37/Y (NBUFFX4_RVT)
+                                                                0.030859  0.064922   5.851653 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/n18 (net)
+                                               16     16.152212           0.000000   5.851653 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/U4/Y (AO22X1_RVT)
+                                                                0.028831  0.088465   5.940118 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/y[0] (net)
+                                                2     2.551896            0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[0].divstep/wrestoremux/y[0] (mux2_WIDTH64_3)    0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[0].divstep/WOut[0] (net)    2.551896            0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[0].divstep/WOut[0] (divstep_XLEN64_3)           0.000000   5.940118 r
+  mdu.mdu/div.div/W[1][0] (net)                       2.551896            0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[1].divstep/W[0] (divstep_XLEN64_2)              0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[1].divstep/W[0] (net)       2.551896            0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/a[1] (adder_WIDTH65_2)         0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/a[1] (net) 2.551896            0.000000   5.940118 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U66/CO (FADDX1_RVT)  0.028738  0.105155   6.045273 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n65 (net)
+                                                1     1.480686            0.000000   6.045273 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U65/CO (FADDX1_RVT)  0.028738  0.087697   6.132969 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n64 (net)
+                                                1     1.480686            0.000000   6.132969 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U64/CO (FADDX1_RVT)  0.028738  0.087697   6.220666 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n63 (net)
+                                                1     1.480686            0.000000   6.220666 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U63/CO (FADDX1_RVT)  0.028738  0.087697   6.308362 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n62 (net)
+                                                1     1.480686            0.000000   6.308362 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U62/CO (FADDX1_RVT)  0.028738  0.087697   6.396059 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n61 (net)
+                                                1     1.480686            0.000000   6.396059 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U61/CO (FADDX1_RVT)  0.028738  0.087697   6.483756 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n60 (net)
+                                                1     1.480686            0.000000   6.483756 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U60/CO (FADDX1_RVT)  0.028738  0.087697   6.571452 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n59 (net)
+                                                1     1.480686            0.000000   6.571452 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U59/CO (FADDX1_RVT)  0.028738  0.087697   6.659149 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n58 (net)
+                                                1     1.480686            0.000000   6.659149 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U58/CO (FADDX1_RVT)  0.028738  0.087697   6.746845 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n57 (net)
+                                                1     1.480686            0.000000   6.746845 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U57/CO (FADDX1_RVT)  0.028738  0.087697   6.834542 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n56 (net)
+                                                1     1.480686            0.000000   6.834542 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U56/CO (FADDX1_RVT)  0.028738  0.087697   6.922238 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n55 (net)
+                                                1     1.480686            0.000000   6.922238 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U55/CO (FADDX1_RVT)  0.028738  0.087697   7.009935 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n54 (net)
+                                                1     1.480686            0.000000   7.009935 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U54/CO (FADDX1_RVT)  0.028738  0.087697   7.097631 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n53 (net)
+                                                1     1.480686            0.000000   7.097631 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U53/CO (FADDX1_RVT)  0.028738  0.087697   7.185328 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n52 (net)
+                                                1     1.480686            0.000000   7.185328 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U52/CO (FADDX1_RVT)  0.028738  0.087697   7.273025 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n51 (net)
+                                                1     1.480686            0.000000   7.273025 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U51/CO (FADDX1_RVT)  0.028738  0.087697   7.360721 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n50 (net)
+                                                1     1.480686            0.000000   7.360721 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U50/CO (FADDX1_RVT)  0.028738  0.087697   7.448418 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n49 (net)
+                                                1     1.480686            0.000000   7.448418 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U49/CO (FADDX1_RVT)  0.028738  0.087697   7.536114 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n48 (net)
+                                                1     1.480686            0.000000   7.536114 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U48/CO (FADDX1_RVT)  0.028738  0.087697   7.623811 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n47 (net)
+                                                1     1.480686            0.000000   7.623811 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U47/CO (FADDX1_RVT)  0.028738  0.087697   7.711507 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n46 (net)
+                                                1     1.480686            0.000000   7.711507 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U46/CO (FADDX1_RVT)  0.028738  0.087697   7.799204 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n45 (net)
+                                                1     1.480686            0.000000   7.799204 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U45/CO (FADDX1_RVT)  0.028738  0.087697   7.886900 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n44 (net)
+                                                1     1.480686            0.000000   7.886900 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U44/CO (FADDX1_RVT)  0.028738  0.087697   7.974597 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n43 (net)
+                                                1     1.480686            0.000000   7.974597 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U43/CO (FADDX1_RVT)  0.028738  0.087696   8.062293 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n42 (net)
+                                                1     1.480686            0.000000   8.062293 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U42/CO (FADDX1_RVT)  0.028738  0.087696   8.149989 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n41 (net)
+                                                1     1.480686            0.000000   8.149989 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U41/CO (FADDX1_RVT)  0.028738  0.087696   8.237685 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n40 (net)
+                                                1     1.480686            0.000000   8.237685 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U40/CO (FADDX1_RVT)  0.028738  0.087696   8.325381 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n39 (net)
+                                                1     1.480686            0.000000   8.325381 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U39/CO (FADDX1_RVT)  0.028738  0.087696   8.413077 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n38 (net)
+                                                1     1.480686            0.000000   8.413077 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U38/CO (FADDX1_RVT)  0.028738  0.087696   8.500773 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n37 (net)
+                                                1     1.480686            0.000000   8.500773 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U37/CO (FADDX1_RVT)  0.028738  0.087696   8.588470 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n36 (net)
+                                                1     1.480686            0.000000   8.588470 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U36/CO (FADDX1_RVT)  0.028738  0.087696   8.676166 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n35 (net)
+                                                1     1.480686            0.000000   8.676166 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U35/CO (FADDX1_RVT)  0.028738  0.087696   8.763862 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n34 (net)
+                                                1     1.480686            0.000000   8.763862 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U34/CO (FADDX1_RVT)  0.028738  0.087696   8.851558 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n33 (net)
+                                                1     1.480686            0.000000   8.851558 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U33/CO (FADDX1_RVT)  0.028738  0.087696   8.939254 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n32 (net)
+                                                1     1.480686            0.000000   8.939254 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U32/CO (FADDX1_RVT)  0.028738  0.087696   9.026950 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n31 (net)
+                                                1     1.480686            0.000000   9.026950 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U31/CO (FADDX1_RVT)  0.028738  0.087696   9.114646 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n30 (net)
+                                                1     1.480686            0.000000   9.114646 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U30/CO (FADDX1_RVT)  0.028738  0.087696   9.202342 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n29 (net)
+                                                1     1.480686            0.000000   9.202342 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U29/CO (FADDX1_RVT)  0.028738  0.087696   9.290038 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n28 (net)
+                                                1     1.480686            0.000000   9.290038 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U28/CO (FADDX1_RVT)  0.028738  0.087696   9.377734 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n27 (net)
+                                                1     1.480686            0.000000   9.377734 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U27/CO (FADDX1_RVT)  0.028738  0.087696   9.465430 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n26 (net)
+                                                1     1.480686            0.000000   9.465430 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U26/CO (FADDX1_RVT)  0.028738  0.087696   9.553126 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n25 (net)
+                                                1     1.480686            0.000000   9.553126 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U25/CO (FADDX1_RVT)  0.028738  0.087696   9.640822 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n24 (net)
+                                                1     1.480686            0.000000   9.640822 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U24/CO (FADDX1_RVT)  0.028738  0.087696   9.728518 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n23 (net)
+                                                1     1.480686            0.000000   9.728518 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U23/CO (FADDX1_RVT)  0.028738  0.087696   9.816215 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n22 (net)
+                                                1     1.480686            0.000000   9.816215 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U22/CO (FADDX1_RVT)  0.028738  0.087696   9.903911 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n21 (net)
+                                                1     1.480686            0.000000   9.903911 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U21/CO (FADDX1_RVT)  0.028738  0.087696   9.991607 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n20 (net)
+                                                1     1.480686            0.000000   9.991607 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U20/CO (FADDX1_RVT)  0.028738  0.087696   10.079303 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n19 (net)
+                                                1     1.480686            0.000000   10.079303 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U19/CO (FADDX1_RVT)  0.028738  0.087696   10.166999 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n18 (net)
+                                                1     1.480686            0.000000   10.166999 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U18/CO (FADDX1_RVT)  0.028738  0.087696   10.254695 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n17 (net)
+                                                1     1.480686            0.000000   10.254695 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U17/CO (FADDX1_RVT)  0.028738  0.087696   10.342391 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n16 (net)
+                                                1     1.480686            0.000000   10.342391 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U16/CO (FADDX1_RVT)  0.028738  0.087696   10.430087 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n15 (net)
+                                                1     1.480686            0.000000   10.430087 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U15/CO (FADDX1_RVT)  0.028738  0.087696   10.517783 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n14 (net)
+                                                1     1.480686            0.000000   10.517783 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U14/CO (FADDX1_RVT)  0.028738  0.087696   10.605479 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n13 (net)
+                                                1     1.480686            0.000000   10.605479 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U13/CO (FADDX1_RVT)  0.028738  0.087696   10.693175 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n12 (net)
+                                                1     1.480686            0.000000   10.693175 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U12/CO (FADDX1_RVT)  0.028738  0.087696   10.780871 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n11 (net)
+                                                1     1.480686            0.000000   10.780871 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U11/CO (FADDX1_RVT)  0.028738  0.087696   10.868567 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n10 (net)
+                                                1     1.480686            0.000000   10.868567 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U10/CO (FADDX1_RVT)  0.028738  0.087696   10.956264 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n9 (net)
+                                                1     1.480686            0.000000   10.956264 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U9/CO (FADDX1_RVT)   0.028738  0.087696   11.043960 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n8 (net)
+                                                1     1.480686            0.000000   11.043960 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U8/CO (FADDX1_RVT)   0.028738  0.087696   11.131656 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n7 (net)
+                                                1     1.480686            0.000000   11.131656 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U7/CO (FADDX1_RVT)   0.028738  0.087696   11.219352 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n6 (net)
+                                                1     1.480686            0.000000   11.219352 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U6/CO (FADDX1_RVT)   0.028738  0.087696   11.307048 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n5 (net)
+                                                1     1.480686            0.000000   11.307048 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U5/CO (FADDX1_RVT)   0.028738  0.087696   11.394744 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n68 (net)
+                                                1     1.480686            0.000000   11.394744 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U68/CO (FADDX1_RVT)  0.025067  0.083518   11.478262 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/n3 (net)
+                                                1     0.800232            0.000000   11.478262 r
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/U3/Y (INVX1_RVT)     0.016397  0.029352   11.507614 f
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/y[64] (net)
+                                                1     0.787609            0.000000   11.507614 f
+  mdu.mdu/div.div/genblk2[1].divstep/wdsub/y[64] (adder_WIDTH65_2)        0.000000   11.507614 f
+  mdu.mdu/div.div/genblk2[1].divstep/qib (net)        0.787609            0.000000   11.507614 f
+  mdu.mdu/div.div/genblk2[1].divstep/U3/Y (INVX1_RVT)           0.021473  0.037735   11.545349 r
+  mdu.mdu/div.div/genblk2[1].divstep/XQOut[0] (net)
+                                                5     2.911096            0.000000   11.545349 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/s (mux2_WIDTH64_2)       0.000000   11.545349 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/s (net)
+                                                      2.911096            0.000000   11.545349 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/U37/Y (NBUFFX2_RVT)
+                                                                0.050576  0.072289   11.617639 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/n18 (net)
+                                               16     16.152212           0.000000   11.617639 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/U4/Y (AO22X1_RVT)
+                                                                0.030069  0.092553   11.710192 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/y[0] (net)
+                                                2     2.551896            0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[1].divstep/wrestoremux/y[0] (mux2_WIDTH64_2)    0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[1].divstep/WOut[0] (net)    2.551896            0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[1].divstep/WOut[0] (divstep_XLEN64_2)           0.000000   11.710192 r
+  mdu.mdu/div.div/W[2][0] (net)                       2.551896            0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[2].divstep/W[0] (divstep_XLEN64_1)              0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[2].divstep/W[0] (net)       2.551896            0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/a[1] (adder_WIDTH65_1)         0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/a[1] (net) 2.551896            0.000000   11.710192 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U66/CO (FADDX1_RVT)  0.028738  0.105426   11.815618 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n65 (net)
+                                                1     1.480686            0.000000   11.815618 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U65/CO (FADDX1_RVT)  0.028738  0.087696   11.903314 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n64 (net)
+                                                1     1.480686            0.000000   11.903314 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U64/CO (FADDX1_RVT)  0.028738  0.087696   11.991010 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n63 (net)
+                                                1     1.480686            0.000000   11.991010 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U63/CO (FADDX1_RVT)  0.028738  0.087696   12.078706 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n62 (net)
+                                                1     1.480686            0.000000   12.078706 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U62/CO (FADDX1_RVT)  0.028738  0.087696   12.166402 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n61 (net)
+                                                1     1.480686            0.000000   12.166402 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U61/CO (FADDX1_RVT)  0.028738  0.087696   12.254098 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n60 (net)
+                                                1     1.480686            0.000000   12.254098 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U60/CO (FADDX1_RVT)  0.028738  0.087696   12.341794 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n59 (net)
+                                                1     1.480686            0.000000   12.341794 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U59/CO (FADDX1_RVT)  0.028738  0.087696   12.429490 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n58 (net)
+                                                1     1.480686            0.000000   12.429490 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U58/CO (FADDX1_RVT)  0.028738  0.087696   12.517186 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n57 (net)
+                                                1     1.480686            0.000000   12.517186 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U57/CO (FADDX1_RVT)  0.028738  0.087696   12.604882 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n56 (net)
+                                                1     1.480686            0.000000   12.604882 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U56/CO (FADDX1_RVT)  0.028738  0.087696   12.692578 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n55 (net)
+                                                1     1.480686            0.000000   12.692578 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U55/CO (FADDX1_RVT)  0.028738  0.087696   12.780274 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n54 (net)
+                                                1     1.480686            0.000000   12.780274 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U54/CO (FADDX1_RVT)  0.028738  0.087696   12.867970 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n53 (net)
+                                                1     1.480686            0.000000   12.867970 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U53/CO (FADDX1_RVT)  0.028738  0.087696   12.955667 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n52 (net)
+                                                1     1.480686            0.000000   12.955667 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U52/CO (FADDX1_RVT)  0.028738  0.087696   13.043363 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n51 (net)
+                                                1     1.480686            0.000000   13.043363 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U51/CO (FADDX1_RVT)  0.028738  0.087696   13.131059 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n50 (net)
+                                                1     1.480686            0.000000   13.131059 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U50/CO (FADDX1_RVT)  0.028738  0.087696   13.218755 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n49 (net)
+                                                1     1.480686            0.000000   13.218755 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U49/CO (FADDX1_RVT)  0.028738  0.087696   13.306451 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n48 (net)
+                                                1     1.480686            0.000000   13.306451 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U48/CO (FADDX1_RVT)  0.028738  0.087696   13.394147 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n47 (net)
+                                                1     1.480686            0.000000   13.394147 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U47/CO (FADDX1_RVT)  0.028738  0.087696   13.481843 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n46 (net)
+                                                1     1.480686            0.000000   13.481843 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U46/CO (FADDX1_RVT)  0.028738  0.087696   13.569539 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n45 (net)
+                                                1     1.480686            0.000000   13.569539 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U45/CO (FADDX1_RVT)  0.028738  0.087696   13.657235 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n44 (net)
+                                                1     1.480686            0.000000   13.657235 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U44/CO (FADDX1_RVT)  0.028738  0.087696   13.744931 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n43 (net)
+                                                1     1.480686            0.000000   13.744931 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U43/CO (FADDX1_RVT)  0.028738  0.087696   13.832627 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n42 (net)
+                                                1     1.480686            0.000000   13.832627 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U42/CO (FADDX1_RVT)  0.028738  0.087696   13.920323 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n41 (net)
+                                                1     1.480686            0.000000   13.920323 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U41/CO (FADDX1_RVT)  0.028738  0.087696   14.008019 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n40 (net)
+                                                1     1.480686            0.000000   14.008019 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U40/CO (FADDX1_RVT)  0.028738  0.087696   14.095716 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n39 (net)
+                                                1     1.480686            0.000000   14.095716 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U39/CO (FADDX1_RVT)  0.028738  0.087696   14.183412 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n38 (net)
+                                                1     1.480686            0.000000   14.183412 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U38/CO (FADDX1_RVT)  0.028738  0.087696   14.271108 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n37 (net)
+                                                1     1.480686            0.000000   14.271108 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U37/CO (FADDX1_RVT)  0.028738  0.087696   14.358804 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n36 (net)
+                                                1     1.480686            0.000000   14.358804 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U36/CO (FADDX1_RVT)  0.028738  0.087696   14.446500 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n35 (net)
+                                                1     1.480686            0.000000   14.446500 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U35/CO (FADDX1_RVT)  0.028738  0.087696   14.534196 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n34 (net)
+                                                1     1.480686            0.000000   14.534196 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U34/CO (FADDX1_RVT)  0.028738  0.087696   14.621892 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n33 (net)
+                                                1     1.480686            0.000000   14.621892 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U33/CO (FADDX1_RVT)  0.028738  0.087696   14.709588 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n32 (net)
+                                                1     1.480686            0.000000   14.709588 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U32/CO (FADDX1_RVT)  0.028738  0.087696   14.797284 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n31 (net)
+                                                1     1.480686            0.000000   14.797284 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U31/CO (FADDX1_RVT)  0.028738  0.087696   14.884980 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n30 (net)
+                                                1     1.480686            0.000000   14.884980 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U30/CO (FADDX1_RVT)  0.028738  0.087696   14.972676 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n29 (net)
+                                                1     1.480686            0.000000   14.972676 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U29/CO (FADDX1_RVT)  0.028738  0.087696   15.060372 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n28 (net)
+                                                1     1.480686            0.000000   15.060372 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U28/CO (FADDX1_RVT)  0.028738  0.087696   15.148068 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n27 (net)
+                                                1     1.480686            0.000000   15.148068 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U27/CO (FADDX1_RVT)  0.028738  0.087696   15.235765 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n26 (net)
+                                                1     1.480686            0.000000   15.235765 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U26/CO (FADDX1_RVT)  0.028738  0.087696   15.323461 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n25 (net)
+                                                1     1.480686            0.000000   15.323461 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U25/CO (FADDX1_RVT)  0.028738  0.087696   15.411157 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n24 (net)
+                                                1     1.480686            0.000000   15.411157 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U24/CO (FADDX1_RVT)  0.028738  0.087696   15.498853 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n23 (net)
+                                                1     1.480686            0.000000   15.498853 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U23/CO (FADDX1_RVT)  0.028738  0.087696   15.586549 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n22 (net)
+                                                1     1.480686            0.000000   15.586549 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U22/CO (FADDX1_RVT)  0.028738  0.087696   15.674245 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n21 (net)
+                                                1     1.480686            0.000000   15.674245 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U21/CO (FADDX1_RVT)  0.028738  0.087696   15.761941 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n20 (net)
+                                                1     1.480686            0.000000   15.761941 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U20/CO (FADDX1_RVT)  0.028738  0.087696   15.849637 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n19 (net)
+                                                1     1.480686            0.000000   15.849637 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U19/CO (FADDX1_RVT)  0.028738  0.087696   15.937333 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n18 (net)
+                                                1     1.480686            0.000000   15.937333 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U18/CO (FADDX1_RVT)  0.028738  0.087695   16.025028 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n17 (net)
+                                                1     1.480686            0.000000   16.025028 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U17/CO (FADDX1_RVT)  0.028738  0.087696   16.112724 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n16 (net)
+                                                1     1.480686            0.000000   16.112724 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U16/CO (FADDX1_RVT)  0.028738  0.087696   16.200420 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n15 (net)
+                                                1     1.480686            0.000000   16.200420 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U15/CO (FADDX1_RVT)  0.028738  0.087696   16.288116 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n14 (net)
+                                                1     1.480686            0.000000   16.288116 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U14/CO (FADDX1_RVT)  0.028738  0.087696   16.375813 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n13 (net)
+                                                1     1.480686            0.000000   16.375813 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U13/CO (FADDX1_RVT)  0.028738  0.087696   16.463509 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n12 (net)
+                                                1     1.480686            0.000000   16.463509 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U12/CO (FADDX1_RVT)  0.028738  0.087696   16.551205 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n11 (net)
+                                                1     1.480686            0.000000   16.551205 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U11/CO (FADDX1_RVT)  0.028738  0.087696   16.638901 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n10 (net)
+                                                1     1.480686            0.000000   16.638901 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U10/CO (FADDX1_RVT)  0.028738  0.087696   16.726597 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n9 (net)
+                                                1     1.480686            0.000000   16.726597 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U9/CO (FADDX1_RVT)   0.028738  0.087696   16.814293 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n8 (net)
+                                                1     1.480686            0.000000   16.814293 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U8/CO (FADDX1_RVT)   0.028738  0.087696   16.901989 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n7 (net)
+                                                1     1.480686            0.000000   16.901989 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U7/CO (FADDX1_RVT)   0.028738  0.087696   16.989685 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n6 (net)
+                                                1     1.480686            0.000000   16.989685 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U6/CO (FADDX1_RVT)   0.028738  0.087696   17.077381 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n5 (net)
+                                                1     1.480686            0.000000   17.077381 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U5/CO (FADDX1_RVT)   0.028738  0.087696   17.165077 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n68 (net)
+                                                1     1.480686            0.000000   17.165077 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U68/CO (FADDX1_RVT)  0.025067  0.083519   17.248596 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/n3 (net)
+                                                1     0.800232            0.000000   17.248596 r
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/U3/Y (INVX1_RVT)     0.016397  0.029352   17.277948 f
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/y[64] (net)
+                                                1     0.787609            0.000000   17.277948 f
+  mdu.mdu/div.div/genblk2[2].divstep/wdsub/y[64] (adder_WIDTH65_1)        0.000000   17.277948 f
+  mdu.mdu/div.div/genblk2[2].divstep/qib (net)        0.787609            0.000000   17.277948 f
+  mdu.mdu/div.div/genblk2[2].divstep/U3/Y (INVX1_RVT)           0.021473  0.037735   17.315683 r
+  mdu.mdu/div.div/genblk2[2].divstep/XQOut[0] (net)
+                                                5     2.911096            0.000000   17.315683 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/s (mux2_WIDTH64_1)       0.000000   17.315683 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/s (net)
+                                                      2.911096            0.000000   17.315683 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/U37/Y (NBUFFX2_RVT)
+                                                                0.047659  0.070309   17.385992 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/n18 (net)
+                                               15     14.978079           0.000000   17.385992 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/U4/Y (AO22X1_RVT)
+                                                                0.029877  0.090384   17.476376 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/y[0] (net)
+                                                2     2.551896            0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[2].divstep/wrestoremux/y[0] (mux2_WIDTH64_1)    0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[2].divstep/WOut[0] (net)    2.551896            0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[2].divstep/WOut[0] (divstep_XLEN64_1)           0.000000   17.476376 r
+  mdu.mdu/div.div/W[3][0] (net)                       2.551896            0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[3].divstep/W[0] (divstep_XLEN64_0)              0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[3].divstep/W[0] (net)       2.551896            0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/a[1] (adder_WIDTH65_0)         0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/a[1] (net) 2.551896            0.000000   17.476376 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U66/CO (FADDX1_RVT)  0.028738  0.105385   17.581760 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n65 (net)
+                                                1     1.480686            0.000000   17.581760 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U65/CO (FADDX1_RVT)  0.028738  0.087696   17.669456 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n64 (net)
+                                                1     1.480686            0.000000   17.669456 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U64/CO (FADDX1_RVT)  0.028738  0.087696   17.757153 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n63 (net)
+                                                1     1.480686            0.000000   17.757153 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U63/CO (FADDX1_RVT)  0.028738  0.087696   17.844849 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n62 (net)
+                                                1     1.480686            0.000000   17.844849 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U62/CO (FADDX1_RVT)  0.028738  0.087696   17.932545 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n61 (net)
+                                                1     1.480686            0.000000   17.932545 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U61/CO (FADDX1_RVT)  0.028738  0.087696   18.020241 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n60 (net)
+                                                1     1.480686            0.000000   18.020241 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U60/CO (FADDX1_RVT)  0.028738  0.087696   18.107937 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n59 (net)
+                                                1     1.480686            0.000000   18.107937 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U59/CO (FADDX1_RVT)  0.028738  0.087696   18.195633 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n58 (net)
+                                                1     1.480686            0.000000   18.195633 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U58/CO (FADDX1_RVT)  0.028738  0.087696   18.283329 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n57 (net)
+                                                1     1.480686            0.000000   18.283329 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U57/CO (FADDX1_RVT)  0.028738  0.087696   18.371025 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n56 (net)
+                                                1     1.480686            0.000000   18.371025 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U56/CO (FADDX1_RVT)  0.028738  0.087696   18.458721 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n55 (net)
+                                                1     1.480686            0.000000   18.458721 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U55/CO (FADDX1_RVT)  0.028738  0.087696   18.546417 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n54 (net)
+                                                1     1.480686            0.000000   18.546417 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U54/CO (FADDX1_RVT)  0.028738  0.087696   18.634113 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n53 (net)
+                                                1     1.480686            0.000000   18.634113 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U53/CO (FADDX1_RVT)  0.028738  0.087696   18.721809 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n52 (net)
+                                                1     1.480686            0.000000   18.721809 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U52/CO (FADDX1_RVT)  0.028738  0.087696   18.809505 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n51 (net)
+                                                1     1.480686            0.000000   18.809505 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U51/CO (FADDX1_RVT)  0.028738  0.087696   18.897202 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n50 (net)
+                                                1     1.480686            0.000000   18.897202 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U50/CO (FADDX1_RVT)  0.028738  0.087696   18.984898 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n49 (net)
+                                                1     1.480686            0.000000   18.984898 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U49/CO (FADDX1_RVT)  0.028738  0.087696   19.072594 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n48 (net)
+                                                1     1.480686            0.000000   19.072594 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U48/CO (FADDX1_RVT)  0.028738  0.087696   19.160290 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n47 (net)
+                                                1     1.480686            0.000000   19.160290 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U47/CO (FADDX1_RVT)  0.028738  0.087696   19.247986 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n46 (net)
+                                                1     1.480686            0.000000   19.247986 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U46/CO (FADDX1_RVT)  0.028738  0.087696   19.335682 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n45 (net)
+                                                1     1.480686            0.000000   19.335682 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U45/CO (FADDX1_RVT)  0.028738  0.087696   19.423378 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n44 (net)
+                                                1     1.480686            0.000000   19.423378 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U44/CO (FADDX1_RVT)  0.028738  0.087696   19.511074 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n43 (net)
+                                                1     1.480686            0.000000   19.511074 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U43/CO (FADDX1_RVT)  0.028738  0.087696   19.598770 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n42 (net)
+                                                1     1.480686            0.000000   19.598770 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U42/CO (FADDX1_RVT)  0.028738  0.087696   19.686466 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n41 (net)
+                                                1     1.480686            0.000000   19.686466 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U41/CO (FADDX1_RVT)  0.028738  0.087696   19.774162 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n40 (net)
+                                                1     1.480686            0.000000   19.774162 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U40/CO (FADDX1_RVT)  0.028738  0.087696   19.861858 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n39 (net)
+                                                1     1.480686            0.000000   19.861858 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U39/CO (FADDX1_RVT)  0.028738  0.087696   19.949554 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n38 (net)
+                                                1     1.480686            0.000000   19.949554 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U38/CO (FADDX1_RVT)  0.028738  0.087696   20.037251 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n37 (net)
+                                                1     1.480686            0.000000   20.037251 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U37/CO (FADDX1_RVT)  0.028738  0.087696   20.124947 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n36 (net)
+                                                1     1.480686            0.000000   20.124947 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U36/CO (FADDX1_RVT)  0.028738  0.087696   20.212643 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n35 (net)
+                                                1     1.480686            0.000000   20.212643 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U35/CO (FADDX1_RVT)  0.028738  0.087696   20.300339 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n34 (net)
+                                                1     1.480686            0.000000   20.300339 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U34/CO (FADDX1_RVT)  0.028738  0.087696   20.388035 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n33 (net)
+                                                1     1.480686            0.000000   20.388035 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U33/CO (FADDX1_RVT)  0.028738  0.087696   20.475731 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n32 (net)
+                                                1     1.480686            0.000000   20.475731 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U32/CO (FADDX1_RVT)  0.028738  0.087696   20.563427 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n31 (net)
+                                                1     1.480686            0.000000   20.563427 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U31/CO (FADDX1_RVT)  0.028738  0.087696   20.651123 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n30 (net)
+                                                1     1.480686            0.000000   20.651123 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U30/CO (FADDX1_RVT)  0.028738  0.087696   20.738819 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n29 (net)
+                                                1     1.480686            0.000000   20.738819 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U29/CO (FADDX1_RVT)  0.028738  0.087696   20.826515 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n28 (net)
+                                                1     1.480686            0.000000   20.826515 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U28/CO (FADDX1_RVT)  0.028738  0.087696   20.914211 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n27 (net)
+                                                1     1.480686            0.000000   20.914211 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U27/CO (FADDX1_RVT)  0.028738  0.087696   21.001907 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n26 (net)
+                                                1     1.480686            0.000000   21.001907 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U26/CO (FADDX1_RVT)  0.028738  0.087696   21.089603 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n25 (net)
+                                                1     1.480686            0.000000   21.089603 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U25/CO (FADDX1_RVT)  0.028738  0.087696   21.177299 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n24 (net)
+                                                1     1.480686            0.000000   21.177299 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U24/CO (FADDX1_RVT)  0.028738  0.087696   21.264996 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n23 (net)
+                                                1     1.480686            0.000000   21.264996 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U23/CO (FADDX1_RVT)  0.028738  0.087696   21.352692 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n22 (net)
+                                                1     1.480686            0.000000   21.352692 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U22/CO (FADDX1_RVT)  0.028738  0.087696   21.440388 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n21 (net)
+                                                1     1.480686            0.000000   21.440388 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U21/CO (FADDX1_RVT)  0.028738  0.087696   21.528084 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n20 (net)
+                                                1     1.480686            0.000000   21.528084 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U20/CO (FADDX1_RVT)  0.028738  0.087696   21.615780 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n19 (net)
+                                                1     1.480686            0.000000   21.615780 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U19/CO (FADDX1_RVT)  0.028738  0.087696   21.703476 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n18 (net)
+                                                1     1.480686            0.000000   21.703476 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U18/CO (FADDX1_RVT)  0.028738  0.087696   21.791172 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n17 (net)
+                                                1     1.480686            0.000000   21.791172 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U17/CO (FADDX1_RVT)  0.028738  0.087696   21.878868 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n16 (net)
+                                                1     1.480686            0.000000   21.878868 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U16/CO (FADDX1_RVT)  0.028738  0.087696   21.966564 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n15 (net)
+                                                1     1.480686            0.000000   21.966564 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U15/CO (FADDX1_RVT)  0.028738  0.087696   22.054260 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n14 (net)
+                                                1     1.480686            0.000000   22.054260 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U14/CO (FADDX1_RVT)  0.028738  0.087696   22.141956 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n13 (net)
+                                                1     1.480686            0.000000   22.141956 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U13/CO (FADDX1_RVT)  0.028738  0.087696   22.229652 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n12 (net)
+                                                1     1.480686            0.000000   22.229652 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U12/CO (FADDX1_RVT)  0.028738  0.087696   22.317348 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n11 (net)
+                                                1     1.480686            0.000000   22.317348 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U11/CO (FADDX1_RVT)  0.028738  0.087696   22.405045 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n10 (net)
+                                                1     1.480686            0.000000   22.405045 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U10/CO (FADDX1_RVT)  0.028738  0.087696   22.492741 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n9 (net)
+                                                1     1.480686            0.000000   22.492741 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U9/CO (FADDX1_RVT)   0.028738  0.087696   22.580437 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n8 (net)
+                                                1     1.480686            0.000000   22.580437 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U8/CO (FADDX1_RVT)   0.028738  0.087696   22.668133 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n7 (net)
+                                                1     1.480686            0.000000   22.668133 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U7/CO (FADDX1_RVT)   0.028738  0.087696   22.755829 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n6 (net)
+                                                1     1.480686            0.000000   22.755829 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U6/CO (FADDX1_RVT)   0.028738  0.087696   22.843525 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n5 (net)
+                                                1     1.480686            0.000000   22.843525 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U5/CO (FADDX1_RVT)   0.028738  0.087696   22.931221 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n68 (net)
+                                                1     1.480686            0.000000   22.931221 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U68/CO (FADDX1_RVT)  0.025067  0.083519   23.014740 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/n3 (net)
+                                                1     0.800232            0.000000   23.014740 r
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/U3/Y (INVX1_RVT)     0.019678  0.032972   23.047712 f
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/y[64] (net)
+                                                1     1.463818            0.000000   23.047712 f
+  mdu.mdu/div.div/genblk2[3].divstep/wdsub/y[64] (adder_WIDTH65_0)        0.000000   23.047712 f
+  mdu.mdu/div.div/genblk2[3].divstep/qib (net)        1.463818            0.000000   23.047712 f
+  mdu.mdu/div.div/genblk2[3].divstep/U3/Y (INVX2_RVT)           0.016410  0.048346   23.096058 r
+  mdu.mdu/div.div/genblk2[3].divstep/XQOut[0] (net)
+                                                5     3.098026            0.000000   23.096058 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/s (mux2_WIDTH64_0)       0.000000   23.096058 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/s (net)
+                                                      3.098026            0.000000   23.096058 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/U1/Y (NBUFFX4_RVT)
+                                                                0.037099  0.069252   23.165310 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/n12 (net)
+                                               20     21.242701           0.000000   23.165310 r
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/U2/Y (INVX2_RVT)
+                                                                0.064606  0.126175   23.291485 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/n13 (net)
+                                               19     19.630917           0.000000   23.291485 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/U56/Y (AO22X1_RVT)
+                                                                0.019951  0.077810   23.369295 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/y[45] (net)
+                                                1     0.618159            0.000000   23.369295 f
+  mdu.mdu/div.div/genblk2[3].divstep/wrestoremux/y[45] (mux2_WIDTH64_0)   0.000000   23.369295 f
+  mdu.mdu/div.div/genblk2[3].divstep/WOut[45] (net)   0.618159            0.000000   23.369295 f
+  mdu.mdu/div.div/genblk2[3].divstep/WOut[45] (divstep_XLEN64_0)          0.000000   23.369295 f
+  mdu.mdu/div.div/W[4][45] (net)                      0.618159            0.000000   23.369295 f
+  mdu.mdu/div.div/wmux/d0[45] (mux2_WIDTH64_5)                            0.000000   23.369295 f
+  mdu.mdu/div.div/wmux/d0[45] (net)                   0.618159            0.000000   23.369295 f
+  mdu.mdu/div.div/wmux/U53/Y (AND2X1_RVT)                       0.019379  0.042130   23.411425 f
+  mdu.mdu/div.div/wmux/y[45] (net)              1     0.530687            0.000000   23.411425 f
+  mdu.mdu/div.div/wmux/y[45] (mux2_WIDTH64_5)                             0.000000   23.411425 f
+  mdu.mdu/div.div/WNext[45] (net)                     0.530687            0.000000   23.411425 f
+  mdu.mdu/div.div/wreg/d[45] (flopen_WIDTH64_2)                           0.000000   23.411425 f
+  mdu.mdu/div.div/wreg/d[45] (net)                    0.530687            0.000000   23.411425 f
+  mdu.mdu/div.div/wreg/U26/Y (AO22X1_RVT)                       0.014730  0.051395   23.462820 f
+  mdu.mdu/div.div/wreg/n94 (net)                1     0.558661            0.000000   23.462820 f
+  mdu.mdu/div.div/wreg/q_reg[45]/D (DFFX2_RVT)                  0.014730  0.012249   23.475069 f
+  data arrival time                                                                  23.475069
+
+  clock clk (rise edge)                                                   25.000000  25.000000
+  clock network delay (ideal)                                             0.000000   25.000000
+  mdu.mdu/div.div/wreg/q_reg[45]/CLK (DFFX2_RVT)                          0.000000   25.000000 r
+  library setup time                                                      -0.026524  24.973476
+  data required time                                                                 24.973476
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                 24.973476
+  data arrival time                                                                  -23.475069
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                        1.498407
+
+
+1

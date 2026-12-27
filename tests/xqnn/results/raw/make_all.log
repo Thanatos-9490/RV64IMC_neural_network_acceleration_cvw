@@ -1,0 +1,119 @@
+=== host: software model vs reference ===
+=== Spike: qmac8 / qreq vs reference ===
+=== Spike: ldpi (X2) directed / random / precise-trap tests ===
+=== Spike: randomized GEMM (all 7 configs) vs plain-C reference ===
+dot directed ref=230 got=230
+dot_product randomized done
+requant: 4824 golden vectors, 0 mismatches
+FC[0] ref=127 q=127
+FC[1] ref=127 q=127
+FC[2] ref=127 q=127
+FC[3] ref=-128 q=-128
+fc done
+gemm done
+ALL HOST KERNEL TESTS PASSED
+=== ResNet-18 W8A8 layers vs TFLite ===
+=== ResNet-18 W8A8: FULL network, chained, vs TFLite (per-op + logits) ===
+--- PASSED ---
+--- PASSED ---
+--- config b0
+--- PASSED ---
+  config b0 : exit=0
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 1 1
+  config b0 : exit=0
+--- config b1
+  config b1 : exit=0
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 1 1
+  config b1 : exit=0
+--- config x0
+  config x0 : exit=0
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 1 1
+  config x0 : exit=0
+--- config x1
+  config x1 : exit=0
+  config x2 : exit=0
+  config x3 : exit=0
+  config x4 : exit=0
+--- BIT-EXACT (all configs) ---
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 9 9
+  config x1 : exit=0
+--- config x1t
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 9 9
+  config x1t : exit=0
+--- config x2
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 9 9
+  config x2 : exit=0
+--- config x2t
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 9 9
+  config x2t : exit=0
+--- config x3
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 9 9
+  config x3 : exit=0
+--- config x4
+SUMMARY_bad_ops_bad_logits 0 0
+SUMMARY_top1_tflite_top1 9 9
+  config x4 : exit=0
+--- FULL MODEL BIT-EXACT (all configs) ---
+L16 0 12544 64 147 113765146 0
+L16 1 3136 64 576 92322735 0
+L16 2 3136 64 576 92226688 0
+L16 3 3136 64 576 92341624 0
+W16 0 12544 64 147 118876340 79993145 140201135 0
+L16 4 3136 64 576 92226688 0
+L16 5 784 128 576 46146277 0
+L16 6 784 128 1152 89439568 0
+L16 7 784 128 64 7552336 0
+W16 1 3136 64 576 77611450 67866233 98898613 0
+L16 8 784 128 1152 89513829 0
+L16 9 784 128 1152 89439568 0
+L16 10 196 256 1152 44746265 0
+L16 11 196 256 2304 88065412 0
+L16 12 196 256 128 6178180 0
+W16 2 3136 64 576 77511185 67866233 98798348 0
+L16 13 196 256 2304 88104969 0
+L16 14 196 256 2304 88065412 0
+L16 15 49 512 2304 44051237 0
+W16 3 3136 64 576 77611818 67866233 98898981 0
+L16 16 49 512 4608 87383185 0
+L16 17 49 512 256 5495953 0
+L16 18 49 512 4608 87403620 0
+L16 19 49 512 4608 87383185 0
+L16 20 1 1000 512 411098 0
+L16TOTAL 1432262975
+exit=0
+--- W8A16 REAL: BIT-EXACT vs TFLite 16x8 ---
+W16 4 3136 64 576 77506492 67866233 98793655 0
+W16 5 784 128 576 38795799 33926089 49436242 0
+W16 6 784 128 1152 71261681 66440137 92740140 0
+W16 7 784 128 64 9844799 5024713 10851450 0
+W16 8 784 128 1152 71309832 66440137 92788291 0
+W16 9 784 128 1152 71241719 66440137 92720178 0
+W16 10 196 256 1152 35652276 33218333 46390719 0
+W16 11 196 256 2304 68140872 65732381 89717331 0
+W16 12 196 256 128 6724083 4316957 7828734 0
+W16 13 196 256 2304 68166261 65732381 89742720 0
+W16 14 196 256 2304 68129976 65732381 89706435 0
+W16 15 49 512 2304 34082543 32865778 44870574 0
+W16 16 49 512 4608 66579625 65379826 88205672 0
+W16 17 49 512 256 5160847 3964402 6315086 0
+W16 18 49 512 4608 66596703 65379826 88222750 0
+W16 19 49 512 4608 66582542 65379826 88208589 0
+W16 20 1 1000 512 350040 302066 444039 0
+W16TOTAL 1177736883 1057733447 1513779682
+exit=0
+| op17 | 49 | 512 | 256 | 5160847 | 3964402 | 6315086 | 1.22x | 0 |
+| op18 | 49 | 512 | 4608 | 66596703 | 65379826 | 88222750 | 1.32x | 0 |
+| op19 | 49 | 512 | 4608 | 66582542 | 65379826 | 88208589 | 1.32x | 0 |
+| op20 | 1 | 1000 | 512 | 350040 | 302066 | 444039 | 1.27x | 0 |
+| **total** | | | | 1177736883 | 1057733447 | 1513779682 | 1.29x | |
+
+MACs per instruction (all 21 layers, 1814.1 MMAC): X0 1.54, X1 1.72, W16 1.20.
+make -j exit=0

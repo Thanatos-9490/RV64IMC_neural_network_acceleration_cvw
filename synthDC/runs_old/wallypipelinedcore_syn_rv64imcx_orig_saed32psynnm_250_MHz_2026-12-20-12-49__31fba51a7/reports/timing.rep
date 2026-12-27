@@ -1,0 +1,238 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+        -capacitance
+Design : wallypipelinedcore__654949
+Version: X-2025.06
+Date   : Sun Dec 20 12:55:06 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+
+  Startpoint: ieu/c/RdMReg/q_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: ieu/dp/IEUResultMReg/q_reg[5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                   0.000000   0.000000
+  clock network delay (ideal)                                             0.000000   0.000000
+  ieu/c/RdMReg/q_reg[2]/CLK (DFFX2_RVT)                         0.000000  0.000000 # 0.000000 r
+  ieu/c/RdMReg/q_reg[2]/Q (DFFX2_RVT)                           0.026301  0.100111   0.100111 f
+  ieu/c/RdMReg/q[2] (net)                       5     4.470293            0.000000   0.100111 f
+  ieu/c/RdMReg/q[2] (flopenrc_WIDTH5_4)                                   0.000000   0.100111 f
+  ieu/c/RdM[2] (net)                                  4.470293            0.000000   0.100111 f
+  ieu/c/U11/Y (XOR2X2_RVT)                                      0.021416  0.487118   0.587230 r
+  ieu/c/n10 (net)                               1     0.626595            0.000000   0.587230 r
+  ieu/c/U13/Y (OR2X2_RVT)                                       0.016479  0.049790   0.637020 r
+  ieu/c/n192 (net)                              2     1.226731            0.000000   0.637020 r
+  ieu/c/U17/Y (NOR4X1_RVT)                                      0.021940  0.078063   0.715083 f
+  ieu/c/ForwardBE[1] (net)                      1     2.104202            0.000000   0.715083 f
+  ieu/c/ForwardBE[1] (controller__654949)                                 0.000000   0.715083 f
+  ieu/ForwardBE[1] (net)                              2.104202            0.000000   0.715083 f
+  ieu/U18/Y (NBUFFX16_RVT)                                      0.020604  0.460653   1.175735 f
+  ieu/n24 (net)                                38     30.069660           0.000000   1.175735 f
+  ieu/dp/ForwardBE[1] (datapath__654949)                                  0.000000   1.175735 f
+  ieu/dp/ForwardBE[1] (net)                           30.069660           0.000000   1.175735 f
+  ieu/dp/fbemux/s[1] (mux3_WIDTH64_5)                                     0.000000   1.175735 f
+  ieu/dp/fbemux/s[1] (net)                            30.069660           0.000000   1.175735 f
+  ieu/dp/fbemux/U16/Y (INVX4_RVT)                               0.010902  4.301865   5.477600 r
+  ieu/dp/fbemux/n38 (net)                       1     0.560378            0.000000   5.477600 r
+  ieu/dp/fbemux/U14/Y (AND2X1_RVT)                              0.024079  0.049229   5.526828 r
+  ieu/dp/fbemux/n18 (net)                       2     2.881286            0.000000   5.526828 r
+  ieu/dp/fbemux/U7/Y (NBUFFX16_RVT)                             0.019330  0.087606   5.614434 r
+  ieu/dp/fbemux/n31 (net)                      33     20.602629           0.000000   5.614434 r
+  ieu/dp/fbemux/U59/Y (AO222X2_RVT)                             0.036240  0.145116   5.759550 r
+  ieu/dp/fbemux/y[32] (net)                     1     2.121181            0.000000   5.759550 r
+  ieu/dp/fbemux/y[32] (mux3_WIDTH64_5)                                    0.000000   5.759550 r
+  ieu/dp/n502 (net)                                   2.121181            0.000000   5.759550 r
+  ieu/dp/U292/Y (NBUFFX16_RVT)                                  0.019831  0.427618   6.187168 r
+  ieu/dp/ForwardedSrcBE[32] (net)              17     16.913443           0.000000   6.187168 r
+  ieu/dp/xqnn.xqnnunit/SrcB[32] (xqnn_XLEN64)                             0.000000   6.187168 r
+  ieu/dp/xqnn.xqnnunit/N727 (net)                     16.913443           0.000000   6.187168 r
+  ieu/dp/xqnn.xqnnunit/U34/Y (INVX8_RVT)                        0.010550  5.387120   11.574288 f
+  ieu/dp/xqnn.xqnnunit/n8635 (net)              3     1.873134            0.000000   11.574288 f
+  ieu/dp/xqnn.xqnnunit/U2856/Y (AND2X1_RVT)                     0.017176  0.044888   11.619176 f
+  ieu/dp/xqnn.xqnnunit/n9050 (net)              1     1.464038            0.000000   11.619176 f
+  ieu/dp/xqnn.xqnnunit/U2834/Y (INVX2_RVT)                      0.014922  0.044540   11.663716 r
+  ieu/dp/xqnn.xqnnunit/n29 (net)                4     2.886913            0.000000   11.663716 r
+  ieu/dp/xqnn.xqnnunit/U134/Y (OA21X1_RVT)                      0.024639  0.059486   11.723203 r
+  ieu/dp/xqnn.xqnnunit/n194 (net)               1     2.123114            0.000000   11.723203 r
+  ieu/dp/xqnn.xqnnunit/U2991/Y (NBUFFX16_RVT)                   0.020026  0.077958   11.801161 r
+  ieu/dp/xqnn.xqnnunit/n9107 (net)             31     23.041956           0.000000   11.801161 r
+  ieu/dp/xqnn.xqnnunit/U256/Y (NOR2X0_RVT)                      0.015535  0.125182   11.926343 f
+  ieu/dp/xqnn.xqnnunit/n299 (net)               2     1.244835            0.000000   11.926343 f
+  ieu/dp/xqnn.xqnnunit/U259/Y (OR2X2_RVT)                       0.018917  0.052776   11.979119 f
+  ieu/dp/xqnn.xqnnunit/n362 (net)               4     3.134047            0.000000   11.979119 f
+  ieu/dp/xqnn.xqnnunit/U374/Y (INVX2_RVT)                       0.014095  0.054237   12.033357 r
+  ieu/dp/xqnn.xqnnunit/n840 (net)               2     2.091141            0.000000   12.033357 r
+  ieu/dp/xqnn.xqnnunit/U1207/Y (INVX2_RVT)                      0.009750  0.042253   12.075609 f
+  ieu/dp/xqnn.xqnnunit/n841 (net)               1     0.552579            0.000000   12.075609 f
+  ieu/dp/xqnn.xqnnunit/U1208/Y (AND2X1_RVT)                     0.020417  0.044668   12.120277 f
+  ieu/dp/xqnn.xqnnunit/n9059 (net)              1     2.105883            0.000000   12.120277 f
+  ieu/dp/xqnn.xqnnunit/U2963/Y (NBUFFX16_RVT)                   0.018196  0.075181   12.195458 f
+  ieu/dp/xqnn.xqnnunit/n3443 (net)             17     22.443642           0.000000   12.195458 f
+  ieu/dp/xqnn.xqnnunit/U1209/Y (XNOR2X2_RVT)                    0.022165  0.168382   12.363840 r
+  ieu/dp/xqnn.xqnnunit/n845 (net)               2     1.251153            0.000000   12.363840 r
+  ieu/dp/xqnn.xqnnunit/U1210/Y (OAI22X1_RVT)                    0.014739  0.058388   12.422228 f
+  ieu/dp/xqnn.xqnnunit/n937 (net)               1     1.014682            0.000000   12.422228 f
+  ieu/dp/xqnn.xqnnunit/U1322/C1 (HADDX1_RVT)                    0.024779  0.059138   12.481366 f
+  ieu/dp/xqnn.xqnnunit/n847 (net)               2     2.423520            0.000000   12.481366 f
+  ieu/dp/xqnn.xqnnunit/U1212/Y (XNOR2X2_RVT)                    0.022723  0.094479   12.575845 r
+  ieu/dp/xqnn.xqnnunit/n864 (net)               1     1.480906            0.000000   12.575845 r
+  ieu/dp/xqnn.xqnnunit/U1235/CO (FADDX1_RVT)                    0.031327  0.086411   12.662256 r
+  ieu/dp/xqnn.xqnnunit/n908 (net)               1     1.980934            0.000000   12.662256 r
+  ieu/dp/xqnn.xqnnunit/U1282/CO (FADDX1_RVT)                    0.031278  0.104364   12.766621 r
+  ieu/dp/xqnn.xqnnunit/n871 (net)               1     1.960230            0.000000   12.766621 r
+  ieu/dp/xqnn.xqnnunit/U1258/CO (FADDX1_RVT)                    0.028682  0.096038   12.862659 r
+  ieu/dp/xqnn.xqnnunit/n1019 (net)              1     1.480906            0.000000   12.862659 r
+  ieu/dp/xqnn.xqnnunit/U1376/CO (FADDX1_RVT)                    0.031278  0.087808   12.950466 r
+  ieu/dp/xqnn.xqnnunit/n1035 (net)              1     1.960230            0.000000   12.950466 r
+  ieu/dp/xqnn.xqnnunit/U1381/CO (FADDX1_RVT)                    0.028682  0.096038   13.046504 r
+  ieu/dp/xqnn.xqnnunit/n1103 (net)              1     1.480906            0.000000   13.046504 r
+  ieu/dp/xqnn.xqnnunit/U1436/S (FADDX1_RVT)                     0.026099  0.114567   13.161071 f
+  ieu/dp/xqnn.xqnnunit/n1112 (net)              1     1.479025            0.000000   13.161071 f
+  ieu/dp/xqnn.xqnnunit/U1440/S (FADDX1_RVT)                     0.034410  0.122979   13.284050 r
+  ieu/dp/xqnn.xqnnunit/n2987 (net)              3     3.251177            0.000000   13.284050 r
+  ieu/dp/xqnn.xqnnunit/U1382/Y (NOR2X0_RVT)                     0.015599  0.064280   13.348330 f
+  ieu/dp/xqnn.xqnnunit/n2717 (net)              2     1.202442            0.000000   13.348330 f
+  ieu/dp/xqnn.xqnnunit/U2650/Y (OA21X1_RVT)                     0.016881  0.048039   13.396369 f
+  ieu/dp/xqnn.xqnnunit/n2719 (net)              1     0.787830            0.000000   13.396369 f
+  ieu/dp/xqnn.xqnnunit/U2651/Y (INVX1_RVT)                      0.011960  0.027737   13.424106 r
+  ieu/dp/xqnn.xqnnunit/n2725 (net)              1     0.583418            0.000000   13.424106 r
+  ieu/dp/xqnn.xqnnunit/U2655/Y (AOI21X1_RVT)                    0.013062  0.060567   13.484673 f
+  ieu/dp/xqnn.xqnnunit/n2736 (net)              1     0.584082            0.000000   13.484673 f
+  ieu/dp/xqnn.xqnnunit/U2663/Y (OA21X1_RVT)                     0.016893  0.045402   13.530074 f
+  ieu/dp/xqnn.xqnnunit/n2738 (net)              1     0.787830            0.000000   13.530074 f
+  ieu/dp/xqnn.xqnnunit/U2664/Y (INVX1_RVT)                      0.011888  0.027630   13.557704 r
+  ieu/dp/xqnn.xqnnunit/n2805 (net)              1     0.559815            0.000000   13.557704 r
+  ieu/dp/xqnn.xqnnunit/U2712/Y (AOI21X2_RVT)                    0.014389  0.063238   13.620942 f
+  ieu/dp/xqnn.xqnnunit/n2806 (net)              1     0.514286            0.000000   13.620942 f
+  ieu/dp/xqnn.xqnnunit/U2713/Y (OAI21X2_RVT)                    0.031772  0.074199   13.695141 r
+  ieu/dp/xqnn.xqnnunit/n2809 (net)              2     6.970006            0.000000   13.695141 r
+  ieu/dp/xqnn.xqnnunit/U555/Y (NBUFFX8_RVT)                     0.019653  0.068659   13.763800 r
+  ieu/dp/xqnn.xqnnunit/n8839 (net)              3     11.987916           0.000000   13.763800 r
+  ieu/dp/xqnn.xqnnunit/U554/Y (INVX16_RVT)                      0.018130  0.290799   14.054599 f
+  ieu/dp/xqnn.xqnnunit/n8838 (net)             40     29.014278           0.000000   14.054599 f
+  ieu/dp/xqnn.xqnnunit/U2853/S (FADDX1_RVT)                     0.031003  0.273190   14.327788 r
+  ieu/dp/xqnn.xqnnunit/n3320 (net)              4     2.496785            0.000000   14.327788 r
+  ieu/dp/xqnn.xqnnunit/U2854/Y (NOR2X2_RVT)                     0.017765  0.070360   14.398149 f
+  ieu/dp/xqnn.xqnnunit/n4104 (net)              4     2.648629            0.000000   14.398149 f
+  ieu/dp/xqnn.xqnnunit/U2855/Y (NOR2X0_RVT)                     0.014472  0.060394   14.458543 r
+  ieu/dp/xqnn.xqnnunit/n2997 (net)              2     1.120345            0.000000   14.458543 r
+  ieu/dp/xqnn.xqnnunit/U2862/Y (AND2X1_RVT)                     0.013208  0.040665   14.499207 r
+  ieu/dp/xqnn.xqnnunit/n2999 (net)              1     0.510178            0.000000   14.499207 r
+  ieu/dp/xqnn.xqnnunit/U2879/Y (AO21X1_RVT)                     0.025698  0.059043   14.558250 r
+  ieu/dp/xqnn.xqnnunit/n3538 (net)              3     2.081547            0.000000   14.558250 r
+  ieu/dp/xqnn.xqnnunit/U3263/Y (AND3X1_RVT)                     0.017500  0.050737   14.608988 r
+  ieu/dp/xqnn.xqnnunit/n3405 (net)              1     0.610540            0.000000   14.608988 r
+  ieu/dp/xqnn.xqnnunit/U3272/Y (OR3X1_RVT)                      0.023666  0.056959   14.665947 r
+  ieu/dp/xqnn.xqnnunit/n3418 (net)              1     1.722882            0.000000   14.665947 r
+  ieu/dp/xqnn.xqnnunit/U3280/Y (XNOR2X2_RVT)                    0.027747  0.095190   14.761137 r
+  ieu/dp/xqnn.xqnnunit/n4654 (net)              2     3.602561            0.000000   14.761137 r
+  ieu/dp/xqnn.xqnnunit/U573/Y (NBUFFX16_RVT)                    0.019854  0.084917   14.846054 r
+  ieu/dp/xqnn.xqnnunit/n8848 (net)             18     21.311274           0.000000   14.846054 r
+  ieu/dp/xqnn.xqnnunit/U572/Y (INVX16_RVT)                      0.022216  0.795823   15.641877 f
+  ieu/dp/xqnn.xqnnunit/n8847 (net)             48     41.915218           0.000000   15.641877 f
+  ieu/dp/xqnn.xqnnunit/U3539/Y (MUX21X2_RVT)                    0.023349  0.218195   15.860072 f
+  ieu/dp/xqnn.xqnnunit/n3727 (net)              1     1.464038            0.000000   15.860072 f
+  ieu/dp/xqnn.xqnnunit/U3540/Y (INVX2_RVT)                      0.013328  0.040759   15.900831 r
+  ieu/dp/xqnn.xqnnunit/n3728 (net)              1     0.702814            0.000000   15.900831 r
+  ieu/dp/xqnn.xqnnunit/U3541/Y (NOR2X4_RVT)                     0.024580  0.073934   15.974765 f
+  ieu/dp/xqnn.xqnnunit/n5046 (net)              9     6.540594            0.000000   15.974765 f
+  ieu/dp/xqnn.xqnnunit/U3885/Y (INVX2_RVT)                      0.013618  0.069440   16.044205 r
+  ieu/dp/xqnn.xqnnunit/n4093 (net)              1     0.618813            0.000000   16.044205 r
+  ieu/dp/xqnn.xqnnunit/U3886/Y (MUX21X2_RVT)                    0.032762  0.071747   16.115952 r
+  ieu/dp/xqnn.xqnnunit/n5044 (net)              6     4.827601            0.000000   16.115952 r
+  ieu/dp/xqnn.xqnnunit/U4625/Y (INVX2_RVT)                      0.016342  0.055803   16.171755 f
+  ieu/dp/xqnn.xqnnunit/n4955 (net)              1     0.710191            0.000000   16.171755 f
+  ieu/dp/xqnn.xqnnunit/U4626/Y (NOR2X0_RVT)                     0.012504  0.052887   16.224642 r
+  ieu/dp/xqnn.xqnnunit/n4957 (net)              1     0.676549            0.000000   16.224642 r
+  ieu/dp/xqnn.xqnnunit/U4627/Y (OR3X2_RVT)                      0.023064  0.053110   16.277752 r
+  ieu/dp/xqnn.xqnnunit/n4975 (net)              2     1.442521            0.000000   16.277752 r
+  ieu/dp/xqnn.xqnnunit/U4628/Y (NOR2X0_RVT)                     0.013005  0.057810   16.335562 f
+  ieu/dp/xqnn.xqnnunit/n4961 (net)              1     0.667276            0.000000   16.335562 f
+  ieu/dp/xqnn.xqnnunit/U4629/Y (NOR3X2_RVT)                     0.018637  0.064692   16.400253 r
+  ieu/dp/xqnn.xqnnunit/n5124 (net)              3     2.731079            0.000000   16.400253 r
+  ieu/dp/xqnn.xqnnunit/U4630/Y (NOR2X0_RVT)                     0.011897  0.057442   16.457695 f
+  ieu/dp/xqnn.xqnnunit/n4964 (net)              1     0.478825            0.000000   16.457695 f
+  ieu/dp/xqnn.xqnnunit/U4631/Y (NAND2X0_RVT)                    0.021407  0.030756   16.488451 r
+  ieu/dp/xqnn.xqnnunit/n4965 (net)              1     0.719098            0.000000   16.488451 r
+  ieu/dp/xqnn.xqnnunit/U4632/Y (NOR2X2_RVT)                     0.014008  0.058573   16.547024 f
+  ieu/dp/xqnn.xqnnunit/n5018 (net)              2     1.032803            0.000000   16.547024 f
+  ieu/dp/xqnn.xqnnunit/U2859/Y (AND2X1_RVT)                     0.020550  0.048079   16.595102 f
+  ieu/dp/xqnn.xqnnunit/n5084 (net)              2     2.085145            0.000000   16.595102 f
+  ieu/dp/xqnn.xqnnunit/U2857/Y (INVX2_RVT)                      0.016232  0.049850   16.644953 r
+  ieu/dp/xqnn.xqnnunit/n5085 (net)              1     2.818475            0.000000   16.644953 r
+  ieu/dp/xqnn.xqnnunit/U4749/Y (INVX4_RVT)                      0.017960  0.072412   16.717365 f
+  ieu/dp/xqnn.xqnnunit/n5256 (net)             12     7.999692            0.000000   16.717365 f
+  ieu/dp/xqnn.xqnnunit/U4787/Y (XNOR2X2_RVT)                    0.022446  0.133881   16.851246 f
+  ieu/dp/xqnn.xqnnunit/n5444 (net)              4     2.553757            0.000000   16.851246 f
+  ieu/dp/xqnn.xqnnunit/U4851/Y (NAND2X0_RVT)                    0.029612  0.040747   16.891993 r
+  ieu/dp/xqnn.xqnnunit/n5195 (net)              1     0.800453            0.000000   16.891993 r
+  ieu/dp/xqnn.xqnnunit/U4852/Y (INVX1_RVT)                      0.016752  0.026623   16.918615 f
+  ieu/dp/xqnn.xqnnunit/n5196 (net)              1     0.548126            0.000000   16.918615 f
+  ieu/dp/xqnn.xqnnunit/U4853/Y (AOI21X1_RVT)                    0.012500  0.049063   16.967678 r
+  ieu/dp/xqnn.xqnnunit/n5199 (net)              1     0.482122            0.000000   16.967678 r
+  ieu/dp/xqnn.xqnnunit/U2589/Y (OA21X1_RVT)                     0.016899  0.041122   17.008801 r
+  ieu/dp/xqnn.xqnnunit/n9039 (net)              1     0.482122            0.000000   17.008801 r
+  ieu/dp/xqnn.xqnnunit/U2301/Y (OA21X1_RVT)                     0.017371  0.042852   17.051653 r
+  ieu/dp/xqnn.xqnnunit/n5212 (net)              1     0.594820            0.000000   17.051653 r
+  ieu/dp/xqnn.xqnnunit/U2867/Y (OA21X1_RVT)                     0.017299  0.047947   17.099600 r
+  ieu/dp/xqnn.xqnnunit/n9053 (net)              1     0.556355            0.000000   17.099600 r
+  ieu/dp/xqnn.xqnnunit/U1847/Y (OA21X1_RVT)                     0.017434  0.051514   17.151114 r
+  ieu/dp/xqnn.xqnnunit/n5312 (net)              1     0.594222            0.000000   17.151114 r
+  ieu/dp/xqnn.xqnnunit/U3/Y (OA21X2_RVT)                        0.033730  0.067539   17.218653 r
+  ieu/dp/xqnn.xqnnunit/n9054 (net)              1     5.504395            0.000000   17.218653 r
+  ieu/dp/xqnn.xqnnunit/U119/Y (INVX8_RVT)                       0.017524  0.120371   17.339024 f
+  ieu/dp/xqnn.xqnnunit/n8143 (net)              5     5.363025            0.000000   17.339024 f
+  ieu/dp/xqnn.xqnnunit/U575/Y (INVX4_RVT)                       0.011673  0.094549   17.433573 r
+  ieu/dp/xqnn.xqnnunit/n8850 (net)              4     2.474803            0.000000   17.433573 r
+  ieu/dp/xqnn.xqnnunit/U7445/Y (OR3X2_RVT)                      0.031385  0.066780   17.500353 r
+  ieu/dp/xqnn.xqnnunit/n8590 (net)              7     5.066546            0.000000   17.500353 r
+  ieu/dp/xqnn.xqnnunit/U7507/Y (NOR2X0_RVT)                     0.012559  0.067682   17.568035 f
+  ieu/dp/xqnn.xqnnunit/n8602 (net)              1     0.615476            0.000000   17.568035 f
+  ieu/dp/xqnn.xqnnunit/U7512/Y (OR3X1_RVT)                      0.019682  0.053177   17.621212 f
+  ieu/dp/xqnn.xqnnunit/ResultE[5] (net)         1     1.462106            0.000000   17.621212 f
+  ieu/dp/xqnn.xqnnunit/ResultE[5] (xqnn_XLEN64)                           0.000000   17.621212 f
+  ieu/dp/XqnnResultE[5] (net)                         1.462106            0.000000   17.621212 f
+  ieu/dp/U277/Y (INVX2_RVT)                                     0.011948  0.280382   17.901594 r
+  ieu/dp/n161 (net)                             1     0.718628            0.000000   17.901594 r
+  ieu/dp/U278/Y (NOR2X0_RVT)                                    0.013080  0.171141   18.072735 f
+  ieu/dp/n162 (net)                             1     0.707180            0.000000   18.072735 f
+  ieu/dp/U279/Y (OR2X1_RVT)                                     0.013164  0.156574   18.229309 f
+  ieu/dp/IEUResultE[5] (net)                    1     0.785897            0.000000   18.229309 f
+  ieu/dp/IEUResultMReg/d[5] (flopenrc_WIDTH64_3)                          0.000000   18.229309 f
+  ieu/dp/IEUResultMReg/d[5] (net)                     0.785897            0.000000   18.229309 f
+  ieu/dp/IEUResultMReg/U188/Y (INVX1_RVT)                       0.010872  0.156658   18.385967 r
+  ieu/dp/IEUResultMReg/n189 (net)               1     0.720340            0.000000   18.385967 r
+  ieu/dp/IEUResultMReg/U189/Y (NOR2X0_RVT)                      0.013026  0.054153   18.440121 f
+  ieu/dp/IEUResultMReg/n190 (net)               1     0.708892            0.000000   18.440121 f
+  ieu/dp/IEUResultMReg/U190/Y (OR2X1_RVT)                       0.011970  0.040585   18.480705 f
+  ieu/dp/IEUResultMReg/n284 (net)               1     0.558661            0.000000   18.480705 f
+  ieu/dp/IEUResultMReg/q_reg[5]/D (DFFX2_RVT)                   0.011970  0.012249   18.492954 f
+  data arrival time                                                                  18.492954
+
+  clock clk (rise edge)                                                   4.000000   4.000000
+  clock network delay (ideal)                                             0.000000   4.000000
+  ieu/dp/IEUResultMReg/q_reg[5]/CLK (DFFX2_RVT)                           0.000000   4.000000 r
+  library setup time                                                      -0.026579  3.973421
+  data required time                                                                 3.973421
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                 3.973421
+  data arrival time                                                                  -18.492954
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -14.519533
+
+
+1

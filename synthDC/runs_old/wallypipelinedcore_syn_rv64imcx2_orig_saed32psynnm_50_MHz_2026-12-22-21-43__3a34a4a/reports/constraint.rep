@@ -1,0 +1,49 @@
+ 
+****************************************
+Report : constraint
+Design : wallypipelinedcore__670949
+Version: X-2025.06
+Date   : Tue Dec 22 21:53:20 2026
+****************************************
+
+
+                                                   Weighted
+    Group (max_delay/setup)      Cost     Weight     Cost
+    -----------------------------------------------------
+    clk                      3.449837  1.000000  3.449837
+    default                  0.000000  1.000000  0.000000
+    -----------------------------------------------------
+    max_delay/setup                              3.449837
+
+                              Total Neg  Critical
+    Group (critical_range)      Slack    Endpoints   Cost
+    -----------------------------------------------------
+    clk                      240.552780
+                                             16  55.197388
+    default                  0.000000         0  0.000000
+    -----------------------------------------------------
+    critical_range                               55.197388
+
+                                                   Weighted
+    Group (min_delay/hold)       Cost     Weight     Cost
+    -----------------------------------------------------
+    clk (no fix_hold)        0.000000  1.000000  0.000000
+    default                  0.000000  1.000000  0.000000
+    -----------------------------------------------------
+    min_delay/hold                               0.000000
+
+
+    Constraint                                       Cost
+    -----------------------------------------------------
+    min_capacitance                              0.000000 (MET)
+    max_transition                               0.000000 (MET)
+    max_fanout                                   0.000000 (MET)
+    max_capacitance                              114.398293
+                                                          (VIOLATED)
+    max_delay/setup                              3.449837 (VIOLATED)
+    sequential_clock_pulse_width                 0.000000 (MET)
+    critical_range                               55.197388
+                                                          (VIOLATED)
+
+
+1

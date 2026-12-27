@@ -1,0 +1,3 @@
+=== Spike: qmac8 / qreq vs reference ===
+--- PASSED ---
+spike_verify exit=0

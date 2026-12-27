@@ -1,0 +1,311 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+                 Version X-2025.06 for linux64 - May 27, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Starting shell in Topographical mode...
+Current time:       Mon Dec 21 14:51:04 2026
+Hostname:           ws21
+CPU Model:          Intel(R) Xeon(R) Gold 6442Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 61440 KB : Freq = 3.62 GHz
+OS:                 Linux 4.18.0-553.129.1.el8_10.x86_64
+RAM:                251 GB (Free 160 GB)
+Swap:                59 GB (Free  58 GB)
+Work Filesystem:    /home/course mounted to pic2:/homeu/ust_qtree/course
+Tmp Filesystem:     / mounted to /dev/mapper/rl-root
+Work Disk:          16711 GB (Free 1757 GB)
+Tmp Disk:           496 GB (Free 424 GB)
+
+CPU Load: 193%, Ram Free: 160 GB, Swap Free: 58 GB, Work Disk Free: 1757 GB, Tmp Disk Free: 424 GB
+#
+# xqnn_timing.tcl - timing of the Xqnn execute unit, read back from an existing synthesis run.
+#
+# Does NOT re-synthesize and does NOT touch the run: it only reads <run>/mapped/wallypipelinedcore.ddc and
+# writes <run>/reports/xqnn_timing.rep.  Run it through xqnn_timing.sh (sets the environment).
+#
+# Why: in the 40-50 MHz runs the worst path is the MDU divider, so reports/timing.rep says nothing about the Xqnn unit.
+# Here report_timing is restricted with -through / -to so that each block gets its own worst path:
+#   A. through the Xqnn unit            (only exists in rv64imcx / rv64imcx2)
+#   B. to the Execute->Memory result register IEUResultMReg  (ALU in imc; ALU + Xqnn in imcx)
+#   C. to the ldpi pointer register PtrMReg                  (exists in all, only meaningful in imcx2)
+#   D. whole core (reference, equals timing.rep)
+# Fmax(path) = 1000 / (clock period - slack)  [MHz], ideal clock, same constraints as the run.
+#
+set run  $::env(XQNN_RUN)
+/home/course/ee645510/RV64IMC_neural_network_acceleration_cvw/synthDC/runs/wallypipelinedcore_syn_rv64imcx_orig_saed32psynnm_50_MHz_2026-12-20-13-30__31fba51
+set mode $::env(XQNN_TIMING_MODE)   ;# topo (saed32psyn, uses the run's Milkyway lib) is the default of xqnn_timing.sh
+topo
+set ddc "$run/mapped/wallypipelinedcore.ddc"
+/home/course/ee645510/RV64IMC_neural_network_acceleration_cvw/synthDC/runs/wallypipelinedcore_syn_rv64imcx_orig_saed32psynnm_50_MHz_2026-12-20-13-30__31fba51/mapped/wallypipelinedcore.ddc
+set out "$run/reports/xqnn_timing.rep"
+/home/course/ee645510/RV64IMC_neural_network_acceleration_cvw/synthDC/runs/wallypipelinedcore_syn_rv64imcx_orig_saed32psynnm_50_MHz_2026-12-20-13-30__31fba51/reports/xqnn_timing.rep
+if {$mode == "topo"} {
+    # the run's own Milkyway library (created by synth.tcl in $outputDir/$MY_LIB_NAME) carries the technology
+    set mwlib "$run/wallypipelinedcorewrapper"
+    if {[file isdirectory $mwlib]} {
+        # work on a copy: never open the original library of a finished run
+        set mwcopy "$run/xqnn_timing_mwlib"
+        file delete -force $mwcopy
+        file copy -force $mwlib $mwcopy
+        file delete -force "$mwcopy/.lock"
+        catch {open_mw_lib $mwcopy}
+        catch {set_tlu_plus_files -max_tluplus $MAX_TLU_FILE -min_tluplus $MIN_TLU_FILE -tech2itf_map $PRS_MAP_FILE}
+    }
+}
+0
+set designs [read_ddc $ddc]
+Loading db file '/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db'
+Loading db file '/usr/cadtool/ee6455/SAED32_EDK/lib/sram/db_nldm/saed32sram_tt1p05v25c.db'
+Loading db file '/usr/cad/synopsys/synthesis/2025.06/libraries/syn/dw_foundation.sldb'
+Loading db file '/usr/cad/synopsys/synthesis/2025.06/libraries/syn/gtech.db'
+Loading db file '/usr/cad/synopsys/synthesis/2025.06/libraries/syn/standard.sldb'
+Information: linking reference library : /usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/milkyway/saed32nm_rvt_1p9m. (PSYN-878)
+Information: linking reference library : /usr/cadtool/ee6455/SAED32_EDK/lib/sram/milkyway/SRAM32NM. (PSYN-878)
+  Loading link library 'saed32rvt_tt1p05v25c'
+  Loading link library 'saed32sram_tt1p05v25c'
+  Loading link library 'gtech'
+Reading ddc file '/home/course/ee645510/RV64IMC_neural_network_acceleration_cvw/synthDC/runs/wallypipelinedcore_syn_rv64imcx_orig_saed32psynnm_50_MHz_2026-12-20-13-30__31fba51/mapped/wallypipelinedcore.ddc'.
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Loaded 186 designs.
+Current design is 'wallypipelinedcore__654949'.
+wallypipelinedcore__654949 ifu__654949 ieu__654949 lsu__654949 ebu__654949 hazard privileged__654949 mdu__654949 spill__654949 flopenr_WIDTH1_2 flopenr_WIDTH1_1 flopenr_WIDTH1_0 mux2_WIDTH64_23 flopr_WIDTH1_2 mmu_0_1_654949 ahbinterface_64_0 mux4_WIDTH32 flopenl_WIDTH32 mux2_WIDTH64_22 mux3_WIDTH64_7 mux2_WIDTH64_21 flopen_WIDTH64_5 mux2_WIDTH64_20 icpred_0_654949 flopenrc_WIDTH1_15 flopenrc_WIDTH64_13 decompress__654949 mux2_WIDTH32_4 flopenr_WIDTH32_2 flopenr_WIDTH64_7 mux2_WIDTH32_3 flopenr_WIDTH32_1 flopenr_WIDTH64_6 flopenrc_WIDTH1_13 flopenrc_WIDTH1_12 flopenrc_WIDTH16_1 flopenrc_WIDTH16_0 flopenrc_WIDTH1_11 mux2_WIDTH32_2 controller__654949 datapath__654949 flopenrc_WIDTH64_12 mmu_0_0_654949 ahbinterface_64_1 subwordread__654949 subwordwrite_LLEN64 swbytemask_64_0 mux2_WIDTH64_19 flopen_WIDTH64_4 controllerinput_PA_BITS56 controllerinput_PA_BITS56_SAVE_ENABLED0 ebufsmarb privdec__654949 csr__654949 privpiperegs trap__654949 mul_XLEN64 div__654949 flopenrc_WIDTH1_10 flopenrc_WIDTH64_11 mux2_WIDTH64_18 mux2_WIDTH64_17 flopr_WIDTH64 mux2_WIDTH64_16 flopenr_WIDTH16 mux2_WIDTH32_1 mux2_WIDTH44_1 pmachecker__654949_1 flopenr_WIDTH64_5 busfsm_186242 flopenrc_WIDTH2_1 flopenrc_WIDTH4_3 flopenrc_WIDTH4_2 flopenrc_WIDTH1_9 flopenrc_WIDTH1_8 flopenrc_WIDTH4_1 flopenrc_WIDTH1_7 flopenrc_WIDTH45 flopenrc_WIDTH2_0 flopenrc_WIDTH1_4 flopenrc_WIDTH5_9 flopenrc_WIDTH5_8 flopenrc_WIDTH5_7 flopenrc_WIDTH5_6 flopenrc_WIDTH5_5 mux2_WIDTH1 flopenrc_WIDTH25 flopenrc_WIDTH5_4 flopenrc_WIDTH5_3 flopenrc_WIDTH5_2 regfile_64_0_0 extend__654949 flopenrc_WIDTH64_10 flopenrc_WIDTH64_9 flopenrc_WIDTH64_8 mux3_WIDTH64_6 mux3_WIDTH64_5 comparator_WIDTH64 mux2_WIDTH64_15 mux2_WIDTH64_14 flopenrc_WIDTH64_7 flopenrc_WIDTH64_6 flopenrc_WIDTH64_5 mux3_WIDTH64_4 xqnn_XLEN64 alu__654949 mux2_WIDTH64_13 mux2_WIDTH64_12 flopenrc_WIDTH64_4 flopenrc_WIDTH64_3 flopenrc_WIDTH64_2 flopenrc_WIDTH64_1 mux5_WIDTH64 mux2_WIDTH44_0 pmachecker__654949_0 flopen_WIDTH64_3 flop_WIDTH64 flop_WIDTH8 busfsm_537242 mux2_WIDTH32_0 mux2_WIDTH16 mux2_WIDTH8 flopenr_WIDTH65 mux2_WIDTH65 flopenl_534242 flopr_WIDTH1_1 flopr_WIDTH1_0 mux2_WIDTH64_11 mux2_WIDTH64_10 mux2_WIDTH64_9 csri__654949 csrsr__654949 csrm__654949 csrc__654949 flopenrc_WIDTH64_0 flopenrc_WIDTH4_0 flopenrc_WIDTH5_1 flopenrc_WIDTH5_0 flopenrc_WIDTH128_3 flopenrc_WIDTH128_2 flopenrc_WIDTH128_1 flopenrc_WIDTH128_0 mux2_WIDTH64_8 mux2_WIDTH64_7 neg_WIDTH64_3 mux2_WIDTH64_6 neg_WIDTH64_2 mux3_WIDTH64_3 mux2_WIDTH64_5 mux2_WIDTH64_4 flopen_WIDTH64_2 flopen_WIDTH64_1 flopen_WIDTH64_0 divstep_XLEN64_3 divstep_XLEN64_2 divstep_XLEN64_1 divstep_XLEN64_0 flopen_WIDTH3 neg_WIDTH64_1 neg_WIDTH64_0 mux3_WIDTH64_2 mux3_WIDTH64_1 adrdecs__654949_1 shifter__654949 adrdecs__654949_0 flopenr_WIDTH64_4 flopenr_WIDTH64_3 flopenr_WIDTH64_2 flopenr_WIDTH64_1 flopenr_WIDTH64_0 flopenr_WIDTH32_0 flopenrc_WIDTH1_3 flopenrc_WIDTH1_2 flopenrc_WIDTH1_1 flopenrc_WIDTH1_0 adder_WIDTH65_3 mux2_WIDTH64_3 adder_WIDTH65_2 mux2_WIDTH64_2 adder_WIDTH65_1 mux2_WIDTH64_1 adder_WIDTH65_0 mux2_WIDTH64_0 adrdec_PA_BITS56_19 mux3_WIDTH64_0 adrdec_PA_BITS56_7
+echo "read designs: $designs"
+read designs: wallypipelinedcore__654949 ifu__654949 ieu__654949 lsu__654949 ebu__654949 hazard privileged__654949 mdu__654949 spill__654949 flopenr_WIDTH1_2 flopenr_WIDTH1_1 flopenr_WIDTH1_0 mux2_WIDTH64_23 flopr_WIDTH1_2 mmu_0_1_654949 ahbinterface_64_0 mux4_WIDTH32 flopenl_WIDTH32 mux2_WIDTH64_22 mux3_WIDTH64_7 mux2_WIDTH64_21 flopen_WIDTH64_5 mux2_WIDTH64_20 icpred_0_654949 flopenrc_WIDTH1_15 flopenrc_WIDTH64_13 decompress__654949 mux2_WIDTH32_4 flopenr_WIDTH32_2 flopenr_WIDTH64_7 mux2_WIDTH32_3 flopenr_WIDTH32_1 flopenr_WIDTH64_6 flopenrc_WIDTH1_13 flopenrc_WIDTH1_12 flopenrc_WIDTH16_1 flopenrc_WIDTH16_0 flopenrc_WIDTH1_11 mux2_WIDTH32_2 controller__654949 datapath__654949 flopenrc_WIDTH64_12 mmu_0_0_654949 ahbinterface_64_1 subwordread__654949 subwordwrite_LLEN64 swbytemask_64_0 mux2_WIDTH64_19 flopen_WIDTH64_4 controllerinput_PA_BITS56 controllerinput_PA_BITS56_SAVE_ENABLED0 ebufsmarb privdec__654949 csr__654949 privpiperegs trap__654949 mul_XLEN64 div__654949 flopenrc_WIDTH1_10 flopenrc_WIDTH64_11 mux2_WIDTH64_18 mux2_WIDTH64_17 flopr_WIDTH64 mux2_WIDTH64_16 flopenr_WIDTH16 mux2_WIDTH32_1 mux2_WIDTH44_1 pmachecker__654949_1 flopenr_WIDTH64_5 busfsm_186242 flopenrc_WIDTH2_1 flopenrc_WIDTH4_3 flopenrc_WIDTH4_2 flopenrc_WIDTH1_9 flopenrc_WIDTH1_8 flopenrc_WIDTH4_1 flopenrc_WIDTH1_7 flopenrc_WIDTH45 flopenrc_WIDTH2_0 flopenrc_WIDTH1_4 flopenrc_WIDTH5_9 flopenrc_WIDTH5_8 flopenrc_WIDTH5_7 flopenrc_WIDTH5_6 flopenrc_WIDTH5_5 mux2_WIDTH1 flopenrc_WIDTH25 flopenrc_WIDTH5_4 flopenrc_WIDTH5_3 flopenrc_WIDTH5_2 regfile_64_0_0 extend__654949 flopenrc_WIDTH64_10 flopenrc_WIDTH64_9 flopenrc_WIDTH64_8 mux3_WIDTH64_6 mux3_WIDTH64_5 comparator_WIDTH64 mux2_WIDTH64_15 mux2_WIDTH64_14 flopenrc_WIDTH64_7 flopenrc_WIDTH64_6 flopenrc_WIDTH64_5 mux3_WIDTH64_4 xqnn_XLEN64 alu__654949 mux2_WIDTH64_13 mux2_WIDTH64_12 flopenrc_WIDTH64_4 flopenrc_WIDTH64_3 flopenrc_WIDTH64_2 flopenrc_WIDTH64_1 mux5_WIDTH64 mux2_WIDTH44_0 pmachecker__654949_0 flopen_WIDTH64_3 flop_WIDTH64 flop_WIDTH8 busfsm_537242 mux2_WIDTH32_0 mux2_WIDTH16 mux2_WIDTH8 flopenr_WIDTH65 mux2_WIDTH65 flopenl_534242 flopr_WIDTH1_1 flopr_WIDTH1_0 mux2_WIDTH64_11 mux2_WIDTH64_10 mux2_WIDTH64_9 csri__654949 csrsr__654949 csrm__654949 csrc__654949 flopenrc_WIDTH64_0 flopenrc_WIDTH4_0 flopenrc_WIDTH5_1 flopenrc_WIDTH5_0 flopenrc_WIDTH128_3 flopenrc_WIDTH128_2 flopenrc_WIDTH128_1 flopenrc_WIDTH128_0 mux2_WIDTH64_8 mux2_WIDTH64_7 neg_WIDTH64_3 mux2_WIDTH64_6 neg_WIDTH64_2 mux3_WIDTH64_3 mux2_WIDTH64_5 mux2_WIDTH64_4 flopen_WIDTH64_2 flopen_WIDTH64_1 flopen_WIDTH64_0 divstep_XLEN64_3 divstep_XLEN64_2 divstep_XLEN64_1 divstep_XLEN64_0 flopen_WIDTH3 neg_WIDTH64_1 neg_WIDTH64_0 mux3_WIDTH64_2 mux3_WIDTH64_1 adrdecs__654949_1 shifter__654949 adrdecs__654949_0 flopenr_WIDTH64_4 flopenr_WIDTH64_3 flopenr_WIDTH64_2 flopenr_WIDTH64_1 flopenr_WIDTH64_0 flopenr_WIDTH32_0 flopenrc_WIDTH1_3 flopenrc_WIDTH1_2 flopenrc_WIDTH1_1 flopenrc_WIDTH1_0 adder_WIDTH65_3 mux2_WIDTH64_3 adder_WIDTH65_2 mux2_WIDTH64_2 adder_WIDTH65_1 mux2_WIDTH64_1 adder_WIDTH65_0 mux2_WIDTH64_0 adrdec_PA_BITS56_19 mux3_WIDTH64_0 adrdec_PA_BITS56_7
+# the ddc holds the whole hierarchy; the top is the parameterized core (name wallypipelinedcore__...) or wallypipelinedcore
+set top ""
+foreach d $designs {
+    if {[string match "wallypipelinedcore__*" $d] || $d == "wallypipelinedcore"} { set top $d; break }
+}
+if {$top == ""} { set top [lindex $designs 0] }
+echo "top design: $top"
+top design: wallypipelinedcore__654949
+current_design $top
+Current design is 'wallypipelinedcore__654949'.
+{wallypipelinedcore__654949}
+link
+
+  Linking design 'wallypipelinedcore__654949'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  saed32rvt_tt1p05v25c (library) /usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db
+  saed32sram_tt1p05v25c (library) /usr/cadtool/ee6455/SAED32_EDK/lib/sram/db_nldm/saed32sram_tt1p05v25c.db
+  dw_foundation.sldb (library) /usr/cad/synopsys/synthesis/2025.06/libraries/syn/dw_foundation.sldb
+
+Warning: Unable to resolve reference 'flopenr_WIDTH1_2' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH1_1' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH1_0' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_23' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopr_WIDTH1_2' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_22' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_7' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_21' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopen_WIDTH64_5' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_20' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_15' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_13' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH32_4' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH32_2' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_7' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH32_3' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH32_1' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_6' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_13' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_12' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH16_1' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH16_0' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_11' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH32_2' in 'ifu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_12' in 'lsu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_19' in 'lsu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopen_WIDTH64_4' in 'lsu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_10' in 'mdu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_11' in 'mdu__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_18' in 'spill__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_17' in 'spill__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_16' in 'spill__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH32_1' in 'spill__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH44_1' in 'mmu_0_1_654949'. (LINK-5)
+Warning: Unable to resolve reference 'pmachecker__654949_1' in 'mmu_0_1_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_5' in 'ahbinterface_64_0'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH2_1' in 'icpred_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH4_3' in 'icpred_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH4_2' in 'icpred_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_9' in 'icpred_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_8' in 'icpred_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH4_1' in 'icpred_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_7' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH2_0' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_4' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_9' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_8' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_7' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_6' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_5' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_4' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_3' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_2' in 'controller__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_10' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_9' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_8' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_6' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_5' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_15' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_14' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_7' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_6' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_5' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_4' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_13' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_12' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_4' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_3' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_2' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_1' in 'datapath__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH44_0' in 'mmu_0_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'pmachecker__654949_0' in 'mmu_0_0_654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopen_WIDTH64_3' in 'ahbinterface_64_1'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH32_0' in 'subwordread__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopr_WIDTH1_1' in 'ebufsmarb'. (LINK-5)
+Warning: Unable to resolve reference 'flopr_WIDTH1_0' in 'privdec__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_11' in 'csr__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_10' in 'csr__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_9' in 'csr__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH64_0' in 'csr__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH4_0' in 'privpiperegs'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_1' in 'privpiperegs'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH5_0' in 'privpiperegs'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH128_3' in 'mul_XLEN64'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH128_2' in 'mul_XLEN64'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH128_1' in 'mul_XLEN64'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH128_0' in 'mul_XLEN64'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_8' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_7' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'neg_WIDTH64_3' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_6' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'neg_WIDTH64_2' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_3' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_5' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux2_WIDTH64_4' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopen_WIDTH64_2' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopen_WIDTH64_1' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopen_WIDTH64_0' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'divstep_XLEN64_3' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'divstep_XLEN64_2' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'divstep_XLEN64_1' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'divstep_XLEN64_0' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'neg_WIDTH64_1' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'neg_WIDTH64_0' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_2' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_1' in 'div__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_4' in 'csrm__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_3' in 'csrm__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_2' in 'csrm__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_1' in 'csrm__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH64_0' in 'csrm__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenr_WIDTH32_0' in 'csrm__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_3' in 'csrc__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_2' in 'csrc__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_1' in 'csrc__654949'. (LINK-5)
+Warning: Unable to resolve reference 'flopenrc_WIDTH1_0' in 'csrc__654949'. (LINK-5)
+Warning: Unable to resolve reference 'mux3_WIDTH64_0' in 'shifter__654949'. (LINK-5)
+Information: Search path: './ /usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm /usr/cadtool/ee6455/SAED32_EDK/lib/sram/db_nldm ./scripts ./hdl ./mapped'. (LINK-1801)
+Information: List of linked libraries: '/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db /usr/cadtool/ee6455/SAED32_EDK/lib/sram/db_nldm/saed32sram_tt1p05v25c.db dw_foundation.sldb /usr/cad/synopsys/synthesis/2025.06/libraries/syn/gtech.db /usr/cad/synopsys/synthesis/2025.06/libraries/syn/standard.sldb'. (LINK-1802)
+Information: Summary of messages issued during linking: (LINK-1806)
+3 unique message tags found.
+---------------------------------------------------------------------------------------------------------------------------------------
+ Times printed |  Message Tag  |   Tag Level   |                             Last printed message
+---------------------------------------------------------------------------------------------------------------------------------------
+      117      |    LINK-5     |    Warning    | Unable to resolve reference 'mux3_WIDTH64_0' in 'shifter__654949'. 
+---------------------------------------------------------------------------------------------------------------------------------------
+       1       |   LINK-1801   |  Information  | Search path: './ /usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm /usr/cadtoo...
+---------------------------------------------------------------------------------------------------------------------------------------
+       1       |   LINK-1802   |  Information  | List of linked libraries: '/usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/s...
+---------------------------------------------------------------------------------------------------------------------------------------
+Summary: 119 messages issued during linking.
+0
+# make sure the clock constraint is the one of the run (it is stored in the ddc; re-create only if missing)
+if {[sizeof_collection [get_clocks -quiet clk]] == 0} {
+    set period [expr 1000.0 / $::env(XQNN_FREQ)]
+    create_clock -period $period clk
+}
+proc xq_report {title args} {
+    echo ""
+    echo "################################################################"
+    echo "## $title"
+    echo "################################################################"
+    if {[catch {report_timing -nosplit -transition_time -nets {*}$args} msg]} {
+        echo "(report not available: $msg)"
+    }
+}
+redirect $out {
+    echo "run: $run"
+    echo "design: [get_object_name [current_design]]"
+    echo "clock: [get_object_name [get_clocks]]  period: [get_attribute [get_clocks clk] period] ns"
+
+    # A. through any pin of the Xqnn unit
+    set xq_pins [get_pins -quiet -hierarchical "*xqnnunit*/*"]
+    if {[sizeof_collection $xq_pins] > 0} {
+        xq_report "A. worst path THROUGH the Xqnn unit (xqnn.xqnnunit)" -through $xq_pins -nworst 1
+    } else {
+        echo ""
+        echo "## A. no cell *xqnnunit* in this netlist (baseline, or the hierarchy was flattened: use a hierarchical run, MAXOPT=0)"
+    }
+
+    # B. Execute -> Memory result register
+    # full hierarchical path (hierarchical run: ieu/dp/IEUResultMReg/q_reg[i]/D; flattened run: same names)
+    set res_pins [get_pins -quiet "ieu/dp/IEUResultMReg/q_reg*/D"]
+    if {[sizeof_collection $res_pins] == 0} { set res_pins [get_pins -quiet -hierarchical "*IEUResultMReg*q_reg*/D"] }
+    if {[sizeof_collection $res_pins] > 0} {
+        xq_report "B. worst path TO IEUResultMReg (Execute result: ALU / Xqnn / forwarding)" -to $res_pins -nworst 1
+    } else {
+        echo "## B. IEUResultMReg pins not found"
+    }
+
+    # C. ldpi pointer register
+    set ptr_pins [get_pins -quiet "ieu/dp/PtrMReg/q_reg*/D"]
+    if {[sizeof_collection $ptr_pins] == 0} { set ptr_pins [get_pins -quiet -hierarchical "*PtrMReg*q_reg*/D"] }
+    if {[sizeof_collection $ptr_pins] > 0} {
+        xq_report "C. worst path TO PtrMReg (ldpi base + imm)" -to $ptr_pins -nworst 1
+    }
+
+    # D. whole core
+    xq_report "D. worst path of the whole core (reference)" -nworst 1
+}
+echo "wrote $out"
+wrote /home/course/ee645510/RV64IMC_neural_network_acceleration_cvw/synthDC/runs/wallypipelinedcore_syn_rv64imcx_orig_saed32psynnm_50_MHz_2026-12-20-13-30__31fba51/reports/xqnn_timing.rep
+exit
+
+Memory usage for this session 353 Mbytes.
+Memory usage for this session including child processes 353 Mbytes.
+CPU usage for this session 5 seconds ( 0.00 hours ).
+Elapsed time for this session 7 seconds ( 0.00 hours ).
+
+Thank you...
