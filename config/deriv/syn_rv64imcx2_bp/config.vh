@@ -1,4 +1,4 @@
-// Config syn_rv64imcx2_bp automatically derived from rv64imcx2 on Tue Dec 22 17:11:51 2026 using derivgen.pl
+// Config syn_rv64imcx2_bp automatically derived from rv64imcx2 on Sun Dec 27 10:32:41 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

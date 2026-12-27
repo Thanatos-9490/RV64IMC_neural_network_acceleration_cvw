@@ -1,4 +1,4 @@
-// Config syn_rv64imcx automatically derived from rv64imcx on Tue Dec 22 17:11:51 2026 using derivgen.pl
+// Config syn_rv64imcx automatically derived from rv64imcx on Sun Dec 27 10:32:41 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //
@@ -223,7 +223,7 @@ localparam RADIX = 32'd4;
 localparam DIVCOPIES = 32'd4;
 
 // Memory synthesis configuration
-localparam logic USE_SRAM = 0;
+localparam logic USE_SRAM = 1;
 localparam logic LATCH_BASED_REGISTERFILE = 0; // integer register file built from latches for smaller ASIC area, or flops for FPGAs
 
 `include "config-shared.vh"

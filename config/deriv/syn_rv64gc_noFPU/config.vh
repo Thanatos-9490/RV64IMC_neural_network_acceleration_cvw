@@ -1,7 +1,7 @@
-// Config syn_rv64gc_noFPU automatically derived from syn_rv64gc_noPriv on Tue Dec 22 17:11:50 2026 using derivgen.pl
-// Config syn_rv64gc_noPriv automatically derived from syn_rv64gc_pmp0 on Tue Dec 22 17:11:50 2026 using derivgen.pl
-// Config syn_rv64gc_pmp0 automatically derived from syn_rv64gc on Tue Dec 22 17:11:50 2026 using derivgen.pl
-// Config syn_rv64gc automatically derived from rv64gc on Tue Dec 22 17:11:50 2026 using derivgen.pl
+// Config syn_rv64gc_noFPU automatically derived from syn_rv64gc_noPriv on Sun Dec 27 10:32:34 2026 using derivgen.pl
+// Config syn_rv64gc_noPriv automatically derived from syn_rv64gc_pmp0 on Sun Dec 27 10:32:34 2026 using derivgen.pl
+// Config syn_rv64gc_pmp0 automatically derived from syn_rv64gc on Sun Dec 27 10:32:34 2026 using derivgen.pl
+// Config syn_rv64gc automatically derived from rv64gc on Sun Dec 27 10:32:34 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

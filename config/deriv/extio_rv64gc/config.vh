@@ -1,4 +1,4 @@
-// Config extio_rv64gc automatically derived from rv64gc on Tue Dec 22 17:11:51 2026 using derivgen.pl
+// Config extio_rv64gc automatically derived from rv64gc on Sun Dec 27 10:32:37 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //

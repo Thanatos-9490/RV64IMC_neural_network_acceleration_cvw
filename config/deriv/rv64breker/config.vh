@@ -1,4 +1,4 @@
-// Config rv64breker automatically derived from rv64gc on Tue Dec 22 17:11:51 2026 using derivgen.pl
+// Config rv64breker automatically derived from rv64gc on Sun Dec 27 10:32:40 2026 using derivgen.pl
 //////////////////////////////////////////
 // config.vh
 //
