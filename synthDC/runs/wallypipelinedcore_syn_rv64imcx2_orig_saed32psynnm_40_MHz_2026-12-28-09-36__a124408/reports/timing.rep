@@ -1,0 +1,216 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+        -capacitance
+Design : wallypipelinedcore__760949
+Version: X-2025.06
+Date   : Mon Dec 28 09:46:50 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+
+  Startpoint: ieu/c/RdMReg/q_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: ieu/dp/ldpiptr.PtrMReg/q_reg[63]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                   0.000000   0.000000
+  clock network delay (ideal)                                             0.000000   0.000000
+  ieu/c/RdMReg/q_reg[1]/CLK (DFFX1_RVT)                         0.000000  0.000000 # 0.000000 r
+  ieu/c/RdMReg/q_reg[1]/Q (DFFX1_RVT)                           0.028510  0.089323   0.089323 r
+  ieu/c/RdMReg/q[1] (net)                       6     3.580339            0.000000   0.089323 r
+  ieu/c/RdMReg/q[1] (flopenrc_WIDTH5_4)                                   0.000000   0.089323 r
+  ieu/c/RdM[1] (net)                                  3.580339            0.000000   0.089323 r
+  ieu/c/U144/Y (INVX1_RVT)                                      0.022172  0.258393   0.347715 f
+  ieu/c/n63 (net)                               3     1.707511            0.000000   0.347715 f
+  ieu/c/U163/Y (AO22X1_RVT)                                     0.014893  0.047049   0.394764 f
+  ieu/c/n51 (net)                               1     0.582530            0.000000   0.394764 f
+  ieu/c/U164/Y (NAND4X0_RVT)                                    0.027347  0.037591   0.432354 r
+  ieu/c/n54 (net)                               1     0.601115            0.000000   0.432354 r
+  ieu/c/U165/Y (AO221X1_RVT)                                    0.024105  0.058174   0.490528 r
+  ieu/c/n55 (net)                               1     0.601115            0.000000   0.490528 r
+  ieu/c/U166/Y (AO221X1_RVT)                                    0.027331  0.060739   0.551267 r
+  ieu/c/n328 (net)                              2     1.266215            0.000000   0.551267 r
+  ieu/c/U167/Y (INVX1_RVT)                                      0.016331  0.030921   0.582189 f
+  ieu/c/n57 (net)                               1     0.618159            0.000000   0.582189 f
+  ieu/c/U170/Y (AND2X1_RVT)                                     0.015375  0.040932   0.623121 f
+  ieu/c/n58 (net)                               1     0.574890            0.000000   0.623121 f
+  ieu/c/ForwardAE[1] (controller__760949)                                 0.000000   0.623121 f
+  ieu/ForwardAE[1] (net)                              0.574890            0.000000   0.623121 f
+  ieu/U30/Y (NBUFFX2_RVT)                                       0.016725  0.134933   0.758053 f
+  ieu/n36 (net)                                 2     2.890296            0.000000   0.758053 f
+  ieu/dp/ForwardAE[1] (datapath__760949)                                  0.000000   0.758053 f
+  ieu/dp/ForwardAE[1] (net)                           2.890296            0.000000   0.758053 f
+  ieu/dp/faemux/s[1] (mux3_WIDTH64_6)                                     0.000000   0.758053 f
+  ieu/dp/faemux/s[1] (net)                            2.890296            0.000000   0.758053 f
+  ieu/dp/faemux/U2/Y (NBUFFX8_RVT)                              0.021976  0.342967   1.101021 f
+  ieu/dp/faemux/n24 (net)                      32     19.616034           0.000000   1.101021 f
+  ieu/dp/faemux/U3/Y (INVX1_RVT)                                0.013928  0.092279   1.193300 r
+  ieu/dp/faemux/n25 (net)                       1     0.560378            0.000000   1.193300 r
+  ieu/dp/faemux/U9/Y (AND2X1_RVT)                               0.022034  0.047289   1.240589 r
+  ieu/dp/faemux/n9 (net)                        2     2.222384            0.000000   1.240589 r
+  ieu/dp/faemux/U4/Y (NBUFFX8_RVT)                              0.023824  0.073369   1.313958 r
+  ieu/dp/faemux/n26 (net)                      34     21.287573           0.000000   1.313958 r
+  ieu/dp/faemux/U14/Y (AO222X1_RVT)                             0.032971  0.116105   1.430063 r
+  ieu/dp/faemux/y[1] (net)                      1     1.462279            0.000000   1.430063 r
+  ieu/dp/faemux/y[1] (mux3_WIDTH64_6)                                     0.000000   1.430063 r
+  ieu/dp/n751 (net)                                   1.462279            0.000000   1.430063 r
+  ieu/dp/U564/Y (NBUFFX8_RVT)                                   0.017746  0.302457   1.732521 r
+  ieu/dp/ForwardedSrcAE[1] (net)               10     7.935974            0.000000   1.732521 r
+  ieu/dp/U125/CO (FADDX1_RVT)                                   0.028625  0.988094   2.720615 r
+  ieu/dp/n63 (net)                              1     1.478974            0.000000   2.720615 r
+  ieu/dp/U124/CO (FADDX1_RVT)                                   0.028629  0.327950   3.048565 r
+  ieu/dp/n62 (net)                              1     1.478974            0.000000   3.048565 r
+  ieu/dp/U123/CO (FADDX1_RVT)                                   0.028629  0.327951   3.376517 r
+  ieu/dp/n61 (net)                              1     1.478974            0.000000   3.376517 r
+  ieu/dp/U122/CO (FADDX1_RVT)                                   0.028629  0.327951   3.704468 r
+  ieu/dp/n60 (net)                              1     1.478974            0.000000   3.704468 r
+  ieu/dp/U121/CO (FADDX1_RVT)                                   0.028629  0.327951   4.032420 r
+  ieu/dp/n59 (net)                              1     1.478974            0.000000   4.032420 r
+  ieu/dp/U120/CO (FADDX1_RVT)                                   0.028629  0.327951   4.360371 r
+  ieu/dp/n58 (net)                              1     1.478974            0.000000   4.360371 r
+  ieu/dp/U119/CO (FADDX1_RVT)                                   0.028629  0.327951   4.688323 r
+  ieu/dp/n57 (net)                              1     1.478974            0.000000   4.688323 r
+  ieu/dp/U118/CO (FADDX1_RVT)                                   0.028629  0.327951   5.016274 r
+  ieu/dp/n56 (net)                              1     1.478974            0.000000   5.016274 r
+  ieu/dp/U117/CO (FADDX1_RVT)                                   0.028648  0.327951   5.344225 r
+  ieu/dp/n55 (net)                              1     1.478974            0.000000   5.344225 r
+  ieu/dp/U116/CO (FADDX1_RVT)                                   0.028648  0.327956   5.672182 r
+  ieu/dp/n54 (net)                              1     1.478974            0.000000   5.672182 r
+  ieu/dp/U115/CO (FADDX1_RVT)                                   0.028648  0.327956   6.000138 r
+  ieu/dp/n53 (net)                              1     1.478974            0.000000   6.000138 r
+  ieu/dp/U114/CO (FADDX1_RVT)                                   0.028648  0.327956   6.328094 r
+  ieu/dp/n52 (net)                              1     1.478974            0.000000   6.328094 r
+  ieu/dp/U113/CO (FADDX1_RVT)                                   0.028648  0.327956   6.656050 r
+  ieu/dp/n51 (net)                              1     1.478974            0.000000   6.656050 r
+  ieu/dp/U112/CO (FADDX1_RVT)                                   0.028648  0.327956   6.984006 r
+  ieu/dp/n50 (net)                              1     1.478974            0.000000   6.984006 r
+  ieu/dp/U111/CO (FADDX1_RVT)                                   0.028645  0.327956   7.311963 r
+  ieu/dp/n49 (net)                              1     1.478974            0.000000   7.311963 r
+  ieu/dp/U110/CO (FADDX1_RVT)                                   0.028664  0.327956   7.639918 r
+  ieu/dp/n48 (net)                              1     1.478974            0.000000   7.639918 r
+  ieu/dp/U109/CO (FADDX1_RVT)                                   0.028664  0.327960   7.967879 r
+  ieu/dp/n47 (net)                              1     1.478974            0.000000   7.967879 r
+  ieu/dp/U108/CO (FADDX1_RVT)                                   0.028664  0.327960   8.295839 r
+  ieu/dp/n46 (net)                              1     1.478974            0.000000   8.295839 r
+  ieu/dp/U107/CO (FADDX1_RVT)                                   0.028664  0.327960   8.623799 r
+  ieu/dp/n45 (net)                              1     1.478974            0.000000   8.623799 r
+  ieu/dp/U106/CO (FADDX1_RVT)                                   0.028664  0.327960   8.951759 r
+  ieu/dp/n44 (net)                              1     1.478974            0.000000   8.951759 r
+  ieu/dp/U105/CO (FADDX1_RVT)                                   0.028664  0.327960   9.279719 r
+  ieu/dp/n43 (net)                              1     1.478974            0.000000   9.279719 r
+  ieu/dp/U104/CO (FADDX1_RVT)                                   0.028664  0.327960   9.607679 r
+  ieu/dp/n42 (net)                              1     1.478974            0.000000   9.607679 r
+  ieu/dp/U103/CO (FADDX1_RVT)                                   0.028664  0.327960   9.935639 r
+  ieu/dp/n41 (net)                              1     1.478974            0.000000   9.935639 r
+  ieu/dp/U102/CO (FADDX1_RVT)                                   0.028664  0.327960   10.263599 r
+  ieu/dp/n40 (net)                              1     1.478974            0.000000   10.263599 r
+  ieu/dp/U101/CO (FADDX1_RVT)                                   0.028664  0.327960   10.591559 r
+  ieu/dp/n39 (net)                              1     1.478974            0.000000   10.591559 r
+  ieu/dp/U100/CO (FADDX1_RVT)                                   0.028664  0.327960   10.919519 r
+  ieu/dp/n38 (net)                              1     1.478974            0.000000   10.919519 r
+  ieu/dp/U99/CO (FADDX1_RVT)                                    0.028664  0.327960   11.247479 r
+  ieu/dp/n37 (net)                              1     1.478974            0.000000   11.247479 r
+  ieu/dp/U98/CO (FADDX1_RVT)                                    0.028664  0.327960   11.575439 r
+  ieu/dp/n36 (net)                              1     1.478974            0.000000   11.575439 r
+  ieu/dp/U97/CO (FADDX1_RVT)                                    0.028664  0.327960   11.903399 r
+  ieu/dp/n35 (net)                              1     1.478974            0.000000   11.903399 r
+  ieu/dp/U96/CO (FADDX1_RVT)                                    0.028664  0.327960   12.231359 r
+  ieu/dp/n34 (net)                              1     1.478974            0.000000   12.231359 r
+  ieu/dp/U95/CO (FADDX1_RVT)                                    0.028664  0.327960   12.559319 r
+  ieu/dp/n33 (net)                              1     1.478974            0.000000   12.559319 r
+  ieu/dp/U94/CO (FADDX1_RVT)                                    0.028692  0.327991   12.887311 r
+  ieu/dp/n32 (net)                              1     1.484178            0.000000   12.887311 r
+  ieu/dp/U93/CO (FADDX2_RVT)                                    0.029518  0.331870   13.219181 r
+  ieu/dp/n31 (net)                              1     1.478974            0.000000   13.219181 r
+  ieu/dp/U92/CO (FADDX1_RVT)                                    0.028664  0.328179   13.547360 r
+  ieu/dp/n30 (net)                              1     1.478974            0.000000   13.547360 r
+  ieu/dp/U91/CO (FADDX1_RVT)                                    0.028664  0.327960   13.875320 r
+  ieu/dp/n29 (net)                              1     1.478974            0.000000   13.875320 r
+  ieu/dp/U90/CO (FADDX1_RVT)                                    0.028664  0.327960   14.203280 r
+  ieu/dp/n28 (net)                              1     1.478974            0.000000   14.203280 r
+  ieu/dp/U89/CO (FADDX1_RVT)                                    0.028664  0.327960   14.531240 r
+  ieu/dp/n27 (net)                              1     1.478974            0.000000   14.531240 r
+  ieu/dp/U88/CO (FADDX1_RVT)                                    0.028664  0.327960   14.859200 r
+  ieu/dp/n26 (net)                              1     1.478974            0.000000   14.859200 r
+  ieu/dp/U87/CO (FADDX1_RVT)                                    0.028664  0.327960   15.187160 r
+  ieu/dp/n25 (net)                              1     1.478974            0.000000   15.187160 r
+  ieu/dp/U86/CO (FADDX1_RVT)                                    0.028664  0.327960   15.515121 r
+  ieu/dp/n24 (net)                              1     1.478974            0.000000   15.515121 r
+  ieu/dp/U85/CO (FADDX1_RVT)                                    0.028664  0.327960   15.843081 r
+  ieu/dp/n23 (net)                              1     1.478974            0.000000   15.843081 r
+  ieu/dp/U84/CO (FADDX1_RVT)                                    0.028664  0.327961   16.171041 r
+  ieu/dp/n22 (net)                              1     1.478974            0.000000   16.171041 r
+  ieu/dp/U83/CO (FADDX1_RVT)                                    0.028664  0.327961   16.499002 r
+  ieu/dp/n21 (net)                              1     1.478974            0.000000   16.499002 r
+  ieu/dp/U82/CO (FADDX1_RVT)                                    0.028664  0.327961   16.826963 r
+  ieu/dp/n20 (net)                              1     1.478974            0.000000   16.826963 r
+  ieu/dp/U81/CO (FADDX1_RVT)                                    0.028664  0.327961   17.154924 r
+  ieu/dp/n19 (net)                              1     1.478974            0.000000   17.154924 r
+  ieu/dp/U80/CO (FADDX1_RVT)                                    0.028664  0.327961   17.482885 r
+  ieu/dp/n18 (net)                              1     1.478974            0.000000   17.482885 r
+  ieu/dp/U79/CO (FADDX1_RVT)                                    0.028664  0.327961   17.810846 r
+  ieu/dp/n17 (net)                              1     1.478974            0.000000   17.810846 r
+  ieu/dp/U78/CO (FADDX1_RVT)                                    0.028664  0.327961   18.138807 r
+  ieu/dp/n16 (net)                              1     1.478974            0.000000   18.138807 r
+  ieu/dp/U77/CO (FADDX1_RVT)                                    0.028664  0.327961   18.466768 r
+  ieu/dp/n15 (net)                              1     1.478974            0.000000   18.466768 r
+  ieu/dp/U76/CO (FADDX1_RVT)                                    0.028664  0.327961   18.794729 r
+  ieu/dp/n14 (net)                              1     1.478974            0.000000   18.794729 r
+  ieu/dp/U75/CO (FADDX1_RVT)                                    0.028664  0.327961   19.122690 r
+  ieu/dp/n13 (net)                              1     1.478974            0.000000   19.122690 r
+  ieu/dp/U74/CO (FADDX1_RVT)                                    0.028664  0.327961   19.450651 r
+  ieu/dp/n12 (net)                              1     1.478974            0.000000   19.450651 r
+  ieu/dp/U73/CO (FADDX1_RVT)                                    0.028664  0.327961   19.778612 r
+  ieu/dp/n11 (net)                              1     1.478974            0.000000   19.778612 r
+  ieu/dp/U72/CO (FADDX1_RVT)                                    0.028664  0.327961   20.106573 r
+  ieu/dp/n10 (net)                              1     1.478974            0.000000   20.106573 r
+  ieu/dp/U71/CO (FADDX1_RVT)                                    0.028664  0.327961   20.434534 r
+  ieu/dp/n9 (net)                               1     1.478974            0.000000   20.434534 r
+  ieu/dp/U70/CO (FADDX1_RVT)                                    0.028664  0.327961   20.762495 r
+  ieu/dp/n8 (net)                               1     1.478974            0.000000   20.762495 r
+  ieu/dp/U69/CO (FADDX1_RVT)                                    0.028664  0.327961   21.090456 r
+  ieu/dp/n7 (net)                               1     1.478974            0.000000   21.090456 r
+  ieu/dp/U68/CO (FADDX1_RVT)                                    0.028664  0.327961   21.418417 r
+  ieu/dp/n6 (net)                               1     1.478974            0.000000   21.418417 r
+  ieu/dp/U67/CO (FADDX1_RVT)                                    0.028664  0.327961   21.746378 r
+  ieu/dp/n5 (net)                               1     1.478974            0.000000   21.746378 r
+  ieu/dp/U66/CO (FADDX1_RVT)                                    0.028664  0.327961   22.074339 r
+  ieu/dp/n4 (net)                               1     1.478974            0.000000   22.074339 r
+  ieu/dp/U65/CO (FADDX1_RVT)                                    0.028664  0.327961   22.402300 r
+  ieu/dp/n3 (net)                               1     1.478974            0.000000   22.402300 r
+  ieu/dp/U64/CO (FADDX1_RVT)                                    0.026077  0.325119   22.727419 r
+  ieu/dp/n2 (net)                               1     0.998750            0.000000   22.727419 r
+  ieu/dp/U45/Y (XOR2X1_RVT)                                     0.021988  0.245935   22.973354 f
+  ieu/dp/ldpiptr.PtrE[63] (net)                 1     0.528975            0.000000   22.973354 f
+  ieu/dp/ldpiptr.PtrMReg/d[63] (flopenrc_WIDTH64_7)                       0.000000   22.973354 f
+  ieu/dp/ldpiptr.PtrMReg/d[63] (net)                  0.528975            0.000000   22.973354 f
+  ieu/dp/ldpiptr.PtrMReg/U10/Y (AO22X1_RVT)                     0.014212  0.138504   23.111858 f
+  ieu/dp/ldpiptr.PtrMReg/n82 (net)              1     0.558837            0.000000   23.111858 f
+  ieu/dp/ldpiptr.PtrMReg/q_reg[63]/D (DFFX1_RVT)                0.014212  0.012253   23.124111 f
+  data arrival time                                                                  23.124111
+
+  clock clk (rise edge)                                                   25.000000  25.000000
+  clock network delay (ideal)                                             0.000000   25.000000
+  ieu/dp/ldpiptr.PtrMReg/q_reg[63]/CLK (DFFX1_RVT)                        0.000000   25.000000 r
+  library setup time                                                      -0.021729  24.978271
+  data required time                                                                 24.978271
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                 24.978271
+  data arrival time                                                                  -23.124111
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                        1.854160
+
+
+1
