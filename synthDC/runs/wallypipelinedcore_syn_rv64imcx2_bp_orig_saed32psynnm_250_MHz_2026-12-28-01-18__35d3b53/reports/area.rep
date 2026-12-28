@@ -1,0 +1,95 @@
+ 
+****************************************
+Report : area
+Design : wallypipelinedcorewrapper
+Version: X-2025.06
+Date   : Mon Dec 28 05:01:48 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /usr/cadtool/ee6455/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+    saed32sram_tt1p05v25c (File: /usr/cadtool/ee6455/SAED32_EDK/lib/sram/db_nldm/saed32sram_tt1p05v25c.db)
+
+Number of ports:                          281
+Number of nets:                         73898
+Number of cells:                        70875
+Number of combinational cells:          62344
+Number of sequential cells:              8504
+Number of macros/black boxes:              16
+Number of buf/inv:                      13338
+Number of references:                      82
+
+Combinational area:             163666.448793
+Buf/Inv area:                    22875.501588
+Noncombinational area:           56519.085945
+Macro/Black Box area:            69940.242188
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                290125.776926
+Total area:                 undefined
+
+Core Area:                    437486
+Aspect Ratio:                 1.0021
+Utilization Ratio:            0.6026
+
+
+The above information was reported from the logical library. The following are from the physical library:
+
+  Total moveable cell area: 290125.8
+  Total fixed cell area: 0.0
+  Total physical cell area: 290125.8
+ Core area: 0.000, 0.000, 660.744, 662.112
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area                Local cell area
+                                  --------------------  ----------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes       Design
+--------------------------------  -----------  -------  -----------  ----------  ----------  ---------
+wallypipelinedcorewrapper         290125.7769    100.0  163666.4488  56519.0859  69940.2422  wallypipelinedcorewrapper
+--------------------------------  -----------  -------  -----------  ----------  ----------  ---------
+Total                                                   163666.4488  56519.0859  69940.2422
+
+
+Area of detected synthetic parts
+--------------------------------
+  No DW parts to report!
+
+Estimated area of ungrouped synthetic parts
+-------------------------------------------
+                                         Estimated  Perc. of
+  Module                Implem.  Count        Area cell area
+  --------------------- -------  ----- ----------- ---------
+  DP_OP_1604J1_122_3316     str      1   1661.1887      0.6%
+  DP_OP_1605J1_123_5789     str      1     16.5194      0.0%
+  DP_OP_1606J1_124_353      str      1     29.2266      0.0%
+  DP_OP_1606J1_129_8223     str      1    260.1709      0.1%
+  DP_OP_1607J1_125_4183     str      1   9672.4301      3.3%
+  DP_OP_1608J1_126_5310     str      1    555.5561      0.2%
+  DP_OP_1609J1_127_2789     str      1    836.1913      0.3%
+  DP_OP_1610J1_128_3186     str      1    824.6971      0.3%
+  DP_OP_1612_138_6231       str      1   3331.2653      1.1%
+  DP_OP_1613_139_1934       str      1    409.9730      0.1%
+  DP_OP_1614_140_1934       str      1    407.2534      0.1%
+  DP_OP_1615_141_1934       str      1    409.9730      0.1%
+  DP_OP_1616_142_1934       str      1    409.9730      0.1%
+  DW01_add              apparch      6   1536.8091      0.5%
+  DW01_add               pparch      7   5012.5938      1.7%
+  DW01_dec              apparch      3    407.1486      0.1%
+  DW01_inc              apparch      2    221.3595      0.1%
+  DW01_sub              apparch      3    597.7471      0.2%
+  DW_cmp                apparch     53   1075.2688      0.4%
+  DW_leftsh                astr      5    611.4707      0.2%
+  DW_mult_uns            pparch      1  29113.8364     10.0%
+  DW_rightsh               astr      2   2039.4932      0.7%
+  --------------------- -------  ----- ----------- ---------
+  DP_OP Subtotal:                   13  18824.4179      6.5%
+  Total:                            95  59440.1452     20.5%
+
+Subtotal of datapath(DP_OP) cell area:  18824.4179  6.5%  (estimated)
+Total synthetic cell area:              59440.1452  20.5%  (estimated)
+
+1

@@ -1,0 +1,178 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+        -capacitance
+Design : wallypipelinedcore__660949
+Version: X-2025.06
+Date   : Sun Dec 27 15:24:10 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+
+  Startpoint: ieu/c/Rs2EReg/q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: ifu/genblk9.InstrMReg/q_reg[23]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                   0.000000   0.000000
+  clock network delay (ideal)                                             0.000000   0.000000
+  ieu/c/Rs2EReg/q_reg[0]/CLK (DFFX1_RVT)                        0.000000  0.000000 # 0.000000 r
+  ieu/c/Rs2EReg/q_reg[0]/Q (DFFX1_RVT)                          0.032527  0.096889   0.096889 f
+  ieu/c/Rs2EReg/q[0] (net)                      4     3.822040            0.000000   0.096889 f
+  ieu/c/Rs2EReg/q[0] (flopenrc_WIDTH5_6)                                  0.000000   0.096889 f
+  ieu/c/Rs2E[0] (net)                                 3.822040            0.000000   0.096889 f
+  ieu/c/U444/Y (XNOR2X2_RVT)                                    0.017351  0.484680   0.581570 f
+  ieu/c/n40 (net)                               1     0.582530            0.000000   0.581570 f
+  ieu/c/U110/Y (NAND4X0_RVT)                                    0.027950  0.038794   0.620364 r
+  ieu/c/n45 (net)                               1     0.610319            0.000000   0.620364 r
+  ieu/c/U112/Y (OR3X1_RVT)                                      0.020748  0.058132   0.678495 r
+  ieu/c/n170 (net)                              2     1.077457            0.000000   0.678495 r
+  ieu/c/U115/Y (NOR2X0_RVT)                                     0.016519  0.062954   0.741450 f
+  ieu/c/n48 (net)                               1     1.444727            0.000000   0.741450 f
+  ieu/c/ForwardBE[1] (controller__660949)                                 0.000000   0.741450 f
+  ieu/ForwardBE[1] (net)                              1.444727            0.000000   0.741450 f
+  ieu/U18/Y (NBUFFX8_RVT)                                       0.011592  0.290858   1.032308 f
+  ieu/n24 (net)                                 2     2.854486            0.000000   1.032308 f
+  ieu/dp/ForwardBE[1] (datapath__660949)                                  0.000000   1.032308 f
+  ieu/dp/ForwardBE[1] (net)                           2.854486            0.000000   1.032308 f
+  ieu/dp/fbemux/s[1] (mux3_WIDTH64_4)                                     0.000000   1.032308 f
+  ieu/dp/fbemux/s[1] (net)                            2.854486            0.000000   1.032308 f
+  ieu/dp/fbemux/U1/Y (NBUFFX16_RVT)                             0.018380  0.480582   1.512890 f
+  ieu/dp/fbemux/n23 (net)                      40     26.033772           0.000000   1.512890 f
+  ieu/dp/fbemux/U8/Y (NOR2X2_RVT)                               0.019552  0.126345   1.639234 r
+  ieu/dp/fbemux/n4 (net)                        3     3.463567            0.000000   1.639234 r
+  ieu/dp/fbemux/U7/Y (NBUFFX16_RVT)                             0.019039  0.090824   1.730058 r
+  ieu/dp/fbemux/n26 (net)                      34     21.073948           0.000000   1.730058 r
+  ieu/dp/fbemux/U65/Y (AO222X1_RVT)                             0.029710  0.132129   1.862187 r
+  ieu/dp/fbemux/y[41] (net)                     1     0.755456            0.000000   1.862187 r
+  ieu/dp/fbemux/y[41] (mux3_WIDTH64_4)                                    0.000000   1.862187 r
+  ieu/dp/n166 (net)                                   0.755456            0.000000   1.862187 r
+  ieu/dp/U222/Y (NBUFFX4_RVT)                                   0.022857  0.177164   2.039351 r
+  ieu/dp/ForwardedSrcBE[41] (net)              10     8.444152            0.000000   2.039351 r
+  ieu/dp/comp/b[41] (comparator_WIDTH64)                                  0.000000   2.039351 r
+  ieu/dp/comp/b[41] (net)                             8.444152            0.000000   2.039351 r
+  ieu/dp/comp/U6/Y (INVX4_RVT)                                  0.011334  1.349460   3.388811 f
+  ieu/dp/comp/n401 (net)                        1     0.632663            0.000000   3.388811 f
+  ieu/dp/comp/U7/Y (OR2X1_RVT)                                  0.016839  0.045483   3.434294 f
+  ieu/dp/comp/n52 (net)                         2     1.277984            0.000000   3.434294 f
+  ieu/dp/comp/U8/Y (INVX1_RVT)                                  0.011858  0.031493   3.465787 r
+  ieu/dp/comp/n6 (net)                          1     0.557276            0.000000   3.465787 r
+  ieu/dp/comp/U11/Y (OA22X1_RVT)                                0.018516  0.045201   3.510988 r
+  ieu/dp/comp/n10 (net)                         1     0.529158            0.000000   3.510988 r
+  ieu/dp/comp/U14/Y (AO22X1_RVT)                                0.019043  0.057120   3.568107 r
+  ieu/dp/comp/n28 (net)                         1     0.513808            0.000000   3.568107 r
+  ieu/dp/comp/U34/Y (OA221X1_RVT)                               0.023698  0.067007   3.635114 r
+  ieu/dp/comp/n58 (net)                         2     1.100944            0.000000   3.635114 r
+  ieu/dp/comp/U68/Y (AO22X1_RVT)                                0.021569  0.061487   3.696600 r
+  ieu/dp/comp/n124 (net)                        2     1.028841            0.000000   3.696600 r
+  ieu/dp/comp/U141/Y (OA221X1_RVT)                              0.021039  0.065911   3.762511 r
+  ieu/dp/comp/n261 (net)                        1     0.564179            0.000000   3.762511 r
+  ieu/dp/comp/U281/Y (AO222X1_RVT)                              0.028782  0.084836   3.847347 r
+  ieu/dp/comp/flags[0] (net)                    1     0.568336            0.000000   3.847347 r
+  ieu/dp/comp/flags[0] (comparator_WIDTH64)                               0.000000   3.847347 r
+  ieu/dp/FlagsE[0] (net)                              0.568336            0.000000   3.847347 r
+  ieu/dp/FlagsE[0] (datapath__660949)                                     0.000000   3.847347 r
+  ieu/FlagsE[0] (net)                                 0.568336            0.000000   3.847347 r
+  ieu/c/FlagsE[0] (controller__660949)                                    0.000000   3.847347 r
+  ieu/c/FlagsE[0] (net)                               0.568336            0.000000   3.847347 r
+  ieu/c/branchflagmux/d1[0] (mux2_WIDTH1)                                 0.000000   3.847347 r
+  ieu/c/branchflagmux/d1[0] (net)                     0.568336            0.000000   3.847347 r
+  ieu/c/branchflagmux/U2/Y (AO22X1_RVT)                         0.021404  0.144132   3.991479 r
+  ieu/c/branchflagmux/y[0] (net)                1     1.011707            0.000000   3.991479 r
+  ieu/c/branchflagmux/y[0] (mux2_WIDTH1)                                  0.000000   3.991479 r
+  ieu/c/BranchFlagE (net)                             1.011707            0.000000   3.991479 r
+  ieu/c/U296/SO (HADDX1_RVT)                                    0.015919  0.051307   4.042786 r
+  ieu/c/n211 (net)                              1     0.558107            0.000000   4.042786 r
+  ieu/c/U297/Y (AO21X2_RVT)                                     0.027743  0.065132   4.107918 r
+  ieu/c/PCSrcE (net)                            1     1.462279            0.000000   4.107918 r
+  ieu/c/PCSrcE (controller__660949)                                       0.000000   4.107918 r
+  ieu/n56 (net)                                       1.462279            0.000000   4.107918 r
+  ieu/U31/Y (NBUFFX8_RVT)                                       0.016264  0.300252   4.408170 r
+  ieu/PCSrcE (net)                              2     6.259386            0.000000   4.408170 r
+  ieu/PCSrcE (ieu__660949)                                                0.000000   4.408170 r
+  PCSrcE (net)                                        6.259386            0.000000   4.408170 r
+  ifu/PCSrcE (ifu__660949)                                                0.000000   4.408170 r
+  ifu/PCSrcE (net)                                    6.259386            0.000000   4.408170 r
+  ifu/U598/Y (INVX8_RVT)                                        0.011750  1.306620   5.714790 f
+  ifu/n448 (net)                                1     5.495405            0.000000   5.714790 f
+  ifu/U591/Y (INVX8_RVT)                                        0.007567  0.113699   5.828489 r
+  ifu/BPWrongE (net)                            2     1.518616            0.000000   5.828489 r
+  ifu/BPWrongE (ifu__660949)                                              0.000000   5.828489 r
+  BPWrongE (net)                                      1.518616            0.000000   5.828489 r
+  hzu/BPWrongE (hazard)                                                   0.000000   5.828489 r
+  hzu/BPWrongE (net)                                  1.518616            0.000000   5.828489 r
+  hzu/U7/Y (NOR2X0_RVT)                                         0.026142  0.217653   6.046142 f
+  hzu/n8 (net)                                  3     3.314369            0.000000   6.046142 f
+  hzu/U9/Y (AO21X1_RVT)                                         0.025349  0.067270   6.113412 f
+  hzu/StallW (net)                              2     2.680308            0.000000   6.113412 f
+  hzu/U14/Y (NBUFFX2_RVT)                                       0.015206  0.165625   6.279037 f
+  hzu/n21 (net)                                 1     1.663232            0.000000   6.279037 f
+  hzu/U21/Y (NBUFFX8_RVT)                                       0.018850  0.059530   6.338568 f
+  hzu/StallM (net)                             14     15.094976           0.000000   6.338568 f
+  hzu/StallM (hazard)                                                     0.000000   6.338568 f
+  StallM (net)                                        15.094976           0.000000   6.338568 f
+  mdu.mdu/StallM (mdu__660949)                                            0.000000   6.338568 f
+  mdu.mdu/StallM (net)                                15.094976           0.000000   6.338568 f
+  mdu.mdu/div.div/StallM (div__660949)                                    0.000000   6.338568 f
+  mdu.mdu/div.div/StallM (net)                        15.094976           0.000000   6.338568 f
+  mdu.mdu/div.div/U5/Y (INVX2_RVT)                              0.013474  0.963227   7.301795 r
+  mdu.mdu/div.div/n75 (net)                     3     1.754336            0.000000   7.301795 r
+  mdu.mdu/div.div/U4/Y (NAND4X0_RVT)                            0.051012  0.057025   7.358820 f
+  mdu.mdu/div.div/n31 (net)                     2     1.190580            0.000000   7.358820 f
+  mdu.mdu/div.div/U10/Y (NAND2X4_RVT)                           0.019294  0.075658   7.434478 r
+  mdu.mdu/div.div/n2 (net)                      8     5.002571            0.000000   7.434478 r
+  mdu.mdu/div.div/DivBusyE (div__660949)                                  0.000000   7.434478 r
+  mdu.mdu/n180 (net)                                  5.002571            0.000000   7.434478 r
+  mdu.mdu/U13/Y (NBUFFX4_RVT)                                   0.014327  0.294695   7.729173 r
+  mdu.mdu/DivBusyE (net)                        3     1.522888            0.000000   7.729173 r
+  mdu.mdu/DivBusyE (mdu__660949)                                          0.000000   7.729173 r
+  DivBusyE (net)                                      1.522888            0.000000   7.729173 r
+  hzu/DivBusyE (hazard)                                                   0.000000   7.729173 r
+  hzu/DivBusyE (net)                                  1.522888            0.000000   7.729173 r
+  hzu/U20/Y (AO21X2_RVT)                                        0.031509  0.191967   7.921140 r
+  hzu/FlushM (net)                              4     3.221354            0.000000   7.921140 r
+  hzu/FlushM (hazard)                                                     0.000000   7.921140 r
+  FlushM (net)                                        3.221354            0.000000   7.921140 r
+  U202/Y (NBUFFX8_RVT)                                          0.020752  0.455281   8.376421 r
+  n205 (net)                                   20     14.174813           0.000000   8.376421 r
+  ifu/FlushM (ifu__660949)                                                0.000000   8.376421 r
+  ifu/FlushM (net)                                    14.174813           0.000000   8.376421 r
+  ifu/genblk9.FlushInstrMMux/s (mux2_WIDTH32_3)                           0.000000   8.376421 r
+  ifu/genblk9.FlushInstrMMux/s (net)                  14.174813           0.000000   8.376421 r
+  ifu/genblk9.FlushInstrMMux/U1/Y (INVX4_RVT)                   0.053292  2.789397   11.165818 f
+  ifu/genblk9.FlushInstrMMux/n36 (net)         29     32.964500           0.000000   11.165818 f
+  ifu/genblk9.FlushInstrMMux/U27/Y (AND2X1_RVT)                 0.017852  0.093574   11.259392 f
+  ifu/genblk9.FlushInstrMMux/y[23] (net)        1     0.534932            0.000000   11.259392 f
+  ifu/genblk9.FlushInstrMMux/y[23] (mux2_WIDTH32_3)                       0.000000   11.259392 f
+  ifu/NextInstrE[23] (net)                            0.534932            0.000000   11.259392 f
+  ifu/genblk9.InstrMReg/d[23] (flopenr_WIDTH32_1)                         0.000000   11.259392 f
+  ifu/genblk9.InstrMReg/d[23] (net)                   0.534932            0.000000   11.259392 f
+  ifu/genblk9.InstrMReg/U17/Y (AO22X1_RVT)                      0.015880  0.049423   11.308815 f
+  ifu/genblk9.InstrMReg/n51 (net)               1     0.558661            0.000000   11.308815 f
+  ifu/genblk9.InstrMReg/q_reg[23]/D (DFFX2_RVT)                 0.015880  0.012248   11.321063 f
+  data arrival time                                                                  11.321063
+
+  clock clk (rise edge)                                                   4.000000   4.000000
+  clock network delay (ideal)                                             0.000000   4.000000
+  ifu/genblk9.InstrMReg/q_reg[23]/CLK (DFFX2_RVT)                         0.000000   4.000000 r
+  library setup time                                                      -0.026501  3.973499
+  data required time                                                                 3.973499
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                 3.973499
+  data arrival time                                                                  -11.321063
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -7.347565
+
+
+1

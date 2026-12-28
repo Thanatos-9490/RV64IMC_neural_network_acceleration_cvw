@@ -1,0 +1,119 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'wallypipelinedcorewrapper' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : wallypipelinedcorewrapper
+Version: X-2025.06
+Date   : Mon Dec 28 07:56:07 2026
+****************************************
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   MIP_REGW[3]              0.056590       0.058674       -0.002084 (VIOLATED)
+       PORT :  MSwInt       0.056590       0.058674       -0.002084 (VIOLATED)
+   MTIME_CLINT[55]          0.056590       0.058059       -0.001469 (VIOLATED)
+       PORT :  MTIME_CLINT[55]
+                            0.056590       0.058059       -0.001469 (VIOLATED)
+   MTIME_CLINT[23]          0.056590       0.057878       -0.001288 (VIOLATED)
+       PORT :  MTIME_CLINT[23]
+                            0.056590       0.057878       -0.001288 (VIOLATED)
+   MTIME_CLINT[21]          0.056590       0.057502       -0.000912 (VIOLATED)
+       PORT :  MTIME_CLINT[21]
+                            0.056590       0.057502       -0.000912 (VIOLATED)
+   MTIME_CLINT[22]          0.056590       0.057369       -0.000779 (VIOLATED)
+       PORT :  MTIME_CLINT[22]
+                            0.056590       0.057369       -0.000779 (VIOLATED)
+   MTIME_CLINT[52]          0.056590       0.057089       -0.000499 (VIOLATED)
+       PORT :  MTIME_CLINT[52]
+                            0.056590       0.057089       -0.000499 (VIOLATED)
+   MTIME_CLINT[53]          0.056590       0.056867       -0.000277 (VIOLATED)
+       PORT :  MTIME_CLINT[53]
+                            0.056590       0.056867       -0.000277 (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      7               -0.007308 
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   n59595                   82.000000      107.039528     -25.039528
+                                                                    (VIOLATED)
+   n62676                   64.000000      75.471497      -11.471497
+                                                                    (VIOLATED)
+   n59520                   64.000000      71.022781      -7.022781 (VIOLATED)
+   n32382                   32.000000      37.920162      -5.920162 (VIOLATED)
+   n62675                   64.000000      68.046196      -4.046196 (VIOLATED)
+   n58804                   8.000000       9.135283       -1.135283 (VIOLATED)
+   n39198                   8.000000       9.122708       -1.122708 (VIOLATED)
+   n50996                   16.000000      17.057693      -1.057693 (VIOLATED)
+   n39421                   8.000000       9.033770       -1.033770 (VIOLATED)
+   n58749                   16.000000      16.968592      -0.968592 (VIOLATED)
+   n36333                   8.000000       8.806125       -0.806125 (VIOLATED)
+   n37036                   8.000000       8.743689       -0.743689 (VIOLATED)
+   n58992                   8.000000       8.716903       -0.716903 (VIOLATED)
+   n51388                   16.000000      16.699810      -0.699810 (VIOLATED)
+   n39802                   8.000000       8.697325       -0.697325 (VIOLATED)
+   n51223                   16.000000      16.691626      -0.691626 (VIOLATED)
+   n24808                   8.000000       8.691187       -0.691187 (VIOLATED)
+   n43091                   8.000000       8.687207       -0.687207 (VIOLATED)
+   n37057                   8.000000       8.657235       -0.657235 (VIOLATED)
+   n24801                   8.000000       8.618761       -0.618761 (VIOLATED)
+   n38112                   8.000000       8.614035       -0.614035 (VIOLATED)
+   n19294                   8.000000       8.612007       -0.612007 (VIOLATED)
+   n38409                   8.000000       8.582703       -0.582703 (VIOLATED)
+   n31026                   16.000000      16.561140      -0.561140 (VIOLATED)
+   n31015                   16.000000      16.555910      -0.555910 (VIOLATED)
+   n50931                   16.000000      16.529249      -0.529249 (VIOLATED)
+   n31086                   16.000000      16.472006      -0.472006 (VIOLATED)
+   n39266                   8.000000       8.431481       -0.431481 (VIOLATED)
+   n41025                   8.000000       8.425579       -0.425579 (VIOLATED)
+   MTIME_CLINT[55]          8.000000       8.398367       -0.398367 (VIOLATED)
+   MIP_REGW[3]              8.000000       8.395637       -0.395637 (VIOLATED)
+   n62196                   16.000000      16.366711      -0.366711 (VIOLATED)
+   MTIME_CLINT[23]          8.000000       8.348310       -0.348310 (VIOLATED)
+   n31197                   16.000000      16.300188      -0.300188 (VIOLATED)
+   MTIME_CLINT[21]          8.000000       8.280072       -0.280072 (VIOLATED)
+   MTIME_CLINT[22]          8.000000       8.255820       -0.255820 (VIOLATED)
+   n58719                   16.000000      16.250044      -0.250044 (VIOLATED)
+   n49871                   8.000000       8.233805       -0.233805 (VIOLATED)
+   MTIME_CLINT[52]          8.000000       8.205060       -0.205060 (VIOLATED)
+   MTIME_CLINT[53]          8.000000       8.182032       -0.182032 (VIOLATED)
+   n49388                   16.000000      16.174196      -0.174196 (VIOLATED)
+   n55050                   8.000000       8.149160       -0.149160 (VIOLATED)
+   n49393                   16.000000      16.128351      -0.128351 (VIOLATED)
+   n50768                   16.000000      16.121553      -0.121553 (VIOLATED)
+   n50466                   8.000000       8.112556       -0.112556 (VIOLATED)
+   n31056                   16.000000      16.099100      -0.099100 (VIOLATED)
+   n19284                   16.000000      16.098034      -0.098034 (VIOLATED)
+   MTIME_CLINT[25]          8.000000       8.090889       -0.090889 (VIOLATED)
+   n54353                   8.000000       8.078718       -0.078718 (VIOLATED)
+   n39682                   8.000000       8.020061       -0.020061 (VIOLATED)
+   n57280                   16.000000      16.018484      -0.018484 (VIOLATED)
+   n55113                   16.000000      16.007765      -0.007765 (VIOLATED)
+   n25927                   8.000000       8.005147       -0.005147 (VIOLATED)
+   n59395                   16.000000      16.002033      -0.002033 (VIOLATED)
+   n55275                   16.000000      16.000511      -0.000511 (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      55              -74.934784
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   wallypipelinedcorewrapper
+                            0.000000       14753128448.000000
+                                                          -14753128448.000000
+                                                                    (VIOLATED)
+
+
+1
